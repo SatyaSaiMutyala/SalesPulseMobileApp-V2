@@ -1,0 +1,462 @@
+[
+ {
+  "id": "TPR-FPNGT15",
+  "name": "7q Deletion/Monosomy 7 MDS",
+  "stage": 0,
+  "status": "live",
+  "by": "Ganghadhar Naggalla",
+  "branch": "ADILABAD",
+  "date": "2026-11-23",
+  "moved": "2026-11-23",
+  "isNew": true,
+  "code": "",
+  "proc": "in",
+  "disc": "Cytogenetics",
+  "meth": "Not specified — lab decides",
+  "methO": "",
+  "pos": "",
+  "ord": "panel",
+  "purpose": "",
+  "params": [
+   {
+    "name": "7q Deletion/Monosomy 7 MDS",
+    "isNew": true,
+    "code": "",
+    "proc": "in",
+    "price": "",
+    "evid": "",
+    "alone": false
+   }
+  ],
+  "doctors": [
+   {
+    "name": "Doctor (name not visible in the live screenshot)",
+    "spec": "",
+    "hosp": "",
+    "cust": "",
+    "pick": false,
+    "orders": 867,
+    "basis": "",
+    "now": false
+   }
+  ],
+  "comps": [],
+  "win": "",
+  "d1": 0,
+  "d2": 0,
+  "rv": {},
+  "sc": {},
+  "sample": 0
+ },
+ {
+  "id": "TPR-SAMTP01",
+  "name": "Anti-TPO & Anti-Thyroglobulin Panel",
+  "stage": 5,
+  "status": "live",
+  "by": "Anil Kumar",
+  "branch": "HYDERABAD – BEGUMPET",
+  "date": "2026-11-02",
+  "moved": "2026-11-19",
+  "isNew": true,
+  "code": "",
+  "proc": "in",
+  "disc": "Immunology",
+  "meth": "CLIA",
+  "methO": "",
+  "pos": "Outhoused to an external referral lab",
+  "ord": "panel",
+  "purpose": "Confirms autoimmune thyroiditis when TSH is abnormal. Referred out today, with a slow turnaround.",
+  "params": [
+   {
+    "name": "Anti-TPO",
+    "isNew": true,
+    "code": "",
+    "proc": "in",
+    "price": 650,
+    "evid": "ATA / AACE thyroid guideline",
+    "alone": true
+   },
+   {
+    "name": "Anti-Thyroglobulin",
+    "isNew": true,
+    "code": "",
+    "proc": "in",
+    "price": 700,
+    "evid": "ATA / AACE thyroid guideline",
+    "alone": true
+   }
+  ],
+  "doctors": [
+   {
+    "name": "Dr. Meena Rao",
+    "spec": "Endocrinology",
+    "hosp": "Begumpet Medical Centre",
+    "cust": "Begumpet Medical Centre",
+    "pick": true,
+    "orders": 120,
+    "basis": "Past orders to us",
+    "now": true
+   },
+   {
+    "name": "Dr. S. Prasad",
+    "spec": "General Medicine",
+    "hosp": "Sunrise Clinic",
+    "cust": "Sunrise Clinic",
+    "pick": true,
+    "orders": 80,
+    "basis": "Past orders to us",
+    "now": true
+   },
+   {
+    "name": "Dr. K. Fatima",
+    "spec": "Gynaecology",
+    "hosp": "City Women’s Care",
+    "cust": "City Women’s Care",
+    "pick": true,
+    "orders": 60,
+    "basis": "Past orders to us",
+    "now": true
+   }
+  ],
+  "comps": [
+   {
+    "lab": "Competitor lab A",
+    "lost": 90,
+    "price": 1100,
+    "how": "Saw their report",
+    "evid": "Patient reports, October"
+   }
+  ],
+  "win": "Turnaround time",
+  "d1": 1,
+  "d2": 1,
+  "rv": {
+   "1": {
+    "dec": "Approved",
+    "note": "Strong referral base around Begumpet.",
+    "at": "2026-11-06"
+   },
+   "2": {
+    "dec": "Approved",
+    "note": "Reagent on existing CLIA platform.",
+    "at": "2026-11-10"
+   },
+   "3": {
+    "dec": "Approved",
+    "note": "Margin acceptable at the proposed price.",
+    "at": "2026-11-14"
+   },
+   "4": {
+    "dec": "Approved",
+    "note": "Fits the thyroid menu.",
+    "at": "2026-11-19"
+   }
+  },
+  "sc": {
+   "fea": 12,
+   "eco": 15,
+   "syn": 12
+  },
+  "sample": 1
+ },
+ {
+  "id": "TPR-SAMVB02",
+  "name": "Vitamin B12 – Active (Holo-TC)",
+  "stage": 3,
+  "status": "live",
+  "by": "Sravani M",
+  "branch": "WARANGAL",
+  "date": "2026-11-08",
+  "moved": "2026-11-17",
+  "isNew": true,
+  "code": "",
+  "proc": "in",
+  "disc": "Biochemistry",
+  "meth": "CLIA",
+  "methO": "",
+  "pos": "Outhoused to an external referral lab",
+  "ord": "panel",
+  "purpose": "Earlier detection of B12 deficiency than total B12 in borderline cases.",
+  "params": [
+   {
+    "name": "Holotranscobalamin",
+    "isNew": true,
+    "code": "",
+    "proc": "in",
+    "price": 1200,
+    "evid": "Published diagnostic-accuracy studies",
+    "alone": true
+   }
+  ],
+  "doctors": [
+   {
+    "name": "Dr. R. Naidu",
+    "spec": "Neurology",
+    "hosp": "Warangal Neuro Centre",
+    "cust": "Warangal Neuro Centre",
+    "pick": true,
+    "orders": 45,
+    "basis": "Past orders to us",
+    "now": true
+   },
+   {
+    "name": "Dr. P. Lakshmi",
+    "spec": "General Medicine",
+    "hosp": "Lakshmi Clinic",
+    "cust": "Lakshmi Clinic",
+    "pick": true,
+    "orders": 30,
+    "basis": "Past orders to us",
+    "now": true
+   }
+  ],
+  "comps": [],
+  "win": "Test not available elsewhere",
+  "d1": 1,
+  "d2": 1,
+  "rv": {
+   "1": {
+    "dec": "Approved",
+    "note": "Two active prescribers named.",
+    "at": "2026-11-12"
+   },
+   "2": {
+    "dec": "Approved",
+    "note": "Platform available.",
+    "at": "2026-11-17"
+   }
+  },
+  "sc": {
+   "fea": 11
+  },
+  "sample": 1
+ },
+ {
+  "id": "TPR-SAMFC05",
+  "name": "Faecal Calprotectin",
+  "stage": 1,
+  "status": "live",
+  "by": "Praveen K",
+  "branch": "VIJAYAWADA",
+  "date": "2026-11-20",
+  "moved": "2026-11-21",
+  "isNew": true,
+  "code": "",
+  "proc": "in",
+  "disc": "Biochemistry",
+  "meth": "ELISA",
+  "methO": "",
+  "pos": "Outhoused to an external referral lab",
+  "ord": "panel",
+  "purpose": "Separates inflammatory bowel disease from functional gut symptoms without a scope.",
+  "params": [
+   {
+    "name": "Calprotectin",
+    "isNew": true,
+    "code": "",
+    "proc": "in",
+    "price": 1400,
+    "evid": "",
+    "alone": true
+   }
+  ],
+  "doctors": [
+   {
+    "name": "Dr. V. Raju",
+    "spec": "Gastroenterology",
+    "hosp": "Raju GI Clinic",
+    "cust": "Raju GI Clinic",
+    "pick": true,
+    "orders": 25,
+    "basis": "My own estimate",
+    "now": false
+   }
+  ],
+  "comps": [],
+  "win": "",
+  "d1": 1,
+  "d2": 1,
+  "rv": {},
+  "sc": {},
+  "sample": 1
+ },
+ {
+  "id": "TPR-SAMCD03",
+  "name": "Celiac Disease Panel (tTG-IgA, DGP)",
+  "stage": 6,
+  "status": "approved",
+  "by": "Anil Kumar",
+  "branch": "HYDERABAD – BEGUMPET",
+  "date": "2026-10-05",
+  "moved": "2026-11-12",
+  "isNew": true,
+  "code": "",
+  "proc": "in",
+  "disc": "Serology",
+  "meth": "ELISA",
+  "methO": "",
+  "pos": "Outhoused to an external referral lab",
+  "ord": "panel",
+  "purpose": "First-line serology for suspected celiac disease in adults and children.",
+  "params": [
+   {
+    "name": "tTG-IgA",
+    "isNew": true,
+    "code": "",
+    "proc": "in",
+    "price": 900,
+    "evid": "ESPGHAN / ACG guidance",
+    "alone": true
+   },
+   {
+    "name": "DGP IgG",
+    "isNew": true,
+    "code": "",
+    "proc": "in",
+    "price": 950,
+    "evid": "ESPGHAN / ACG guidance",
+    "alone": true
+   }
+  ],
+  "doctors": [
+   {
+    "name": "Dr. L. Sharma",
+    "spec": "Paediatric GI",
+    "hosp": "Little Hearts Hospital",
+    "cust": "Little Hearts Hospital",
+    "pick": true,
+    "orders": 70,
+    "basis": "Past orders to us",
+    "now": true
+   },
+   {
+    "name": "Dr. A. Varma",
+    "spec": "Gastroenterology",
+    "hosp": "Varma GI Centre",
+    "cust": "Varma GI Centre",
+    "pick": true,
+    "orders": 55,
+    "basis": "Past orders to us",
+    "now": true
+   }
+  ],
+  "comps": [
+   {
+    "lab": "Competitor lab B",
+    "lost": 60,
+    "price": 1500,
+    "how": "Saw their price list or quote",
+    "evid": "Quote seen at a customer"
+   }
+  ],
+  "win": "Price",
+  "d1": 1,
+  "d2": 1,
+  "rv": {
+   "1": {
+    "dec": "Approved",
+    "note": "",
+    "at": "2026-10-09"
+   },
+   "2": {
+    "dec": "Approved",
+    "note": "",
+    "at": "2026-10-14"
+   },
+   "3": {
+    "dec": "Approved",
+    "note": "",
+    "at": "2026-10-20"
+   },
+   "4": {
+    "dec": "Approved",
+    "note": "",
+    "at": "2026-10-30"
+   },
+   "5": {
+    "dec": "Approved",
+    "note": "Go ahead.",
+    "at": "2026-11-12"
+   }
+  },
+  "sc": {
+   "fea": 13,
+   "eco": 16,
+   "syn": 12
+  },
+  "sample": 1
+ },
+ {
+  "id": "TPR-SAMLY04",
+  "name": "Lyme Disease IgM",
+  "stage": 4,
+  "status": "rejected",
+  "by": "Sravani M",
+  "branch": "WARANGAL",
+  "date": "2026-10-18",
+  "moved": "2026-11-05",
+  "isNew": true,
+  "code": "",
+  "proc": "in",
+  "disc": "Serology",
+  "meth": "ELISA",
+  "methO": "",
+  "pos": "Outhoused to an external referral lab",
+  "ord": "panel",
+  "purpose": "Confirms Lyme infection in travellers returning from endemic regions.",
+  "params": [
+   {
+    "name": "Borrelia IgM",
+    "isNew": true,
+    "code": "",
+    "proc": "in",
+    "price": 1800,
+    "evid": "",
+    "alone": true
+   }
+  ],
+  "doctors": [
+   {
+    "name": "Dr. R. Naidu",
+    "spec": "Neurology",
+    "hosp": "Warangal Neuro Centre",
+    "cust": "Warangal Neuro Centre",
+    "pick": true,
+    "orders": 4,
+    "basis": "My own estimate",
+    "now": false
+   }
+  ],
+  "comps": [],
+  "win": "",
+  "d1": 1,
+  "d2": 1,
+  "rv": {
+   "1": {
+    "dec": "Approved",
+    "note": "",
+    "at": "2026-10-21"
+   },
+   "2": {
+    "dec": "Approved",
+    "note": "",
+    "at": "2026-10-27"
+   },
+   "3": {
+    "dec": "Approved",
+    "note": "",
+    "at": "2026-11-01"
+   },
+   "4": {
+    "dec": "Rejected",
+    "note": "Very low local incidence; sending it out is cheaper than running it.",
+    "at": "2026-11-05"
+   }
+  },
+  "sc": {
+   "fea": 8,
+   "eco": 6
+  },
+  "sample": 1
+ }
+]

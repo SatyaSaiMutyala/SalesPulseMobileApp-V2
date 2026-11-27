@@ -1,0 +1,54 @@
+{
+ "note": "Report definitions for 365 MIS Reports. Filled from the web module; status 'ready' reports need title, period and rows.",
+ "reports": [
+  {
+   "id": "company",
+   "t": "Company",
+   "d": "Whole business: revenue, volume, mix and trend",
+   "icon": "business",
+   "st": "pending"
+  },
+  {
+   "id": "lab",
+   "t": "Lab wise",
+   "d": "Each processing lab",
+   "icon": "flask",
+   "st": "pending"
+  },
+  {
+   "id": "geo",
+   "t": "Geography",
+   "d": "Zone, state, region, area, territory, locality",
+   "icon": "map",
+   "st": "pending"
+  },
+  {
+   "id": "sales",
+   "t": "Salesperson",
+   "d": "Each sales manager and their accounts",
+   "icon": "people",
+   "st": "pending"
+  },
+  {
+   "id": "portfolio",
+   "t": "Product portfolio",
+   "d": "Groups of tests and packages",
+   "icon": "albums",
+   "st": "pending"
+  },
+  {
+   "id": "product",
+   "t": "Individual product",
+   "d": "Test by test, package by package",
+   "icon": "pricetag",
+   "st": "pending"
+  },
+  {
+   "id": "speciality",
+   "t": "Medical speciality",
+   "d": "For example oncology, cardiology",
+   "icon": "medkit",
+   "st": "pending"
+  }
+ ]
+}

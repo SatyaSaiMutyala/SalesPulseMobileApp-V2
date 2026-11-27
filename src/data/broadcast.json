@@ -1,0 +1,1869 @@
+{
+ "GEO": {
+  "South": {
+   "Telangana": {
+    "Hyderabad Central": {
+     "Begumpet-Secunderabad": {
+      "Begumpet": [
+       "Begumpet",
+       "Secunderabad"
+      ],
+      "Banjara Hills": [
+       "Banjara Hills",
+       "Jubilee Hills"
+      ]
+     }
+    },
+    "Hyderabad West": {
+     "Cyberabad": {
+      "Madhapur-Gachibowli": [
+       "Madhapur",
+       "Gachibowli"
+      ],
+      "Kukatpally": [
+       "Kukatpally",
+       "KPHB"
+      ]
+     }
+    },
+    "Hyderabad East": {
+     "LB Nagar": {
+      "Dilsukhnagar": [
+       "Dilsukhnagar",
+       "Kothapet"
+      ],
+      "Uppal": [
+       "Uppal",
+       "Habsiguda"
+      ]
+     }
+    }
+   },
+   "Karnataka": {
+    "Bengaluru South": {
+     "Bommanahalli": {
+      "Hosa Road": [
+       "Hosa Road",
+       "Bommanahalli"
+      ],
+      "HSR Layout": [
+       "HSR Layout",
+       "Begur"
+      ]
+     }
+    },
+    "Bengaluru East": {
+     "Whitefield": {
+      "Whitefield": [
+       "Whitefield",
+       "Marathahalli"
+      ]
+     }
+    }
+   },
+   "Andhra Pradesh": {
+    "Visakhapatnam": {
+     "Vizag City": {
+      "Dwaraka Nagar": [
+       "Dwaraka Nagar",
+       "MVP Colony"
+      ]
+     }
+    }
+   },
+   "Tamil Nadu": {
+    "Chennai": {
+     "Chennai Central": {
+      "T Nagar": [
+       "T Nagar",
+       "Mylapore"
+      ]
+     }
+    }
+   }
+  },
+  "West": {
+   "Maharashtra": {
+    "Mumbai": {
+     "Andheri": {
+      "Andheri East": [
+       "Andheri East",
+       "Powai"
+      ]
+     }
+    }
+   }
+  },
+  "North": {
+   "Delhi": {
+    "Delhi NCR": {
+     "South Delhi": {
+      "Saket": [
+       "Saket",
+       "Malviya Nagar"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "EMP": [
+  {
+   "id": "E501",
+   "name": "Ravi Iyer",
+   "code": "TLE0501",
+   "role": "Zonal Manager",
+   "z": "South",
+   "s": "",
+   "r": "",
+   "a": "",
+   "t": "",
+   "l": ""
+  },
+  {
+   "id": "E502",
+   "name": "Anil Gupta",
+   "code": "TLE0502",
+   "role": "Regional Growth Manager",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad Central",
+   "a": "",
+   "t": "",
+   "l": ""
+  },
+  {
+   "id": "E503",
+   "name": "Suresh Verma",
+   "code": "TLE0503",
+   "role": "Area Growth Manager",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad Central",
+   "a": "Begumpet-Secunderabad",
+   "t": "",
+   "l": ""
+  },
+  {
+   "id": "E504",
+   "name": "Javeed Syed",
+   "code": "TLE078",
+   "role": "Territory Growth Manager",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad Central",
+   "a": "Begumpet-Secunderabad",
+   "t": "Begumpet",
+   "l": ""
+  },
+  {
+   "id": "E505",
+   "name": "Kiran Patel",
+   "code": "TLE0505",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad Central",
+   "a": "Begumpet-Secunderabad",
+   "t": "Begumpet",
+   "l": "Begumpet"
+  },
+  {
+   "id": "E506",
+   "name": "Meena Nair",
+   "code": "TLE0506",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad Central",
+   "a": "Begumpet-Secunderabad",
+   "t": "Begumpet",
+   "l": "Secunderabad"
+  },
+  {
+   "id": "E507",
+   "name": "Sandeep Sharma",
+   "code": "TLE0507",
+   "role": "Territory Growth Manager",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad Central",
+   "a": "Begumpet-Secunderabad",
+   "t": "Banjara Hills",
+   "l": ""
+  },
+  {
+   "id": "E508",
+   "name": "Lakshmi Menon",
+   "code": "TLE0508",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad Central",
+   "a": "Begumpet-Secunderabad",
+   "t": "Banjara Hills",
+   "l": "Banjara Hills"
+  },
+  {
+   "id": "E509",
+   "name": "Vikram Joshi",
+   "code": "TLE0509",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad Central",
+   "a": "Begumpet-Secunderabad",
+   "t": "Banjara Hills",
+   "l": "Banjara Hills"
+  },
+  {
+   "id": "E510",
+   "name": "Anita Reddy",
+   "code": "TLE0510",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad Central",
+   "a": "Begumpet-Secunderabad",
+   "t": "Banjara Hills",
+   "l": "Jubilee Hills"
+  },
+  {
+   "id": "E511",
+   "name": "Rahul Kulkarni",
+   "code": "TLE0511",
+   "role": "Regional Growth Manager",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad West",
+   "a": "",
+   "t": "",
+   "l": ""
+  },
+  {
+   "id": "E512",
+   "name": "Divya Khan",
+   "code": "TLE0512",
+   "role": "Area Growth Manager",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad West",
+   "a": "Cyberabad",
+   "t": "",
+   "l": ""
+  },
+  {
+   "id": "E513",
+   "name": "Ganghadhar Naggalla",
+   "code": "TLE0172",
+   "role": "Territory Growth Manager",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad West",
+   "a": "Cyberabad",
+   "t": "Madhapur-Gachibowli",
+   "l": ""
+  },
+  {
+   "id": "E514",
+   "name": "Swathi Rao",
+   "code": "TLE0514",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad West",
+   "a": "Cyberabad",
+   "t": "Madhapur-Gachibowli",
+   "l": "Madhapur"
+  },
+  {
+   "id": "E515",
+   "name": "Naveen Shetty",
+   "code": "TLE0515",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad West",
+   "a": "Cyberabad",
+   "t": "Madhapur-Gachibowli",
+   "l": "Madhapur"
+  },
+  {
+   "id": "E516",
+   "name": "Pooja Pillai",
+   "code": "TLE0516",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad West",
+   "a": "Cyberabad",
+   "t": "Madhapur-Gachibowli",
+   "l": "Gachibowli"
+  },
+  {
+   "id": "E517",
+   "name": "Syed Arafath",
+   "code": "TLE0390",
+   "role": "Territory Growth Manager",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad West",
+   "a": "Cyberabad",
+   "t": "Kukatpally",
+   "l": ""
+  },
+  {
+   "id": "E518",
+   "name": "Neha Gupta",
+   "code": "TLE0518",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad West",
+   "a": "Cyberabad",
+   "t": "Kukatpally",
+   "l": "Kukatpally"
+  },
+  {
+   "id": "E519",
+   "name": "Harish Verma",
+   "code": "TLE0519",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad West",
+   "a": "Cyberabad",
+   "t": "Kukatpally",
+   "l": "Kukatpally"
+  },
+  {
+   "id": "E520",
+   "name": "Deepa Naidu",
+   "code": "TLE0520",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad West",
+   "a": "Cyberabad",
+   "t": "Kukatpally",
+   "l": "KPHB"
+  },
+  {
+   "id": "E521",
+   "name": "Imran Patel",
+   "code": "TLE0521",
+   "role": "Regional Growth Manager",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad East",
+   "a": "",
+   "t": "",
+   "l": ""
+  },
+  {
+   "id": "E522",
+   "name": "Kavitha Nair",
+   "code": "TLE0522",
+   "role": "Area Growth Manager",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad East",
+   "a": "LB Nagar",
+   "t": "",
+   "l": ""
+  },
+  {
+   "id": "E523",
+   "name": "Rohit Sharma",
+   "code": "TLE0523",
+   "role": "Territory Growth Manager",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad East",
+   "a": "LB Nagar",
+   "t": "Dilsukhnagar",
+   "l": ""
+  },
+  {
+   "id": "E524",
+   "name": "Sneha Menon",
+   "code": "TLE0524",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad East",
+   "a": "LB Nagar",
+   "t": "Dilsukhnagar",
+   "l": "Dilsukhnagar"
+  },
+  {
+   "id": "E525",
+   "name": "Arun Joshi",
+   "code": "TLE0525",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad East",
+   "a": "LB Nagar",
+   "t": "Dilsukhnagar",
+   "l": "Dilsukhnagar"
+  },
+  {
+   "id": "E526",
+   "name": "Bhavana Reddy",
+   "code": "TLE0526",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad East",
+   "a": "LB Nagar",
+   "t": "Dilsukhnagar",
+   "l": "Kothapet"
+  },
+  {
+   "id": "E527",
+   "name": "Mohd Yasser",
+   "code": "TLC0155",
+   "role": "Territory Growth Manager",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad East",
+   "a": "LB Nagar",
+   "t": "Uppal",
+   "l": ""
+  },
+  {
+   "id": "E528",
+   "name": "Rekha Khan",
+   "code": "TLE0528",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad East",
+   "a": "LB Nagar",
+   "t": "Uppal",
+   "l": "Uppal"
+  },
+  {
+   "id": "E529",
+   "name": "Prakash Das",
+   "code": "TLE0529",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad East",
+   "a": "LB Nagar",
+   "t": "Uppal",
+   "l": "Uppal"
+  },
+  {
+   "id": "E530",
+   "name": "Nisha Rao",
+   "code": "TLE0530",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad East",
+   "a": "LB Nagar",
+   "t": "Uppal",
+   "l": "Habsiguda"
+  },
+  {
+   "id": "E531",
+   "name": "Ravi Shetty",
+   "code": "TLE0531",
+   "role": "Regional Growth Manager",
+   "z": "South",
+   "s": "Karnataka",
+   "r": "Bengaluru South",
+   "a": "",
+   "t": "",
+   "l": ""
+  },
+  {
+   "id": "E532",
+   "name": "Anil Pillai",
+   "code": "TLE0532",
+   "role": "Area Growth Manager",
+   "z": "South",
+   "s": "Karnataka",
+   "r": "Bengaluru South",
+   "a": "Bommanahalli",
+   "t": "",
+   "l": ""
+  },
+  {
+   "id": "E533",
+   "name": "Gururaja P Devadiga",
+   "code": "TLE0388",
+   "role": "Territory Growth Manager",
+   "z": "South",
+   "s": "Karnataka",
+   "r": "Bengaluru South",
+   "a": "Bommanahalli",
+   "t": "Hosa Road",
+   "l": ""
+  },
+  {
+   "id": "E534",
+   "name": "Priya Gupta",
+   "code": "TLE0534",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Karnataka",
+   "r": "Bengaluru South",
+   "a": "Bommanahalli",
+   "t": "Hosa Road",
+   "l": "Hosa Road"
+  },
+  {
+   "id": "E535",
+   "name": "Kiran Verma",
+   "code": "TLE0535",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Karnataka",
+   "r": "Bengaluru South",
+   "a": "Bommanahalli",
+   "t": "Hosa Road",
+   "l": "Hosa Road"
+  },
+  {
+   "id": "E536",
+   "name": "Meena Naidu",
+   "code": "TLE0536",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Karnataka",
+   "r": "Bengaluru South",
+   "a": "Bommanahalli",
+   "t": "Hosa Road",
+   "l": "Bommanahalli"
+  },
+  {
+   "id": "E537",
+   "name": "Sandeep Patel",
+   "code": "TLE0537",
+   "role": "Territory Growth Manager",
+   "z": "South",
+   "s": "Karnataka",
+   "r": "Bengaluru South",
+   "a": "Bommanahalli",
+   "t": "HSR Layout",
+   "l": ""
+  },
+  {
+   "id": "E538",
+   "name": "Lakshmi Nair",
+   "code": "TLE0538",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Karnataka",
+   "r": "Bengaluru South",
+   "a": "Bommanahalli",
+   "t": "HSR Layout",
+   "l": "HSR Layout"
+  },
+  {
+   "id": "E539",
+   "name": "Vikram Sharma",
+   "code": "TLE0539",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Karnataka",
+   "r": "Bengaluru South",
+   "a": "Bommanahalli",
+   "t": "HSR Layout",
+   "l": "HSR Layout"
+  },
+  {
+   "id": "E540",
+   "name": "Anita Menon",
+   "code": "TLE0540",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Karnataka",
+   "r": "Bengaluru South",
+   "a": "Bommanahalli",
+   "t": "HSR Layout",
+   "l": "Begur"
+  },
+  {
+   "id": "E541",
+   "name": "Rahul Joshi",
+   "code": "TLE0541",
+   "role": "Regional Growth Manager",
+   "z": "South",
+   "s": "Karnataka",
+   "r": "Bengaluru East",
+   "a": "",
+   "t": "",
+   "l": ""
+  },
+  {
+   "id": "E542",
+   "name": "Divya Reddy",
+   "code": "TLE0542",
+   "role": "Area Growth Manager",
+   "z": "South",
+   "s": "Karnataka",
+   "r": "Bengaluru East",
+   "a": "Whitefield",
+   "t": "",
+   "l": ""
+  },
+  {
+   "id": "E543",
+   "name": "Manoj Kulkarni",
+   "code": "TLE0543",
+   "role": "Territory Growth Manager",
+   "z": "South",
+   "s": "Karnataka",
+   "r": "Bengaluru East",
+   "a": "Whitefield",
+   "t": "Whitefield",
+   "l": ""
+  },
+  {
+   "id": "E544",
+   "name": "Swathi Khan",
+   "code": "TLE0544",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Karnataka",
+   "r": "Bengaluru East",
+   "a": "Whitefield",
+   "t": "Whitefield",
+   "l": "Whitefield"
+  },
+  {
+   "id": "E545",
+   "name": "Naveen Das",
+   "code": "TLE0545",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Karnataka",
+   "r": "Bengaluru East",
+   "a": "Whitefield",
+   "t": "Whitefield",
+   "l": "Whitefield"
+  },
+  {
+   "id": "E546",
+   "name": "Pooja Rao",
+   "code": "TLE0546",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Karnataka",
+   "r": "Bengaluru East",
+   "a": "Whitefield",
+   "t": "Whitefield",
+   "l": "Marathahalli"
+  },
+  {
+   "id": "E547",
+   "name": "Ajay Shetty",
+   "code": "TLE0547",
+   "role": "Regional Growth Manager",
+   "z": "South",
+   "s": "Andhra Pradesh",
+   "r": "Visakhapatnam",
+   "a": "",
+   "t": "",
+   "l": ""
+  },
+  {
+   "id": "E548",
+   "name": "Neha Pillai",
+   "code": "TLE0548",
+   "role": "Area Growth Manager",
+   "z": "South",
+   "s": "Andhra Pradesh",
+   "r": "Visakhapatnam",
+   "a": "Vizag City",
+   "t": "",
+   "l": ""
+  },
+  {
+   "id": "E549",
+   "name": "Harish Iyer",
+   "code": "TLE0549",
+   "role": "Territory Growth Manager",
+   "z": "South",
+   "s": "Andhra Pradesh",
+   "r": "Visakhapatnam",
+   "a": "Vizag City",
+   "t": "Dwaraka Nagar",
+   "l": ""
+  },
+  {
+   "id": "E550",
+   "name": "Deepa Gupta",
+   "code": "TLE0550",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Andhra Pradesh",
+   "r": "Visakhapatnam",
+   "a": "Vizag City",
+   "t": "Dwaraka Nagar",
+   "l": "Dwaraka Nagar"
+  },
+  {
+   "id": "E551",
+   "name": "Imran Verma",
+   "code": "TLE0551",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Andhra Pradesh",
+   "r": "Visakhapatnam",
+   "a": "Vizag City",
+   "t": "Dwaraka Nagar",
+   "l": "Dwaraka Nagar"
+  },
+  {
+   "id": "E552",
+   "name": "Kavitha Naidu",
+   "code": "TLE0552",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Andhra Pradesh",
+   "r": "Visakhapatnam",
+   "a": "Vizag City",
+   "t": "Dwaraka Nagar",
+   "l": "MVP Colony"
+  },
+  {
+   "id": "E553",
+   "name": "Rohit Patel",
+   "code": "TLE0553",
+   "role": "Regional Growth Manager",
+   "z": "South",
+   "s": "Tamil Nadu",
+   "r": "Chennai",
+   "a": "",
+   "t": "",
+   "l": ""
+  },
+  {
+   "id": "E554",
+   "name": "Sneha Nair",
+   "code": "TLE0554",
+   "role": "Area Growth Manager",
+   "z": "South",
+   "s": "Tamil Nadu",
+   "r": "Chennai",
+   "a": "Chennai Central",
+   "t": "",
+   "l": ""
+  },
+  {
+   "id": "E555",
+   "name": "Arun Sharma",
+   "code": "TLE0555",
+   "role": "Territory Growth Manager",
+   "z": "South",
+   "s": "Tamil Nadu",
+   "r": "Chennai",
+   "a": "Chennai Central",
+   "t": "T Nagar",
+   "l": ""
+  },
+  {
+   "id": "E556",
+   "name": "Bhavana Menon",
+   "code": "TLE0556",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Tamil Nadu",
+   "r": "Chennai",
+   "a": "Chennai Central",
+   "t": "T Nagar",
+   "l": "T Nagar"
+  },
+  {
+   "id": "E557",
+   "name": "Sunil Joshi",
+   "code": "TLE0557",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Tamil Nadu",
+   "r": "Chennai",
+   "a": "Chennai Central",
+   "t": "T Nagar",
+   "l": "T Nagar"
+  },
+  {
+   "id": "E558",
+   "name": "Rekha Reddy",
+   "code": "TLE0558",
+   "role": "Sales Executive",
+   "z": "South",
+   "s": "Tamil Nadu",
+   "r": "Chennai",
+   "a": "Chennai Central",
+   "t": "T Nagar",
+   "l": "Mylapore"
+  },
+  {
+   "id": "E559",
+   "name": "Prakash Kulkarni",
+   "code": "TLE0559",
+   "role": "Zonal Manager",
+   "z": "West",
+   "s": "",
+   "r": "",
+   "a": "",
+   "t": "",
+   "l": ""
+  },
+  {
+   "id": "E560",
+   "name": "Nisha Khan",
+   "code": "TLE0560",
+   "role": "Regional Growth Manager",
+   "z": "West",
+   "s": "Maharashtra",
+   "r": "Mumbai",
+   "a": "",
+   "t": "",
+   "l": ""
+  },
+  {
+   "id": "E561",
+   "name": "Ravi Das",
+   "code": "TLE0561",
+   "role": "Area Growth Manager",
+   "z": "West",
+   "s": "Maharashtra",
+   "r": "Mumbai",
+   "a": "Andheri",
+   "t": "",
+   "l": ""
+  },
+  {
+   "id": "E562",
+   "name": "Anil Rao",
+   "code": "TLE0562",
+   "role": "Territory Growth Manager",
+   "z": "West",
+   "s": "Maharashtra",
+   "r": "Mumbai",
+   "a": "Andheri",
+   "t": "Andheri East",
+   "l": ""
+  },
+  {
+   "id": "E563",
+   "name": "Suresh Shetty",
+   "code": "TLE0563",
+   "role": "Sales Executive",
+   "z": "West",
+   "s": "Maharashtra",
+   "r": "Mumbai",
+   "a": "Andheri",
+   "t": "Andheri East",
+   "l": "Andheri East"
+  },
+  {
+   "id": "E564",
+   "name": "Priya Pillai",
+   "code": "TLE0564",
+   "role": "Sales Executive",
+   "z": "West",
+   "s": "Maharashtra",
+   "r": "Mumbai",
+   "a": "Andheri",
+   "t": "Andheri East",
+   "l": "Powai"
+  },
+  {
+   "id": "E565",
+   "name": "Kiran Iyer",
+   "code": "TLE0565",
+   "role": "Zonal Manager",
+   "z": "North",
+   "s": "",
+   "r": "",
+   "a": "",
+   "t": "",
+   "l": ""
+  },
+  {
+   "id": "E566",
+   "name": "Meena Gupta",
+   "code": "TLE0566",
+   "role": "Regional Growth Manager",
+   "z": "North",
+   "s": "Delhi",
+   "r": "Delhi NCR",
+   "a": "",
+   "t": "",
+   "l": ""
+  },
+  {
+   "id": "E567",
+   "name": "Sandeep Verma",
+   "code": "TLE0567",
+   "role": "Area Growth Manager",
+   "z": "North",
+   "s": "Delhi",
+   "r": "Delhi NCR",
+   "a": "South Delhi",
+   "t": "",
+   "l": ""
+  },
+  {
+   "id": "E568",
+   "name": "Lakshmi Naidu",
+   "code": "TLE0568",
+   "role": "Territory Growth Manager",
+   "z": "North",
+   "s": "Delhi",
+   "r": "Delhi NCR",
+   "a": "South Delhi",
+   "t": "Saket",
+   "l": ""
+  },
+  {
+   "id": "E569",
+   "name": "Vikram Patel",
+   "code": "TLE0569",
+   "role": "Sales Executive",
+   "z": "North",
+   "s": "Delhi",
+   "r": "Delhi NCR",
+   "a": "South Delhi",
+   "t": "Saket",
+   "l": "Saket"
+  },
+  {
+   "id": "E570",
+   "name": "Anita Nair",
+   "code": "TLE0570",
+   "role": "Sales Executive",
+   "z": "North",
+   "s": "Delhi",
+   "r": "Delhi NCR",
+   "a": "South Delhi",
+   "t": "Saket",
+   "l": "Malviya Nagar"
+  }
+ ],
+ "SEND": [
+  {
+   "id": "CMD",
+   "name": "Venkata Suman",
+   "role": "CMD",
+   "code": "",
+   "z": "",
+   "s": "",
+   "r": "",
+   "a": "",
+   "t": "",
+   "l": "",
+   "cmd": true
+  },
+  {
+   "id": "E501",
+   "name": "Ravi Iyer",
+   "role": "Zonal Manager",
+   "code": "TLE0501",
+   "z": "South",
+   "s": "",
+   "r": "",
+   "a": "",
+   "t": "",
+   "l": "",
+   "cmd": false
+  },
+  {
+   "id": "E502",
+   "name": "Anil Gupta",
+   "role": "Regional Growth Manager",
+   "code": "TLE0502",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad Central",
+   "a": "",
+   "t": "",
+   "l": "",
+   "cmd": false
+  },
+  {
+   "id": "E503",
+   "name": "Suresh Verma",
+   "role": "Area Growth Manager",
+   "code": "TLE0503",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad Central",
+   "a": "Begumpet-Secunderabad",
+   "t": "",
+   "l": "",
+   "cmd": false
+  },
+  {
+   "id": "E511",
+   "name": "Rahul Kulkarni",
+   "role": "Regional Growth Manager",
+   "code": "TLE0511",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad West",
+   "a": "",
+   "t": "",
+   "l": "",
+   "cmd": false
+  },
+  {
+   "id": "E512",
+   "name": "Divya Khan",
+   "role": "Area Growth Manager",
+   "code": "TLE0512",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad West",
+   "a": "Cyberabad",
+   "t": "",
+   "l": "",
+   "cmd": false
+  },
+  {
+   "id": "E521",
+   "name": "Imran Patel",
+   "role": "Regional Growth Manager",
+   "code": "TLE0521",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad East",
+   "a": "",
+   "t": "",
+   "l": "",
+   "cmd": false
+  },
+  {
+   "id": "E522",
+   "name": "Kavitha Nair",
+   "role": "Area Growth Manager",
+   "code": "TLE0522",
+   "z": "South",
+   "s": "Telangana",
+   "r": "Hyderabad East",
+   "a": "LB Nagar",
+   "t": "",
+   "l": "",
+   "cmd": false
+  },
+  {
+   "id": "E531",
+   "name": "Ravi Shetty",
+   "role": "Regional Growth Manager",
+   "code": "TLE0531",
+   "z": "South",
+   "s": "Karnataka",
+   "r": "Bengaluru South",
+   "a": "",
+   "t": "",
+   "l": "",
+   "cmd": false
+  },
+  {
+   "id": "E532",
+   "name": "Anil Pillai",
+   "role": "Area Growth Manager",
+   "code": "TLE0532",
+   "z": "South",
+   "s": "Karnataka",
+   "r": "Bengaluru South",
+   "a": "Bommanahalli",
+   "t": "",
+   "l": "",
+   "cmd": false
+  },
+  {
+   "id": "E541",
+   "name": "Rahul Joshi",
+   "role": "Regional Growth Manager",
+   "code": "TLE0541",
+   "z": "South",
+   "s": "Karnataka",
+   "r": "Bengaluru East",
+   "a": "",
+   "t": "",
+   "l": "",
+   "cmd": false
+  },
+  {
+   "id": "E542",
+   "name": "Divya Reddy",
+   "role": "Area Growth Manager",
+   "code": "TLE0542",
+   "z": "South",
+   "s": "Karnataka",
+   "r": "Bengaluru East",
+   "a": "Whitefield",
+   "t": "",
+   "l": "",
+   "cmd": false
+  },
+  {
+   "id": "E547",
+   "name": "Ajay Shetty",
+   "role": "Regional Growth Manager",
+   "code": "TLE0547",
+   "z": "South",
+   "s": "Andhra Pradesh",
+   "r": "Visakhapatnam",
+   "a": "",
+   "t": "",
+   "l": "",
+   "cmd": false
+  },
+  {
+   "id": "E548",
+   "name": "Neha Pillai",
+   "role": "Area Growth Manager",
+   "code": "TLE0548",
+   "z": "South",
+   "s": "Andhra Pradesh",
+   "r": "Visakhapatnam",
+   "a": "Vizag City",
+   "t": "",
+   "l": "",
+   "cmd": false
+  },
+  {
+   "id": "E553",
+   "name": "Rohit Patel",
+   "role": "Regional Growth Manager",
+   "code": "TLE0553",
+   "z": "South",
+   "s": "Tamil Nadu",
+   "r": "Chennai",
+   "a": "",
+   "t": "",
+   "l": "",
+   "cmd": false
+  },
+  {
+   "id": "E554",
+   "name": "Sneha Nair",
+   "role": "Area Growth Manager",
+   "code": "TLE0554",
+   "z": "South",
+   "s": "Tamil Nadu",
+   "r": "Chennai",
+   "a": "Chennai Central",
+   "t": "",
+   "l": "",
+   "cmd": false
+  },
+  {
+   "id": "E559",
+   "name": "Prakash Kulkarni",
+   "role": "Zonal Manager",
+   "code": "TLE0559",
+   "z": "West",
+   "s": "",
+   "r": "",
+   "a": "",
+   "t": "",
+   "l": "",
+   "cmd": false
+  },
+  {
+   "id": "E560",
+   "name": "Nisha Khan",
+   "role": "Regional Growth Manager",
+   "code": "TLE0560",
+   "z": "West",
+   "s": "Maharashtra",
+   "r": "Mumbai",
+   "a": "",
+   "t": "",
+   "l": "",
+   "cmd": false
+  },
+  {
+   "id": "E561",
+   "name": "Ravi Das",
+   "role": "Area Growth Manager",
+   "code": "TLE0561",
+   "z": "West",
+   "s": "Maharashtra",
+   "r": "Mumbai",
+   "a": "Andheri",
+   "t": "",
+   "l": "",
+   "cmd": false
+  },
+  {
+   "id": "E565",
+   "name": "Kiran Iyer",
+   "role": "Zonal Manager",
+   "code": "TLE0565",
+   "z": "North",
+   "s": "",
+   "r": "",
+   "a": "",
+   "t": "",
+   "l": "",
+   "cmd": false
+  },
+  {
+   "id": "E566",
+   "name": "Meena Gupta",
+   "role": "Regional Growth Manager",
+   "code": "TLE0566",
+   "z": "North",
+   "s": "Delhi",
+   "r": "Delhi NCR",
+   "a": "",
+   "t": "",
+   "l": "",
+   "cmd": false
+  },
+  {
+   "id": "E567",
+   "name": "Sandeep Verma",
+   "role": "Area Growth Manager",
+   "code": "TLE0567",
+   "z": "North",
+   "s": "Delhi",
+   "r": "Delhi NCR",
+   "a": "South Delhi",
+   "t": "",
+   "l": "",
+   "cmd": false
+  }
+ ],
+ "TPL": {
+  "Target reminder": [
+   "Month-end target reminder",
+   "Team, only a few days remain this month. Please review your pipeline, close pending follow-ups and update your DCRs daily."
+  ],
+  "Policy update": [
+   "Policy update",
+   "Please note the updated policy effective from the 1st. Read it in your app and reach out to your manager for clarifications."
+  ],
+  "Office notice": [
+   "Notice",
+   "There will be a change in schedule on the day mentioned. Please plan your field visits accordingly."
+  ],
+  "Training": [
+   "Training session",
+   "A product training session is scheduled. Attendance is mandatory for all sales team members. Details will follow."
+  ]
+ },
+ "sent": [
+  {
+   "from": {
+    "id": "CMD",
+    "name": "Venkata Suman",
+    "role": "CMD"
+   },
+   "rem": {
+    "n": 0,
+    "ids": []
+   },
+   "ch": [
+    "In-app",
+    "Push"
+   ],
+   "later": false,
+   "sample": true,
+   "closed": false,
+   "id": 1001,
+   "subject": "Month-end target reminder",
+   "body": "Team, only a few days remain this month. Please review your pipeline, close pending follow-ups and update your DCRs daily.",
+   "level": "State",
+   "scope": "Telangana",
+   "prio": "Important",
+   "ack": true,
+   "reply": true,
+   "th": {
+    "E504": [
+     {
+      "from": "sales",
+      "text": "Sir, three closures are pending in my territory. I will update the pipeline by the 28th.",
+      "ts": 1795673123955,
+      "seen": false
+     }
+    ],
+    "E513": [
+     {
+      "from": "sales",
+      "text": "I need a special price for one corporate lead. Can I send you the lead number?",
+      "ts": 1795658723955,
+      "seen": true
+     },
+     {
+      "from": "mgmt",
+      "text": "Yes, send it here and I will look at it today.",
+      "ts": 1795662323955,
+      "seen": true
+     },
+     {
+      "from": "sales",
+      "text": "LEAD-3914, the client wants 12% below the L2L price.",
+      "ts": 1795680323955,
+      "seen": false
+     }
+    ],
+    "E517": [
+     {
+      "from": "sales",
+      "text": "Noted, sir.",
+      "ts": 1795619123955,
+      "seen": true
+     },
+     {
+      "from": "mgmt",
+      "text": "Thank you. Please keep DCRs updated daily.",
+      "ts": 1795622723955,
+      "seen": true
+     }
+    ],
+    "E527": [
+     {
+      "from": "sales",
+      "text": "Can my territory target be revised? Two collection centres were shut last week.",
+      "ts": 1795683923955,
+      "seen": false
+     }
+    ],
+    "E505": [
+     {
+      "from": "sales",
+      "text": "Understood. Will close the follow-ups this week.",
+      "ts": 1795611923955,
+      "seen": true
+     }
+    ],
+    "E506": [
+     {
+      "from": "sales",
+      "text": "I am on leave till the 27th. My colleague will cover my pipeline.",
+      "ts": 1795647923955,
+      "seen": true
+     },
+     {
+      "from": "mgmt",
+      "text": "Fine. Please share the handover note with your area manager.",
+      "ts": 1795651523955,
+      "seen": true
+     }
+    ],
+    "E507": [
+     {
+      "from": "sales",
+      "text": "Two clients asked for a revised proposal. Should I wait for the target review?",
+      "ts": 1795687523955,
+      "seen": false
+     }
+    ]
+   },
+   "read": [
+    "E504",
+    "E513",
+    "E517",
+    "E527",
+    "E505",
+    "E506",
+    "E507",
+    "E508",
+    "E509",
+    "E510",
+    "E514"
+   ],
+   "acks": [
+    "E504",
+    "E513",
+    "E517",
+    "E527",
+    "E505",
+    "E506",
+    "E507"
+   ],
+   "at": 1795597523955,
+   "rec": [
+    {
+     "id": "E504",
+     "name": "Javeed Syed",
+     "code": "TLE078",
+     "role": "Territory Growth Manager",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad Central",
+     "a": "Begumpet-Secunderabad",
+     "t": "Begumpet",
+     "l": "",
+     "tag": ""
+    },
+    {
+     "id": "E513",
+     "name": "Ganghadhar Naggalla",
+     "code": "TLE0172",
+     "role": "Territory Growth Manager",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad West",
+     "a": "Cyberabad",
+     "t": "Madhapur-Gachibowli",
+     "l": "",
+     "tag": ""
+    },
+    {
+     "id": "E517",
+     "name": "Syed Arafath",
+     "code": "TLE0390",
+     "role": "Territory Growth Manager",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad West",
+     "a": "Cyberabad",
+     "t": "Kukatpally",
+     "l": "",
+     "tag": ""
+    },
+    {
+     "id": "E527",
+     "name": "Mohd Yasser",
+     "code": "TLC0155",
+     "role": "Territory Growth Manager",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad East",
+     "a": "LB Nagar",
+     "t": "Uppal",
+     "l": "",
+     "tag": ""
+    },
+    {
+     "id": "E505",
+     "name": "Kiran Patel",
+     "code": "TLE0505",
+     "role": "Sales Executive",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad Central",
+     "a": "Begumpet-Secunderabad",
+     "t": "Begumpet",
+     "l": "Begumpet",
+     "tag": ""
+    },
+    {
+     "id": "E506",
+     "name": "Meena Nair",
+     "code": "TLE0506",
+     "role": "Sales Executive",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad Central",
+     "a": "Begumpet-Secunderabad",
+     "t": "Begumpet",
+     "l": "Secunderabad",
+     "tag": ""
+    },
+    {
+     "id": "E507",
+     "name": "Sandeep Sharma",
+     "code": "TLE0507",
+     "role": "Territory Growth Manager",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad Central",
+     "a": "Begumpet-Secunderabad",
+     "t": "Banjara Hills",
+     "l": "",
+     "tag": ""
+    },
+    {
+     "id": "E508",
+     "name": "Lakshmi Menon",
+     "code": "TLE0508",
+     "role": "Sales Executive",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad Central",
+     "a": "Begumpet-Secunderabad",
+     "t": "Banjara Hills",
+     "l": "Banjara Hills",
+     "tag": ""
+    },
+    {
+     "id": "E509",
+     "name": "Vikram Joshi",
+     "code": "TLE0509",
+     "role": "Sales Executive",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad Central",
+     "a": "Begumpet-Secunderabad",
+     "t": "Banjara Hills",
+     "l": "Banjara Hills",
+     "tag": ""
+    },
+    {
+     "id": "E510",
+     "name": "Anita Reddy",
+     "code": "TLE0510",
+     "role": "Sales Executive",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad Central",
+     "a": "Begumpet-Secunderabad",
+     "t": "Banjara Hills",
+     "l": "Jubilee Hills",
+     "tag": ""
+    },
+    {
+     "id": "E514",
+     "name": "Swathi Rao",
+     "code": "TLE0514",
+     "role": "Sales Executive",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad West",
+     "a": "Cyberabad",
+     "t": "Madhapur-Gachibowli",
+     "l": "Madhapur",
+     "tag": ""
+    },
+    {
+     "id": "E515",
+     "name": "Naveen Shetty",
+     "code": "TLE0515",
+     "role": "Sales Executive",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad West",
+     "a": "Cyberabad",
+     "t": "Madhapur-Gachibowli",
+     "l": "Madhapur",
+     "tag": ""
+    },
+    {
+     "id": "E516",
+     "name": "Pooja Pillai",
+     "code": "TLE0516",
+     "role": "Sales Executive",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad West",
+     "a": "Cyberabad",
+     "t": "Madhapur-Gachibowli",
+     "l": "Gachibowli",
+     "tag": ""
+    },
+    {
+     "id": "E518",
+     "name": "Neha Gupta",
+     "code": "TLE0518",
+     "role": "Sales Executive",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad West",
+     "a": "Cyberabad",
+     "t": "Kukatpally",
+     "l": "Kukatpally",
+     "tag": ""
+    }
+   ],
+   "now": 1795691124990
+  },
+  {
+   "from": {
+    "id": "CMD",
+    "name": "Venkata Suman",
+    "role": "CMD"
+   },
+   "rem": {
+    "n": 0,
+    "ids": []
+   },
+   "ch": [
+    "In-app",
+    "Push"
+   ],
+   "later": false,
+   "sample": true,
+   "closed": false,
+   "id": 1003,
+   "subject": "Collections follow-up",
+   "body": "Please review overdue invoices in your accounts and share the payment commitment date with the accounts team.",
+   "level": "Region",
+   "scope": "Hyderabad West",
+   "prio": "Urgent",
+   "ack": true,
+   "reply": false,
+   "th": {},
+   "read": [
+    "E519",
+    "E520",
+    "E523",
+    "E524",
+    "E525",
+    "E526",
+    "E528",
+    "E529"
+   ],
+   "acks": [
+    "E519",
+    "E520",
+    "E523",
+    "E524",
+    "E525"
+   ],
+   "at": 1795503923955,
+   "rec": [
+    {
+     "id": "E519",
+     "name": "Harish Verma",
+     "code": "TLE0519",
+     "role": "Sales Executive",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad West",
+     "a": "Cyberabad",
+     "t": "Kukatpally",
+     "l": "Kukatpally",
+     "tag": ""
+    },
+    {
+     "id": "E520",
+     "name": "Deepa Naidu",
+     "code": "TLE0520",
+     "role": "Sales Executive",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad West",
+     "a": "Cyberabad",
+     "t": "Kukatpally",
+     "l": "KPHB",
+     "tag": ""
+    },
+    {
+     "id": "E523",
+     "name": "Rohit Sharma",
+     "code": "TLE0523",
+     "role": "Territory Growth Manager",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad East",
+     "a": "LB Nagar",
+     "t": "Dilsukhnagar",
+     "l": "",
+     "tag": ""
+    },
+    {
+     "id": "E524",
+     "name": "Sneha Menon",
+     "code": "TLE0524",
+     "role": "Sales Executive",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad East",
+     "a": "LB Nagar",
+     "t": "Dilsukhnagar",
+     "l": "Dilsukhnagar",
+     "tag": ""
+    },
+    {
+     "id": "E525",
+     "name": "Arun Joshi",
+     "code": "TLE0525",
+     "role": "Sales Executive",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad East",
+     "a": "LB Nagar",
+     "t": "Dilsukhnagar",
+     "l": "Dilsukhnagar",
+     "tag": ""
+    },
+    {
+     "id": "E526",
+     "name": "Bhavana Reddy",
+     "code": "TLE0526",
+     "role": "Sales Executive",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad East",
+     "a": "LB Nagar",
+     "t": "Dilsukhnagar",
+     "l": "Kothapet",
+     "tag": ""
+    },
+    {
+     "id": "E528",
+     "name": "Rekha Khan",
+     "code": "TLE0528",
+     "role": "Sales Executive",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad East",
+     "a": "LB Nagar",
+     "t": "Uppal",
+     "l": "Uppal",
+     "tag": ""
+    },
+    {
+     "id": "E529",
+     "name": "Prakash Das",
+     "code": "TLE0529",
+     "role": "Sales Executive",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad East",
+     "a": "LB Nagar",
+     "t": "Uppal",
+     "l": "Uppal",
+     "tag": ""
+    }
+   ],
+   "now": 1795691124990
+  },
+  {
+   "from": {
+    "id": "CMD",
+    "name": "Venkata Suman",
+    "role": "CMD"
+   },
+   "rem": {
+    "n": 0,
+    "ids": []
+   },
+   "ch": [
+    "In-app",
+    "Push"
+   ],
+   "later": false,
+   "sample": true,
+   "closed": true,
+   "id": 1002,
+   "subject": "Training session",
+   "body": "A product training session is scheduled. Attendance is mandatory for all sales team members. Details will follow.",
+   "level": "Area",
+   "scope": "LB Nagar",
+   "prio": "Normal",
+   "ack": false,
+   "reply": true,
+   "th": {
+    "E530": [
+     {
+      "from": "sales",
+      "text": "Will the session be recorded for those on field visits?",
+      "ts": 1795439123955,
+      "seen": true
+     },
+     {
+      "from": "mgmt",
+      "text": "Yes, the recording will be shared in the app.",
+      "ts": 1795442723955,
+      "seen": true
+     }
+    ],
+    "E533": [
+     {
+      "from": "sales",
+      "text": "Confirmed, I will attend.",
+      "ts": 1795446323955,
+      "seen": true
+     }
+    ]
+   },
+   "read": [
+    "E530",
+    "E533",
+    "E534",
+    "E535",
+    "E536",
+    "E537"
+   ],
+   "acks": [],
+   "at": 1795345523955,
+   "rec": [
+    {
+     "id": "E530",
+     "name": "Nisha Rao",
+     "code": "TLE0530",
+     "role": "Sales Executive",
+     "z": "South",
+     "s": "Telangana",
+     "r": "Hyderabad East",
+     "a": "LB Nagar",
+     "t": "Uppal",
+     "l": "Habsiguda",
+     "tag": ""
+    },
+    {
+     "id": "E533",
+     "name": "Gururaja P Devadiga",
+     "code": "TLE0388",
+     "role": "Territory Growth Manager",
+     "z": "South",
+     "s": "Karnataka",
+     "r": "Bengaluru South",
+     "a": "Bommanahalli",
+     "t": "Hosa Road",
+     "l": "",
+     "tag": ""
+    },
+    {
+     "id": "E534",
+     "name": "Priya Gupta",
+     "code": "TLE0534",
+     "role": "Sales Executive",
+     "z": "South",
+     "s": "Karnataka",
+     "r": "Bengaluru South",
+     "a": "Bommanahalli",
+     "t": "Hosa Road",
+     "l": "Hosa Road",
+     "tag": ""
+    },
+    {
+     "id": "E535",
+     "name": "Kiran Verma",
+     "code": "TLE0535",
+     "role": "Sales Executive",
+     "z": "South",
+     "s": "Karnataka",
+     "r": "Bengaluru South",
+     "a": "Bommanahalli",
+     "t": "Hosa Road",
+     "l": "Hosa Road",
+     "tag": ""
+    },
+    {
+     "id": "E536",
+     "name": "Meena Naidu",
+     "code": "TLE0536",
+     "role": "Sales Executive",
+     "z": "South",
+     "s": "Karnataka",
+     "r": "Bengaluru South",
+     "a": "Bommanahalli",
+     "t": "Hosa Road",
+     "l": "Bommanahalli",
+     "tag": ""
+    },
+    {
+     "id": "E537",
+     "name": "Sandeep Patel",
+     "code": "TLE0537",
+     "role": "Territory Growth Manager",
+     "z": "South",
+     "s": "Karnataka",
+     "r": "Bengaluru South",
+     "a": "Bommanahalli",
+     "t": "HSR Layout",
+     "l": "",
+     "tag": ""
+    }
+   ],
+   "now": 1795691124990
+  }
+ ]
+}

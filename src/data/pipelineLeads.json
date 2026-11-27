@@ -1,0 +1,4302 @@
+[
+ {
+  "id": "LEAD-2357",
+  "c": "Mrs. dr esha reddy",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "",
+  "comp": "",
+  "val": 0,
+  "wp": 0,
+  "close": "",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-10-10"
+   ]
+  ],
+  "n": "SEV CLINIC",
+  "t": "Clinic",
+  "s": "Karnataka",
+  "o": "Gururaja P Devadiga",
+  "st": "opp"
+ },
+ {
+  "id": "LEAD-2303",
+  "c": "Mr. suman lab",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "",
+  "comp": "",
+  "val": 25000,
+  "wp": 90,
+  "close": "2026-08-25",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-10-11"
+   ]
+  ],
+  "n": "LAB CARE DIAGNOSTIC",
+  "t": "Diagnostics Laboratory",
+  "s": "Karnataka",
+  "o": "Gururaja P Devadiga",
+  "st": "opp"
+ },
+ {
+  "id": "LEAD-2304",
+  "c": "Mr. Narinder kumar",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "",
+  "comp": "",
+  "val": 1000000,
+  "wp": 50,
+  "close": "2031-04-20",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-10-12"
+   ]
+  ],
+  "n": "HLM IN LUDHIANA",
+  "t": "Hospital",
+  "s": "Punjab",
+  "o": "Trapti Chauhan",
+  "st": "opp"
+ },
+ {
+  "id": "LEAD-2305",
+  "c": "Mr. Rakesh",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "",
+  "comp": "",
+  "val": 0,
+  "wp": 0,
+  "close": "",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-10-13"
+   ]
+  ],
+  "n": "HOSPECTIC HOSPITAL",
+  "t": "Hospital",
+  "s": "Karnataka",
+  "o": "Gururaja P Devadiga",
+  "st": "opp"
+ },
+ {
+  "id": "LEAD-2015",
+  "c": "LEAD-2015",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "",
+  "comp": "",
+  "val": 0,
+  "wp": 0,
+  "close": "",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-10-14"
+   ]
+  ],
+  "n": "CAMP WITH YUVTAJ APPARTMENT SECTOR 24 PANCHKULA",
+  "t": "Other Customers",
+  "s": "Haryana",
+  "o": "Trapti Chauhan",
+  "st": "opp"
+ },
+ {
+  "id": "LEAD-1889",
+  "c": "LEAD-1889",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "",
+  "comp": "",
+  "val": 0,
+  "wp": 0,
+  "close": "",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-10-15"
+   ]
+  ],
+  "n": "LIFE CURE CLINIC",
+  "t": "Clinics",
+  "s": "Punjab",
+  "o": "Trapti Chauhan",
+  "st": "opp"
+ },
+ {
+  "id": "LEAD-1898",
+  "c": "LEAD-1898",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "",
+  "comp": "",
+  "val": 0,
+  "wp": 0,
+  "close": "",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-10-16"
+   ]
+  ],
+  "n": "HARMAN CLINIC",
+  "t": "Diagnostic Centers",
+  "s": "Chandigarh",
+  "o": "Trapti Chauhan",
+  "st": "opp"
+ },
+ {
+  "id": "LEAD-1854",
+  "c": "LEAD-1854",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "",
+  "comp": "",
+  "val": 0,
+  "wp": 0,
+  "close": "",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-10-17"
+   ]
+  ],
+  "n": "SHARMA CLINIC",
+  "t": "Clinics",
+  "s": "Punjab",
+  "o": "Trapti Chauhan",
+  "st": "opp"
+ },
+ {
+  "id": "LEAD-2403",
+  "c": "Mr. Rohit",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 200000,
+  "wp": 60,
+  "close": "2026-12-15",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-10-10"
+   ],
+   [
+    "Moved to In Negotiation",
+    "2026-11-20"
+   ]
+  ],
+  "n": "DHANVANTRI GASTRO-LIVER CENTRE",
+  "t": "Clinic",
+  "s": "Jammu & Kashmir",
+  "o": "Mohd Yasser",
+  "st": "neg"
+ },
+ {
+  "id": "LEAD-1908",
+  "c": "LEAD-1908",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "Routine tests",
+  "comp": "",
+  "val": 150000,
+  "wp": 50,
+  "close": "2026-12-20",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-10-08"
+   ],
+   [
+    "Moved to In Negotiation",
+    "2026-11-21"
+   ]
+  ],
+  "n": "DHANUS DIANGOSTCS",
+  "t": "Diagnostic Centers",
+  "s": "Karnataka",
+  "o": "Gururaja P Devadiga",
+  "st": "neg"
+ },
+ {
+  "id": "LEAD-C101",
+  "c": "Lakshmi Narayana (HR Head)",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "Annual health check-up · 5000 employees",
+  "comp": "",
+  "val": 4250000,
+  "wp": 90,
+  "close": "2027-01-10",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-11-02"
+   ]
+  ],
+  "n": "NATCO PHARMA LIMITED",
+  "t": "Corporate",
+  "s": "Telangana",
+  "o": "Javeed Syed",
+  "st": "leads"
+ },
+ {
+  "id": "LEAD-C102",
+  "c": "Vikas Jalan (Managing Director)",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "Annual health check-up · 300 employees",
+  "comp": "",
+  "val": 255000,
+  "wp": 50,
+  "close": "2027-01-11",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-11-03"
+   ]
+  ],
+  "n": "DECCAN INDUSTRIES",
+  "t": "Corporate",
+  "s": "Telangana",
+  "o": "Syed Arafath",
+  "st": "leads"
+ },
+ {
+  "id": "LEAD-C103",
+  "c": "Naresh Kumar Adusamilli (CMD)",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "Annual health check-up · 100 employees",
+  "comp": "",
+  "val": 85000,
+  "wp": 50,
+  "close": "2027-01-12",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-11-04"
+   ]
+  ],
+  "n": "WHITEFIELD BIO.",
+  "t": "Corporate",
+  "s": "Karnataka",
+  "o": "Gururaja P Devadiga",
+  "st": "leads"
+ },
+ {
+  "id": "LEAD-C104",
+  "c": "Naveen Maddipatla (HR Manager)",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "Annual health check-up · 300 employees",
+  "comp": "",
+  "val": 255000,
+  "wp": 50,
+  "close": "2027-01-13",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-11-05"
+   ]
+  ],
+  "n": "XIUS.",
+  "t": "Corporate",
+  "s": "Karnataka",
+  "o": "Gururaja P Devadiga",
+  "st": "leads"
+ },
+ {
+  "id": "LEAD-3014",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Phone enquiry",
+  "scope": "",
+  "comp": "",
+  "val": 0,
+  "wp": 0,
+  "close": "",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-07-11"
+   ]
+  ],
+  "n": "SAMPLE CLINIC L0001",
+  "t": "Clinics",
+  "s": "Karnataka",
+  "o": "Syed Arafath",
+  "st": "leads",
+  "since": "2026-11-15",
+  "last": "2026-11-19",
+  "ck": {}
+ },
+ {
+  "id": "LEAD-3015",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Phone enquiry",
+  "scope": "",
+  "comp": "",
+  "val": 0,
+  "wp": 0,
+  "close": "",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-08-11"
+   ]
+  ],
+  "n": "SAMPLE DIAGNOSTIC CENTER L0002",
+  "t": "Diagnostic Centers",
+  "s": "Jammu & Kashmir",
+  "o": "Javeed Syed",
+  "st": "leads",
+  "since": "2026-11-14",
+  "last": "2026-11-14",
+  "ck": {}
+ },
+ {
+  "id": "LEAD-3016",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Website",
+  "scope": "",
+  "comp": "",
+  "val": 0,
+  "wp": 0,
+  "close": "",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-07-17"
+   ]
+  ],
+  "n": "SAMPLE DIAGNOSTICS LABORATORY L0003",
+  "t": "Diagnostics Laboratory",
+  "s": "Haryana",
+  "o": "Trapti Chauhan",
+  "st": "leads",
+  "since": "2026-11-23",
+  "last": "2026-11-23",
+  "ck": {}
+ },
+ {
+  "id": "LEAD-3017",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Camp",
+  "scope": "",
+  "comp": "",
+  "val": 0,
+  "wp": 0,
+  "close": "",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-08-15"
+   ]
+  ],
+  "n": "SAMPLE CLINIC L0004",
+  "t": "Clinic",
+  "s": "Karnataka",
+  "o": "Mohd Yasser",
+  "st": "leads",
+  "since": "2026-11-14",
+  "last": "2026-11-14",
+  "ck": {}
+ },
+ {
+  "id": "LEAD-3018",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Camp",
+  "scope": "",
+  "comp": "",
+  "val": 0,
+  "wp": 0,
+  "close": "",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-06-14"
+   ]
+  ],
+  "n": "SAMPLE DIAGNOSTICS LABORATORY L0005",
+  "t": "Diagnostics Laboratory",
+  "s": "Jammu & Kashmir",
+  "o": "Syed Arafath",
+  "st": "leads",
+  "since": "2026-11-21",
+  "last": "2026-11-21",
+  "ck": {}
+ },
+ {
+  "id": "LEAD-3019",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Camp",
+  "scope": "",
+  "comp": "",
+  "val": 0,
+  "wp": 0,
+  "close": "",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-06-10"
+   ]
+  ],
+  "n": "SAMPLE DIAGNOSTIC CENTER L0006",
+  "t": "Diagnostic Centers",
+  "s": "Chandigarh",
+  "o": "Javeed Syed",
+  "st": "leads",
+  "since": "2026-11-13",
+  "last": "2026-11-13",
+  "ck": {}
+ },
+ {
+  "id": "LEAD-3020",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Referral",
+  "scope": "",
+  "comp": "",
+  "val": 0,
+  "wp": 0,
+  "close": "",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-08-15"
+   ]
+  ],
+  "n": "SAMPLE CLINIC L0007",
+  "t": "Clinics",
+  "s": "Telangana",
+  "o": "Ganghadhar Naggalla",
+  "st": "leads",
+  "since": "2026-11-22",
+  "last": "2026-11-22",
+  "ck": {}
+ },
+ {
+  "id": "LEAD-3021",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "",
+  "comp": "",
+  "val": 0,
+  "wp": 0,
+  "close": "",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-09-17"
+   ]
+  ],
+  "n": "SAMPLE OTHER CUSTOMER L0008",
+  "t": "Other Customers",
+  "s": "Delhi",
+  "o": "Syed Arafath",
+  "st": "leads",
+  "since": "2026-11-22",
+  "last": "2026-11-22",
+  "ck": {}
+ },
+ {
+  "id": "LEAD-3022",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Phone enquiry",
+  "scope": "",
+  "comp": "",
+  "val": 0,
+  "wp": 0,
+  "close": "",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-08-17"
+   ]
+  ],
+  "n": "SAMPLE DIAGNOSTICS LABORATORY L0009",
+  "t": "Diagnostics Laboratory",
+  "s": "Delhi",
+  "o": "Gururaja P Devadiga",
+  "st": "leads",
+  "since": "2026-11-12",
+  "last": "2026-11-12",
+  "ck": {}
+ },
+ {
+  "id": "LEAD-3023",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Phone enquiry",
+  "scope": "",
+  "comp": "",
+  "val": 0,
+  "wp": 0,
+  "close": "",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-07-11"
+   ]
+  ],
+  "n": "SAMPLE DIAGNOSTICS LABORATORY L0010",
+  "t": "Diagnostics Laboratory",
+  "s": "Haryana",
+  "o": "Ganghadhar Naggalla",
+  "st": "leads",
+  "since": "2026-11-15",
+  "last": "2026-11-15",
+  "ck": {}
+ },
+ {
+  "id": "LEAD-3914",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Website",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 400000,
+  "wp": 70,
+  "close": "2026-10-16",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-09-17"
+   ]
+  ],
+  "n": "SAMPLE CORPORATE C0001",
+  "t": "Corporate",
+  "s": "Haryana",
+  "o": "Trapti Chauhan",
+  "st": "con",
+  "since": "2026-11-21",
+  "last": "2026-11-23",
+  "ck": {}
+ },
+ {
+  "id": "LEAD-3915",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 400000,
+  "wp": 90,
+  "close": "2026-11-20",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-06-11"
+   ]
+  ],
+  "n": "SAMPLE HOSPITAL C0002",
+  "t": "Hospital",
+  "s": "Chandigarh",
+  "o": "Ganghadhar Naggalla",
+  "st": "con",
+  "since": "2026-11-16",
+  "last": "2026-11-16",
+  "ck": {}
+ },
+ {
+  "id": "LEAD-3916",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Referral",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 50000,
+  "wp": 90,
+  "close": "2026-10-17",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-02-11"
+   ]
+  ],
+  "n": "SAMPLE CORPORATE C0003",
+  "t": "Corporate",
+  "s": "Karnataka",
+  "o": "Trapti Chauhan",
+  "st": "con",
+  "since": "2026-11-18",
+  "last": "2026-11-18",
+  "ck": {}
+ },
+ {
+  "id": "LEAD-3917",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Website",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 150000,
+  "wp": 70,
+  "close": "2026-11-23",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-02-16"
+   ]
+  ],
+  "n": "SAMPLE CORPORATE C0004",
+  "t": "Corporate",
+  "s": "Karnataka",
+  "o": "Mohd Yasser",
+  "st": "con",
+  "since": "2026-11-21",
+  "last": "2026-11-21",
+  "ck": {}
+ },
+ {
+  "id": "LEAD-3918",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Referral",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 400000,
+  "wp": 30,
+  "close": "2026-11-19",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-07-12"
+   ]
+  ],
+  "n": "SAMPLE HOSPITAL C0005",
+  "t": "Hospital",
+  "s": "Chandigarh",
+  "o": "Syed Arafath",
+  "st": "con",
+  "since": "2026-11-21",
+  "last": "2026-11-22",
+  "ck": {}
+ },
+ {
+  "id": "LEAD-3919",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Camp",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 400000,
+  "wp": 50,
+  "close": "2026-11-13",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-07-18"
+   ]
+  ],
+  "n": "SAMPLE DIAGNOSTICS LABORATORY C0006",
+  "t": "Diagnostics Laboratory",
+  "s": "Telangana",
+  "o": "Gururaja P Devadiga",
+  "st": "con",
+  "since": "2026-11-19",
+  "last": "2026-11-19",
+  "ck": {}
+ },
+ {
+  "id": "LEAD-3920",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Referral",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 150000,
+  "wp": 90,
+  "close": "2026-11-14",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-09-15"
+   ]
+  ],
+  "n": "SAMPLE CORPORATE C0007",
+  "t": "Corporate",
+  "s": "Chandigarh",
+  "o": "Javeed Syed",
+  "st": "con",
+  "since": "2026-11-22",
+  "last": "2026-11-22",
+  "ck": {}
+ },
+ {
+  "id": "LEAD-3921",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 150000,
+  "wp": 70,
+  "close": "2026-11-15",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-04-12"
+   ]
+  ],
+  "n": "SAMPLE CORPORATE C0008",
+  "t": "Corporate",
+  "s": "Punjab",
+  "o": "Syed Arafath",
+  "st": "con",
+  "since": "2026-11-17",
+  "last": "2026-11-17",
+  "ck": {}
+ },
+ {
+  "id": "LEAD-3922",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Website",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 25000,
+  "wp": 30,
+  "close": "2026-10-12",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-01-12"
+   ]
+  ],
+  "n": "SAMPLE CORPORATE C0009",
+  "t": "Corporate",
+  "s": "Karnataka",
+  "o": "Ganghadhar Naggalla",
+  "st": "con",
+  "since": "2026-11-22",
+  "last": "2026-11-22",
+  "ck": {}
+ },
+ {
+  "id": "LEAD-3923",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Website",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 400000,
+  "wp": 30,
+  "close": "2026-10-10",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-05-15"
+   ]
+  ],
+  "n": "SAMPLE CORPORATE C0010",
+  "t": "Corporate",
+  "s": "Karnataka",
+  "o": "Syed Arafath",
+  "st": "con",
+  "since": "2026-11-21",
+  "last": "2026-11-21",
+  "ck": {}
+ },
+ {
+  "id": "LEAD-3924",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Phone enquiry",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 150000,
+  "wp": 30,
+  "close": "2026-10-24",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-02-16"
+   ]
+  ],
+  "n": "SAMPLE DIAGNOSTICS LABORATORY C0011",
+  "t": "Diagnostics Laboratory",
+  "s": "Punjab",
+  "o": "Gururaja P Devadiga",
+  "st": "con",
+  "since": "2026-11-23",
+  "last": "2026-11-23",
+  "ck": {}
+ },
+ {
+  "id": "LEAD-3925",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Website",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 150000,
+  "wp": 30,
+  "close": "2026-11-27",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-01-13"
+   ]
+  ],
+  "n": "SAMPLE CORPORATE C0012",
+  "t": "Corporate",
+  "s": "Karnataka",
+  "o": "Ganghadhar Naggalla",
+  "st": "con",
+  "since": "2026-11-17",
+  "last": "2026-11-17",
+  "ck": {}
+ },
+ {
+  "id": "LEAD-3926",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Website",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 50000,
+  "wp": 70,
+  "close": "2026-12-18",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-03-15"
+   ]
+  ],
+  "n": "SAMPLE CORPORATE V0001",
+  "t": "Corporate",
+  "s": "Haryana",
+  "o": "Syed Arafath",
+  "st": "ver",
+  "since": "2026-11-18",
+  "last": "2026-11-19",
+  "pay": "CR",
+  "cl": 30000,
+  "ck": {},
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   },
+   "chq": {
+    "mark": 1
+   }
+  },
+  "sa": "bd"
+ },
+ {
+  "id": "LEAD-3927",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Camp",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 25000,
+  "wp": 30,
+  "close": "2026-12-15",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-03-12"
+   ]
+  ],
+  "n": "SAMPLE OTHER CUSTOMER V0002",
+  "t": "Other Customers",
+  "s": "Jammu & Kashmir",
+  "o": "Mohd Yasser",
+  "st": "ver",
+  "since": "2026-11-17",
+  "last": "2026-11-17",
+  "pay": "CA",
+  "ck": {},
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd"
+ },
+ {
+  "id": "LEAD-3928",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Website",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 50000,
+  "wp": 90,
+  "close": "2026-11-10",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-08-16"
+   ]
+  ],
+  "n": "SAMPLE DIAGNOSTICS LABORATORY V0003",
+  "t": "Diagnostics Laboratory",
+  "s": "Karnataka",
+  "o": "Ganghadhar Naggalla",
+  "st": "ver",
+  "since": "2026-11-19",
+  "last": "2026-11-21",
+  "pay": "CR",
+  "cl": 30000,
+  "ck": {},
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   },
+   "chq": {
+    "mark": 1
+   }
+  },
+  "sa": "bd"
+ },
+ {
+  "id": "LEAD-3929",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Camp",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 400000,
+  "wp": 70,
+  "close": "2026-10-18",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-08-17"
+   ]
+  ],
+  "n": "SAMPLE CORPORATE V0004",
+  "t": "Corporate",
+  "s": "Haryana",
+  "o": "Gururaja P Devadiga",
+  "st": "ver",
+  "since": "2026-11-19",
+  "last": "2026-11-19",
+  "pay": "CR",
+  "cl": 30000,
+  "ck": {},
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   },
+   "chq": {
+    "mark": 1
+   }
+  },
+  "sa": "bd"
+ },
+ {
+  "id": "LEAD-3930",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Referral",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 50000,
+  "wp": 70,
+  "close": "2026-11-15",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-02-12"
+   ]
+  ],
+  "n": "SAMPLE CORPORATE K0001",
+  "t": "Corporate",
+  "s": "Delhi",
+  "o": "Syed Arafath",
+  "st": "cli",
+  "since": "2026-11-18",
+  "last": "2026-11-18",
+  "pay": "CA",
+  "ck": {},
+  "sent": "2026-11-18",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 1",
+  "vat": "2026-11-20",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd"
+ },
+ {
+  "id": "LEAD-3931",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 50000,
+  "wp": 70,
+  "close": "2026-11-18",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-05-16"
+   ]
+  ],
+  "n": "SAMPLE HOSPITAL K0002",
+  "t": "Hospital",
+  "s": "Delhi",
+  "o": "Mohd Yasser",
+  "st": "cli",
+  "since": "2026-11-15",
+  "last": "2026-11-22",
+  "pay": "PP",
+  "ck": {},
+  "sent": "2026-11-15",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 2",
+  "vat": "2026-11-14",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd"
+ },
+ {
+  "id": "LEAD-3932",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Camp",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 1200000,
+  "wp": 50,
+  "close": "2026-11-25",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-05-18"
+   ]
+  ],
+  "n": "SAMPLE HOSPITAL K0003",
+  "t": "Hospital",
+  "s": "Delhi",
+  "o": "Ganghadhar Naggalla",
+  "st": "cli",
+  "since": "2026-11-20",
+  "last": "2026-11-20",
+  "pay": "CA",
+  "ck": {},
+  "sent": "2026-11-20",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 3",
+  "vat": "2026-11-20",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd"
+ },
+ {
+  "id": "LEAD-3933",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Referral",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 150000,
+  "wp": 70,
+  "close": "2026-10-16",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-07-17"
+   ]
+  ],
+  "n": "SAMPLE CORPORATE K0004",
+  "t": "Corporate",
+  "s": "Punjab",
+  "o": "Mohd Yasser",
+  "st": "cli",
+  "since": "2026-11-12",
+  "last": "2026-11-12",
+  "pay": "CA",
+  "ck": {},
+  "sent": "2026-11-12",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 1",
+  "vat": "2026-11-21",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd"
+ },
+ {
+  "id": "LEAD-3934",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 1200000,
+  "wp": 50,
+  "close": "2026-10-12",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-03-18"
+   ]
+  ],
+  "n": "SAMPLE DIAGNOSTIC CENTER K0005",
+  "t": "Diagnostic Centers",
+  "s": "Jammu & Kashmir",
+  "o": "Mohd Yasser",
+  "st": "cli",
+  "since": "2026-11-17",
+  "last": "2026-11-17",
+  "pay": "CA",
+  "ck": {},
+  "sent": "2026-11-17",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 2",
+  "vat": "2026-11-23",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd"
+ },
+ {
+  "id": "LEAD-3935",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 400000,
+  "wp": 90,
+  "close": "2026-10-26",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-04-18"
+   ]
+  ],
+  "n": "SAMPLE DIAGNOSTICS LABORATORY K0006",
+  "t": "Diagnostics Laboratory",
+  "s": "Chandigarh",
+  "o": "Ganghadhar Naggalla",
+  "st": "cli",
+  "since": "2026-11-16",
+  "last": "2026-11-16",
+  "pay": "CR",
+  "cl": 30000,
+  "ck": {},
+  "sent": "2026-11-16",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 3",
+  "vat": "2026-11-15",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   },
+   "chq": {
+    "mark": 1
+   }
+  },
+  "sa": "bd"
+ },
+ {
+  "id": "LEAD-3936",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Website",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 25000,
+  "wp": 30,
+  "close": "2026-11-15",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-06-17"
+   ]
+  ],
+  "n": "SAMPLE CORPORATE P0001",
+  "t": "Corporate",
+  "s": "Punjab",
+  "o": "Trapti Chauhan",
+  "st": "pen",
+  "since": "2026-11-21",
+  "last": "2026-11-21",
+  "pay": "PP",
+  "ck": {},
+  "sent": "2026-11-10",
+  "cs": "2026-11-21",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 1",
+  "vat": "2026-11-23",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd"
+ },
+ {
+  "id": "LEAD-3937",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Website",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 25000,
+  "wp": 50,
+  "close": "2026-12-23",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-03-11"
+   ]
+  ],
+  "n": "SAMPLE CLINIC P0002",
+  "t": "Clinic",
+  "s": "Chandigarh",
+  "o": "Gururaja P Devadiga",
+  "st": "pen",
+  "since": "2026-11-22",
+  "last": "2026-11-22",
+  "pay": "PP",
+  "ck": {},
+  "sent": "2026-11-12",
+  "cs": "2026-11-16",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 2",
+  "vat": "2026-11-19",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd"
+ },
+ {
+  "id": "LEAD-3938",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Referral",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 400000,
+  "wp": 70,
+  "close": "2026-11-27",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-08-11"
+   ]
+  ],
+  "n": "SAMPLE CORPORATE T0001",
+  "t": "Corporate",
+  "s": "Jammu & Kashmir",
+  "o": "Gururaja P Devadiga",
+  "st": "set",
+  "since": "2026-11-20",
+  "last": "2026-11-22",
+  "pay": "CR",
+  "cl": 30000,
+  "ck": {
+   "ts": 1,
+   "em": 1
+  },
+  "sent": "2026-11-13",
+  "cs": "2026-11-16",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 1",
+  "vat": "2026-11-22",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   },
+   "chq": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "JK100CPCR"
+ },
+ {
+  "id": "LEAD-3939",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 150000,
+  "wp": 30,
+  "close": "2026-10-22",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-05-14"
+   ]
+  ],
+  "n": "SAMPLE HOSPITAL T0002",
+  "t": "Hospital",
+  "s": "Haryana",
+  "o": "Syed Arafath",
+  "st": "set",
+  "since": "2026-11-19",
+  "last": "2026-11-19",
+  "pay": "CA",
+  "ck": {
+   "ts": 1,
+   "em": 1
+  },
+  "sent": "2026-11-11",
+  "cs": "2026-11-18",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 2",
+  "vat": "2026-11-19",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "HR107HPCA"
+ },
+ {
+  "id": "LEAD-3940",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 150000,
+  "wp": 50,
+  "close": "2026-11-15",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-05-10"
+   ]
+  ],
+  "n": "SAMPLE DIAGNOSTICS LABORATORY T0003",
+  "t": "Diagnostics Laboratory",
+  "s": "Delhi",
+  "o": "Trapti Chauhan",
+  "st": "set",
+  "since": "2026-11-22",
+  "last": "2026-11-22",
+  "pay": "PP",
+  "ck": {
+   "ts": 1,
+   "em": 1
+  },
+  "sent": "2026-11-15",
+  "cs": "2026-11-20",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 3",
+  "vat": "2026-11-18",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "DL114DLPP"
+ },
+ {
+  "id": "LEAD-3941",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Referral",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 50000,
+  "wp": 50,
+  "close": "2026-10-14",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-04-14"
+   ]
+  ],
+  "n": "SAMPLE CORPORATE M0001",
+  "t": "Corporate",
+  "s": "Delhi",
+  "o": "Javeed Syed",
+  "st": "smp",
+  "since": "2026-11-22",
+  "last": "2026-11-22",
+  "pay": "PP",
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-11",
+  "cs": "2026-11-19",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 1",
+  "vat": "2026-11-22",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "DL100CPPP"
+ },
+ {
+  "id": "LEAD-3942",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Website",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 1200000,
+  "wp": 50,
+  "close": "2026-12-24",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-09-15"
+   ]
+  ],
+  "n": "SAMPLE CLINIC M0002",
+  "t": "Clinic",
+  "s": "Karnataka",
+  "o": "Javeed Syed",
+  "st": "smp",
+  "since": "2026-11-08",
+  "last": "2026-11-15",
+  "pay": "CR",
+  "cl": 30000,
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-14",
+  "cs": "2026-11-22",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 2",
+  "vat": "2026-11-15",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   },
+   "chq": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "KA107CLCR"
+ },
+ {
+  "id": "LEAD-3943",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Camp",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 150000,
+  "wp": 50,
+  "close": "2026-12-16",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-02-13"
+   ]
+  ],
+  "n": "SAMPLE CLINIC M0003",
+  "t": "Clinics",
+  "s": "Karnataka",
+  "o": "Trapti Chauhan",
+  "st": "smp",
+  "since": "2026-11-21",
+  "last": "2026-11-21",
+  "pay": "CA",
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-14",
+  "cs": "2026-11-17",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 3",
+  "vat": "2026-11-22",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "KA114CLCA"
+ },
+ {
+  "id": "LEAD-3944",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 400000,
+  "wp": 50,
+  "close": "2026-12-15",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-07-18"
+   ]
+  ],
+  "n": "SAMPLE CORPORATE M0004",
+  "t": "Corporate",
+  "s": "Haryana",
+  "o": "Mohd Yasser",
+  "st": "smp",
+  "since": "2026-11-15",
+  "last": "2026-11-15",
+  "pay": "CR",
+  "cl": 30000,
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-13",
+  "cs": "2026-11-20",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 1",
+  "vat": "2026-11-22",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   },
+   "chq": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "HR121CPCR"
+ },
+ {
+  "id": "LEAD-3945",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Website",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 25000,
+  "wp": 50,
+  "close": "2026-11-14",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-09-14"
+   ]
+  ],
+  "n": "SAMPLE DIAGNOSTIC CENTER M0005",
+  "t": "Diagnostic Centers",
+  "s": "Jammu & Kashmir",
+  "o": "Ganghadhar Naggalla",
+  "st": "smp",
+  "since": "2026-11-17",
+  "last": "2026-11-23",
+  "pay": "CR",
+  "cl": 30000,
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-15",
+  "cs": "2026-11-23",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 2",
+  "vat": "2026-11-23",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   },
+   "chq": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "JK128DCCR"
+ },
+ {
+  "id": "LEAD-3946",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 25000,
+  "wp": 30,
+  "close": "2026-11-26",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-01-18"
+   ]
+  ],
+  "n": "SAMPLE CLINIC M0006",
+  "t": "Clinics",
+  "s": "Chandigarh",
+  "o": "Mohd Yasser",
+  "st": "smp",
+  "since": "2026-11-20",
+  "last": "2026-11-20",
+  "pay": "PP",
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-12",
+  "cs": "2026-11-16",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 3",
+  "vat": "2026-11-21",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "CH135CLPP"
+ },
+ {
+  "id": "LEAD-3947",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Website",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 150000,
+  "wp": 70,
+  "close": "2026-11-15",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-01-12"
+   ]
+  ],
+  "n": "SAMPLE CLINIC A0001",
+  "t": "Clinics",
+  "s": "Punjab",
+  "o": "Ganghadhar Naggalla",
+  "st": "acc",
+  "since": "2026-11-17",
+  "last": "2026-11-17",
+  "pay": "CA",
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-15",
+  "cs": "2026-11-16",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 1",
+  "vat": "2026-11-15",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "PB100CLCA",
+  "fs": "2025-11-15",
+  "ls": "2026-10-30",
+  "rv": {
+   "30": 1,
+   "60": 1
+  }
+ },
+ {
+  "id": "LEAD-3948",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Website",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 50000,
+  "wp": 70,
+  "close": "2026-11-17",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-06-11"
+   ]
+  ],
+  "n": "SAMPLE DIAGNOSTICS LABORATORY A0002",
+  "t": "Diagnostics Laboratory",
+  "s": "Chandigarh",
+  "o": "Ganghadhar Naggalla",
+  "st": "acc",
+  "since": "2026-11-15",
+  "last": "2026-11-15",
+  "pay": "PP",
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-15",
+  "cs": "2026-11-17",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 2",
+  "vat": "2026-11-15",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "CH107DLPP",
+  "fs": "2026-05-09",
+  "ls": "2026-11-23",
+  "rv": {
+   "30": 1,
+   "60": 1,
+   "90": 1
+  }
+ },
+ {
+  "id": "LEAD-3949",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Phone enquiry",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 400000,
+  "wp": 50,
+  "close": "2026-10-24",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-08-10"
+   ]
+  ],
+  "n": "SAMPLE OTHER CUSTOMER A0003",
+  "t": "Other Customers",
+  "s": "Punjab",
+  "o": "Syed Arafath",
+  "st": "acc",
+  "since": "2026-10-28",
+  "last": "2026-11-19",
+  "pay": "CA",
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-10",
+  "cs": "2026-11-16",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 3",
+  "vat": "2026-11-20",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "PB114OCCA",
+  "fs": "2026-07-09",
+  "ls": "2026-11-14",
+  "rv": {
+   "60": 1
+  }
+ },
+ {
+  "id": "LEAD-3950",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Camp",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 50000,
+  "wp": 50,
+  "close": "2026-11-18",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-06-12"
+   ]
+  ],
+  "n": "SAMPLE HOSPITAL A0004",
+  "t": "Hospital",
+  "s": "Haryana",
+  "o": "Syed Arafath",
+  "st": "acc",
+  "since": "2026-10-29",
+  "last": "2026-11-10",
+  "pay": "CR",
+  "cl": 30000,
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-10",
+  "cs": "2026-11-22",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 1",
+  "vat": "2026-11-20",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   },
+   "chq": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "HR121HPCR",
+  "fs": "2026-05-18",
+  "ls": "2026-09-23",
+  "rv": {
+   "30": 1,
+   "60": 1,
+   "90": 1
+  }
+ },
+ {
+  "id": "LEAD-3951",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Referral",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 50000,
+  "wp": 30,
+  "close": "2026-12-16",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-02-11"
+   ]
+  ],
+  "n": "SAMPLE OTHER CUSTOMER A0005",
+  "t": "Other Customers",
+  "s": "Delhi",
+  "o": "Ganghadhar Naggalla",
+  "st": "acc",
+  "since": "2026-11-07",
+  "last": "2026-11-16",
+  "pay": "CA",
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-14",
+  "cs": "2026-11-23",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 2",
+  "vat": "2026-11-17",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "DL128OCCA",
+  "fs": "2026-01-06",
+  "ls": "2026-10-27",
+  "rv": {
+   "30": 1,
+   "60": 1
+  }
+ },
+ {
+  "id": "LEAD-3952",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Referral",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 50000,
+  "wp": 90,
+  "close": "2026-10-12",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-02-13"
+   ]
+  ],
+  "n": "SAMPLE CLINIC A0006",
+  "t": "Clinics",
+  "s": "Haryana",
+  "o": "Ganghadhar Naggalla",
+  "st": "acc",
+  "since": "2026-11-19",
+  "last": "2026-11-22",
+  "pay": "PP",
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-13",
+  "cs": "2026-11-18",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 3",
+  "vat": "2026-11-19",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "HR135CLPP",
+  "fs": "2026-09-04",
+  "ls": "2026-11-19",
+  "rv": {
+   "30": 1,
+   "60": 1
+  }
+ },
+ {
+  "id": "LEAD-3953",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Website",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 400000,
+  "wp": 70,
+  "close": "2026-11-11",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-01-16"
+   ]
+  ],
+  "n": "SAMPLE CLINIC A0007",
+  "t": "Clinic",
+  "s": "Haryana",
+  "o": "Javeed Syed",
+  "st": "acc",
+  "since": "2026-11-19",
+  "last": "2026-11-19",
+  "pay": "CR",
+  "cl": 30000,
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-11",
+  "cs": "2026-11-20",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 1",
+  "vat": "2026-11-19",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   },
+   "chq": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "HR142CLCR",
+  "fs": "2026-02-11",
+  "ls": "2026-11-07",
+  "rv": {
+   "60": 1,
+   "90": 1
+  }
+ },
+ {
+  "id": "LEAD-3954",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Referral",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 50000,
+  "wp": 70,
+  "close": "2026-11-27",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-03-13"
+   ]
+  ],
+  "n": "SAMPLE DIAGNOSTIC CENTER A0008",
+  "t": "Diagnostic Centers",
+  "s": "Delhi",
+  "o": "Mohd Yasser",
+  "st": "acc",
+  "since": "2026-11-03",
+  "last": "2026-11-05",
+  "pay": "CR",
+  "cl": 30000,
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-11",
+  "cs": "2026-11-23",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 2",
+  "vat": "2026-11-22",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   },
+   "chq": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "DL149DCCR",
+  "fs": "2026-09-04",
+  "ls": "2026-11-11",
+  "rv": {
+   "30": 1,
+   "60": 1
+  }
+ },
+ {
+  "id": "LEAD-3955",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Website",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 50000,
+  "wp": 50,
+  "close": "2026-11-13",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-05-16"
+   ]
+  ],
+  "n": "SAMPLE CORPORATE A0009",
+  "t": "Corporate",
+  "s": "Delhi",
+  "o": "Gururaja P Devadiga",
+  "st": "acc",
+  "since": "2026-11-04",
+  "last": "2026-11-16",
+  "pay": "CR",
+  "cl": 30000,
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-14",
+  "cs": "2026-11-16",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 3",
+  "vat": "2026-11-14",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   },
+   "chq": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "DL156CPCR",
+  "fs": "2026-08-28",
+  "ls": "2026-10-16",
+  "rv": {
+   "30": 1,
+   "60": 1
+  }
+ },
+ {
+  "id": "LEAD-3956",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Camp",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 50000,
+  "wp": 30,
+  "close": "2026-10-18",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-09-13"
+   ]
+  ],
+  "n": "SAMPLE DIAGNOSTIC CENTER A0010",
+  "t": "Diagnostic Centers",
+  "s": "Haryana",
+  "o": "Trapti Chauhan",
+  "st": "acc",
+  "since": "2026-11-09",
+  "last": "2026-11-09",
+  "pay": "CR",
+  "cl": 30000,
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-14",
+  "cs": "2026-11-20",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 1",
+  "vat": "2026-11-14",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   },
+   "chq": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "HR163DCCR",
+  "fs": "2025-12-29",
+  "ls": "2026-11-21",
+  "rv": {
+   "30": 1,
+   "60": 1
+  }
+ },
+ {
+  "id": "LEAD-3957",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Referral",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 50000,
+  "wp": 50,
+  "close": "2026-11-13",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-09-11"
+   ]
+  ],
+  "n": "SAMPLE CLINIC A0011",
+  "t": "Clinic",
+  "s": "Jammu & Kashmir",
+  "o": "Ganghadhar Naggalla",
+  "st": "acc",
+  "since": "2026-11-02",
+  "last": "2026-11-08",
+  "pay": "PP",
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-15",
+  "cs": "2026-11-20",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 2",
+  "vat": "2026-11-14",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "JK170CLPP",
+  "fs": "2026-07-16",
+  "ls": "2026-09-23",
+  "rv": {
+   "30": 1,
+   "60": 1,
+   "90": 1
+  }
+ },
+ {
+  "id": "LEAD-3958",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Website",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 50000,
+  "wp": 90,
+  "close": "2026-10-13",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-06-10"
+   ]
+  ],
+  "n": "SAMPLE DIAGNOSTICS LABORATORY A0012",
+  "t": "Diagnostics Laboratory",
+  "s": "Chandigarh",
+  "o": "Ganghadhar Naggalla",
+  "st": "acc",
+  "since": "2026-11-16",
+  "last": "2026-11-16",
+  "pay": "CR",
+  "cl": 30000,
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-11",
+  "cs": "2026-11-17",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 3",
+  "vat": "2026-11-14",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   },
+   "chq": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "CH177DLCR",
+  "fs": "2026-01-26",
+  "ls": "2026-10-20",
+  "rv": {
+   "30": 1,
+   "60": 1
+  }
+ },
+ {
+  "id": "LEAD-3959",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Website",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 1200000,
+  "wp": 90,
+  "close": "2026-11-24",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-08-11"
+   ]
+  ],
+  "n": "SAMPLE CLINIC A0013",
+  "t": "Clinic",
+  "s": "Telangana",
+  "o": "Ganghadhar Naggalla",
+  "st": "acc",
+  "since": "2026-11-04",
+  "last": "2026-11-04",
+  "pay": "CR",
+  "cl": 30000,
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-10",
+  "cs": "2026-11-20",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 1",
+  "vat": "2026-11-19",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   },
+   "chq": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "TS184CLCR",
+  "fs": "2025-12-14",
+  "ls": "2026-09-17",
+  "rv": {
+   "30": 1,
+   "60": 1,
+   "90": 1
+  }
+ },
+ {
+  "id": "LEAD-3960",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Camp",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 25000,
+  "wp": 90,
+  "close": "2026-10-16",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-05-14"
+   ]
+  ],
+  "n": "SAMPLE CLINIC A0014",
+  "t": "Clinics",
+  "s": "Chandigarh",
+  "o": "Mohd Yasser",
+  "st": "acc",
+  "since": "2026-10-25",
+  "last": "2026-11-06",
+  "pay": "CR",
+  "cl": 30000,
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-12",
+  "cs": "2026-11-18",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 2",
+  "vat": "2026-11-18",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   },
+   "chq": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "CH191CLCR",
+  "fs": "2026-04-06",
+  "ls": "2026-11-10",
+  "rv": {
+   "60": 1,
+   "90": 1
+  }
+ },
+ {
+  "id": "LEAD-5572",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 50000,
+  "wp": 30,
+  "close": "2026-11-10",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-04-17"
+   ]
+  ],
+  "n": "SAMPLE CLINIC D0001",
+  "t": "Clinic",
+  "s": "Karnataka",
+  "o": "Javeed Syed",
+  "st": "dor",
+  "since": "2026-11-08",
+  "last": "2026-11-21",
+  "pay": "PP",
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-15",
+  "cs": "2026-11-23",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 1",
+  "vat": "2026-11-16",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "KA100CLPP",
+  "fs": "2025-12-17",
+  "ls": "2026-08-17",
+  "rv": {
+   "30": 1,
+   "60": 1,
+   "90": 1
+  }
+ },
+ {
+  "id": "LEAD-5573",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Referral",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 25000,
+  "wp": 50,
+  "close": "2026-11-12",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-02-15"
+   ]
+  ],
+  "n": "SAMPLE OTHER CUSTOMER D0002",
+  "t": "Other Customers",
+  "s": "Jammu & Kashmir",
+  "o": "Javeed Syed",
+  "st": "dor",
+  "since": "2026-11-18",
+  "last": "2026-11-22",
+  "pay": "CA",
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-10",
+  "cs": "2026-11-17",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 2",
+  "vat": "2026-11-23",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "JK107OCCA",
+  "fs": "2026-04-19",
+  "ls": "2026-07-14",
+  "rv": {
+   "90": 1
+  }
+ },
+ {
+  "id": "LEAD-5574",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Phone enquiry",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 400000,
+  "wp": 90,
+  "close": "2026-12-13",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-06-16"
+   ]
+  ],
+  "n": "SAMPLE DIAGNOSTICS LABORATORY D0003",
+  "t": "Diagnostics Laboratory",
+  "s": "Karnataka",
+  "o": "Mohd Yasser",
+  "st": "dor",
+  "since": "2026-10-29",
+  "last": "2026-11-16",
+  "pay": "CR",
+  "cl": 30000,
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-11",
+  "cs": "2026-11-20",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 3",
+  "vat": "2026-11-22",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   },
+   "chq": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "KA114DLCR",
+  "fs": "2026-09-27",
+  "ls": "2026-09-27",
+  "rv": {
+   "30": 1
+  }
+ },
+ {
+  "id": "LEAD-5575",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 1200000,
+  "wp": 50,
+  "close": "2026-12-18",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-02-11"
+   ]
+  ],
+  "n": "SAMPLE CLINIC D0004",
+  "t": "Clinics",
+  "s": "Haryana",
+  "o": "Ganghadhar Naggalla",
+  "st": "dor",
+  "since": "2026-11-22",
+  "last": "2026-11-23",
+  "pay": "PP",
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-11",
+  "cs": "2026-11-21",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 1",
+  "vat": "2026-11-23",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "HR121CLPP",
+  "fs": "2026-06-14",
+  "ls": "2026-06-14",
+  "rv": {
+   "30": 1,
+   "60": 1,
+   "90": 1
+  }
+ },
+ {
+  "id": "LEAD-5576",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Referral",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 400000,
+  "wp": 30,
+  "close": "2026-10-19",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-05-16"
+   ]
+  ],
+  "n": "SAMPLE DIAGNOSTICS LABORATORY D0005",
+  "t": "Diagnostics Laboratory",
+  "s": "Karnataka",
+  "o": "Ganghadhar Naggalla",
+  "st": "dor",
+  "since": "2026-11-13",
+  "last": "2026-11-13",
+  "pay": "PP",
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-12",
+  "cs": "2026-11-21",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 2",
+  "vat": "2026-11-16",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "KA128DLPP",
+  "fs": "2026-06-05",
+  "ls": "2026-06-06",
+  "rv": {
+   "30": 1,
+   "60": 1,
+   "90": 1
+  }
+ },
+ {
+  "id": "LEAD-5577",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 50000,
+  "wp": 90,
+  "close": "2026-12-19",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-03-10"
+   ]
+  ],
+  "n": "SAMPLE CLINIC D0006",
+  "t": "Clinic",
+  "s": "Karnataka",
+  "o": "Mohd Yasser",
+  "st": "dor",
+  "since": "2026-11-10",
+  "last": "2026-11-10",
+  "pay": "CA",
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-11",
+  "cs": "2026-11-18",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 3",
+  "vat": "2026-11-23",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "KA135CLCA",
+  "fs": "2026-09-29",
+  "ls": "2026-09-29",
+  "rv": {}
+ },
+ {
+  "id": "LEAD-5578",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Field visit",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 400000,
+  "wp": 50,
+  "close": "2026-12-22",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-05-15"
+   ]
+  ],
+  "n": "SAMPLE CLINIC D0007",
+  "t": "Clinic",
+  "s": "Karnataka",
+  "o": "Syed Arafath",
+  "st": "dor",
+  "since": "2026-11-08",
+  "last": "2026-11-08",
+  "pay": "CA",
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-11",
+  "cs": "2026-11-17",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 1",
+  "vat": "2026-11-17",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "KA142CLCA",
+  "fs": "2025-12-23",
+  "ls": "2026-07-01",
+  "rv": {
+   "90": 1
+  }
+ },
+ {
+  "id": "LEAD-5579",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Website",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 1200000,
+  "wp": 70,
+  "close": "2026-11-25",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-06-18"
+   ]
+  ],
+  "n": "SAMPLE DIAGNOSTIC CENTER D0008",
+  "t": "Diagnostic Centers",
+  "s": "Chandigarh",
+  "o": "Mohd Yasser",
+  "st": "dor",
+  "since": "2026-11-13",
+  "last": "2026-11-13",
+  "pay": "PP",
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-14",
+  "cs": "2026-11-18",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 2",
+  "vat": "2026-11-22",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "CH149DCPP",
+  "fs": "2025-11-20",
+  "ls": "2026-07-22",
+  "rv": {
+   "30": 1,
+   "60": 1,
+   "90": 1
+  }
+ },
+ {
+  "id": "LEAD-5580",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Referral",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 1200000,
+  "wp": 90,
+  "close": "2026-12-11",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-01-15"
+   ]
+  ],
+  "n": "SAMPLE DIAGNOSTIC CENTER D0009",
+  "t": "Diagnostic Centers",
+  "s": "Delhi",
+  "o": "Javeed Syed",
+  "st": "dor",
+  "since": "2026-11-06",
+  "last": "2026-11-06",
+  "pay": "PP",
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-11",
+  "cs": "2026-11-16",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 3",
+  "vat": "2026-11-20",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "DL156DCPP",
+  "fs": "2026-03-15",
+  "ls": "2026-08-10",
+  "rv": {
+   "30": 1,
+   "90": 1
+  }
+ },
+ {
+  "id": "LEAD-5581",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Website",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 25000,
+  "wp": 30,
+  "close": "2026-11-18",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-01-18"
+   ]
+  ],
+  "n": "SAMPLE CORPORATE D0010",
+  "t": "Corporate",
+  "s": "Telangana",
+  "o": "Mohd Yasser",
+  "st": "dor",
+  "since": "2026-11-06",
+  "last": "2026-11-10",
+  "pay": "CA",
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-15",
+  "cs": "2026-11-18",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 1",
+  "vat": "2026-11-19",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "TS163CPCA",
+  "fs": "2026-09-17",
+  "ls": "2026-09-17",
+  "rv": {
+   "30": 1
+  }
+ },
+ {
+  "id": "LEAD-5582",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Camp",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 1200000,
+  "wp": 70,
+  "close": "2026-12-24",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-02-11"
+   ]
+  ],
+  "n": "SAMPLE CLINIC D0011",
+  "t": "Clinic",
+  "s": "Jammu & Kashmir",
+  "o": "Syed Arafath",
+  "st": "dor",
+  "since": "2026-11-06",
+  "last": "2026-11-21",
+  "pay": "CR",
+  "cl": 30000,
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-10",
+  "cs": "2026-11-21",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 2",
+  "vat": "2026-11-18",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   },
+   "chq": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "JK170CLCR",
+  "fs": "2026-08-12",
+  "ls": "2026-08-12",
+  "rv": {
+   "60": 1,
+   "90": 1
+  }
+ },
+ {
+  "id": "LEAD-5583",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Camp",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 1200000,
+  "wp": 50,
+  "close": "2026-11-11",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-03-11"
+   ]
+  ],
+  "n": "SAMPLE CLINIC D0012",
+  "t": "Clinics",
+  "s": "Chandigarh",
+  "o": "Mohd Yasser",
+  "st": "dor",
+  "since": "2026-11-05",
+  "last": "2026-11-16",
+  "pay": "PP",
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-10",
+  "cs": "2026-11-23",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 3",
+  "vat": "2026-11-14",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "CH177CLPP",
+  "fs": "2026-07-18",
+  "ls": "2026-07-18",
+  "rv": {
+   "60": 1,
+   "90": 1
+  }
+ },
+ {
+  "id": "LEAD-5584",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Website",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 50000,
+  "wp": 50,
+  "close": "2026-11-19",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-02-14"
+   ]
+  ],
+  "n": "SAMPLE CLINIC D0013",
+  "t": "Clinic",
+  "s": "Telangana",
+  "o": "Syed Arafath",
+  "st": "dor",
+  "since": "2026-11-03",
+  "last": "2026-11-03",
+  "pay": "CA",
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-11",
+  "cs": "2026-11-17",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 1",
+  "vat": "2026-11-15",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "TS184CLCA",
+  "fs": "2026-09-13",
+  "ls": "2026-09-13",
+  "rv": {
+   "30": 1,
+   "60": 1
+  }
+ },
+ {
+  "id": "LEAD-5585",
+  "c": "Sample contact",
+  "city": "",
+  "pin": "",
+  "addr": "",
+  "ph": "",
+  "em": "",
+  "src": "Website",
+  "scope": "Routine and specialised tests",
+  "comp": "",
+  "val": 25000,
+  "wp": 50,
+  "close": "2026-12-24",
+  "log": [
+   [
+    "Created in My Leads",
+    "2026-06-17"
+   ]
+  ],
+  "n": "SAMPLE HOSPITAL D0014",
+  "t": "Hospital",
+  "s": "Karnataka",
+  "o": "Syed Arafath",
+  "st": "dor",
+  "since": "2026-10-30",
+  "last": "2026-11-23",
+  "pay": "CR",
+  "cl": 30000,
+  "ck": {
+   "ts": 1,
+   "em": 1,
+   "rl": 1,
+   "bp": 1
+  },
+  "sent": "2026-11-15",
+  "cs": "2026-11-21",
+  "vs": 1,
+  "vby": "Sample HQ Verifier 2",
+  "vat": "2026-11-23",
+  "vc": {
+   "nm": 1,
+   "gp": 1,
+   "pr": 1,
+   "py": 1,
+   "dc": 1,
+   "sa": 1,
+   "tm": 1
+  },
+  "docs": {
+   "ce": {
+    "mark": 1
+   },
+   "pan": {
+    "mark": 1
+   },
+   "id": {
+    "mark": 1
+   },
+   "gst": {
+    "mark": 1
+   },
+   "chq": {
+    "mark": 1
+   }
+  },
+  "sa": "bd",
+  "code": "KA191HPCR",
+  "fs": "2026-02-17",
+  "ls": "2026-08-30",
+  "rv": {
+   "30": 1,
+   "60": 1,
+   "90": 1
+  }
+ }
+]

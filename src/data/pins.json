@@ -1,0 +1,596 @@
+{
+ "pins": {
+  "515001": {
+   "loc": "Aravindanagar",
+   "tr": "Aravindanagar",
+   "trc": "AP-ATP-A03-T05",
+   "ar": "AP-ATP-A03",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "515004": {
+   "loc": "Ramnagar S.O (Ananthapur)",
+   "tr": "Ramnagar",
+   "trc": "AP-ATP-A03-T02",
+   "ar": "AP-ATP-A03",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "515110": {
+   "loc": "Penukonda Fort",
+   "tr": "Penukonda Fort",
+   "trc": "AP-ATP-A06-T04",
+   "ar": "AP-ATP-A06",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "515134": {
+   "loc": "Puttaparthy Main Bazar NDT",
+   "tr": "Puttaparthy",
+   "trc": "AP-ATP-A06-T02",
+   "ar": "AP-ATP-A06",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "515201": {
+   "loc": "Hindupur Extns",
+   "tr": "Hindupur",
+   "trc": "AP-ATP-A06-T05",
+   "ar": "AP-ATP-A06",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "515591": {
+   "loc": "Clock Tower Kadiri",
+   "tr": "Clock Tower Kadiri",
+   "trc": "AP-ATP-A06-T03",
+   "ar": "AP-ATP-A06",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "515621": {
+   "loc": "Perur S.O (Ananthapur)",
+   "tr": "Perur",
+   "trc": "AP-ATP-A06-T01",
+   "ar": "AP-ATP-A06",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "515671": {
+   "loc": "Dharmavaram Bazar",
+   "tr": "Dharmavaram",
+   "trc": "AP-ATP-A03-T04",
+   "ar": "AP-ATP-A03",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "515761": {
+   "loc": "Kalyandurg",
+   "tr": "Kalyandurg",
+   "trc": "AP-ATP-A03-T06",
+   "ar": "AP-ATP-A03",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "515801": {
+   "loc": "Modinabad",
+   "tr": "Modinabad",
+   "trc": "AP-ATP-A03-T01",
+   "ar": "AP-ATP-A03",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "515865": {
+   "loc": "Rayadurg",
+   "tr": "Rayadurg",
+   "trc": "AP-ATP-A03-T03",
+   "ar": "AP-ATP-A03",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "516001": {
+   "loc": "Almaspet",
+   "tr": "Almaspet",
+   "trc": "AP-ATP-A05-T03",
+   "ar": "AP-ATP-A05",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "516002": {
+   "loc": "RIMS",
+   "tr": "RIMS",
+   "trc": "AP-ATP-A05-T02",
+   "ar": "AP-ATP-A05",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "516115": {
+   "loc": "Rajampet",
+   "tr": "Rajampet",
+   "trc": "AP-ATP-A05-T04",
+   "ar": "AP-ATP-A05",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "516193": {
+   "loc": "Porumamilla",
+   "tr": "Porumamilla",
+   "trc": "AP-ATP-A05-T01",
+   "ar": "AP-ATP-A05",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "516259": {
+   "loc": "Balathimmayyagaripalli",
+   "tr": "Balathimmayyagaripalli",
+   "trc": "AP-ATP-A04-T05",
+   "ar": "AP-ATP-A04",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "516269": {
+   "loc": "Sanjeevi Nagar",
+   "tr": "Sanjeevi Nagar",
+   "trc": "AP-ATP-A07-T01",
+   "ar": "AP-ATP-A07",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "516309": {
+   "loc": "Yerraguntla S.O (Cuddapah)",
+   "tr": "Yerraguntla",
+   "trc": "AP-ATP-A04-T03",
+   "ar": "AP-ATP-A04",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "516360": {
+   "loc": "Korrapadu Road",
+   "tr": "Korrapadu Road",
+   "trc": "AP-ATP-A04-T02",
+   "ar": "AP-ATP-A04",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "516390": {
+   "loc": "Ankalammapeta",
+   "tr": "Ankalammapeta",
+   "trc": "AP-ATP-A04-T04",
+   "ar": "AP-ATP-A04",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "516434": {
+   "loc": "Jammalamadugu North",
+   "tr": "Jammalamadugu North",
+   "trc": "AP-ATP-A04-T01",
+   "ar": "AP-ATP-A04",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "517001": {
+   "loc": "Ctr Court Buildings",
+   "tr": "Ctr Court Buildings",
+   "trc": "AP-ATP-A09-T05",
+   "ar": "AP-ATP-A09",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "517101": {
+   "loc": "Chandragiri",
+   "tr": "Chandragiri",
+   "trc": "AP-ATP-A08-T05",
+   "ar": "AP-ATP-A08",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "517129": {
+   "loc": "Arugonda",
+   "tr": "Arugonda",
+   "trc": "AP-ATP-A09-T03",
+   "ar": "AP-ATP-A09",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "517214": {
+   "loc": "Piler",
+   "tr": "Piler",
+   "trc": "AP-ATP-A07-T02",
+   "ar": "AP-ATP-A07",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "517247": {
+   "loc": "Punganur",
+   "tr": "Punganur",
+   "trc": "AP-ATP-A09-T01",
+   "ar": "AP-ATP-A09",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "517325": {
+   "loc": "Madanapalle",
+   "tr": "Madanapalle",
+   "trc": "AP-ATP-A07-T03",
+   "ar": "AP-ATP-A07",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "517408": {
+   "loc": "Pathapeta palamaner",
+   "tr": "Pathapeta palamaner",
+   "trc": "AP-ATP-A09-T06",
+   "ar": "AP-ATP-A09",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "517501": {
+   "loc": "Bhavani Nagar",
+   "tr": "Bhavani Nagar",
+   "trc": "AP-ATP-A09-T02",
+   "ar": "AP-ATP-A09",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "517507": {
+   "loc": "Satyanarayanapuram ND",
+   "tr": "Satyanarayanapuram ND",
+   "trc": "AP-ATP-A08-T04",
+   "ar": "AP-ATP-A08",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "517583": {
+   "loc": "Puttur",
+   "tr": "Puttur",
+   "trc": "AP-ATP-A08-T06",
+   "ar": "AP-ATP-A08",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "517644": {
+   "loc": "Srikalahasti North",
+   "tr": "Srikalahasti North",
+   "trc": "AP-ATP-A09-T04",
+   "ar": "AP-ATP-A09",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "518001": {
+   "loc": "Knl osmaniacollege",
+   "tr": "Knl osmaniacollege",
+   "trc": "AP-ATP-A01-T01",
+   "ar": "AP-ATP-A01",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "518124": {
+   "loc": "Banaganapalle",
+   "tr": "Banaganapalle",
+   "trc": "AP-ATP-A02-T05",
+   "ar": "AP-ATP-A02",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "518222": {
+   "loc": "Dhone bazar",
+   "tr": "Dhone",
+   "trc": "AP-ATP-A02-T04",
+   "ar": "AP-ATP-A02",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "518301": {
+   "loc": "Adoni town",
+   "tr": "Adoni town",
+   "trc": "AP-ATP-A01-T03",
+   "ar": "AP-ATP-A01",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "518360": {
+   "loc": "Yemmiganur",
+   "tr": "Yemmiganur",
+   "trc": "AP-ATP-A01-T02",
+   "ar": "AP-ATP-A01",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "518395": {
+   "loc": "Alur S.O (Kurnool)",
+   "tr": "Alur",
+   "trc": "AP-ATP-A01-T05",
+   "ar": "AP-ATP-A01",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "518401": {
+   "loc": "Nandikotkur bazar",
+   "tr": "Nandikotkur",
+   "trc": "AP-ATP-A02-T01",
+   "ar": "AP-ATP-A02",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "518422": {
+   "loc": "Atmakur S.O (Kurnool)",
+   "tr": "Atmakur",
+   "trc": "AP-ATP-A02-T02",
+   "ar": "AP-ATP-A02",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "518467": {
+   "loc": "K.N.Puram",
+   "tr": "K.N.Puram",
+   "trc": "AP-ATP-A01-T04",
+   "ar": "AP-ATP-A01",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "518501": {
+   "loc": "Srinivasa Nagar",
+   "tr": "Srinivasa Nagar",
+   "trc": "AP-ATP-A02-T03",
+   "ar": "AP-ATP-A02",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "524121": {
+   "loc": "Sullurpeta",
+   "tr": "Sullurpeta",
+   "trc": "AP-ATP-A08-T03",
+   "ar": "AP-ATP-A08",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "524132": {
+   "loc": "Venkatagiri Bazar",
+   "tr": "Venkatagiri",
+   "trc": "AP-ATP-A08-T02",
+   "ar": "AP-ATP-A08",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "524412": {
+   "loc": "Chillakur",
+   "tr": "Chillakur",
+   "trc": "AP-ATP-A08-T01",
+   "ar": "AP-ATP-A08",
+   "rg": "Anantapur",
+   "s": "Andhra Pradesh",
+   "z": "South"
+  },
+  "744101": {
+   "loc": "N.S.Building",
+   "tr": "Port Blair – Aberdeen Bazar",
+   "trc": "AN-PBL-A01-T02",
+   "ar": "AN-PBL-A01",
+   "rg": "Port Blair",
+   "s": "Andaman & Nicobar Islands",
+   "z": "East"
+  },
+  "744102": {
+   "loc": "Haddo",
+   "tr": "Haddo – Shadipur",
+   "trc": "AN-PBL-A01-T03",
+   "ar": "AN-PBL-A01",
+   "rg": "Port Blair",
+   "s": "Andaman & Nicobar Islands",
+   "z": "East"
+  },
+  "744103": {
+   "loc": "Minnie Bay",
+   "tr": "Minnie Bay – Garacharma",
+   "trc": "AN-PBL-A01-T04",
+   "ar": "AN-PBL-A01",
+   "rg": "Port Blair",
+   "s": "Andaman & Nicobar Islands",
+   "z": "East"
+  },
+  "744202": {
+   "loc": "Diglipur",
+   "tr": "Betapur – Diglipur",
+   "trc": "AN-PBL-A01-T01",
+   "ar": "AN-PBL-A01",
+   "rg": "Port Blair",
+   "s": "Andaman & Nicobar Islands",
+   "z": "East"
+  },
+  "744302": {
+   "loc": "Campbelbay",
+   "tr": "Car Nicobar – Campbell Bay",
+   "trc": "AN-PBL-A01-T05",
+   "ar": "AN-PBL-A01",
+   "rg": "Port Blair",
+   "s": "Andaman & Nicobar Islands",
+   "z": "East"
+  }
+ },
+ "states": {
+  "AN": [
+   "Andaman & Nicobar Islands",
+   "East"
+  ],
+  "AR": [
+   "Arunachal Pradesh",
+   "East"
+  ],
+  "AS": [
+   "Assam",
+   "East"
+  ],
+  "BR": [
+   "Bihar",
+   "East"
+  ],
+  "JH": [
+   "Jharkhand",
+   "East"
+  ],
+  "MN": [
+   "Manipur",
+   "East"
+  ],
+  "ML": [
+   "Meghalaya",
+   "East"
+  ],
+  "MZ": [
+   "Mizoram",
+   "East"
+  ],
+  "NL": [
+   "Nagaland",
+   "East"
+  ],
+  "OD": [
+   "Odisha",
+   "East"
+  ],
+  "SK": [
+   "Sikkim",
+   "East"
+  ],
+  "TR": [
+   "Tripura",
+   "East"
+  ],
+  "WB": [
+   "West Bengal",
+   "East"
+  ],
+  "CH": [
+   "Chandigarh",
+   "North"
+  ],
+  "DL": [
+   "Delhi (NCT)",
+   "North"
+  ],
+  "HR": [
+   "Haryana",
+   "North"
+  ],
+  "HP": [
+   "Himachal Pradesh",
+   "North"
+  ],
+  "JK": [
+   "Jammu & Kashmir (incl. Ladakh)",
+   "North"
+  ],
+  "PB": [
+   "Punjab (incl. Chandigarh)",
+   "North"
+  ],
+  "UP": [
+   "Uttar Pradesh",
+   "North"
+  ],
+  "UK": [
+   "Uttarakhand",
+   "North"
+  ],
+  "AP": [
+   "Andhra Pradesh",
+   "South"
+  ],
+  "KA": [
+   "Karnataka",
+   "South"
+  ],
+  "KL": [
+   "Kerala (incl. Lakshadweep & Mahe)",
+   "South"
+  ],
+  "LD": [
+   "Lakshadweep",
+   "South"
+  ],
+  "PY": [
+   "Puducherry (UT — four enclaves)",
+   "South"
+  ],
+  "TN": [
+   "Tamil Nadu (incl. Puducherry)",
+   "South"
+  ],
+  "TG": [
+   "Telangana",
+   "South"
+  ],
+  "CG": [
+   "Chhattisgarh",
+   "West"
+  ],
+  "DD": [
+   "Dadra & Nagar Haveli and Daman & Diu",
+   "West"
+  ],
+  "GA": [
+   "Goa",
+   "West"
+  ],
+  "GJ": [
+   "Gujarat",
+   "West"
+  ],
+  "MP": [
+   "Madhya Pradesh",
+   "West"
+  ],
+  "MH": [
+   "Maharashtra",
+   "West"
+  ],
+  "RJ": [
+   "Rajasthan",
+   "West"
+  ]
+ }
+}

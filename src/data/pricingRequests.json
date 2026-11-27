@@ -1,0 +1,154 @@
+[
+ {
+  "id": "QV2-0006",
+  "old": 0,
+  "cust": "3 D DIAGNOSTIC CENTRE",
+  "code": "HR183DCPP",
+  "reqFor": "Customer",
+  "sub": "",
+  "lines": 0,
+  "appr": 0,
+  "pend": 0,
+  "val": 0,
+  "by": "Venkata Suman",
+  "on": "22 Nov 2026",
+  "st": "Draft",
+  "note": ""
+ },
+ {
+  "id": "QV2-0005",
+  "old": 0,
+  "cust": "3 D DIAGNOSTIC CENTRE",
+  "code": "HR183DCPP",
+  "reqFor": "Customer",
+  "sub": "",
+  "lines": 0,
+  "appr": 0,
+  "pend": 0,
+  "val": 0,
+  "by": "Venkata Suman",
+  "on": "22 Nov 2026",
+  "st": "Draft",
+  "note": ""
+ },
+ {
+  "id": "QV2-0004",
+  "old": 0,
+  "cust": "A TO Z DIAGNOSTIC CENTRE",
+  "code": "HR014DCPP",
+  "reqFor": "Customer",
+  "sub": "",
+  "lines": 0,
+  "appr": 0,
+  "pend": 0,
+  "val": 0,
+  "by": "Venkata Suman",
+  "on": "22 Nov 2026",
+  "st": "Draft",
+  "note": ""
+ },
+ {
+  "id": "QN-0131",
+  "old": 1,
+  "cust": "SRS DIAGNOSTIC",
+  "code": "KA127DCCA",
+  "reqFor": "Customer",
+  "sub": "Test",
+  "lines": 1,
+  "appr": 1,
+  "pend": 0,
+  "val": 4500,
+  "by": "Gururaja P Devadiga",
+  "on": "21 Nov 2026",
+  "st": "Approved",
+  "note": "by Area Manager",
+  "items": [
+   {
+    "t": "HbA1c",
+    "lp": 550,
+    "rp": 450,
+    "vol": 10,
+    "ex": "2027-11-23"
+   }
+  ],
+  "basis": "test"
+ },
+ {
+  "id": "QN-0130",
+  "old": 1,
+  "cust": "SRS DIAGNOSTIC",
+  "code": "KA127DCCA",
+  "reqFor": "Customer",
+  "sub": "Test",
+  "lines": 1,
+  "appr": 1,
+  "pend": 0,
+  "val": 2700,
+  "by": "Gururaja P Devadiga",
+  "on": "20 Nov 2026",
+  "st": "Approved",
+  "note": "by Area Manager",
+  "items": [
+   {
+    "t": "Lipid Profile",
+    "lp": 700,
+    "rp": 540,
+    "vol": 5,
+    "ex": "2027-11-23"
+   }
+  ],
+  "basis": "test"
+ },
+ {
+  "id": "QN-0129",
+  "old": 1,
+  "cust": "SNEHA DIAGNOSTIC CENTRE",
+  "code": "KA126DCCA",
+  "reqFor": "Customer",
+  "sub": "Test",
+  "lines": 1,
+  "appr": 1,
+  "pend": 0,
+  "val": 2250,
+  "by": "Gururaja P Devadiga",
+  "on": "20 Nov 2026",
+  "st": "Approved",
+  "note": "by Area Manager",
+  "items": [
+   {
+    "t": "TSH",
+    "lp": 300,
+    "rp": 225,
+    "vol": 10,
+    "ex": "2027-11-23"
+   }
+  ],
+  "basis": "test"
+ },
+ {
+  "id": "QN-0128",
+  "old": 1,
+  "cust": "SRS DIAGNOSTIC",
+  "code": "KA127DCCA",
+  "reqFor": "Customer",
+  "sub": "Test",
+  "lines": 1,
+  "appr": 0,
+  "pend": 1,
+  "val": 4500,
+  "by": "Gururaja P Devadiga",
+  "on": "20 Nov 2026",
+  "st": "Pending",
+  "note": "with Area Manager",
+  "items": [
+   {
+    "t": "Vitamin D (25-OH)",
+    "lp": 1200,
+    "rp": 900,
+    "vol": 5,
+    "ex": "2027-11-23"
+   }
+  ],
+  "basis": "test"
+ }
+]

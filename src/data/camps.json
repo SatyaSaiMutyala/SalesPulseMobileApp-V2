@@ -1,0 +1,671 @@
+{
+ "APM": {
+  "camp": {
+   "CEO": {
+    "on": false,
+    "lim": ""
+   },
+   "C-ZGM": {
+    "on": false,
+    "lim": ""
+   },
+   "RGM": {
+    "on": false,
+    "lim": ""
+   }
+  }
+ },
+ "CAT": [
+  [
+   "Complete Blood Count (CBC)",
+   350
+  ],
+  [
+   "HbA1c",
+   550
+  ],
+  [
+   "Lipid Profile",
+   700
+  ],
+  [
+   "Thyroid Profile (T3, T4, TSH)",
+   650
+  ],
+  [
+   "TSH",
+   300
+  ],
+  [
+   "Vitamin D (25-OH)",
+   1200
+  ],
+  [
+   "Vitamin B12",
+   900
+  ],
+  [
+   "Liver Function Test",
+   600
+  ],
+  [
+   "Kidney Function Test",
+   650
+  ],
+  [
+   "Fasting Blood Sugar",
+   100
+  ],
+  [
+   "Urine Routine",
+   150
+  ],
+  [
+   "Serum Creatinine",
+   200
+  ],
+  [
+   "TrustCare Basic",
+   1200
+  ],
+  [
+   "TrustCare Plus",
+   1500
+  ],
+  [
+   "TrustCare Advanced",
+   2100
+  ],
+  [
+   "TrustCare Premium",
+   2300
+  ]
+ ],
+ "CHATR": [
+  "Salesperson",
+  "Auditor",
+  "Procurement",
+  "Material Management",
+  "CMD"
+ ],
+ "FS": [
+  "audit",
+  "proc",
+  "mm"
+ ],
+ "LABS": [
+  "In-house lab (nearest)",
+  "Hub lab",
+  "Outhouse lab",
+  "Outsource lab"
+ ],
+ "MATS": [
+  "Vacutainers (assorted)",
+  "Needles and holders",
+  "Gloves (box)",
+  "Alcohol swabs",
+  "Sample bags and labels",
+  "Ice packs and cold box",
+  "Glucometer strips",
+  "Printed registration forms",
+  "Brochures",
+  "Banner / standee",
+  "Table and chairs set",
+  "Sharps container"
+ ],
+ "ME": "Gururaja P Devadiga",
+ "ORGT": [
+  "Corporate / company",
+  "Residential society (RWA)",
+  "School / college",
+  "Hospital / clinic",
+  "Doctor / practitioner",
+  "NGO / trust",
+  "Temple / community group",
+  "Other"
+ ],
+ "OWN": {
+  "audit": "Auditor",
+  "proc": "Procurement",
+  "mm": "Material Management"
+ },
+ "PAYM": [
+  "Cash",
+  "UPI",
+  "Card",
+  "Bank transfer",
+  "Cheque"
+ ],
+ "PERMS": [
+  "Venue or society permission",
+  "Municipal / local NOC",
+  "Biomedical waste arrangement",
+  "Organiser consent letter"
+ ],
+ "PN": {
+  "CMD": "CMD",
+  "CEO": "CEO",
+  "C-ZGM": "Zonal Manager",
+  "RGM": "RSM"
+ },
+ "PURP": [
+  "Lead generation",
+  "Brand building",
+  "Corporate wellness",
+  "Community health",
+  "Existing customer engagement",
+  "Disease awareness day"
+ ],
+ "RN": {
+  "Salesperson": "Gururaja P Devadiga",
+  "CMD": "Venkata Suman"
+ },
+ "ROLES": [
+  "Salesperson",
+  "CMD",
+  "CEO",
+  "Zonal Manager",
+  "RSM",
+  "Auditor",
+  "Procurement",
+  "Material Management"
+ ],
+ "SEED": [
+  {
+   "id": "CR-0005",
+   "by": "Gururaja P Devadiga",
+   "st": "Approved",
+   "stage": 0,
+   "fs": "done",
+   "type": "paid",
+   "title": "World Heart Day screening",
+   "purpose": "Disease awareness day",
+   "org": "Rotary Club Madhapur",
+   "orgt": "NGO / trust",
+   "contact": "Dr. Meera",
+   "phone": "9800123456",
+   "d1": "2026-11-15",
+   "d2": "2026-11-15",
+   "time": "8:00 am to 1:00 pm",
+   "state": "Telangana",
+   "area": "Madhapur",
+   "venue": "Rotary Hall",
+   "addr": "Madhapur main road, Hyderabad",
+   "footfall": 200,
+   "samples": 170,
+   "catch": 3500,
+   "comp": "Medium",
+   "past": "No",
+   "pastn": "",
+   "lines": [
+    {
+     "n": "Lipid Profile",
+     "lp": 700,
+     "cp": 400,
+     "vol": 100
+    },
+    {
+     "n": "HbA1c",
+     "lp": 550,
+     "cp": 300,
+     "vol": 80
+    }
+   ],
+   "pay": "Participants pay at the camp (cash / UPI)",
+   "staff": 4,
+   "rate": 800,
+   "trans": 2000,
+   "coll": 1500,
+   "cons": 35,
+   "fee": 0,
+   "oth": 500,
+   "lab": "Hub lab",
+   "mats": [
+    {
+     "n": "Vacutainers (assorted)",
+     "q": 200,
+     "av": "yes",
+     "pk": true
+    },
+    {
+     "n": "Gloves (box)",
+     "q": 3,
+     "av": "yes",
+     "pk": true
+    }
+   ],
+   "perms": [
+    "Venue or society permission"
+   ],
+   "conv": 10,
+   "fav": 800,
+   "note": "",
+   "trail": [
+    [
+     "10 Nov",
+     "Gururaja P Devadiga",
+     "Raised the camp request"
+    ],
+    [
+     "11 Nov",
+     "CMD",
+     "Approved. Sent to Auditor"
+    ],
+    [
+     "12 Nov",
+     "Auditor",
+     "Availability checked: everything is available. Procurement skipped. Sent to Material Management"
+    ],
+    [
+     "13 Nov",
+     "Material Management",
+     "Picked and packed every material. Ready for the camp"
+    ],
+    [
+     "16 Nov",
+     "Gururaja P Devadiga",
+     "Recorded camp results: 159 tests, ₹56,500 camp amount, ₹43,000 received"
+    ]
+   ],
+   "nt": [],
+   "rd": 1,
+   "act": {
+    "held": "2026-11-15",
+    "footfall": 214,
+    "samples": 159,
+    "lines": [
+     {
+      "n": "Lipid Profile",
+      "vol": 88,
+      "price": 400
+     },
+     {
+      "n": "HbA1c",
+      "vol": 71,
+      "price": 300
+     }
+    ],
+    "recv": {
+     "Cash": 18000,
+     "UPI": 21000,
+     "Card": 4000,
+     "Bank transfer": 0,
+     "Cheque": 0
+    },
+    "note": "Strong turnout. Two walk-ins left without paying and are being followed up.",
+    "at": "16 Nov, 11:20 AM",
+    "by": "Gururaja P Devadiga"
+   }
+  },
+  {
+   "id": "CR-0004",
+   "by": "Gururaja P Devadiga",
+   "st": "Pending",
+   "stage": 0,
+   "type": "free",
+   "title": "Free thyroid and diabetes screening",
+   "purpose": "Community health",
+   "org": "Sai Residency Welfare Association",
+   "orgt": "Residential society (RWA)",
+   "contact": "Ramesh Babu",
+   "phone": "9848012345",
+   "d1": "2026-12-06",
+   "d2": "2026-12-06",
+   "time": "7:00 am to 11:00 am",
+   "state": "Telangana",
+   "area": "Kukatpally",
+   "venue": "Community hall, Sai Residency",
+   "addr": "Road 4, KPHB Colony, Hyderabad",
+   "footfall": 250,
+   "samples": 180,
+   "catch": 4200,
+   "comp": "Medium",
+   "past": "No",
+   "pastn": "",
+   "lines": [
+    {
+     "n": "Thyroid Profile (T3, T4, TSH)",
+     "lp": 650,
+     "cp": 0,
+     "vol": 120
+    },
+    {
+     "n": "HbA1c",
+     "lp": 550,
+     "cp": 0,
+     "vol": 180
+    }
+   ],
+   "pay": "None. Free for participants",
+   "staff": 5,
+   "rate": 800,
+   "trans": 2500,
+   "coll": 3000,
+   "cons": 35,
+   "fee": 0,
+   "oth": 1000,
+   "lab": "In-house lab (nearest)",
+   "mats": [
+    {
+     "n": "Vacutainers (assorted)",
+     "q": 200
+    },
+    {
+     "n": "Gloves (box)",
+     "q": 4
+    },
+    {
+     "n": "Banner / standee",
+     "q": 2
+    }
+   ],
+   "perms": [
+    "Venue or society permission",
+    "Organiser consent letter"
+   ],
+   "conv": 20,
+   "fav": 900,
+   "note": "Society has 1,100 flats and no diagnostic centre inside the gated area.",
+   "trail": [
+    [
+     "24 Nov",
+     "Gururaja P Devadiga",
+     "Raised the camp request"
+    ]
+   ],
+   "nt": [],
+   "rd": 1
+  },
+  {
+   "id": "CR-0003",
+   "by": "Gururaja P Devadiga",
+   "st": "Approved",
+   "stage": 1,
+   "type": "org",
+   "title": "Annual health check camp for staff",
+   "purpose": "Corporate wellness",
+   "org": "Orion Pharma Pvt Ltd",
+   "orgt": "Corporate / company",
+   "contact": "Sunitha Rao",
+   "phone": "9900112233",
+   "d1": "2026-12-02",
+   "d2": "2026-12-03",
+   "time": "9:00 am to 4:00 pm",
+   "state": "Telangana",
+   "area": "Hitec City",
+   "venue": "Orion Pharma campus, Block B",
+   "addr": "Plot 12, Hitec City, Hyderabad",
+   "footfall": 300,
+   "samples": 280,
+   "catch": 600,
+   "comp": "Low",
+   "past": "Yes",
+   "pastn": "Ran one in Nov 2025 with 240 staff.",
+   "lines": [
+    {
+     "n": "TrustCare Plus",
+     "lp": 1500,
+     "cp": 1100,
+     "vol": 280
+    }
+   ],
+   "pay": "Organiser invoice, 30 days",
+   "staff": 6,
+   "rate": 800,
+   "trans": 6000,
+   "coll": 2500,
+   "cons": 35,
+   "fee": 0,
+   "oth": 0,
+   "lab": "Hub lab",
+   "mats": [
+    {
+     "n": "Vacutainers (assorted)",
+     "q": 300,
+     "av": "yes"
+    },
+    {
+     "n": "Sample bags and labels",
+     "q": 300,
+     "av": "no"
+    },
+    {
+     "n": "Ice packs and cold box",
+     "q": 4,
+     "av": "no"
+    }
+   ],
+   "fs": "proc",
+   "perms": [
+    "Organiser consent letter"
+   ],
+   "conv": 10,
+   "fav": 1500,
+   "note": "",
+   "trail": [
+    [
+     "20 Nov",
+     "Gururaja P Devadiga",
+     "Raised the camp request"
+    ],
+    [
+     "21 Nov",
+     "CMD",
+     "Approved"
+    ],
+    [
+     "22 Nov",
+     "Auditor",
+     "Material reviewed"
+    ]
+   ],
+   "chat": [
+    {
+     "by": "Procurement",
+     "text": "Are the two banners to be printed fresh, or can we reuse the Orion banners from last year?",
+     "at": "23 Nov, 10:20 AM"
+    },
+    {
+     "by": "Salesperson",
+     "text": "Reuse the old ones. Only the date strip needs reprinting.",
+     "at": "23 Nov, 11:05 AM"
+    }
+   ],
+   "nt": [
+    {
+     "to": "Salesperson",
+     "by": "CMD",
+     "msg": "Approved. Sent to Auditor",
+     "at": "21 Nov, 11:05 AM",
+     "ack": {
+      "at": "21 Nov, 11:30 AM"
+     }
+    },
+    {
+     "to": "Salesperson",
+     "by": "Auditor",
+     "msg": "Availability checked: 2 of 3 not available. Sent to Procurement",
+     "at": "22 Nov, 04:15 PM",
+     "ack": null
+    }
+   ],
+   "rd": 1
+  },
+  {
+   "id": "CR-0002",
+   "by": "Gururaja P Devadiga",
+   "st": "Changes requested",
+   "stage": 0,
+   "type": "paid",
+   "title": "World Diabetes Day screening",
+   "purpose": "Disease awareness day",
+   "org": "Lions Club Kukatpally",
+   "orgt": "NGO / trust",
+   "contact": "Dr. Anand",
+   "phone": "9812345670",
+   "d1": "2026-12-10",
+   "d2": "2026-12-10",
+   "time": "8:00 am to 12:00 pm",
+   "state": "Telangana",
+   "area": "Kukatpally",
+   "venue": "Lions Bhavan",
+   "addr": "Opp. bus depot, Kukatpally",
+   "footfall": 150,
+   "samples": 90,
+   "catch": 2500,
+   "comp": "High",
+   "past": "No",
+   "pastn": "",
+   "lines": [
+    {
+     "n": "HbA1c",
+     "lp": 550,
+     "cp": 200,
+     "vol": 90
+    }
+   ],
+   "pay": "Participants pay at the camp",
+   "staff": 3,
+   "rate": 800,
+   "trans": 1500,
+   "coll": 1000,
+   "cons": 35,
+   "fee": 500,
+   "oth": 0,
+   "lab": "In-house lab (nearest)",
+   "mats": [
+    {
+     "n": "Vacutainers (assorted)",
+     "q": 100
+    },
+    {
+     "n": "Glucometer strips",
+     "q": 100
+    }
+   ],
+   "perms": [
+    "Venue or society permission"
+   ],
+   "conv": 15,
+   "fav": 700,
+   "note": "",
+   "trail": [
+    [
+     "18 Nov",
+     "Gururaja P Devadiga",
+     "Raised the camp request"
+    ],
+    [
+     "19 Nov",
+     "CMD",
+     "Asked for changes: HbA1c at ₹200 is below our cost. Revise the price or make it a sponsored camp."
+    ]
+   ],
+   "rd": 1
+  },
+  {
+   "id": "CR-0001",
+   "by": "Gururaja P Devadiga",
+   "st": "Rejected",
+   "stage": 0,
+   "type": "free",
+   "title": "Free BP and sugar check",
+   "purpose": "Brand building",
+   "org": "Shri Hanuman Temple Trust",
+   "orgt": "Temple / community group",
+   "contact": "Venkat",
+   "phone": "9700011122",
+   "d1": "2026-11-29",
+   "d2": "2026-11-29",
+   "time": "6:00 am to 10:00 am",
+   "state": "Telangana",
+   "area": "Moosapet",
+   "venue": "Temple lawn",
+   "addr": "Moosapet main road",
+   "footfall": 400,
+   "samples": 60,
+   "catch": 3000,
+   "comp": "Low",
+   "past": "No",
+   "pastn": "",
+   "lines": [
+    {
+     "n": "Fasting Blood Sugar",
+     "lp": 100,
+     "cp": 0,
+     "vol": 60
+    }
+   ],
+   "pay": "None. Free for participants",
+   "staff": 4,
+   "rate": 800,
+   "trans": 1500,
+   "coll": 2000,
+   "cons": 35,
+   "fee": 0,
+   "oth": 0,
+   "lab": "In-house lab (nearest)",
+   "mats": [
+    {
+     "n": "Glucometer strips",
+     "q": 80
+    }
+   ],
+   "perms": [],
+   "conv": 5,
+   "fav": 300,
+   "note": "",
+   "trail": [
+    [
+     "14 Nov",
+     "Gururaja P Devadiga",
+     "Raised the camp request"
+    ],
+    [
+     "15 Nov",
+     "CMD",
+     "Rejected: only 60 samples expected from 400 footfall, so the cost is not justified."
+    ]
+   ],
+   "rd": 1
+  }
+ ],
+ "STATES": [
+  "Telangana",
+  "Andhra Pradesh",
+  "Karnataka",
+  "Maharashtra",
+  "Tamil Nadu",
+  "Delhi NCR"
+ ],
+ "STEPS": [
+  "Camp basics",
+  "Location & potential",
+  "Packages & price",
+  "Resources & cost",
+  "Review & submit"
+ ],
+ "TODAY": "2026-11-24",
+ "TYN": {
+  "paid": "Paid camp",
+  "org": "Sponsored by organiser",
+  "free": "Free camp"
+ },
+ "TYPES": [
+  [
+   "paid",
+   "Paid camp",
+   "Participants pay the camp price on the spot"
+  ],
+  [
+   "org",
+   "Sponsored by organiser",
+   "The organiser pays TDPL for the camp; participants pay nothing"
+  ],
+  [
+   "free",
+   "Free camp",
+   "TDPL bears the cost and works for follow-up business"
+  ]
+ ]
+}

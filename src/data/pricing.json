@@ -1,0 +1,385 @@
+{
+ "APOS": [
+  "CMD",
+  "CEO",
+  "BH",
+  "C-ZGM",
+  "RGM",
+  "AGM"
+ ],
+ "BASIS": [
+  [
+   "overall",
+   "Overall business value",
+   "Customer commits a ₹ value per month on all tests billed on this client code, not only the special-price tests.",
+   "e.g. “5 special prices, against ₹1,00,000/month total business.”"
+  ],
+  [
+   "test",
+   "Per-test commitment",
+   "Each special-price test carries its own commitment: number of tests or ₹ value per day, week or month.",
+   "e.g. “Homocysteine at ₹300 against 75 tests/month.”"
+  ],
+  [
+   "ladder",
+   "Month-end discount ladder",
+   "Customer pays L2L all month. At month-end a discount on L2L is credited, set by how much of the monthly commitment was met. Below the first step: no discount.",
+   "e.g. “2,000 tests/month: 60% met earns 5% … 100% met earns 30% off L2L.”"
+  ]
+ ],
+ "BN": {
+  "overall": "Overall business",
+  "test": "Per-test commitment",
+  "ladder": "Month-end ladder"
+ },
+ "BPM": {
+  "pos": [
+   {
+    "k": "CMD",
+    "n": "Chairman & MD",
+    "pc": 0,
+    "ap": true
+   },
+   {
+    "k": "CEO",
+    "n": "Chief Executive Officer",
+    "pc": 0,
+    "ap": true
+   },
+   {
+    "k": "BH",
+    "n": "Business Head",
+    "pc": 3,
+    "ap": true
+   },
+   {
+    "k": "C-ZGM",
+    "n": "Zonal General Mgr",
+    "pc": 3,
+    "ap": true
+   },
+   {
+    "k": "RGM",
+    "n": "Regional Growth Mgr",
+    "pc": 3,
+    "ap": true
+   },
+   {
+    "k": "AGM",
+    "n": "Area Growth Mgr",
+    "pc": 3,
+    "ap": true
+   },
+   {
+    "k": "TGM",
+    "n": "Territory Growth Mgr",
+    "pc": 2,
+    "ap": false
+   },
+   {
+    "k": "BDM",
+    "n": "Business Dev Mgr",
+    "pc": 2,
+    "ap": false
+   }
+  ],
+  "items": [
+   {
+    "n": "Complete Blood Count (CBC)",
+    "c": "T001",
+    "b": 150
+   },
+   {
+    "n": "HbA1c",
+    "c": "T002",
+    "b": 270
+   },
+   {
+    "n": "Lipid Profile",
+    "c": "T003",
+    "b": 330
+   },
+   {
+    "n": "Thyroid Profile (T3, T4, TSH)",
+    "c": "T004",
+    "b": 300
+   },
+   {
+    "n": "TSH",
+    "c": "T005",
+    "b": 130
+   },
+   {
+    "n": "Vitamin D (25-OH)",
+    "c": "T006",
+    "b": 520
+   },
+   {
+    "n": "Vitamin B12",
+    "c": "T007",
+    "b": 380
+   },
+   {
+    "n": "Liver Function Test",
+    "c": "T008",
+    "b": 260
+   },
+   {
+    "n": "Kidney Function Test",
+    "c": "T009",
+    "b": 280
+   },
+   {
+    "n": "Fasting Blood Sugar",
+    "c": "T010",
+    "b": 40
+   },
+   {
+    "n": "Urine Routine",
+    "c": "T011",
+    "b": 60
+   },
+   {
+    "n": "Serum Creatinine",
+    "c": "T012",
+    "b": 80
+   },
+   {
+    "n": "TrustCare Basic",
+    "c": "PKG-1",
+    "b": 520
+   },
+   {
+    "n": "TrustCare Plus",
+    "c": "PKG-2",
+    "b": 650
+   },
+   {
+    "n": "TrustCare Advanced",
+    "c": "PKG-3",
+    "b": 900
+   },
+   {
+    "n": "TrustCare Premium",
+    "c": "PKG-4",
+    "b": 1000
+   },
+   {
+    "n": "Create-your-own · up to 10 tests",
+    "c": "CYO-1",
+    "b": 1000
+   },
+   {
+    "n": "Create-your-own · up to 20 tests",
+    "c": "CYO-2",
+    "b": 1700
+   }
+  ]
+ },
+ "CAT": [
+  [
+   "Complete Blood Count (CBC)",
+   350
+  ],
+  [
+   "HbA1c",
+   550
+  ],
+  [
+   "Lipid Profile",
+   700
+  ],
+  [
+   "Thyroid Profile (T3, T4, TSH)",
+   650
+  ],
+  [
+   "TSH",
+   300
+  ],
+  [
+   "Vitamin D (25-OH)",
+   1200
+  ],
+  [
+   "Vitamin B12",
+   900
+  ],
+  [
+   "Liver Function Test",
+   600
+  ],
+  [
+   "Kidney Function Test",
+   650
+  ],
+  [
+   "Fasting Blood Sugar",
+   100
+  ],
+  [
+   "Urine Routine",
+   150
+  ],
+  [
+   "Serum Creatinine",
+   200
+  ]
+ ],
+ "CATX": {
+  "Test": [
+   {
+    "n": "Complete Blood Count (CBC)",
+    "lp": 350,
+    "c": "T001"
+   },
+   {
+    "n": "HbA1c",
+    "lp": 550,
+    "c": "T002"
+   },
+   {
+    "n": "Lipid Profile",
+    "lp": 700,
+    "c": "T003"
+   },
+   {
+    "n": "Thyroid Profile (T3, T4, TSH)",
+    "lp": 650,
+    "c": "T004"
+   },
+   {
+    "n": "TSH",
+    "lp": 300,
+    "c": "T005"
+   },
+   {
+    "n": "Vitamin D (25-OH)",
+    "lp": 1200,
+    "c": "T006"
+   },
+   {
+    "n": "Vitamin B12",
+    "lp": 900,
+    "c": "T007"
+   },
+   {
+    "n": "Liver Function Test",
+    "lp": 600,
+    "c": "T008"
+   },
+   {
+    "n": "Kidney Function Test",
+    "lp": 650,
+    "c": "T009"
+   },
+   {
+    "n": "Fasting Blood Sugar",
+    "lp": 100,
+    "c": "T010"
+   },
+   {
+    "n": "Urine Routine",
+    "lp": 150,
+    "c": "T011"
+   },
+   {
+    "n": "Serum Creatinine",
+    "lp": 200,
+    "c": "T012"
+   }
+  ],
+  "Package": [
+   {
+    "n": "TrustCare Basic",
+    "lp": 1200,
+    "c": "PKG-1"
+   },
+   {
+    "n": "TrustCare Plus",
+    "lp": 1500,
+    "c": "PKG-2"
+   },
+   {
+    "n": "TrustCare Advanced",
+    "lp": 2100,
+    "c": "PKG-3"
+   },
+   {
+    "n": "TrustCare Premium",
+    "lp": 2300,
+    "c": "PKG-4"
+   }
+  ],
+  "CYO": [
+   {
+    "n": "Create-your-own · up to 10 tests",
+    "lp": 2400,
+    "c": "CYO-1"
+   },
+   {
+    "n": "Create-your-own · up to 20 tests",
+    "lp": 3900,
+    "c": "CYO-2"
+   }
+  ]
+ },
+ "CUSTS": [
+  [
+   "3 D DIAGNOSTIC CENTRE",
+   "HR183DCPP"
+  ],
+  [
+   "A TO Z DIAGNOSTIC CENTRE",
+   "HR014DCPP"
+  ],
+  [
+   "SRS DIAGNOSTIC",
+   "KA127DCCA"
+  ],
+  [
+   "SNEHA DIAGNOSTIC CENTRE",
+   "KA126DCCA"
+  ]
+ ],
+ "ME": "Venkata Suman",
+ "MUL": {
+  "day": 30,
+  "week": 4.285714285714286,
+  "month": 1,
+  "quarter": 0.3333333333333333,
+  "year": 0.08333333333333333
+ },
+ "NOW": "23 Nov 2026",
+ "PERS": [
+  "day",
+  "week",
+  "month",
+  "quarter",
+  "year"
+ ],
+ "SAMPLE": [
+  [
+   "HbA1c",
+   "Test",
+   550,
+   450,
+   60
+  ],
+  [
+   "Lipid Profile",
+   "Test",
+   700,
+   560,
+   40
+  ],
+  [
+   "TrustCare Plus",
+   "Package",
+   1500,
+   1250,
+   25
+  ]
+ ],
+ "TPL": "Test or package,Type (Test/Package/CYO),Listed price,Requested price,Commitment (tests or value),Commitment unit (tests/value),Per (day/week/month),Validity months (max 12),Note"
+}

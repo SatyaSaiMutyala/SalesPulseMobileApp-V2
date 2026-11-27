@@ -1,0 +1,107 @@
+[
+ {
+  "id": "1",
+  "emp": "Gururaja P Devadiga",
+  "code": "TLE0388",
+  "role": "Territory Growth Manager",
+  "date": "2026-11-21",
+  "hq": "Ex-HQ",
+  "ci": [
+   {
+    "n": 1,
+    "t": "09:06",
+    "a": "68, Bengaluru, Karnataka, India",
+    "la": 12.87031,
+    "lo": 77.65706,
+    "note": "discuss with lab owner"
+   },
+   {
+    "n": 2,
+    "t": "09:59",
+    "a": "12, Bengaluru, Karnataka, India",
+    "la": 12.87017,
+    "lo": 77.6589,
+    "note": "discuss with staff"
+   },
+   {
+    "n": 3,
+    "t": "10:38",
+    "a": "89, Bengaluru, Karnataka, India",
+    "la": 12.87026,
+    "lo": 77.66746,
+    "note": "discuss with lab owner"
+   },
+   {
+    "n": 3,
+    "t": "10:38",
+    "a": "89, Bengaluru, Karnataka, India",
+    "la": 12.87026,
+    "lo": 77.66746,
+    "note": "discuss with lab owner"
+   },
+   {
+    "n": 3,
+    "t": "10:38",
+    "a": "89, Bengaluru, Karnataka, India",
+    "la": 12.87026,
+    "lo": 77.66746,
+    "note": "discuss with lab owner"
+   },
+   {
+    "n": 4,
+    "t": "11:50",
+    "a": "78/1, Bengaluru, Karnataka, India",
+    "la": 12.87198,
+    "lo": 77.6592,
+    "note": "discuss with lab owner"
+   },
+   {
+    "n": 5,
+    "t": "12:03",
+    "a": "VMC5+CG4, Bengaluru, Karnataka, India",
+    "la": 12.87098,
+    "lo": 77.65884,
+    "note": "discuss with doctor"
+   },
+   {
+    "n": 6,
+    "t": "12:41",
+    "a": "3/10, Bengaluru, Karnataka, India",
+    "la": 12.873,
+    "lo": 77.65575,
+    "note": "discuss with doctor Anand"
+   },
+   {
+    "n": 7,
+    "t": "12:50",
+    "a": "Ganesh Kumar House, Bengaluru, Karnataka, India",
+    "la": 12.8729,
+    "lo": 77.65644,
+    "note": "discuss with lab owner"
+   },
+   {
+    "n": 8,
+    "t": "18:02",
+    "a": "VMC4+7G5, Bengaluru, Karnataka, India",
+    "la": 12.87063,
+    "lo": 77.65624,
+    "note": "discuss with staff"
+   }
+  ]
+ },
+ {
+  "id": "2",
+  "emp": "Syed Arafath",
+  "code": "TLE0390",
+  "role": "",
+  "date": "2026-11-20",
+  "hq": "Ex-HQ",
+  "ci": [
+   {
+    "n": 1,
+    "t": "13:38",
+    "partial": true
+   }
+  ]
+ }
+]

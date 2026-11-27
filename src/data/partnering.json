@@ -1,0 +1,1337 @@
+{
+ "BOOK": {
+  "SIS": {
+   "cx": [
+    [
+     "Counter fit-out & branded fascia",
+     "Asset",
+     165000
+    ],
+    [
+     "Furniture, stool & sample cabinet",
+     "Asset",
+     42000
+    ],
+    [
+     "Mini refrigerator + table centrifuge",
+     "Asset",
+     78000
+    ],
+    [
+     "IT — thin client, printer, barcode",
+     "Asset",
+     52000
+    ],
+    [
+     "Licences & BMW tie-up",
+     "Expense",
+     28000
+    ],
+    [
+     "Launch marketing at host outlet",
+     "Expense",
+     40000
+    ]
+   ],
+   "dep": 150000,
+   "pre": 25000,
+   "ox": [
+    [
+     "Minimum guarantee / space fee to host",
+     22000
+    ],
+    [
+     "Salary — 1 phlebotomist",
+     26000
+    ],
+    [
+     "Utilities share",
+     3500
+    ],
+    [
+     "Internet & LIS licence",
+     3000
+    ],
+    [
+     "Consumables & upkeep",
+     4000
+    ],
+    [
+     "Co-branded marketing",
+     8000
+    ]
+   ],
+   "vc": {
+    "test": 42,
+    "log": 28,
+    "part": 8,
+    "hc": 110,
+    "ovh": 7
+   },
+   "dm": {
+    "hf": 180,
+    "hc": 6,
+    "b2b": 3,
+    "camp": 20
+   },
+   "rv": {
+    "arpp": 820,
+    "b2br": 62,
+    "corp": 52,
+    "g": 8,
+    "mw": 64,
+    "mb": 28,
+    "mc": 8,
+    "hcs": 12,
+    "hcc": 150
+   }
+  },
+  "CC": {
+   "cx": [
+    [
+     "Centre fit-out & signage",
+     "Asset",
+     601000
+    ],
+    [
+     "Phlebotomy room, furniture & cabinets",
+     "Asset",
+     160000
+    ],
+    [
+     "Refrigeration & centrifuge",
+     "Asset",
+     147000
+    ],
+    [
+     "IT — PCs, printer, barcode",
+     "Asset",
+     93000
+    ],
+    [
+     "Licences, BMW & registrations",
+     "Expense",
+     47000
+    ],
+    [
+     "Launch marketing",
+     "Expense",
+     80000
+    ]
+   ],
+   "dep": 200000,
+   "pre": 40000,
+   "ox": [
+    [
+     "Rent",
+     45000
+    ],
+    [
+     "Salaries — 2 phlebotomists, 1 front desk",
+     64000
+    ],
+    [
+     "Utilities",
+     8000
+    ],
+    [
+     "Internet & LIS licence",
+     3500
+    ],
+    [
+     "Consumables & upkeep",
+     9000
+    ],
+    [
+     "Local marketing",
+     10000
+    ]
+   ],
+   "vc": {
+    "test": 42,
+    "log": 28,
+    "part": 15,
+    "hc": 110,
+    "ovh": 7
+   },
+   "dm": {
+    "hf": 0,
+    "hc": 0,
+    "b2b": 2,
+    "camp": 30
+   },
+   "rv": {
+    "arpp": 850,
+    "b2br": 62,
+    "corp": 52,
+    "g": 8,
+    "mw": 70,
+    "mb": 22,
+    "mc": 8,
+    "hcs": 10,
+    "hcc": 150
+   }
+  },
+  "PL": {
+   "cx": [
+    [
+     "Lab fit-out & civil work",
+     "Asset",
+     3905000
+    ],
+    [
+     "Analysers & equipment",
+     "Asset",
+     5640000
+    ],
+    [
+     "Cold chain & storage",
+     "Asset",
+     651000
+    ],
+    [
+     "IT, LIS & middleware",
+     "Asset",
+     542000
+    ],
+    [
+     "NABL & licences",
+     "Expense",
+     325000
+    ],
+    [
+     "Launch",
+     "Expense",
+     217000
+    ]
+   ],
+   "dep": 500000,
+   "pre": 120000,
+   "ox": [
+    [
+     "Rent",
+     120000
+    ],
+    [
+     "Salaries",
+     280000
+    ],
+    [
+     "Utilities",
+     40000
+    ],
+    [
+     "Internet & LIS licence",
+     8000
+    ],
+    [
+     "Consumables",
+     60000
+    ],
+    [
+     "AMC & maintenance",
+     45000
+    ]
+   ],
+   "vc": {
+    "test": 30,
+    "log": 12,
+    "part": 0,
+    "hc": 110,
+    "ovh": 7
+   },
+   "dm": {
+    "hf": 0,
+    "hc": 0,
+    "b2b": 40,
+    "camp": 100
+   },
+   "rv": {
+    "arpp": 900,
+    "b2br": 55,
+    "corp": 50,
+    "g": 8,
+    "mw": 20,
+    "mb": 70,
+    "mc": 10,
+    "hcs": 5,
+    "hcc": 150,
+    "out": 150000,
+    "log": 40000
+   }
+  },
+  "PUP": {
+   "cx": [
+    [
+     "Counter, signage & furniture",
+     "Asset",
+     33000
+    ],
+    [
+     "Mini fridge & centrifuge",
+     "Asset",
+     30000
+    ],
+    [
+     "IT — tablet & printer",
+     "Asset",
+     13000
+    ],
+    [
+     "Licences",
+     "Expense",
+     5000
+    ],
+    [
+     "Launch marketing",
+     "Expense",
+     8000
+    ]
+   ],
+   "dep": 25000,
+   "pre": 8000,
+   "ox": [
+    [
+     "Commission / space fee",
+     9000
+    ],
+    [
+     "Part-time phlebotomist",
+     14000
+    ],
+    [
+     "Consumables",
+     2500
+    ],
+    [
+     "Internet",
+     1000
+    ]
+   ],
+   "vc": {
+    "test": 42,
+    "log": 28,
+    "part": 12,
+    "hc": 110,
+    "ovh": 7
+   },
+   "dm": {
+    "hf": 120,
+    "hc": 4,
+    "b2b": 0,
+    "camp": 0
+   },
+   "rv": {
+    "arpp": 780,
+    "b2br": 62,
+    "corp": 52,
+    "g": 6,
+    "mw": 90,
+    "mb": 10,
+    "mc": 0,
+    "hcs": 5,
+    "hcc": 150
+   }
+  },
+  "HCH": {
+   "cx": [
+    [
+     "Phlebotomist kits & bags",
+     "Asset",
+     252000
+    ],
+    [
+     "Vehicles",
+     "Asset",
+     633000
+    ],
+    [
+     "Cold boxes",
+     "Asset",
+     190000
+    ],
+    [
+     "Route setup & app",
+     "Expense",
+     169000
+    ],
+    [
+     "Launch marketing",
+     "Expense",
+     211000
+    ]
+   ],
+   "dep": 0,
+   "pre": 15000,
+   "ox": [
+    [
+     "Phlebotomist salaries (4)",
+     100000
+    ],
+    [
+     "Coordinator",
+     25000
+    ],
+    [
+     "Fuel & upkeep",
+     30000
+    ],
+    [
+     "Phones & internet",
+     6000
+    ],
+    [
+     "Marketing",
+     15000
+    ]
+   ],
+   "vc": {
+    "test": 42,
+    "log": 28,
+    "part": 0,
+    "hc": 110,
+    "ovh": 7
+   },
+   "dm": {
+    "hf": 0,
+    "hc": 0,
+    "b2b": 0,
+    "camp": 0,
+    "mode": "cap",
+    "capp": 25
+   },
+   "rv": {
+    "arpp": 820,
+    "b2br": 62,
+    "corp": 52,
+    "g": 8,
+    "mw": 80,
+    "mb": 10,
+    "mc": 10,
+    "hcs": 100,
+    "hcc": 150
+   }
+  },
+  "B2B": {
+   "cx": [
+    [
+     "Hospital lab fit-out contribution",
+     "Asset",
+     489000
+    ],
+    [
+     "Equipment",
+     "Asset",
+     881000
+    ],
+    [
+     "IT & integration",
+     "Asset",
+     147000
+    ],
+    [
+     "Licences & legal",
+     "Expense",
+     59000
+    ],
+    [
+     "Launch",
+     "Expense",
+     39000
+    ]
+   ],
+   "dep": 300000,
+   "pre": 50000,
+   "ox": [
+    [
+     "Minimum guarantee to hospital",
+     80000
+    ],
+    [
+     "Staff salaries",
+     150000
+    ],
+    [
+     "Consumables",
+     50000
+    ],
+    [
+     "Internet & LIS licence",
+     8000
+    ],
+    [
+     "Maintenance",
+     20000
+    ]
+   ],
+   "vc": {
+    "test": 35,
+    "log": 20,
+    "part": 10,
+    "hc": 110,
+    "ovh": 7
+   },
+   "dm": {
+    "hf": 0,
+    "hc": 0,
+    "b2b": 60,
+    "camp": 0
+   },
+   "rv": {
+    "arpp": 700,
+    "b2br": 55,
+    "corp": 50,
+    "g": 6,
+    "mw": 0,
+    "mb": 100,
+    "mc": 0,
+    "hcs": 0,
+    "hcc": 150
+   }
+  }
+ },
+ "FITQ": [
+  [
+   "Network fit",
+   [
+    "No clear fit",
+    "Weak fit",
+    "Some fit",
+    "Good fit",
+    "Strong fit",
+    "Fills a clear network gap"
+   ]
+  ],
+  [
+   "TAT improvement",
+   [
+    "None",
+    "Marginal",
+    "Some",
+    "Clear",
+    "Strong",
+    "Transformative"
+   ]
+  ],
+  [
+   "B2B / institutional pull",
+   [
+    "None",
+    "Weak",
+    "Some",
+    "Good",
+    "Strong",
+    "Anchor contract in hand"
+   ]
+  ],
+  [
+   "Brand & visibility",
+   [
+    "None",
+    "Low",
+    "Some",
+    "Good",
+    "Strong",
+    "Flagship location"
+   ]
+  ]
+ ],
+ "FM": [
+  [
+   "CC",
+   "Collection Centre",
+   "Own or franchised counter with phlebotomy, sample despatch to the Hyderabad hub.",
+   18,
+   6,
+   1368000,
+   "Standalone TrustLab-branded CC"
+  ],
+  [
+   "SIS",
+   "Shop-in-Shop",
+   "Branded counter inside a pharmacy, polyclinic or retail chain. Host takes a revenue share.",
+   12,
+   4,
+   580000,
+   "Counter inside a host outlet"
+  ],
+  [
+   "PL",
+   "Processing / Satellite Lab",
+   "Insources tests currently railed to Hyderabad. Justified on TAT, logistics and outsourcing spend avoided as much as on new revenue.",
+   30,
+   12,
+   11900000,
+   "Regional processing capability"
+  ],
+  [
+   "PUP",
+   "Patient Pick-up Point",
+   "Sample collection node hosted by a chemist or clinic. Minimal fit-out, run on commission.",
+   9,
+   3,
+   122000,
+   "Low-capex sample drop node"
+  ],
+  [
+   "HCH",
+   "Home Collection Hub",
+   "Route-based home collection cell feeding an existing lab. Capacity is phlebotomist-hours, routed through Mi Route.",
+   15,
+   6,
+   1470000,
+   "Phlebotomy fleet node"
+  ],
+  [
+   "B2B",
+   "Hospital Tie-up / B2B Contract",
+   "In-hospital lab management or a rate-contract referral tie-up. Minimum guarantee and credit period are the two live risks.",
+   18,
+   6,
+   1965000,
+   "Lab management or referral contract"
+  ]
+ ],
+ "JB": [
+  [
+   "Strategic rationale",
+   "Why this format, this location, this quarter? What does the network gain that it does not have today?"
+  ],
+  [
+   "Catchment & demand evidence",
+   "Where do the footfall numbers come from? Name the survey, the doctor list, the host footfall count, the date it was taken."
+  ],
+  [
+   "Competition & differentiation",
+   "Who else collects in this catchment, at what price, and why does a patient choose TrustLab instead?"
+  ],
+  [
+   "Cannibalisation assessment",
+   "Which existing TrustLab nodes lose volume to this one, how much, and why the network is still net positive."
+  ],
+  [
+   "Site, infrastructure & timeline",
+   "Frontage, floor area, power, water, parking, landlord, rent escalation, and the week-by-week go-live plan."
+  ],
+  [
+   "Partner / landlord terms",
+   "Counterparty profile, lock-in, exit clause, revenue share or minimum guarantee, credit period, prior conduct."
+  ],
+  [
+   "Regulatory & quality readiness",
+   "CEA registration, NABL scope position, BMW authorisation, staffing against ISO 15189:2022, and who signs off."
+  ],
+  [
+   "Key risks & mitigation",
+   "The three things most likely to break this case, with the mitigation and the person accountable for each."
+  ],
+  [
+   "Downside & exit plan",
+   "If volumes stall at 60% of plan: what is shut, what is redeployed, what is recovered, over what notice period."
+  ],
+  [
+   "Cost of not doing this",
+   "What TrustLab loses over the next 24 months if this proposal is declined."
+  ]
+ ],
+ "ME": "Venkata Suman",
+ "POL": {
+  "coc": 18,
+  "irr": 25,
+  "y3": 20,
+  "hz": 36,
+  "tax": 25,
+  "dep": 60,
+  "res": 25,
+  "just": 220,
+  "min": 45
+ },
+ "RISKQ": [
+  [
+   "Lease / contract lock-in",
+   [
+    "Punitive lock-in, no exit",
+    "Long lock-in, costly exit",
+    "Lock-in with a fair exit",
+    "Short lock-in, easy exit",
+    "No lock-in"
+   ]
+  ],
+  [
+   "Staffing availability",
+   [
+    "No identified staff",
+    "Hiring not started",
+    "Offers made",
+    "Staff identified and trained",
+    "Trained and licensed ahead"
+   ]
+  ],
+  [
+   "Regulatory readiness",
+   [
+    "Nothing initiated",
+    "Applications drafted",
+    "Filed",
+    "Partly approved",
+    "All approvals in hand"
+   ]
+  ],
+  [
+   "Deposit & capital exposure",
+   [
+    "Large non-refundable outlay",
+    "Mostly non-refundable",
+    "Half refundable",
+    "Mostly refundable"
+   ]
+  ]
+ ],
+ "rows": [
+  {
+   "f": "SIS",
+   "title": "Kompally Shop-in-Shop",
+   "city": "Hyderabad",
+   "state": "Telangana",
+   "loc": "Kompally main road",
+   "by": "Venkata Suman",
+   "golive": "",
+   "ct": {
+    "radius": 3,
+    "pop": 120000,
+    "hh": 28000,
+    "ses": "B",
+    "docs": 85,
+    "clinics": 22,
+    "pharm": 40,
+    "hosp": 4,
+    "beds": 320,
+    "comp": 6,
+    "near": 4.5,
+    "cannib": 8,
+    "names": "Example competitors — replace with real names"
+   },
+   "dm": {
+    "mode": "build",
+    "rx": 10,
+    "path": 20,
+    "cap": 26,
+    "wd": 30,
+    "hf": 180,
+    "hc": 6,
+    "b2b": 3,
+    "camp": 20,
+    "capp": 0
+   },
+   "rv": {
+    "out": 0,
+    "log": 0,
+    "arpp": 820,
+    "b2br": 62,
+    "corp": 52,
+    "g": 8,
+    "mw": 64,
+    "mb": 28,
+    "mc": 8,
+    "hcs": 12,
+    "hcc": 150
+   },
+   "ramp": [
+    30,
+    55,
+    80,
+    100
+   ],
+   "cx": [
+    [
+     "Counter fit-out & branded fascia",
+     "Asset",
+     165000
+    ],
+    [
+     "Furniture, stool & sample cabinet",
+     "Asset",
+     42000
+    ],
+    [
+     "Mini refrigerator + table centrifuge",
+     "Asset",
+     78000
+    ],
+    [
+     "IT — thin client, printer, barcode",
+     "Asset",
+     52000
+    ],
+    [
+     "Licences & BMW tie-up",
+     "Expense",
+     28000
+    ],
+    [
+     "Launch marketing at host outlet",
+     "Expense",
+     40000
+    ]
+   ],
+   "dep": 150000,
+   "pre": 25000,
+   "ox": [
+    [
+     "Minimum guarantee / space fee to host",
+     22000
+    ],
+    [
+     "Salary — 1 phlebotomist",
+     26000
+    ],
+    [
+     "Utilities share",
+     3500
+    ],
+    [
+     "Internet & LIS licence",
+     3000
+    ],
+    [
+     "Consumables & upkeep",
+     4000
+    ],
+    [
+     "Co-branded marketing",
+     8000
+    ]
+   ],
+   "vc": {
+    "test": 42,
+    "log": 28,
+    "part": 8,
+    "hc": 110,
+    "ovh": 7
+   },
+   "just": [
+    "Strategic rationale: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Strategic rationale: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Strategic rationale: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Catchment & demand evidence: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Catchment & demand evidence: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Catchment & demand evidence: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Competition & differentiation: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Competition & differentiation: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Competition & differentiation: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Cannibalisation assessment: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Cannibalisation assessment: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Cannibalisation assessment: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Site, infrastructure & timeline: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Site, infrastructure & timeline: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Site, infrastructure & timeline: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Partner / landlord terms: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Partner / landlord terms: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Partner / landlord terms: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Regulatory & quality readiness: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Regulatory & quality readiness: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Regulatory & quality readiness: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Key risks & mitigation: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Key risks & mitigation: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Key risks & mitigation: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Downside & exit plan: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Downside & exit plan: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Downside & exit plan: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Cost of not doing this: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Cost of not doing this: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Cost of not doing this: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. "
+   ],
+   "fit": [
+    3,
+    3,
+    2,
+    3
+   ],
+   "risk": [
+    3,
+    2,
+    2,
+    2
+   ],
+   "seq": 50,
+   "id": "SP365/CAPEX/SIS/2026/0050",
+   "st": "With CGO",
+   "on": "22 Nov 2026",
+   "ev": [
+    [
+     "22 Nov",
+     "SALES",
+     "Request raised"
+    ],
+    [
+     "22 Nov",
+     "SALES",
+     "Submitted to CGO for commercial endorsement"
+    ]
+   ],
+   "dn": ""
+  },
+  {
+   "f": "B2B",
+   "title": "Secunderabad Hospital Tie-up",
+   "city": "Hyderabad",
+   "state": "Telangana",
+   "loc": "Hospital lab management contract",
+   "by": "Javeed Syed",
+   "golive": "",
+   "ct": {
+    "radius": 3,
+    "pop": 120000,
+    "hh": 28000,
+    "ses": "B",
+    "docs": 85,
+    "clinics": 22,
+    "pharm": 40,
+    "hosp": 4,
+    "beds": 320,
+    "comp": 6,
+    "near": 4.5,
+    "cannib": 8,
+    "names": "Example competitors — replace with real names"
+   },
+   "dm": {
+    "mode": "build",
+    "rx": 10,
+    "path": 20,
+    "cap": 26,
+    "wd": 30,
+    "hf": 0,
+    "hc": 0,
+    "b2b": 60,
+    "camp": 0,
+    "capp": 0
+   },
+   "rv": {
+    "out": 0,
+    "log": 0,
+    "arpp": 700,
+    "b2br": 55,
+    "corp": 50,
+    "g": 6,
+    "mw": 0,
+    "mb": 100,
+    "mc": 0,
+    "hcs": 0,
+    "hcc": 150
+   },
+   "ramp": [
+    30,
+    55,
+    80,
+    100
+   ],
+   "cx": [
+    [
+     "Hospital lab fit-out contribution",
+     "Asset",
+     489000
+    ],
+    [
+     "Equipment",
+     "Asset",
+     881000
+    ],
+    [
+     "IT & integration",
+     "Asset",
+     147000
+    ],
+    [
+     "Licences & legal",
+     "Expense",
+     59000
+    ],
+    [
+     "Launch",
+     "Expense",
+     39000
+    ]
+   ],
+   "dep": 300000,
+   "pre": 50000,
+   "ox": [
+    [
+     "Minimum guarantee to hospital",
+     80000
+    ],
+    [
+     "Staff salaries",
+     150000
+    ],
+    [
+     "Consumables",
+     50000
+    ],
+    [
+     "Internet & LIS licence",
+     8000
+    ],
+    [
+     "Maintenance",
+     20000
+    ]
+   ],
+   "vc": {
+    "test": 35,
+    "log": 20,
+    "part": 10,
+    "hc": 110,
+    "ovh": 7
+   },
+   "just": [
+    "Strategic rationale: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Strategic rationale: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Strategic rationale: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Catchment & demand evidence: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Catchment & demand evidence: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Catchment & demand evidence: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Competition & differentiation: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Competition & differentiation: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Competition & differentiation: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Cannibalisation assessment: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Cannibalisation assessment: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Cannibalisation assessment: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Site, infrastructure & timeline: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Site, infrastructure & timeline: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Site, infrastructure & timeline: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Partner / landlord terms: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Partner / landlord terms: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Partner / landlord terms: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Regulatory & quality readiness: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Regulatory & quality readiness: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Regulatory & quality readiness: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Key risks & mitigation: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Key risks & mitigation: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Key risks & mitigation: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Downside & exit plan: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Downside & exit plan: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Downside & exit plan: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Cost of not doing this: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Cost of not doing this: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Cost of not doing this: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. "
+   ],
+   "fit": [
+    3,
+    3,
+    2,
+    3
+   ],
+   "risk": [
+    3,
+    2,
+    2,
+    2
+   ],
+   "seq": 49,
+   "id": "SP365/CAPEX/B2B/2026/0049",
+   "st": "With CFO",
+   "on": "20 Nov 2026",
+   "ev": [
+    [
+     "20 Nov",
+     "SALES",
+     "Request raised"
+    ],
+    [
+     "20 Nov",
+     "SALES",
+     "Submitted to CGO for commercial endorsement"
+    ],
+    [
+     "21 Nov",
+     "CGO",
+     "Endorsed and sent to CFO"
+    ]
+   ],
+   "dn": ""
+  },
+  {
+   "f": "CC",
+   "title": "Warangal Collection Centre",
+   "city": "Warangal",
+   "state": "Telangana",
+   "loc": "Hanamkonda, near bus stand",
+   "by": "Gururaja P Devadiga",
+   "golive": "",
+   "ct": {
+    "radius": 3,
+    "pop": 120000,
+    "hh": 28000,
+    "ses": "B",
+    "docs": 85,
+    "clinics": 22,
+    "pharm": 40,
+    "hosp": 4,
+    "beds": 320,
+    "comp": 6,
+    "near": 4.5,
+    "cannib": 8,
+    "names": "Example competitors — replace with real names"
+   },
+   "dm": {
+    "mode": "build",
+    "rx": 10,
+    "path": 20,
+    "cap": 26,
+    "wd": 30,
+    "hf": 0,
+    "hc": 0,
+    "b2b": 2,
+    "camp": 30,
+    "capp": 0
+   },
+   "rv": {
+    "out": 0,
+    "log": 0,
+    "arpp": 850,
+    "b2br": 62,
+    "corp": 52,
+    "g": 8,
+    "mw": 70,
+    "mb": 22,
+    "mc": 8,
+    "hcs": 10,
+    "hcc": 150
+   },
+   "ramp": [
+    40,
+    70,
+    90,
+    100
+   ],
+   "cx": [
+    [
+     "Centre fit-out & signage",
+     "Asset",
+     601000
+    ],
+    [
+     "Phlebotomy room, furniture & cabinets",
+     "Asset",
+     160000
+    ],
+    [
+     "Refrigeration & centrifuge",
+     "Asset",
+     147000
+    ],
+    [
+     "IT — PCs, printer, barcode",
+     "Asset",
+     93000
+    ],
+    [
+     "Licences, BMW & registrations",
+     "Expense",
+     47000
+    ],
+    [
+     "Launch marketing",
+     "Expense",
+     80000
+    ]
+   ],
+   "dep": 200000,
+   "pre": 40000,
+   "ox": [
+    [
+     "Rent",
+     45000
+    ],
+    [
+     "Salaries — 2 phlebotomists, 1 front desk",
+     64000
+    ],
+    [
+     "Utilities",
+     8000
+    ],
+    [
+     "Internet & LIS licence",
+     3500
+    ],
+    [
+     "Consumables & upkeep",
+     9000
+    ],
+    [
+     "Local marketing",
+     10000
+    ]
+   ],
+   "vc": {
+    "test": 42,
+    "log": 28,
+    "part": 15,
+    "hc": 110,
+    "ovh": 7
+   },
+   "just": [
+    "Strategic rationale: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Strategic rationale: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Strategic rationale: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Catchment & demand evidence: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Catchment & demand evidence: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Catchment & demand evidence: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Competition & differentiation: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Competition & differentiation: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Competition & differentiation: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Cannibalisation assessment: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Cannibalisation assessment: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Cannibalisation assessment: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Site, infrastructure & timeline: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Site, infrastructure & timeline: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Site, infrastructure & timeline: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Partner / landlord terms: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Partner / landlord terms: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Partner / landlord terms: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Regulatory & quality readiness: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Regulatory & quality readiness: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Regulatory & quality readiness: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Key risks & mitigation: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Key risks & mitigation: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Key risks & mitigation: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Downside & exit plan: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Downside & exit plan: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Downside & exit plan: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Cost of not doing this: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Cost of not doing this: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Cost of not doing this: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. "
+   ],
+   "fit": [
+    3,
+    3,
+    2,
+    3
+   ],
+   "risk": [
+    3,
+    2,
+    2,
+    2
+   ],
+   "seq": 48,
+   "id": "SP365/CAPEX/CC/2026/0048",
+   "st": "Sanctioned",
+   "on": "19 Nov 2026",
+   "ev": [
+    [
+     "19 Nov",
+     "SALES",
+     "Request raised"
+    ],
+    [
+     "19 Nov",
+     "SALES",
+     "Submitted to CGO for commercial endorsement"
+    ],
+    [
+     "20 Nov",
+     "CGO",
+     "Endorsed and sent to CFO"
+    ],
+    [
+     "20 Nov",
+     "CFO",
+     "Verified and sent to CMD"
+    ],
+    [
+     "21 Nov",
+     "CMD",
+     "Sanctioned"
+    ]
+   ],
+   "dn": ""
+  },
+  {
+   "f": "PUP",
+   "title": "Vizag Pick-up Point",
+   "city": "Visakhapatnam",
+   "state": "Andhra Pradesh",
+   "loc": "Dwaraka Nagar chemist",
+   "by": "Javeed Syed",
+   "golive": "",
+   "ct": {
+    "radius": 3,
+    "pop": 120000,
+    "hh": 28000,
+    "ses": "B",
+    "docs": 85,
+    "clinics": 22,
+    "pharm": 40,
+    "hosp": 4,
+    "beds": 320,
+    "comp": 6,
+    "near": 4.5,
+    "cannib": 8,
+    "names": "Example competitors — replace with real names"
+   },
+   "dm": {
+    "mode": "build",
+    "rx": 10,
+    "path": 20,
+    "cap": 26,
+    "wd": 30,
+    "hf": 120,
+    "hc": 4,
+    "b2b": 0,
+    "camp": 0,
+    "capp": 0
+   },
+   "rv": {
+    "out": 0,
+    "log": 0,
+    "arpp": 780,
+    "b2br": 62,
+    "corp": 52,
+    "g": 6,
+    "mw": 90,
+    "mb": 10,
+    "mc": 0,
+    "hcs": 5,
+    "hcc": 150
+   },
+   "ramp": [
+    30,
+    55,
+    80,
+    100
+   ],
+   "cx": [
+    [
+     "Counter, signage & furniture",
+     "Asset",
+     33000
+    ],
+    [
+     "Mini fridge & centrifuge",
+     "Asset",
+     30000
+    ],
+    [
+     "IT — tablet & printer",
+     "Asset",
+     13000
+    ],
+    [
+     "Licences",
+     "Expense",
+     5000
+    ],
+    [
+     "Launch marketing",
+     "Expense",
+     8000
+    ]
+   ],
+   "dep": 25000,
+   "pre": 8000,
+   "ox": [
+    [
+     "Commission / space fee",
+     9000
+    ],
+    [
+     "Part-time phlebotomist",
+     14000
+    ],
+    [
+     "Consumables",
+     2500
+    ],
+    [
+     "Internet",
+     1000
+    ]
+   ],
+   "vc": {
+    "test": 42,
+    "log": 28,
+    "part": 12,
+    "hc": 110,
+    "ovh": 7
+   },
+   "just": [
+    "Strategic rationale: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Strategic rationale: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Strategic rationale: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Catchment & demand evidence: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Catchment & demand evidence: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Catchment & demand evidence: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Competition & differentiation: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Competition & differentiation: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Competition & differentiation: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "Cannibalisation assessment: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Cannibalisation assessment: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. Cannibalisation assessment: example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. ",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "fit": [
+    3,
+    3,
+    2,
+    3
+   ],
+   "risk": [
+    3,
+    2,
+    2,
+    2
+   ],
+   "seq": 47,
+   "id": "SP365/CAPEX/PUP/2026/0047",
+   "st": "Draft",
+   "on": "18 Nov 2026",
+   "ev": [
+    [
+     "18 Nov",
+     "SALES",
+     "Request raised"
+    ]
+   ],
+   "dn": ""
+  }
+ ]
+}

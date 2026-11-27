@@ -1,0 +1,992 @@
+{
+ "ACCOUNTS": [
+  {
+   "n": "Care & Cure Hospitals",
+   "seg": "Hospital Lab",
+   "rev": 240000,
+   "last": "12 Nov",
+   "st": "Active"
+  },
+  {
+   "n": "Apex Diagnostics",
+   "seg": "Lab",
+   "rev": 96000,
+   "last": "20 Nov",
+   "st": "Active"
+  },
+  {
+   "n": "Sri Sai Clinic",
+   "seg": "Clinic",
+   "rev": 18000,
+   "last": "02 Oct",
+   "st": "Quiet"
+  },
+  {
+   "n": "Metro Health Centre",
+   "seg": "Clinic",
+   "rev": 41000,
+   "last": "19 Nov",
+   "st": "Active"
+  },
+  {
+   "n": "Green Valley School",
+   "seg": "Institution",
+   "rev": 12000,
+   "last": "28 Aug",
+   "st": "Quiet"
+  }
+ ],
+ "ACL": [
+  {
+   "m": "Pipeline",
+   "roles": {
+    "Sales": true,
+    "Manager": true,
+    "Zonal": true,
+    "CMD": true
+   }
+  },
+  {
+   "m": "Special Pricing",
+   "roles": {
+    "Sales": true,
+    "Manager": true,
+    "Zonal": true,
+    "CMD": true
+   }
+  },
+  {
+   "m": "Camp Requests",
+   "roles": {
+    "Sales": true,
+    "Manager": true,
+    "Zonal": true,
+    "CMD": true
+   }
+  },
+  {
+   "m": "Employee Master",
+   "roles": {
+    "Sales": false,
+    "Manager": false,
+    "Zonal": false,
+    "CMD": true
+   }
+  },
+  {
+   "m": "Access Control",
+   "roles": {
+    "Sales": false,
+    "Manager": false,
+    "Zonal": false,
+    "CMD": true
+   }
+  }
+ ],
+ "ATT": [
+  {
+   "d": "25 Nov",
+   "in": "09:12",
+   "out": "18:40",
+   "loc": "Hyderabad West",
+   "st": "Present"
+  },
+  {
+   "d": "24 Nov",
+   "in": "09:30",
+   "out": "18:05",
+   "loc": "Hyderabad Central",
+   "st": "Present"
+  },
+  {
+   "d": "23 Nov",
+   "in": "—",
+   "out": "—",
+   "loc": "—",
+   "st": "Leave"
+  },
+  {
+   "d": "22 Nov",
+   "in": "09:05",
+   "out": "17:50",
+   "loc": "Kukatpally",
+   "st": "Present"
+  }
+ ],
+ "BCAST": [
+  {
+   "id": "B-14",
+   "t": "November collection target push",
+   "from": "CGO",
+   "d": "24 Nov",
+   "body": "Every area to close the month with the committed volumes. Camps booked after 25 Nov will be counted in December.",
+   "reply": true
+  },
+  {
+   "id": "B-13",
+   "t": "New price list effective 1 Dec",
+   "from": "CMD",
+   "d": "20 Nov",
+   "body": "The updated price list is live from 1 December. Quote only from the new list.",
+   "reply": false
+  }
+ ],
+ "BROCH": [
+  {
+   "n": "TrustCare Packages 2026",
+   "pg": 12,
+   "sz": "3.2 MB"
+  },
+  {
+   "n": "Corporate Health Check",
+   "pg": 8,
+   "sz": "2.1 MB"
+  },
+  {
+   "n": "Home Collection",
+   "pg": 2,
+   "sz": "0.8 MB"
+  },
+  {
+   "n": "Swaeroes 100 Movement",
+   "pg": 6,
+   "sz": "1.9 MB"
+  }
+ ],
+ "CAMPS": [
+  {
+   "id": "CR-0003",
+   "by": "Gururaja P",
+   "title": "Diabetes screening camp",
+   "org": "Lions Club Kukatpally",
+   "d": "2026-12-03",
+   "area": "Kukatpally",
+   "type": "paid",
+   "footfall": 120,
+   "samples": 90,
+   "lines": [
+    {
+     "n": "HbA1c",
+     "lp": 550,
+     "cp": 300,
+     "vol": 90
+    }
+   ],
+   "mats": [
+    {
+     "n": "Vacutainers (assorted)",
+     "q": 150
+    },
+    {
+     "n": "Gloves (box)",
+     "q": 3
+    }
+   ],
+   "cost": 11800,
+   "st": "Pending",
+   "trail": [
+    "26 Nov · Gururaja P · Raised the camp request"
+   ],
+   "chat": []
+  },
+  {
+   "id": "CR-0004",
+   "by": "Anitha R",
+   "title": "Free thyroid and diabetes screening",
+   "org": "Sai Residency Welfare Association",
+   "d": "2026-12-06",
+   "area": "Kukatpally",
+   "type": "free",
+   "footfall": 250,
+   "samples": 180,
+   "lines": [
+    {
+     "n": "Thyroid Profile (T3, T4, TSH)",
+     "lp": 650,
+     "cp": 0,
+     "vol": 120
+    },
+    {
+     "n": "HbA1c",
+     "lp": 550,
+     "cp": 0,
+     "vol": 180
+    }
+   ],
+   "mats": [
+    {
+     "n": "Vacutainers (assorted)",
+     "q": 200
+    },
+    {
+     "n": "Gloves (box)",
+     "q": 4
+    }
+   ],
+   "cost": 24500,
+   "st": "Pending",
+   "trail": [
+    "24 Nov · Anitha R · Raised the camp request"
+   ],
+   "chat": []
+  },
+  {
+   "id": "CR-0002",
+   "by": "Ravi K",
+   "title": "Corporate wellness camp",
+   "org": "Aurora Software, Gachibowli",
+   "d": "2026-11-28",
+   "area": "Hyderabad West",
+   "type": "paid",
+   "footfall": 150,
+   "samples": 140,
+   "lines": [
+    {
+     "n": "Lipid Profile",
+     "lp": 700,
+     "cp": 400,
+     "vol": 80
+    },
+    {
+     "n": "HbA1c",
+     "lp": 550,
+     "cp": 300,
+     "vol": 70
+    }
+   ],
+   "mats": [
+    {
+     "n": "Vacutainers (assorted)",
+     "q": 200,
+     "av": true,
+     "pk": true
+    },
+    {
+     "n": "Gloves (box)",
+     "q": 3,
+     "av": true,
+     "pk": true
+    }
+   ],
+   "cost": 14600,
+   "st": "Approved",
+   "fs": "done",
+   "trail": [
+    "20 Nov · Ravi K · Raised",
+    "21 Nov · CMD · Approved",
+    "22 Nov · Auditor · All available",
+    "23 Nov · Material Management · Packed and ready"
+   ],
+   "chat": []
+  },
+  {
+   "id": "CR-0005",
+   "by": "Gururaja P",
+   "title": "World Heart Day screening",
+   "org": "Rotary Club Madhapur",
+   "d": "2026-11-15",
+   "area": "Hyderabad West",
+   "type": "paid",
+   "footfall": 200,
+   "samples": 170,
+   "lines": [
+    {
+     "n": "Lipid Profile",
+     "lp": 700,
+     "cp": 400,
+     "vol": 100
+    },
+    {
+     "n": "HbA1c",
+     "lp": 550,
+     "cp": 300,
+     "vol": 80
+    }
+   ],
+   "mats": [
+    {
+     "n": "Vacutainers (assorted)",
+     "q": 200,
+     "av": true,
+     "pk": true
+    }
+   ],
+   "cost": 13150,
+   "st": "Approved",
+   "fs": "done",
+   "trail": [
+    "10 Nov · Raised",
+    "11 Nov · CMD · Approved",
+    "13 Nov · Packed and ready",
+    "16 Nov · Recorded results"
+   ],
+   "chat": [],
+   "act": {
+    "held": "2026-11-15",
+    "footfall": 214,
+    "samples": 159,
+    "lines": [
+     {
+      "n": "Lipid Profile",
+      "vol": 88,
+      "price": 400
+     },
+     {
+      "n": "HbA1c",
+      "vol": 71,
+      "price": 300
+     }
+    ],
+    "recv": {
+     "Cash": 18000,
+     "UPI": 21000,
+     "Card": 4000
+    },
+    "note": "Strong turnout. Two walk-ins left without paying."
+   }
+  }
+ ],
+ "CATALOG": [
+  [
+   "Complete Blood Count (CBC)",
+   "T001",
+   350
+  ],
+  [
+   "HbA1c",
+   "T002",
+   550
+  ],
+  [
+   "Lipid Profile",
+   "T003",
+   700
+  ],
+  [
+   "Thyroid Profile (T3, T4, TSH)",
+   "T004",
+   650
+  ],
+  [
+   "TSH",
+   "T005",
+   300
+  ],
+  [
+   "Vitamin D (25-OH)",
+   "T006",
+   1200
+  ],
+  [
+   "Vitamin B12",
+   "T007",
+   900
+  ],
+  [
+   "Liver Function Test",
+   "T008",
+   600
+  ]
+ ],
+ "COMMIT": [
+  {
+   "c": "Natco Pharma Limited",
+   "commit": 1200,
+   "actual": 830,
+   "mon": "Nov"
+  },
+  {
+   "c": "Care & Cure Hospitals",
+   "commit": 400,
+   "actual": 455,
+   "mon": "Nov"
+  },
+  {
+   "c": "Apex Diagnostics",
+   "commit": 250,
+   "actual": 140,
+   "mon": "Nov"
+  }
+ ],
+ "CONTACTS": [
+  {
+   "n": "Lakshmi Narayana",
+   "org": "Natco Pharma Limited",
+   "role": "HR Head",
+   "ph": "9848011111"
+  },
+  {
+   "n": "Vikas Jalan",
+   "org": "Deccan Industries",
+   "role": "Managing Director",
+   "ph": "9848022222"
+  },
+  {
+   "n": "Mr. Abhilash",
+   "org": "Care & Cure Hospitals",
+   "role": "CEO",
+   "ph": "9848033333"
+  },
+  {
+   "n": "Dr. Rao",
+   "org": "Sunrise Clinic",
+   "role": "Owner",
+   "ph": "9848044444"
+  },
+  {
+   "n": "Naresh Kumar",
+   "org": "Whitefield Bio",
+   "role": "CMD",
+   "ph": "9848055555"
+  },
+  {
+   "n": "Naveen M",
+   "org": "Xius Technologies",
+   "role": "HR Manager",
+   "ph": "9848077777"
+  }
+ ],
+ "DCRS": [
+  {
+   "id": "D-210",
+   "d": "25 Nov",
+   "cust": "Natco Pharma Limited",
+   "purpose": "Price discussion",
+   "outcome": "Asked for revised lipid price",
+   "min": 45
+  },
+  {
+   "id": "D-209",
+   "d": "25 Nov",
+   "cust": "Sunrise Clinic",
+   "purpose": "Follow-up",
+   "outcome": "Will decide this week",
+   "min": 25
+  },
+  {
+   "id": "D-208",
+   "d": "24 Nov",
+   "cust": "Care & Cure Hospitals",
+   "purpose": "Relationship",
+   "outcome": "Reviewed insurance visits",
+   "min": 60
+  }
+ ],
+ "DROP": [
+  {
+   "n": "Lead source",
+   "v": [
+    "Referral",
+    "Walk-in",
+    "Cold call",
+    "Event",
+    "Website"
+   ]
+  },
+  {
+   "n": "Visit purpose",
+   "v": [
+    "Price discussion",
+    "Follow-up",
+    "Relationship",
+    "Sample pickup",
+    "Camp"
+   ]
+  },
+  {
+   "n": "Expense category",
+   "v": [
+    "Travel",
+    "Meals",
+    "Fuel",
+    "Lodging",
+    "Other"
+   ]
+  }
+ ],
+ "EMPS": [
+  {
+   "n": "Gururaja P Devadiga",
+   "id": "TL-0231",
+   "pos": "Sales Manager",
+   "area": "Hyderabad West",
+   "on": true
+  },
+  {
+   "n": "Anitha R",
+   "id": "TL-0302",
+   "pos": "Sales Executive",
+   "area": "Hyderabad Central",
+   "on": true
+  },
+  {
+   "n": "Ravi K",
+   "id": "TL-0318",
+   "pos": "Sales Executive",
+   "area": "Kukatpally",
+   "on": true
+  },
+  {
+   "n": "Sneha M",
+   "id": "TL-0344",
+   "pos": "Sales Executive",
+   "area": "Bengaluru East",
+   "on": false
+  }
+ ],
+ "EXPS": [
+  {
+   "id": "E-501",
+   "d": "25 Nov",
+   "cat": "Travel",
+   "amt": 640,
+   "note": "Cab to Natco",
+   "st": "Pending"
+  },
+  {
+   "id": "E-500",
+   "d": "24 Nov",
+   "cat": "Meals",
+   "amt": 380,
+   "note": "Client lunch",
+   "st": "Approved"
+  },
+  {
+   "id": "E-499",
+   "d": "22 Nov",
+   "cat": "Fuel",
+   "amt": 900,
+   "note": "Kukatpally round",
+   "st": "Approved"
+  }
+ ],
+ "GEO": [
+  {
+   "z": "South",
+   "st": "Telangana",
+   "reg": "Hyderabad",
+   "areas": [
+    "Hyderabad West",
+    "Hyderabad East",
+    "Hyderabad Central",
+    "Kukatpally"
+   ]
+  },
+  {
+   "z": "South",
+   "st": "Karnataka",
+   "reg": "Bengaluru",
+   "areas": [
+    "Bengaluru East"
+   ]
+  },
+  {
+   "z": "South",
+   "st": "Andhra Pradesh",
+   "reg": "Vijayawada",
+   "areas": [
+    "Vijayawada"
+   ]
+  }
+ ],
+ "INCS": [
+  {
+   "t": "Slab incentive",
+   "desc": "Quarterly revenue slabs",
+   "earned": 42000,
+   "status": "Accruing"
+  },
+  {
+   "t": "New-account incentive",
+   "desc": "Per new active account",
+   "earned": 15000,
+   "status": "Accruing"
+  },
+  {
+   "t": "Camp incentive",
+   "desc": "Revenue from completed camps",
+   "earned": 8500,
+   "status": "Payable in Q4"
+  }
+ ],
+ "LEADS": [
+  {
+   "id": "L-1042",
+   "name": "Natco Pharma Limited",
+   "seg": "Corporate",
+   "stage": "In Negotiation",
+   "value": 640000,
+   "owner": "Gururaja P",
+   "area": "Hyderabad West",
+   "contact": "Lakshmi Narayana",
+   "phone": "9848011111",
+   "next": "Price discussion, 28 Nov",
+   "corp": true,
+   "notes": "Annual health check for 1,200 staff. Competitor quote lower on lipid."
+  },
+  {
+   "id": "L-1043",
+   "name": "Deccan Industries",
+   "seg": "Corporate",
+   "stage": "Sample / Pilot",
+   "value": 310000,
+   "owner": "Gururaja P",
+   "area": "Hyderabad East",
+   "contact": "Vikas Jalan",
+   "phone": "9848022222",
+   "next": "Pilot camp, 1 Dec",
+   "corp": true,
+   "notes": "Pilot for 150 employees before full contract."
+  },
+  {
+   "id": "L-1044",
+   "name": "Care & Cure Hospitals",
+   "seg": "Hospital Lab",
+   "stage": "Won",
+   "value": 980000,
+   "owner": "Anitha R",
+   "area": "Hyderabad Central",
+   "contact": "Mr. Abhilash",
+   "phone": "9848033333",
+   "next": "Quarterly review, 15 Dec",
+   "notes": "HLM client. Insurance and non-insurance visits tracked."
+  },
+  {
+   "id": "L-1045",
+   "name": "Sunrise Clinic",
+   "seg": "Clinic",
+   "stage": "Contacted",
+   "value": 85000,
+   "owner": "Anitha R",
+   "area": "Kukatpally",
+   "contact": "Dr. Rao",
+   "phone": "9848044444",
+   "next": "Call back, 27 Nov",
+   "notes": "Wants home collection for elderly patients.",
+   "stalled": true
+  },
+  {
+   "id": "L-1046",
+   "name": "Whitefield Bio",
+   "seg": "Corporate",
+   "stage": "New",
+   "value": 220000,
+   "owner": "Ravi K",
+   "area": "Bengaluru East",
+   "contact": "Naresh Kumar",
+   "phone": "9848055555",
+   "next": "First meeting, 30 Nov",
+   "corp": true,
+   "notes": ""
+  },
+  {
+   "id": "L-1047",
+   "name": "Lions Club Kukatpally",
+   "seg": "Community",
+   "stage": "Contacted",
+   "value": 40000,
+   "owner": "Ravi K",
+   "area": "Kukatpally",
+   "contact": "Mr. Prasad",
+   "phone": "9848066666",
+   "next": "Camp date, 3 Dec",
+   "notes": "Wants a free diabetes camp."
+  },
+  {
+   "id": "L-1048",
+   "name": "Xius Technologies",
+   "seg": "Corporate",
+   "stage": "Lost",
+   "value": 150000,
+   "owner": "Gururaja P",
+   "area": "Hyderabad West",
+   "contact": "Naveen M",
+   "phone": "9848077777",
+   "next": "—",
+   "corp": true,
+   "notes": "Went with in-house tie-up."
+  }
+ ],
+ "ME": {
+  "name": "Venkata Suman",
+  "pos": "CMD",
+  "init": "VS",
+  "emp": "TL-0001"
+ },
+ "MIS": [
+  {
+   "l": "Revenue (MTD)",
+   "v": "₹18.4 L",
+   "t": "+8% vs last month"
+  },
+  {
+   "l": "Volume (MTD)",
+   "v": "41,230",
+   "t": "+5%"
+  },
+  {
+   "l": "New accounts",
+   "v": "14",
+   "t": "target 20"
+  },
+  {
+   "l": "Collections",
+   "v": "₹14.9 L",
+   "t": "81% of billed"
+  }
+ ],
+ "NOTIFS": [
+  {
+   "id": "N1",
+   "t": "Camp CR-0003 needs your approval",
+   "d": "Today 10:12",
+   "k": "camp",
+   "read": false
+  },
+  {
+   "id": "N2",
+   "t": "Pricing Q-0007 awaiting decision",
+   "d": "Today 09:40",
+   "k": "pricing",
+   "read": false
+  },
+  {
+   "id": "N3",
+   "t": "Gururaja marked DCR for Natco",
+   "d": "Yesterday",
+   "k": "dcr",
+   "read": true
+  },
+  {
+   "id": "N4",
+   "t": "New broadcast from CGO",
+   "d": "24 Nov",
+   "k": "bcast",
+   "read": true
+  }
+ ],
+ "PARTNER": [
+  {
+   "id": "PR-012",
+   "org": "HealthFirst Clinics",
+   "type": "Franchise collection centre",
+   "st": "Pending",
+   "area": "Warangal"
+  },
+  {
+   "id": "PR-011",
+   "org": "Dr. Lakshmi Polyclinic",
+   "type": "Doctor referral partner",
+   "st": "Approved",
+   "area": "Vijayawada"
+  }
+ ],
+ "PRICING": [
+  {
+   "id": "Q-0007",
+   "cust": "Natco Pharma Limited",
+   "items": "Lipid Profile, HbA1c, CBC",
+   "vol": "1,200 / month",
+   "ask": "₹360 / ₹250 / ₹120",
+   "st": "Pending",
+   "by": "Gururaja P"
+  },
+  {
+   "id": "Q-0006",
+   "cust": "Care & Cure Hospitals",
+   "items": "Thyroid Profile",
+   "vol": "400 / month",
+   "ask": "₹280",
+   "st": "Approved",
+   "by": "Anitha R"
+  },
+  {
+   "id": "Q-0005",
+   "cust": "Sunrise Clinic",
+   "items": "Vitamin D",
+   "vol": "80 / month",
+   "ask": "₹450",
+   "st": "Countered",
+   "by": "Anitha R"
+  }
+ ],
+ "PROFIT": [
+  {
+   "c": "Care & Cure Hospitals",
+   "rev": 240000,
+   "cost": 151000
+  },
+  {
+   "c": "Apex Diagnostics",
+   "rev": 96000,
+   "cost": 70000
+  },
+  {
+   "c": "Metro Health Centre",
+   "rev": 41000,
+   "cost": 33500
+  },
+  {
+   "c": "Sri Sai Clinic",
+   "rev": 18000,
+   "cost": 17200
+  }
+ ],
+ "PROPS": [
+  {
+   "id": "P-88",
+   "cust": "Natco Pharma Limited",
+   "tpl": "Corporate annual health check",
+   "val": 640000,
+   "st": "Sent",
+   "d": "22 Nov"
+  },
+  {
+   "id": "P-87",
+   "cust": "Deccan Industries",
+   "tpl": "Pilot camp proposal",
+   "val": 310000,
+   "st": "Draft",
+   "d": "20 Nov"
+  }
+ ],
+ "PTPL": [
+  {
+   "n": "Corporate annual health check",
+   "use": "Corporate"
+  },
+  {
+   "n": "Pilot camp proposal",
+   "use": "Corporate / Community"
+  },
+  {
+   "n": "Hospital lab management",
+   "use": "HLM"
+  }
+ ],
+ "REPORTS": [
+  {
+   "n": "Natco annual check-up: batch 1",
+   "d": "21 Nov",
+   "n2": 312
+  },
+  {
+   "n": "Care & Cure monthly summary",
+   "d": "01 Nov",
+   "n2": 455
+  }
+ ],
+ "SETTLE": [
+  {
+   "c": "Care & Cure Hospitals",
+   "period": "Oct 2026",
+   "due": 184000,
+   "paid": 150000,
+   "st": "Part paid"
+  },
+  {
+   "c": "Apex Diagnostics",
+   "period": "Oct 2026",
+   "due": 72000,
+   "paid": 72000,
+   "st": "Settled"
+  },
+  {
+   "c": "Metro Health Centre",
+   "period": "Oct 2026",
+   "due": 31000,
+   "paid": 0,
+   "st": "Open"
+  }
+ ],
+ "STAGES": [
+  "New",
+  "Contacted",
+  "Sample / Pilot",
+  "In Negotiation",
+  "Won",
+  "Lost"
+ ],
+ "TEAM": [
+  {
+   "n": "Gururaja P Devadiga",
+   "role": "Sales Manager",
+   "area": "Hyderabad West",
+   "target": 1200000,
+   "ach": 860000
+  },
+  {
+   "n": "Anitha R",
+   "role": "Sales Executive",
+   "area": "Hyderabad Central",
+   "target": 800000,
+   "ach": 910000
+  },
+  {
+   "n": "Ravi K",
+   "role": "Sales Executive",
+   "area": "Kukatpally",
+   "target": 600000,
+   "ach": 310000
+  },
+  {
+   "n": "Sneha M",
+   "role": "Sales Executive",
+   "area": "Bengaluru East",
+   "target": 700000,
+   "ach": 540000
+  }
+ ],
+ "TESTREQ": [
+  {
+   "id": "TR-031",
+   "test": "Vitamin K1",
+   "cust": "Metro Health Centre",
+   "st": "Pending",
+   "note": "Not in catalogue. 5 requests this quarter."
+  },
+  {
+   "id": "TR-030",
+   "test": "Anti-MÜllerian Hormone",
+   "cust": "Apex Diagnostics",
+   "st": "Approved",
+   "note": "Added to catalogue as T044."
+  }
+ ],
+ "TOUR": [
+  {
+   "d": "Mon 30 Nov",
+   "city": "Hyderabad West",
+   "visits": [
+    "Natco Pharma Limited",
+    "Sunrise Clinic"
+   ],
+   "st": "Approved"
+  },
+  {
+   "d": "Tue 1 Dec",
+   "city": "Hyderabad East",
+   "visits": [
+    "Deccan Industries"
+   ],
+   "st": "Approved"
+  },
+  {
+   "d": "Wed 2 Dec",
+   "city": "Kukatpally",
+   "visits": [
+    "Lions Club Kukatpally",
+    "Metro Health Centre"
+   ],
+   "st": "Pending"
+  },
+  {
+   "d": "Thu 3 Dec",
+   "city": "Kukatpally",
+   "visits": [
+    "Camp: Lions Club"
+   ],
+   "st": "Pending"
+  }
+ ]
+}

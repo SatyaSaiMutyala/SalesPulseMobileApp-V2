@@ -1,0 +1,236 @@
+{
+ "reps": [
+  {
+   "id": "21Gururaja P Devadiga",
+   "date": "2026-11-21",
+   "emp": "Gururaja P Devadiga",
+   "calls": [
+    "SRS DIAGNOSTIC",
+    "B K CLINIC",
+    "MEDITRUST DIAGNOSTIC",
+    "SAMRUDDHI DIAGNOSTICS",
+    "SRI SAI CLINIC HOSROAD",
+    "SRI SAI RAM HEALTH CARE",
+    "GOLDENLIVE DIAGNOSTIC"
+   ]
+  },
+  {
+   "id": "20Syed Arafath",
+   "date": "2026-11-20",
+   "emp": "Syed Arafath",
+   "calls": [
+    "PUNARV HEALTH"
+   ]
+  },
+  {
+   "id": "20Gururaja P Devadiga",
+   "date": "2026-11-20",
+   "emp": "Gururaja P Devadiga",
+   "calls": [
+    "LAKSHMI NURSING HOME",
+    "ABHAY HOSPITAL",
+    "HOSPECTIC HOSPITAL",
+    "BALAJI CLINIC KUDLU",
+    "BALAJI CLINIC KUDLU",
+    "SUDHNAVA LAB",
+    "LAB CARE DIAGNOSTIC"
+   ]
+  },
+  {
+   "id": "19Javeed Syed",
+   "date": "2026-11-19",
+   "emp": "Javeed Syed",
+   "calls": [
+    "MANIKANTA CLINIC AND …",
+    "BALAJI POLY CLINIC",
+    "AMMA DIAGNOSTIC"
+   ]
+  },
+  {
+   "id": "19Gururaja P Devadiga",
+   "date": "2026-11-19",
+   "emp": "Gururaja P Devadiga",
+   "calls": [
+    "PRALKASH HOSPITAL",
+    "SIMPLX HEALTH CARE",
+    "AAYUSH CLINIC",
+    "SRI VENKATESWARA MUL…",
+    "SRI GANESH POLY CLINIC",
+    "VIKRAM HITECH DIAGNOS…",
+    "TEATREE HOSPITAL & DIA…"
+   ]
+  },
+  {
+   "id": "18Javeed Syed",
+   "date": "2026-11-18",
+   "emp": "Javeed Syed",
+   "calls": [
+    "SHARADA DEVI HOSPITAL",
+    "SUN FLOWER HOSPITAL",
+    "STARL…",
+    "OXYCARE HOSPITAL",
+    "BEGUMPET DIAGNOSTICS…",
+    "TSRTC HOSPITAL",
+    "MY HEALTH HOSPITAL"
+   ]
+  },
+  {
+   "id": "18Ganghadhar Naggalla",
+   "date": "2026-11-18",
+   "emp": "Ganghadhar Naggalla",
+   "calls": [
+    "AIMS HOSPITAL"
+   ]
+  },
+  {
+   "id": "18Gururaja P Devadiga",
+   "date": "2026-11-18",
+   "emp": "Gururaja P Devadiga",
+   "calls": [
+    "SHRINIVAS NIERO AND OR…",
+    "PEOPLE HEALTH CARE DIA…",
+    "SRI SAI HEALTH CARE VIS…",
+    "SRY DIAGNOSTIC BEGUR",
+    "LIFE CARE DIAGNOSTIC C…",
+    "JAYASHREE MULTIPLE SP…",
+    "NEW LIFE CARE DIAGNOS…"
+   ]
+  },
+  {
+   "id": "17Gururaja P Devadiga",
+   "date": "2026-11-17",
+   "emp": "Gururaja P Devadiga",
+   "calls": [
+    "SRI VARAHA HEALTH CARE",
+    "SHRI SWASTHYA CLINIC",
+    "APEX MULTI-SPECIALITY …",
+    "SNEHA DIAGNOSTIC CEN…",
+    "KESHAV HEALTH CARE",
+    "HEALTHPLUS DIAGNOSTICS",
+    "ADHYA CLINIC"
+   ]
+  },
+  {
+   "id": "17Javeed Syed",
+   "date": "2026-11-17",
+   "emp": "Javeed Syed",
+   "calls": [
+    "INDIRA IVF FERTILITY CEN…",
+    "SRIKARA HOSPITAL-SECB…",
+    "SK DIAGNOSTICS",
+    "APARNA HOSPITAL",
+    "SRUJANA DIAGNOSTIC CE…",
+    "ASHA HOSPITAL.",
+    "RATAN HOSPITAL"
+   ]
+  },
+  {
+   "id": "17Mohd Yasser",
+   "date": "2026-11-17",
+   "emp": "Mohd Yasser",
+   "calls": [
+    "PROCTO CARE CENTRE",
+    "ANKUR MAITRIKA MULTI-…"
+   ]
+  },
+  {
+   "id": "16Gururaja P Devadiga",
+   "date": "2026-11-16",
+   "emp": "Gururaja P Devadiga",
+   "calls": [
+    "SRI SAI HOSPITAL KA",
+    "SWARNA DIAGNOSTIC CE…",
+    "SRI DURGA HEALTH CARE",
+    "MED WELL HEALTH CARE",
+    "SEVA HEALTH CARE BEGUR",
+    "SREE LAKSHMI MULITY S…",
+    "VIKASH DIAGNOSTIC"
+   ]
+  },
+  {
+   "id": "16Mohd Yasser",
+   "date": "2026-11-16",
+   "emp": "Mohd Yasser",
+   "calls": [
+    "MARUTI CHEMISTS",
+    "MEDICARE NURSING HOME",
+    "LIFE CARE LABORATORY",
+    "ARORA DIGITAL X-RAY",
+    "ECG CLINIC",
+    "SMGS",
+    "SMGS"
+   ]
+  },
+  {
+   "id": "16Javeed Syed",
+   "date": "2026-11-16",
+   "emp": "Javeed Syed",
+   "calls": [
+    "SHARADA DEVI HOSPITAL",
+    "",
+    "SUN FLOWER HOSPITAL",
+    "BEGUMPET DIAGNOSTICS…",
+    "GAYATRI CLINIC",
+    "SHAMSH HOSPITAL& DIAG…",
+    "MEDICON DIAGNOSTIC CE"
+   ]
+  },
+  {
+   "id": "14Gururaja P Devadiga",
+   "date": "2026-11-14",
+   "emp": "Gururaja P Devadiga",
+   "calls": [
+    "SRS DIAGNOSTIC",
+    "MARUTHI HEALTH CARE",
+    "SIMPLX HEALTH CARE",
+    "PRALKASH HOSPITAL",
+    "SEV CLINIC",
+    "HOSROAD DIAGNOSTIC",
+    "SRI SAI HEALTH CARE"
+   ]
+  }
+ ],
+ "CL": {
+  "SRS DIAGNOSTIC": [
+   "My Accounts",
+   "2026-11-17"
+  ],
+  "PRALKASH HOSPITAL": [
+   "My Accounts",
+   "2026-11-18"
+  ],
+  "SIMPLX HEALTH CARE": [
+   "My Accounts",
+   "2026-11-16"
+  ],
+  "SHARADA DEVI HOSPITAL": [
+   "My Accounts",
+   "2026-11-17"
+  ],
+  "LIFE CARE LABORATORY": [
+   "My Accounts",
+   "2026-11-10"
+  ],
+  "BALAJI CLINIC KUDLU": [
+   "In Negotiation"
+  ],
+  "SUN FLOWER HOSPITAL": [
+   "Client Approval"
+  ],
+  "BEGUMPET DIAGNOSTICS…": [
+   "My Opportunities"
+  ],
+  "SRI SAI HEALTH CARE": [
+   "Generate Contract"
+  ],
+  "MARUTHI HEALTH CARE": [
+   "My Leads"
+  ],
+  "AIMS HOSPITAL": [
+   "Pending Approval"
+  ],
+  "SMGS": [
+   "Contract Verification"
+  ]
+ }
+}

@@ -1,0 +1,82 @@
+[
+ {
+  "n": 1,
+  "name": "Venkata Suman",
+  "email": "venkata@mytrustlab.com",
+  "code": "TLE0150",
+  "role": "CMD",
+  "loc": "ECIL",
+  "ph": "9898989800",
+  "boss": 0
+ },
+ {
+  "n": 2,
+  "name": "Venkateshwar Raju G",
+  "email": "gunda.venkateshwararaju",
+  "code": "TLE0150",
+  "role": "Regional Sales Manager",
+  "loc": "LB NAGAR",
+  "ph": "9949017777",
+  "boss": 1
+ },
+ {
+  "n": 3,
+  "name": "Mohit Irfan M D Abdul",
+  "email": "md.abdulmohitirfan",
+  "code": "TLE034",
+  "role": "Business Development Executive",
+  "loc": "MALAKPET",
+  "ph": "8688022512",
+  "boss": 2
+ },
+ {
+  "n": 4,
+  "name": "Sharath Kumar Gandam",
+  "email": "gandham.sharathkumar",
+  "code": "TLE003",
+  "role": "Regional Growth Manager",
+  "loc": null,
+  "ph": "9533534366",
+  "boss": 1
+ },
+ {
+  "n": 5,
+  "name": "Sai Eswar Mahankali",
+  "email": "mahankali.saieswar",
+  "code": "TLE0204",
+  "role": "Territory Growth Associate",
+  "loc": "GUNTUR",
+  "ph": "8498012254",
+  "boss": 6
+ },
+ {
+  "n": 6,
+  "name": "Ganghadhar Naggalla",
+  "email": "naggalla.ganghadhar",
+  "code": "TLE0172",
+  "role": "Territory Growth Manager",
+  "loc": null,
+  "ph": "8340026804",
+  "boss": 8
+ },
+ {
+  "n": 7,
+  "name": "Surya Kiran Vanguri",
+  "email": null,
+  "code": "TLE0369",
+  "role": "Business Development Executive / Territory Manager",
+  "loc": "VIJAYAWADA",
+  "ph": "6303929957",
+  "boss": 6
+ },
+ {
+  "n": 8,
+  "name": "Javeed Syed",
+  "email": "",
+  "code": "TLE078",
+  "role": "Area Growth Manager",
+  "loc": null,
+  "ph": "6300161723",
+  "boss": 4
+ }
+]

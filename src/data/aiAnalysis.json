@@ -1,0 +1,261 @@
+{
+ "TABS": [
+  {
+   "n": "Sales Summary",
+   "d": "Headline revenue, pace against the month, and the trend behind it.",
+   "q": [
+    [
+     "Revenue at a glance",
+     "Today, month, quarter and year — always FY-wide, ignores the period filter",
+     "kpi",
+     "₹"
+    ],
+    [
+     "Daily revenue trend",
+     "Day by day for the selected period, plus day-of-week pattern",
+     "line",
+     "↗"
+    ],
+    [
+     "Monthly revenue trend",
+     "Every month held, in order",
+     "bars",
+     "▥"
+    ],
+    [
+     "Are we on pace this month?",
+     "Run rate against days elapsed",
+     "pace",
+     "◔"
+    ],
+    [
+     "This month vs last month",
+     "Like-for-like on days elapsed",
+     "cmp",
+     "⇄"
+    ],
+    [
+     "Revenue by service line",
+     "Packages, routine and specialised pathology, by channel and by lab — the whole of the selected period",
+     "hb:Packages|Routine pathology|Specialised pathology|Radiology & others|Home collection",
+     "◧"
+    ]
+   ]
+  },
+  {
+   "n": "Patient & Test Volume",
+   "d": "How many patients and tests, and how that moves.",
+   "q": [
+    [
+     "Patients served",
+     "Daily patient count for the period",
+     "line",
+     "☺"
+    ],
+    [
+     "Tests per day",
+     "Daily test volume and weekday pattern",
+     "line",
+     "⚗"
+    ],
+    [
+     "Top tests by volume",
+     "The tests that carry the most volume",
+     "hb:CBC|HbA1c|Lipid profile|Thyroid profile|Vitamin D|LFT|Blood sugar",
+     "☷"
+    ],
+    [
+     "Registrations vs patients",
+     "New against returning registrations",
+     "cmp",
+     "⇄"
+    ]
+   ]
+  },
+  {
+   "n": "Revenue Metrics",
+   "d": "Price, basket and ticket size.",
+   "q": [
+    [
+     "ARPP trend",
+     "Average revenue per patient over time",
+     "bars",
+     "₹"
+    ],
+    [
+     "ARPT by lab",
+     "Average revenue per test, lab against lab",
+     "hb:Hyderabad|Bengaluru|Noida|Outsourced",
+     "⚗"
+    ],
+    [
+     "Revenue per registration",
+     "Ticket size over the period",
+     "line",
+     "▤"
+    ]
+   ]
+  },
+  {
+   "n": "Sales Force Performance",
+   "d": "Who is delivering, and where the movement is.",
+   "q": [
+    [
+     "Revenue by sales manager",
+     "Owner of the account, ranked",
+     "hb:Gururaja P Devadiga|Syed Arafath|Javeed Syed|Ganghadhar Naggalla|Mohd Yasser",
+     "☺"
+    ],
+    [
+     "Biggest movers",
+     "Largest rise and fall against the prior period",
+     "hb:Javeed Syed|Syed Arafath|Mohd Yasser|Gururaja P Devadiga|Ganghadhar Naggalla",
+     "↕"
+    ],
+    [
+     "Accounts per manager",
+     "How many billing accounts each manager owns",
+     "hb:Gururaja P Devadiga|Syed Arafath|Javeed Syed|Ganghadhar Naggalla|Mohd Yasser",
+     "☷"
+    ]
+   ]
+  },
+  {
+   "n": "Customer Performance",
+   "d": "Which customers carry the business, and which are slipping.",
+   "q": [
+    [
+     "Top customers",
+     "Highest billing accounts in the period",
+     "hb:Account A|Account B|Account C|Account D|Account E|Account F|Account G",
+     "★"
+    ],
+    [
+     "New vs repeat customers",
+     "Revenue from new and recurring accounts",
+     "cmp",
+     "⇄"
+    ],
+    [
+     "Customers who stopped billing",
+     "Billed last period, not this one",
+     "hb:Account H|Account J|Account K|Account L|Account M",
+     "⚠"
+    ]
+   ]
+  },
+  {
+   "n": "Test & Department Analysis",
+   "d": "Revenue and growth by test and department.",
+   "q": [
+    [
+     "Revenue by department",
+     "Biochemistry, haematology, microbiology and others",
+     "hb:Biochemistry|Haematology|Microbiology|Serology|Histopathology|Molecular",
+     "◧"
+    ],
+    [
+     "Fastest-growing tests",
+     "Biggest rise against the prior period",
+     "hb:Vitamin B12|HbA1c|Ferritin|CRP|Thyroid profile",
+     "↗"
+    ]
+   ]
+  },
+  {
+   "n": "Channel & Segment Mix",
+   "d": "B2B, B2C and B2G, and how the mix shifts.",
+   "q": [
+    [
+     "Channel mix",
+     "Share of revenue by channel",
+     "hb:B2C|B2B|B2G",
+     "◔"
+    ],
+    [
+     "Channel trend",
+     "Month by month, by channel",
+     "bars",
+     "▥"
+    ]
+   ]
+  },
+  {
+   "n": "Geography",
+   "d": "Where the revenue comes from.",
+   "q": [
+    [
+     "Revenue by region",
+     "Region ranking for the period",
+     "hb:Region A|Region B|Region C|Region D|Region E",
+     "⌖"
+    ],
+    [
+     "Top localities",
+     "Localities by PIN",
+     "hb:Locality 1|Locality 2|Locality 3|Locality 4|Locality 5|Locality 6",
+     "⌖"
+    ]
+   ]
+  },
+  {
+   "n": "Opportunity Pipeline",
+   "crm": 1,
+   "d": "Open opportunities from the CRM. These ignore the period filter.",
+   "q": [
+    [
+     "Pipeline by stage",
+     "Open opportunities at each stage",
+     "hb:Prospecting|Qualified|Proposal|Negotiation|Won",
+     "◧"
+    ],
+    [
+     "Win rate trend",
+     "Opportunities won over time",
+     "bars",
+     "↗"
+    ]
+   ]
+  },
+  {
+   "n": "Complaints",
+   "crm": 1,
+   "d": "Complaints from the CRM. These ignore the period filter.",
+   "q": [
+    [
+     "Complaints by type",
+     "What customers complain about",
+     "hb:Report delay|Billing|Sample collection|Result query|Service",
+     "⚠"
+    ],
+    [
+     "Complaints trend",
+     "Volume over time",
+     "line",
+     "↗"
+    ]
+   ]
+  }
+ ],
+ "PM": {
+  "Today": 0.04,
+  "This week": 0.25,
+  "This month": 1,
+  "This quarter": 3.1,
+  "This financial year": 9.4
+ },
+ "LM": {
+  "All labs": 1,
+  "Hyderabad": 0.46,
+  "Bengaluru": 0.34,
+  "Noida": 0.2
+ },
+ "SM": {
+  "Company-wide": 1,
+  "Gururaja P Devadiga": 0.22,
+  "Syed Arafath": 0.19,
+  "Javeed Syed": 0.21,
+  "Ganghadhar Naggalla": 0.18,
+  "Mohd Yasser": 0.2
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "CAT": [
+  [
+   "Complete Blood Count (CBC)",
+   350
+  ],
+  [
+   "HbA1c",
+   550
+  ],
+  [
+   "Lipid Profile",
+   700
+  ],
+  [
+   "Thyroid Profile (T3, T4, TSH)",
+   650
+  ],
+  [
+   "TSH",
+   300
+  ],
+  [
+   "Vitamin D (25-OH)",
+   1200
+  ],
+  [
+   "Vitamin B12",
+   900
+  ],
+  [
+   "Liver Function Test",
+   600
+  ],
+  [
+   "Kidney Function Test",
+   650
+  ],
+  [
+   "Fasting Blood Sugar",
+   100
+  ],
+  [
+   "Urine Routine",
+   150
+  ],
+  [
+   "Serum Creatinine",
+   200
+  ]
+ ],
+ "CUSTS": [
+  [
+   "3 D DIAGNOSTIC CENTRE",
+   "HR183DCPP"
+  ],
+  [
+   "A TO Z DIAGNOSTIC CENTRE",
+   "HR014DCPP"
+  ],
+  [
+   "SRS DIAGNOSTIC",
+   "KA127DCCA"
+  ],
+  [
+   "SNEHA DIAGNOSTIC CENTRE",
+   "KA126DCCA"
+  ]
+ ]
+}
