@@ -3,7 +3,7 @@ import {Linking, Pressable, Share, StyleSheet, View} from 'react-native';
 import {AppText, Card, Icon, Pill} from '../../components/ui';
 import {colors, ms, s, vs} from '../../theme';
 import {
-  AUTHORITY_TONE,
+  authorityTone,
   avatarColor,
   digitsOf,
   initialsOf,
@@ -40,8 +40,8 @@ export function ContactCard({contact, onEdit}: Props) {
               'No department or designation'}
           </AppText>
         </View>
-        {contact.auth !== 'N/A' && (
-          <Pill label={contact.auth} tone={AUTHORITY_TONE[contact.auth]} />
+        {!!contact.auth && contact.auth !== 'N/A' && (
+          <Pill label={contact.auth} tone={authorityTone(contact.auth)} />
         )}
       </View>
 

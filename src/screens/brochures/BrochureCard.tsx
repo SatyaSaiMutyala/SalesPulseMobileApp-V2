@@ -2,31 +2,23 @@ import React from 'react';
 import {Pressable, StyleSheet, View} from 'react-native';
 import {AppText, Button, Card, Logo} from '../../components/ui';
 import {colors, ms, s, vs} from '../../theme';
-import {Brochure, CATEGORY_COLORS, formatDate, formatSize} from './brochureHelpers';
+import {Brochure, coverColor, formatDate, formatSize} from './brochureHelpers';
 
 type Props = {
   brochure: Brochure;
-  canUpload: boolean;
-  onPreview: () => void;
-  onDownload: () => void;
+  /** The PDF is being fetched to open. */
+  opening: boolean;
+  onDetails: () => void;
+  onOpen: () => void;
   onEmail: () => void;
   onRemove: () => void;
 };
 
 /** One brochure in the library: coloured cover, details and its actions. */
-export function BrochureCard({
-  brochure,
-  canUpload,
-  onPreview,
-  onDownload,
-  onEmail,
-  onRemove,
-}: Props) {
+export function BrochureCard({brochure, opening, onDetails, onOpen, onEmail, onRemove}: Props) {
   return (
     <Card style={styles.card}>
-      <Pressable
-        onPress={onPreview}
-        style={[styles.cover, {backgroundColor: CATEGORY_COLORS[brochure.cat][0]}]}>
+      <Pressable onPress={onDetails} style={[styles.cover, {backgroundColor: coverColor(brochure.cat)}]}>
         <AppText mono sm bold color={colors.white}>
           {brochure.cat.toUpperCase()}
         </AppText>
@@ -45,21 +37,26 @@ export function BrochureCard({
           </AppText>
         )}
         <AppText sm muted>
-          PDF · {formatSize(brochure.size)} · {formatDate(brochure.date)}
-          {brochure.by ? ' · ' + brochure.by : ''}
+          {['PDF', formatSize(brochure.size), formatDate(brochure.date), brochure.by].filter(Boolean).join(' · ')}
         </AppText>
-        <View style={styles.buttons}>
-          <Button small title="Download" icon="download" onPress={onDownload} />
-          <Button small variant="outline" title="Email" icon="mail" onPress={onEmail} />
-        </View>
+        {brochure.has_file ? (
+          <View style={styles.buttons}>
+            <Button small title="Open PDF" icon="document-text" loading={opening} onPress={onOpen} />
+            <Button small variant="outline" title="Email" icon="mail" onPress={onEmail} />
+          </View>
+        ) : (
+          <AppText sm color={colors.warn} style={styles.noFile}>
+            No file was attached to this brochure.
+          </AppText>
+        )}
         <View style={styles.links}>
-          <Pressable onPress={onPreview}>
+          <Pressable onPress={onDetails}>
             <AppText sm bold color={colors.green}>
-              Preview
+              Details
             </AppText>
           </Pressable>
-          {canUpload && (
-            <Pressable onPress={onRemove}>
+          {brochure.can.remove && (
+            <Pressable onPress={onRemove} accessibilityLabel={`Remove ${brochure.title}`}>
               <AppText sm bold color={colors.bad}>
                 Remove
               </AppText>
@@ -83,5 +80,6 @@ const styles = StyleSheet.create({
   },
   body: {padding: ms(12)},
   buttons: {flexDirection: 'row', gap: ms(8), marginTop: vs(10)},
+  noFile: {marginTop: vs(8)},
   links: {flexDirection: 'row', justifyContent: 'space-between', marginTop: vs(8)},
 });

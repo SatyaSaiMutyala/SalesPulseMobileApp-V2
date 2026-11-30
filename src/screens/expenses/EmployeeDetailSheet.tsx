@@ -1,15 +1,21 @@
 import React from 'react';
 import {Pressable, StyleSheet, View} from 'react-native';
 import {AppText, Button, Sheet} from '../../components/ui';
+import type {ExpenseRow} from '../../features/expenses/expensesApi';
 import {colors, fs, ms, s, vs} from '../../theme';
+import {todayISO} from '../../utils/dates';
 import {DayDetail} from './DayDetail';
 import {HoldSwitch} from './ExpenseParts';
-import {DOW_SHORT, callsColor, initials, rupees} from './helpers';
+import {DOW_SHORT, MONTHS_LONG, callsColor, initials, rupees} from './helpers';
 
 type Props = {
   /** The employee record, or null when the sheet is closed. */
-  emp: any | null;
+  emp: ExpenseRow | null;
+  /** The month on show, YYYY-MM. */
+  month: string;
   monthLabel: string;
+  /** Only management can hold a payment. */
+  canHold: boolean;
   /** Day of month currently selected (or null). */
   selectedDay: number | null;
   onSelectDay: (day: number) => void;
@@ -28,13 +34,20 @@ const LEGEND: [string, string][] = [
 /** Employee month detail: totals, calendar strip, days filed, the picked day and the hold switch. */
 export function EmployeeDetailSheet({
   emp,
+  month,
   monthLabel,
+  canHold,
   selectedDay,
   onSelectDay,
   onHold,
   onClose,
 }: Props) {
-  const day = emp && emp.dd.find((x: any) => x.d === selectedDay);
+  const day = emp && emp.dd.find(x => x.d === selectedDay);
+  const [year, monthNo] = month.split('-').map(Number);
+  const monthIndex = monthNo - 1;
+  const daysInMonth = new Date(Date.UTC(year, monthNo, 0)).getUTCDate();
+  const monthName = MONTHS_LONG[monthIndex];
+  const today = todayISO();
   const totals: [string, string][] = emp
     ? [
         ['Days filed', String(emp.days)],
@@ -85,14 +98,13 @@ export function EmployeeDetailSheet({
             </AppText>
           </View>
 
-          {/* The strip is fixed to November 2026; the prototype's "today" is the 23rd. */}
           <View style={styles.strip}>
-            {Array.from({length: 30}, (_, i) => {
+            {Array.from({length: daysInMonth}, (_, i) => {
               const date = i + 1;
-              const dow = new Date(Date.UTC(2026, 10, date)).getUTCDay();
-              const filed = emp.dd.find((x: any) => x.d === date);
+              const dow = new Date(Date.UTC(year, monthIndex, date)).getUTCDay();
+              const filed = emp.dd.find(x => x.d === date);
               const sunday = dow === 0;
-              const upcoming = date > 23;
+              const upcoming = `${month}-${String(date).padStart(2, '0')}` > today;
               const picked = selectedDay === date && filed;
               return (
                 <Pressable
@@ -101,8 +113,8 @@ export function EmployeeDetailSheet({
                   onPress={() => onSelectDay(date)}
                   accessibilityLabel={
                     filed
-                      ? `${date} November, ${filed.calls} calls`
-                      : `${date} November, ${
+                      ? `${date} ${monthName}, ${filed.calls} calls`
+                      : `${date} ${monthName}, ${
                           sunday ? 'Sunday' : upcoming ? 'Upcoming' : 'Not filed'
                         }`
                   }
@@ -161,7 +173,7 @@ export function EmployeeDetailSheet({
             DAYS FILED
           </AppText>
           <View style={styles.table}>
-            {emp.dd.map((row: any, index: number) => (
+            {emp.dd.map((row, index) => (
               <Pressable
                 key={row.d}
                 onPress={() => onSelectDay(row.d)}
@@ -238,7 +250,7 @@ export function EmployeeDetailSheet({
           )}
 
           <View style={styles.holdRow}>
-            <HoldSwitch on={!!emp.hold} onChange={onHold} label="Hold payment" />
+            <HoldSwitch on={!!emp.hold} onChange={onHold} label="Hold payment" disabled={!canHold || emp.status === 'Paid'} />
             <View style={styles.flex}>
               <AppText bold sm>
                 Hold this month's payment
@@ -250,11 +262,11 @@ export function EmployeeDetailSheet({
             </View>
           </View>
           <AppText sm muted style={styles.status}>
-            Payment status:{' '}
+            {'Payment status: '}
             <AppText sm bold>
-              {emp.hold ? 'On hold' : 'Pending'}
+              {emp.status}
             </AppText>
-            {' · marking Paid is done by finance'}
+            {canHold ? ' · marking Paid is done by finance' : ' · only management can hold a payment'}
           </AppText>
         </>
       )}

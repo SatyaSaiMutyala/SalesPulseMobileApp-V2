@@ -1,5 +1,5 @@
 import React from 'react';
-import {Pressable, StyleSheet, Text} from 'react-native';
+import {ActivityIndicator, Pressable, StyleSheet, Text} from 'react-native';
 import {colors, fonts, fs, ms, radius, s, shadow, vs} from '../../theme';
 import {Icon} from './Icon';
 
@@ -21,6 +21,8 @@ type Props = {
   disabled?: boolean;
   /** 42px tall instead of 52px. */
   small?: boolean;
+  /** Shows a spinner and ignores presses while something is being sent. */
+  loading?: boolean;
 };
 
 /**
@@ -34,6 +36,7 @@ export function Button({
   icon,
   disabled,
   small,
+  loading,
 }: Props) {
   const fg =
     variant === 'outline'
@@ -44,9 +47,10 @@ export function Button({
   const height = vs(small ? 42 : 52);
   return (
     <Pressable
-      disabled={disabled}
+      disabled={disabled || loading}
       onPress={onPress}
       accessibilityRole="button"
+      accessibilityState={{disabled: !!disabled || !!loading, busy: !!loading}}
       style={({pressed}) => [
         styles.btn,
         {
@@ -59,7 +63,11 @@ export function Button({
         variant !== 'outline' && !disabled && shadow.card,
         pressed && styles.pressed,
       ]}>
-      {!!icon && <Icon name={icon} size={19} color={fg} />}
+      {loading ? (
+        <ActivityIndicator color={fg} />
+      ) : (
+        !!icon && <Icon name={icon} size={19} color={fg} />
+      )}
       <Text style={[styles.text, {color: fg, fontSize: fs(small ? 14 : 16)}]}>
         {title}
       </Text>

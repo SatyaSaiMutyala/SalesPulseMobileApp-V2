@@ -48,7 +48,7 @@ export function Sheet({visible, onClose, title, children, footer, scrollKey}: Pr
               <Icon name="close" size={26} />
             </Pressable>
           </View>
-          <ScrollView
+          <ScrollView bounces={false} overScrollMode="never"
             key={scrollKey}
             contentContainerStyle={styles.content}
             keyboardShouldPersistTaps="handled"

@@ -1,82 +1,98 @@
 import React, {useMemo, useState} from 'react';
 import {Pressable, ScrollView, Share, StyleSheet, View} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
-import {AppText, Button, Card, Field, Icon, Screen, useToast} from '../../components/ui';
-import {attendance} from '../../data';
-import {useAppStore} from '../../store/AppStore';
+import {
+  AppText,
+  Button,
+  Card,
+  DateField,
+  Icon,
+  Screen,
+  SelectField,
+  Sheet,
+  showSnack,
+  Skeleton,
+} from '../../components/ui';
+import type {SelectOption} from '../../components/ui';
+import {useDcrAttendanceInfiniteQuery, useDcrDaysQuery} from '../../features/dcr/dcrApi';
+import type {DcrReport, DcrStats} from '../../features/dcr/dcrApi';
+import {useTourPeopleQuery} from '../../features/tour/tourApi';
+import {usePagedList} from '../../hooks/usePagedList';
 import {colors, fs, ms, s, vs} from '../../theme';
+import {todayISO} from '../../utils/dates';
 import {CheckInSheet} from './CheckInSheet';
 import {DcrCard} from './DcrCard';
 import {KpiTile} from './KpiTile';
-import {
-  MONTHS,
-  TODAY,
-  WEEKDAYS,
-  buildCsv,
-  duplicateIndexes,
-  isDateOrEmpty,
-  isoDate,
-  liveDcrs,
-} from './helpers';
+import {AttendanceRow, CheckInTile, MONTHS, WEEKDAYS, buildCsv, isoDate, toRow} from './helpers';
 
-/** DCR Attendance: register of every field visit, day by day. */
+const PAGE_SIZE = 10;
+const NO_STATS: DcrStats = {reports: 0, employees: 0, calls: 0, busiest: 0, look: 0, checkins: 0, photos: 0, duplicates: 0};
+const NO_DAYS: Record<string, number> = {};
+
+/**
+ * DCR Attendance: register of every field visit, day by day.
+ * Attendance is not entered anywhere: it is the check-ins of the Daily Call Reports,
+ * read from the server with the filters run there.
+ */
 export default function AttendanceScreen() {
   const navigation = useNavigation<any>();
-  const {toast} = useToast();
-  const {visits} = useAppStore();
+  const today = todayISO();
 
-  // Live field visits come first, then the seeded register.
-  const allDcrs: any[] = useMemo(() => [...liveDcrs(visits), ...attendance], [visits]);
-  const employees: string[] = [...new Set(allDcrs.map(dcr => dcr.emp))];
-
-  const [month, setMonth] = useState(new Date(2026, 10, 1));
+  const [month, setMonth] = useState(() => new Date(+today.slice(0, 4), +today.slice(5, 7) - 1, 1));
   const [day, setDay] = useState('');
   const [employee, setEmployee] = useState('');
-  const [fromText, setFromText] = useState('');
-  const [toText, setToText] = useState('');
+  const [fromDate, setFromDate] = useState('');
+  const [toDate, setToDate] = useState('');
   const [onlyFlagged, setOnlyFlagged] = useState(false);
-  const [selected, setSelected] = useState<{dcr: any; checkIn: any} | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [selected, setSelected] = useState<{dcr: AttendanceRow; checkIn: CheckInTile} | null>(null);
 
   const year = month.getFullYear();
   const monthIndex = month.getMonth();
   const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
 
-  // A half-typed date is ignored rather than applied.
-  const from = isDateOrEmpty(fromText) ? fromText : '';
-  const to = isDateOrEmpty(toText) ? toText : '';
+  const list = usePagedList<DcrReport>(useDcrAttendanceInfiniteQuery as any, {
+    per_page: PAGE_SIZE,
+    filter: {
+      employee: employee || undefined,
+      from: fromDate || undefined,
+      to: toDate || undefined,
+      day: day || undefined,
+      duplicates: onlyFlagged ? 1 : undefined,
+    },
+  });
+  // The badge on each day counts that day's reports for the employee chosen, whatever the dates.
+  const {data: dayCounts = NO_DAYS} = useDcrDaysQuery({
+    month: `${year}-${String(monthIndex + 1).padStart(2, '0')}`,
+    employee: employee || undefined,
+  });
+  const {data: people = []} = useTourPeopleQuery();
 
-  const filtered = allDcrs
-    .filter(
-      dcr =>
-        !(
-          (employee && dcr.emp !== employee) ||
-          (from && !(dcr.date >= from)) ||
-          (to && !(dcr.date <= to)) ||
-          (day && dcr.date !== day)
-        ),
-    )
-    .sort((a, b) => b.date.localeCompare(a.date));
-  const shown = onlyFlagged
-    ? filtered.filter(dcr => duplicateIndexes(dcr).size)
-    : filtered;
+  const shown = useMemo(() => list.rows.map(toRow), [list.rows]);
+  const stats = (list.stats as DcrStats | undefined) || NO_STATS;
+  const left = Math.max(0, list.total - shown.length);
+  const activeFilters = [employee, fromDate || toDate].filter(Boolean).length;
 
-  const checkInCount = filtered.reduce((sum, dcr) => sum + dcr.ci.length, 0);
-  const photoCount = filtered.reduce(
-    (sum, dcr) => sum + dcr.ci.filter((checkIn: any) => !checkIn.partial).length,
-    0,
-  );
-  const flaggedCount = filtered.filter(dcr => duplicateIndexes(dcr).size).length;
+  const employeeOptions: SelectOption[] = people.map(person => ({
+    label: person.name,
+    value: person.code || person.name,
+    note: [person.code, person.role].filter(Boolean).join(' · ') || undefined,
+  }));
 
   const exportCsv = () => {
-    Share.share({message: buildCsv(filtered), title: 'dcr-attendance.csv'})
-      .then(() => toast('CSV exported'))
-      .catch(() => toast('CSV exported'));
+    if (!shown.length) {
+      showSnack('Nothing to export in this view.', 'error');
+      return;
+    }
+    Share.share({message: buildCsv(shown), title: 'dcr-attendance.csv'})
+      .then(() => showSnack(left ? `Exported the ${shown.length} DCRs loaded so far.` : 'CSV exported'))
+      .catch(() => showSnack('The CSV could not be shared.', 'error'));
   };
 
   const resetFilters = () => {
     setEmployee('');
-    setFromText('');
-    setToText('');
+    setFromDate('');
+    setToDate('');
     setDay('');
     setOnlyFlagged(false);
   };
@@ -86,31 +102,28 @@ export default function AttendanceScreen() {
       title="DCR Attendance"
       subtitle="Register of every field visit, day by day"
       back
+      // Real data from the server, so no "SAMPLE DATA" marker.
+      sample={false}
+      onRefresh={list.refresh}
+      refreshing={list.isRefreshing}
       onBack={() => navigation.goBack()}>
-      <AppText sm muted style={styles.intro}>
-        Geo-tagged field check-ins and check-outs: photos, times and locations for each
-        daily call report.
-      </AppText>
-      <Button variant="outline" icon="download" title="Export CSV" onPress={exportCsv} />
-      <View style={styles.gap} />
-
       <View style={styles.tiles}>
         <KpiTile
           label="DCRs shown"
-          value={String(filtered.length)}
-          sub={new Set(filtered.map(dcr => dcr.emp)).size + ' employees'}
+          value={list.isLoading ? '…' : String(stats.reports)}
+          sub={stats.employees + ' employees'}
         />
         <KpiTile
           label="Check-ins"
-          value={String(checkInCount)}
+          value={String(stats.checkins)}
           sub="geo-tagged field visits"
         />
-        <KpiTile label="Photos" value={String(photoCount)} sub="captured at check-in" />
+        <KpiTile label="Photos" value={String(stats.photos)} sub="captured at check-in" />
         <KpiTile
           hot
           on={onlyFlagged}
           label="Needs a look"
-          value={String(flaggedCount)}
+          value={String(stats.duplicates)}
           sub={
             onlyFlagged
               ? 'showing only these, tap to clear'
@@ -120,62 +133,16 @@ export default function AttendanceScreen() {
         />
       </View>
 
-      <Card style={styles.card}>
-        <AppText bold style={styles.filterTitle}>
-          Employee
-        </AppText>
-        <View style={styles.employees}>
-          {['', ...employees].map(name => {
-            const active = employee === name;
-            return (
-              <Pressable
-                key={name}
-                onPress={() => {
-                  setEmployee(name);
-                  setDay('');
-                }}
-                style={[
-                  styles.employeeChip,
-                  {
-                    backgroundColor: active ? colors.green : colors.white,
-                    borderColor: active ? colors.green : colors.fieldBorder,
-                  },
-                ]}>
-                <AppText sm bold color={active ? colors.white : colors.ink}>
-                  {name || 'All employees'}
-                </AppText>
-              </Pressable>
-            );
-          })}
-        </View>
-        <View style={styles.dates}>
-          <View style={styles.flex}>
-            <Field
-              label="From date"
-              value={fromText}
-              onChangeText={text => {
-                setFromText(text);
-                setDay('');
-              }}
-              placeholder="YYYY-MM-DD"
-              error={isDateOrEmpty(fromText) ? undefined : 'Use YYYY-MM-DD'}
-            />
-          </View>
-          <View style={styles.flex}>
-            <Field
-              label="To date"
-              value={toText}
-              onChangeText={text => {
-                setToText(text);
-                setDay('');
-              }}
-              placeholder="YYYY-MM-DD"
-              error={isDateOrEmpty(toText) ? undefined : 'Use YYYY-MM-DD'}
-            />
-          </View>
-        </View>
-        <Button variant="outline" title="Reset" onPress={resetFilters} />
-      </Card>
+      <View style={styles.toolbar}>
+        <Button
+          small
+          variant="outline"
+          icon="options"
+          title={activeFilters ? `Filters (${activeFilters})` : 'Filters'}
+          onPress={() => setFiltersOpen(true)}
+        />
+        <Button small variant="outline" icon="download" title="Export CSV" onPress={exportCsv} />
+      </View>
 
       <View style={styles.monthRow}>
         <Pressable
@@ -186,7 +153,7 @@ export default function AttendanceScreen() {
           <Icon name="chevron-back" size={20} />
         </Pressable>
         <AppText bold style={styles.monthLabel}>
-          {MONTHS[monthIndex]} {year}
+          {MONTHS[monthIndex] + ' ' + year}
         </AppText>
         <Pressable
           onPress={() => setMonth(new Date(year, monthIndex + 1, 1))}
@@ -198,8 +165,8 @@ export default function AttendanceScreen() {
         <View style={styles.flex} />
         <Pressable
           onPress={() => {
-            setMonth(new Date(2026, 10, 1));
-            setDay(TODAY);
+            setMonth(new Date(+today.slice(0, 4), +today.slice(5, 7) - 1, 1));
+            setDay(today);
           }}
           style={styles.todayBtn}>
           <AppText sm bold color={colors.green}>
@@ -208,7 +175,7 @@ export default function AttendanceScreen() {
         </Pressable>
       </View>
 
-      <ScrollView
+      <ScrollView bounces={false} overScrollMode="never"
         horizontal
         showsHorizontalScrollIndicator={false}
         style={styles.days}
@@ -216,10 +183,9 @@ export default function AttendanceScreen() {
         {Array.from({length: daysInMonth}, (_, index) => {
           const date = new Date(year, monthIndex, index + 1);
           const iso = isoDate(date);
-          // The badge counts every DCR on that day, regardless of the filters.
-          const count = allDcrs.filter(dcr => dcr.date === iso).length;
+          const count = dayCounts[iso] || 0;
           const active = iso === day;
-          const isToday = iso === TODAY;
+          const isToday = iso === today;
           return (
             <Pressable
               key={iso}
@@ -257,17 +223,23 @@ export default function AttendanceScreen() {
         })}
       </ScrollView>
 
-      {shown.length ? (
+      {list.isLoading ? (
+        <Skeleton kind="day" count={2} />
+      ) : shown.length ? (
         shown.map(dcr => (
           <DcrCard
             key={dcr.id}
             dcr={dcr}
-            visits={visits}
-            onOpenCheckIn={(openedDcr, checkIn) =>
-              setSelected({dcr: openedDcr, checkIn})
-            }
+            onOpenCheckIn={(openedDcr, checkIn) => setSelected({dcr: openedDcr, checkIn})}
           />
         ))
+      ) : list.error ? (
+        <Card style={styles.empty}>
+          <AppText bold>{list.error.message}</AppText>
+          <View style={styles.more}>
+            <Button title="Try again" icon="refresh" small variant="outline" onPress={list.refresh} />
+          </View>
+        </Card>
       ) : (
         <Card style={styles.empty}>
           <AppText bold>No attendance records.</AppText>
@@ -276,12 +248,71 @@ export default function AttendanceScreen() {
           </AppText>
         </Card>
       )}
+      {left > 0 && (
+        <View style={styles.more}>
+          <Button
+            variant="outline"
+            title={list.isLoadingMore ? 'Loading…' : `Show more (${left.toLocaleString('en-IN')} left)`}
+            disabled={list.isLoadingMore}
+            onPress={list.loadMore}
+          />
+        </View>
+      )}
       {shown.length > 0 && (
         <AppText sm muted style={styles.showing}>
-          Showing {shown.length} DCR{shown.length > 1 ? 's' : ''}. Demo data from your
-          screenshot; photos are placeholders.
+          {`Showing ${shown.length} of ${list.total} DCRs.`}
         </AppText>
       )}
+
+      <Sheet
+        visible={filtersOpen}
+        onClose={() => setFiltersOpen(false)}
+        title="Filters"
+        footer={
+          <>
+            <Button variant="outline" title="Reset" onPress={resetFilters} />
+            <Button title="Apply" onPress={() => setFiltersOpen(false)} />
+          </>
+        }>
+        {employeeOptions.length > 1 && (
+          <SelectField
+            label="Employee"
+            value={employee}
+            options={employeeOptions}
+            onChange={value => {
+              setEmployee(value);
+              setDay('');
+            }}
+            placeholder="All employees"
+          />
+        )}
+        <View style={styles.dates}>
+          <View style={styles.flex}>
+            <DateField
+              label="From date"
+              value={fromDate}
+              max={toDate || undefined}
+              onChange={date => {
+                setFromDate(date);
+                setDay('');
+              }}
+              placeholder="Any date"
+            />
+          </View>
+          <View style={styles.flex}>
+            <DateField
+              label="To date"
+              value={toDate}
+              min={fromDate || undefined}
+              onChange={date => {
+                setToDate(date);
+                setDay('');
+              }}
+              placeholder="Any date"
+            />
+          </View>
+        </View>
+      </Sheet>
 
       <CheckInSheet selected={selected} onClose={() => setSelected(null)} />
     </Screen>
@@ -360,6 +391,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  empty: {alignItems: 'center', padding: ms(26)},
+  empty: {alignItems: 'center', padding: ms(26), gap: ms(6)},
+  toolbar: {flexDirection: 'row', gap: ms(8), marginBottom: vs(12)},
+  more: {flexDirection: 'row', marginTop: vs(4)},
   showing: {marginTop: vs(6), textAlign: 'center'},
 });

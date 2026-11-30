@@ -5,36 +5,49 @@ import {
   AppText,
   Button,
   Card,
-  Field,
+  DateField,
   Screen,
   SearchBar,
-  useToast,
+  SelectField,
+  Sheet,
+  showSnack,
+  Skeleton,
 } from '../../components/ui';
-import {useAppStore} from '../../store/AppStore';
-import {colors, fs, ms, vs} from '../../theme';
+import type {SelectOption} from '../../components/ui';
+import {useAppSelector} from '../../store/hooks';
+import {selectIsManagement} from '../../features/auth/authSlice';
+import {
+  usePublishTourPlansMutation,
+  useTourPeopleQuery,
+  useTourPlansInfiniteQuery,
+} from '../../features/tour/tourApi';
+import type {TourPlan, TourStats} from '../../features/tour/tourApi';
+import {useDebounced} from '../../hooks/useDebounced';
+import {usePagedList} from '../../hooks/usePagedList';
+import {colors, ms, vs} from '../../theme';
+import {todayISO} from '../../utils/dates';
 import {PublishDialog} from './PublishDialog';
 import {TourAgenda} from './TourAgenda';
 import {TourGrid} from './TourGrid';
 import {Chip, StatTile} from './TourParts';
 import {TourPlanSheet} from './TourPlanSheet';
-import {
-  EMPLOYEES,
-  TODAY,
-  TourDraft,
-  isValidDate,
-  needsAttention,
-} from './tourHelpers';
+import {TourDraft, monthEnd} from './tourHelpers';
 
 const VIEWS: [string, string][] = [
   ['agenda', 'Agenda'],
   ['grid', 'Grid'],
 ];
+const PAGE_SIZE = 20;
+const NO_STATS: TourStats = {plans: 0, unpublished: 0, calls: 0, employees: 0, attention: 0, attention_unpublished: 0};
 
-/** Tour plan: plan, schedule and publish daily field visits. */
+/**
+ * Tour plan: plan, schedule and publish daily field visits.
+ * The plans, the tiles, the people and every rule come from the server
+ * (features/tour/tourApi.ts); search and filters run there too.
+ */
 export default function TourScreen() {
   const navigation = useNavigation<any>();
-  const {toast} = useToast();
-  const {tours, setTours, setVisits} = useAppStore();
+  const isAdmin = useAppSelector(selectIsManagement);
 
   const [view, setView] = useState('agenda');
   const [employee, setEmployee] = useState('');
@@ -44,28 +57,38 @@ export default function TourScreen() {
   const [quickRange, setQuickRange] = useState('');
   const [attentionOnly, setAttentionOnly] = useState(false);
   const [draft, setDraft] = useState<TourDraft | null>(null);
-  const [draftError, setDraftError] = useState('');
   const [confirmPublish, setConfirmPublish] = useState(false);
-  const [activeCall, setActiveCall] = useState<number | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
-  // A half-typed date is ignored rather than filtering everything out.
-  const from = isValidDate(fromDate) ? fromDate : '';
-  const to = isValidDate(toDate) ? toDate : '';
-  const needle = query.trim().toLowerCase();
+  // The server is asked once typing pauses; it searches every plan, not only the ones loaded.
+  const search = useDebounced(query.trim(), 400);
+  /** What is being looked at. Publish uses the very same view. */
+  const viewArgs = {
+    search,
+    filter: {
+      employee: employee || undefined,
+      from: fromDate || undefined,
+      to: toDate || undefined,
+      attention: attentionOnly ? 1 : undefined,
+    },
+  };
+  const list = usePagedList<TourPlan>(useTourPlansInfiniteQuery as any, {per_page: PAGE_SIZE, ...viewArgs});
+  const {data: people = []} = useTourPeopleQuery();
+  const [publishPlans, {isLoading: publishing}] = usePublishTourPlansMutation();
 
-  const shown = tours
-    .filter(
-      plan =>
-        (!employee || plan.emp === employee) &&
-        (!from || plan.date >= from) &&
-        (!to || plan.date <= to) &&
-        (!needle ||
-          (plan.emp + ' ' + plan.calls.join(' '))
-            .toLowerCase()
-            .includes(needle)) &&
-        (!attentionOnly || needsAttention(plan)),
-    )
-    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.id - b.id));
+  const shown = list.rows;
+  const stats = (list.stats as TourStats | undefined) || NO_STATS;
+  const left = Math.max(0, list.total - shown.length);
+  const unpublished = attentionOnly ? stats.attention_unpublished : stats.unpublished;
+  const today = todayISO();
+  // A quick range is shown on its own chip, so it is not counted again on the Filters button.
+  const activeFilters = (employee ? 1 : 0) + (!quickRange && (fromDate || toDate) ? 1 : 0);
+
+  const employeeOptions: SelectOption[] = people.map(person => ({
+    label: person.name,
+    value: person.code || person.name,
+    note: [person.code, person.role].filter(Boolean).join(' · ') || undefined,
+  }));
 
   const pickQuickRange = (range: string) => {
     if (quickRange === range) {
@@ -75,36 +98,53 @@ export default function TourScreen() {
     } else {
       setQuickRange(range);
       if (range === 'today') {
-        setFromDate(TODAY);
-        setToDate(TODAY);
+        setFromDate(today);
+        setToDate(today);
       } else {
-        setFromDate(TODAY.slice(0, 8) + '01');
-        setToDate(TODAY.slice(0, 8) + '31');
+        setFromDate(today.slice(0, 8) + '01');
+        setToDate(monthEnd(today));
       }
     }
   };
 
-  const openPlan = (plan?: any) => {
-    setDraftError('');
-    setActiveCall(null);
-    setDraft(
-      plan
-        ? {
-            id: plan.id,
-            emp: plan.emp,
-            date: plan.date,
-            calls: plan.calls.length ? [...plan.calls] : [''],
-            ta: String(plan.ta || ''),
-          }
-        : {id: 0, emp: EMPLOYEES[0], date: TODAY, calls: [''], ta: ''},
-    );
+  const openPlan = (plan?: TourPlan) => {
+    if (!plan) {
+      const me = people[0];
+      setDraft({
+        id: 0,
+        who: me ? me.code || me.name : '',
+        emp: me ? me.name : '',
+        date: today,
+        calls: [{name: '', accountId: null}],
+        ta: '',
+        pub: false,
+        canReopen: false,
+      });
+      return;
+    }
+    if (!plan.can.edit) {
+      // The server would refuse the change; say why instead of opening a form that cannot be saved.
+      showSnack(
+        plan.pub
+          ? 'This plan is published. Ask management to reopen it before changing it.'
+          : 'This day is over, so the plan can no longer be changed.',
+        'error',
+      );
+      return;
+    }
+    setDraft({
+      id: plan.id,
+      who: plan.code || plan.emp,
+      emp: plan.emp,
+      date: plan.date || today,
+      calls: plan.calls.length
+        ? plan.calls.map(call => ({name: call.name, accountId: call.accountId}))
+        : [{name: '', accountId: null}],
+      ta: plan.ta === null ? '' : String(plan.ta),
+      pub: plan.pub,
+      canReopen: plan.can.reopen,
+    });
   };
-
-  const unpublished = shown.filter(plan => !plan.pub);
-  const unpublishedAttention = unpublished.filter(needsAttention).length;
-  const knownCalls: string[] = [
-    ...new Set<string>(tours.flatMap(plan => plan.calls)),
-  ];
 
   const resetFilters = () => {
     setEmployee('');
@@ -116,36 +156,14 @@ export default function TourScreen() {
   };
 
   const publish = () => {
-    const ids = unpublished.map(plan => plan.id);
-    setTours(list =>
-      list.map(plan => (ids.includes(plan.id) ? {...plan, pub: true} : plan)),
-    );
-    // Each named call becomes a planned field visit, unless it is already there.
-    setVisits(visits => {
-      const added: any[] = [];
-      unpublished.forEach(plan =>
-        plan.calls.forEach((client: string, index: number) => {
-          if (
-            !visits.some(
-              visit => visit.planId === plan.id && visit.client === client,
-            )
-          ) {
-            added.push({
-              id: 'V-' + plan.id + '-' + (index + 1),
-              emp: plan.emp,
-              date: plan.date,
-              client,
-              src: 'plan',
-              planId: plan.id,
-              st: 'planned',
-            });
-          }
-        }),
-      );
-      return [...visits, ...added];
-    });
-    setConfirmPublish(false);
-    toast(ids.length + ' plan' + (ids.length > 1 ? 's' : '') + ' published to DCR');
+    if (publishing) {
+      return;
+    }
+    publishPlans(viewArgs)
+      .unwrap()
+      .then(result => showSnack(result.message))
+      .catch(() => {})
+      .finally(() => setConfirmPublish(false));
   };
 
   return (
@@ -153,6 +171,10 @@ export default function TourScreen() {
       title="Tour plan"
       subtitle="Plan, schedule and publish your daily field visits"
       back
+      // Real data from the server, so no "SAMPLE DATA" marker.
+      sample={false}
+      onRefresh={list.refresh}
+      refreshing={list.isRefreshing}
       onBack={() => navigation.goBack()}>
       <View style={styles.actions}>
         <Button
@@ -160,10 +182,10 @@ export default function TourScreen() {
           icon="send"
           title="Publish to DCR"
           onPress={() => {
-            if (unpublished.length) {
+            if (unpublished) {
               setConfirmPublish(true);
             } else {
-              toast('Nothing to publish in this view');
+              showSnack('Nothing to publish in this view');
             }
           }}
         />
@@ -178,94 +200,54 @@ export default function TourScreen() {
       <View style={styles.tiles}>
         <StatTile
           label="Plans"
-          value={String(tours.length)}
-          sub={tours.filter(plan => !plan.pub).length + ' not yet published'}
+          value={String(stats.plans)}
+          sub={stats.unpublished + ' not yet published'}
         />
         <StatTile
           label="Calls planned"
-          value={String(tours.reduce((sum, plan) => sum + plan.total, 0))}
-          sub="across all plans"
+          value={String(stats.calls)}
+          sub="across these plans"
         />
         <StatTile
           label="Employees"
-          value={String(new Set(tours.map(plan => plan.emp)).size)}
+          value={String(stats.employees)}
           sub="with a plan"
         />
         <StatTile
           hot
           on={attentionOnly}
           label="Needs attention"
-          value={String(tours.filter(needsAttention).length)}
+          value={String(stats.attention)}
           sub="calls not named"
           onPress={() => setAttentionOnly(!attentionOnly)}
         />
       </View>
 
-      <Card style={styles.filters}>
-        <AppText bold style={styles.label}>
-          Employee
-        </AppText>
-        <View style={[styles.chips, styles.chipsWrap]}>
-          {['', ...EMPLOYEES].map(emp => (
-            <Chip
-              key={emp}
-              on={employee === emp}
-              label={emp || 'All employees'}
-              onPress={() => setEmployee(emp)}
-            />
-          ))}
-        </View>
-        <View style={styles.dates}>
-          <View style={styles.flex}>
-            <Field
-              label="From"
-              value={fromDate}
-              onChangeText={text => {
-                setFromDate(text);
-                setQuickRange('');
-              }}
-              placeholder="YYYY-MM-DD"
-              error={isValidDate(fromDate) ? undefined : 'Use YYYY-MM-DD'}
-            />
-          </View>
-          <View style={styles.flex}>
-            <Field
-              label="To"
-              value={toDate}
-              onChangeText={text => {
-                setToDate(text);
-                setQuickRange('');
-              }}
-              placeholder="YYYY-MM-DD"
-              error={isValidDate(toDate) ? undefined : 'Use YYYY-MM-DD'}
-            />
-          </View>
-        </View>
-        <AppText bold style={styles.label}>
-          Quick range
-        </AppText>
-        <View style={styles.chips}>
-          <Chip
-            on={quickRange === 'today'}
-            label="Today"
-            onPress={() => pickQuickRange('today')}
-          />
-          <Chip
-            on={quickRange === 'month'}
-            label="This month"
-            onPress={() => pickQuickRange('month')}
-          />
-        </View>
-        <AppText bold style={styles.label}>
-          Search
-        </AppText>
-        <SearchBar
-          value={query}
-          onChangeText={setQuery}
-          placeholder="Employee or call location"
+      <SearchBar
+        value={query}
+        onChangeText={setQuery}
+        placeholder="Employee or call location"
+      />
+
+      <View style={styles.toolbar}>
+        <Button
+          small
+          variant="outline"
+          icon="options"
+          title={activeFilters ? `Filters (${activeFilters})` : 'Filters'}
+          onPress={() => setFiltersOpen(true)}
         />
-        <Button variant="outline" title="Reset" onPress={resetFilters} />
-      </Card>
+        <Chip
+          on={quickRange === 'today'}
+          label="Today"
+          onPress={() => pickQuickRange('today')}
+        />
+        <Chip
+          on={quickRange === 'month'}
+          label="This month"
+          onPress={() => pickQuickRange('month')}
+        />
+      </View>
 
       <View style={styles.viewToggle}>
         {VIEWS.map(([key, label]) => (
@@ -284,12 +266,21 @@ export default function TourScreen() {
         ))}
       </View>
 
-      {shown.length ? (
+      {list.isLoading ? (
+        <Skeleton kind="cards" count={3} />
+      ) : shown.length ? (
         view === 'grid' ? (
           <TourGrid plans={shown} onOpen={openPlan} />
         ) : (
           <TourAgenda plans={shown} onOpen={openPlan} />
         )
+      ) : list.error ? (
+        <Card style={styles.empty}>
+          <AppText bold>{list.error.message}</AppText>
+          <View style={styles.retry}>
+            <Button title="Try again" icon="refresh" small variant="outline" onPress={list.refresh} />
+          </View>
+        </Card>
       ) : (
         <Card style={styles.empty}>
           <AppText bold>No tour plans match.</AppText>
@@ -299,29 +290,75 @@ export default function TourScreen() {
         </Card>
       )}
 
+      {left > 0 && (
+        <View style={styles.more}>
+          <Button
+            variant="outline"
+            title={list.isLoadingMore ? 'Loading…' : `Show more (${left.toLocaleString('en-IN')} left)`}
+            disabled={list.isLoadingMore}
+            onPress={list.loadMore}
+          />
+        </View>
+      )}
+
       <AppText sm muted style={styles.count}>
-        {shown.length} of {tours.length} plans
-        {attentionOnly ? ' · showing plans that need attention' : ''} · tap a
-        plan to edit
+        {`${shown.length} of ${list.total} plans${attentionOnly ? ' · showing plans that need attention' : ''} · tap a plan to edit`}
       </AppText>
 
-      <TourPlanSheet
-        draft={draft}
-        setDraft={setDraft}
-        error={draftError}
-        setError={setDraftError}
-        activeCall={activeCall}
-        setActiveCall={setActiveCall}
-        tours={tours}
-        setTours={setTours}
-        knownCalls={knownCalls}
-        toast={toast}
-      />
+      <Sheet
+        visible={filtersOpen}
+        onClose={() => setFiltersOpen(false)}
+        title="Filters"
+        footer={
+          <>
+            <Button variant="outline" title="Reset" onPress={resetFilters} />
+            <Button title="Apply" onPress={() => setFiltersOpen(false)} />
+          </>
+        }>
+        {employeeOptions.length > 1 && (
+          <SelectField
+            label="Employee"
+            value={employee}
+            options={employeeOptions}
+            onChange={setEmployee}
+            placeholder="All employees"
+          />
+        )}
+        <View style={styles.dates}>
+          <View style={styles.flex}>
+            <DateField
+              label="From"
+              value={fromDate}
+              max={toDate || undefined}
+              onChange={date => {
+                setFromDate(date);
+                setQuickRange('');
+              }}
+              placeholder="Any date"
+            />
+          </View>
+          <View style={styles.flex}>
+            <DateField
+              label="To"
+              value={toDate}
+              min={fromDate || undefined}
+              onChange={date => {
+                setToDate(date);
+                setQuickRange('');
+              }}
+              placeholder="Any date"
+            />
+          </View>
+        </View>
+      </Sheet>
+
+      <TourPlanSheet draft={draft} setDraft={setDraft} people={people} anyDate={isAdmin} />
 
       <PublishDialog
         visible={confirmPublish}
-        count={unpublished.length}
-        attentionCount={unpublishedAttention}
+        count={unpublished}
+        attentionCount={stats.attention_unpublished}
+        busy={publishing}
         onCancel={() => setConfirmPublish(false)}
         onPublish={publish}
       />
@@ -337,10 +374,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'space-between',
   },
-  filters: {padding: ms(12)},
-  label: {fontSize: fs(14), marginBottom: vs(6)},
-  chips: {flexDirection: 'row', gap: ms(6), marginBottom: vs(12)},
-  chipsWrap: {flexWrap: 'wrap'},
+  toolbar: {flexDirection: 'row', alignItems: 'center', gap: ms(8), marginBottom: vs(12)},
   dates: {flexDirection: 'row', gap: ms(10)},
   viewToggle: {
     flexDirection: 'row',
@@ -356,6 +390,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  empty: {alignItems: 'center', padding: ms(26)},
+  empty: {alignItems: 'center', padding: ms(26), gap: ms(6)},
+  retry: {flexDirection: 'row', width: ms(170), marginTop: vs(8)},
+  more: {flexDirection: 'row', marginTop: vs(4), marginBottom: vs(8)},
   count: {textAlign: 'center', marginTop: vs(4)},
 });

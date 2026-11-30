@@ -74,15 +74,19 @@ export function HoldSwitch({
   on,
   onChange,
   label,
+  disabled,
 }: {
   on: boolean;
   onChange: (value: boolean) => void;
   label: string;
+  /** Only management can hold a payment; a paid one cannot be held. */
+  disabled?: boolean;
 }) {
   return (
     <Switch
       value={on}
       onValueChange={onChange}
+      disabled={disabled}
       accessibilityLabel={label}
       trackColor={{false: '#CFC7B0', true: '#E9A23B'}}
       thumbColor="#fff"

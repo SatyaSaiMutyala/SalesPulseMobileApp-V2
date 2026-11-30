@@ -13,19 +13,23 @@ import {
   SearchBar,
   Segmented,
   Sheet,
-  useToast,
+  showSnack,
+  Skeleton,
 } from '../../components/ui';
-import {contacts as contactsSeed} from '../../data';
+import {isApiError} from '../../api/types';
+import {
+  useContactsInfiniteQuery,
+  useCreateContactMutation,
+  useUpdateContactMutation,
+} from '../../features/contacts/contactsApi';
+import type {Contact, ContactCounts} from '../../features/contacts/contactsApi';
+import {useLeadOptionsQuery} from '../../features/leads/leadsApi';
+import {useDebounced} from '../../hooks/useDebounced';
+import {usePagedList} from '../../hooks/usePagedList';
 import {colors, ms, s, vs} from '../../theme';
 import {ContactCard} from './ContactCard';
 import {ContactFormSheet} from './ContactFormSheet';
-import {
-  AUTHORITIES,
-  blankContact,
-  CORPORATE_CONTACTS,
-  DEPARTMENTS,
-  digitsOf,
-} from './contactUtils';
+import {blankContact, digitsOf} from './contactUtils';
 
 type SortKey = 'biz' | 'name' | 'dep';
 
@@ -34,14 +38,16 @@ const SORT_LABEL: Record<SortKey, string> = {
   name: 'Name',
   dep: 'Department',
 };
+/** What the server is asked to sort by. */
+const SORT_PARAM: Record<SortKey, string> = {biz: 'business', name: 'name', dep: 'department'};
+/** Tab → the server's "missing" filter. */
+const MISSING: Record<string, string | undefined> = {nophone: 'phone', nodep: 'department', nodes: 'designation'};
+const PAGE_SIZE = 20;
+const NO_COUNTS: ContactCounts = {all: 0, with_phone: 0, nophone: 0, nodep: 0, nodes: 0};
 
 /** Contacts directory. `corp` shows the corporate contacts list instead. */
 export default function ContactsScreen({corp}: {corp?: boolean}) {
   const navigation = useNavigation<any>();
-  const {toast} = useToast();
-  const [contacts, setContacts] = useState<any[]>(() =>
-    corp ? CORPORATE_CONTACTS : contactsSeed,
-  );
   const [segment, setSegment] = useState('all');
   const [query, setQuery] = useState('');
   const [department, setDepartment] = useState('');
@@ -49,41 +55,32 @@ export default function ContactsScreen({corp}: {corp?: boolean}) {
   const [sortBy, setSortBy] = useState<SortKey>('biz');
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [draft, setDraft] = useState<any | null>(null);
-  const [errors, setErrors] = useState<{name?: string; ph?: string}>({});
+  const [errors, setErrors] = useState<{name?: string; ph?: string; biz?: string}>({});
 
-  const withPhone = contacts.filter(c => c.ph).length;
-  const missingPhone = contacts.filter(c => !c.ph).length;
-  const noDepartment = contacts.filter(c => !c.dep).length;
-  const noDesignation = contacts.filter(c => !c.des).length;
+  // The server is asked once typing pauses; it searches every contact, not only the ones loaded.
+  const search = useDebounced(query.trim(), 400);
+  const list = usePagedList<Contact>(useContactsInfiniteQuery as any, {
+    per_page: PAGE_SIZE,
+    search,
+    sort: SORT_PARAM[sortBy],
+    filter: {
+      segment: corp ? 'corporate' : 'customer',
+      department: department || undefined,
+      authority: authority || undefined,
+      missing: MISSING[segment],
+    },
+  });
+  const [createContact, {isLoading: creating}] = useCreateContactMutation();
+  const [updateContact, {isLoading: updating}] = useUpdateContactMutation();
+  // The choices come from the server, which reads them from the Dropdown Master in the database.
+  const {data: options} = useLeadOptionsQuery();
+  const authorities = options?.authorities || [];
+  const departments = options?.departments || [];
+  const salutations = options?.salutations || [];
 
-  const needle = query.trim().toLowerCase();
-  const sortValue = (c: any): string =>
-    sortBy === 'name'
-      ? c.name.toLowerCase()
-      : sortBy === 'dep'
-      ? (c.dep || '~').toLowerCase() // "~" sorts contacts without a department last
-      : c.biz.toLowerCase();
-
-  const visible = contacts
-    .filter(
-      c =>
-        (!needle ||
-          (c.sal + ' ' + c.name + ' ' + c.biz + ' ' + c.ph)
-            .toLowerCase()
-            .includes(needle) ||
-          // a search of 3+ digits also matches phone numbers ignoring spaces / dashes
-          (digitsOf(needle).length > 2 &&
-            digitsOf(c.ph).includes(digitsOf(needle)))) &&
-        (!department || c.dep === department) &&
-        (!authority || c.auth === authority) &&
-        (segment === 'all' ||
-          (segment === 'nophone' && !c.ph) ||
-          (segment === 'nodep' && !c.dep) ||
-          (segment === 'nodes' && !c.des)),
-    )
-    .sort((a, b) =>
-      sortValue(a) < sortValue(b) ? -1 : sortValue(a) > sortValue(b) ? 1 : 0,
-    );
+  const visible = list.rows;
+  const counts = (list.counts as ContactCounts | undefined) || NO_COUNTS;
+  const left = Math.max(0, list.total - visible.length);
 
   const openForm = (contact?: any) => {
     setErrors({});
@@ -91,10 +88,16 @@ export default function ContactsScreen({corp}: {corp?: boolean}) {
   };
 
   const saveContact = () => {
-    const found: {name?: string; ph?: string} = {};
+    if (creating || updating) {
+      return;
+    }
+    const found: {name?: string; ph?: string; biz?: string} = {};
     const digits = digitsOf(draft.ph);
     if (!draft.name.trim()) {
-      found.name = 'Name is required';
+      found.name = 'Name is required.';
+    }
+    if (!draft.id && !draft.biz.trim()) {
+      found.biz = 'Business is required.';
     }
     // Phone is optional; when given it must be 10 digits, or 91 + 10 digits.
     if (
@@ -102,22 +105,39 @@ export default function ContactsScreen({corp}: {corp?: boolean}) {
       digits.length !== 10 &&
       !(digits.length === 12 && digits.startsWith('91'))
     ) {
-      found.ph = 'Enter a 10-digit mobile number';
+      found.ph = 'Enter a 10-digit mobile number.';
     }
     setErrors(found);
     if (Object.keys(found).length) {
       return;
     }
-    if (draft.id) {
-      setContacts(list => list.map(c => (c.id === draft.id ? draft : c)));
-    } else {
-      setContacts(list => [
-        {...draft, id: Math.max(0, ...list.map(c => c.id)) + 1},
-        ...list,
-      ]);
-    }
-    setDraft(null);
-    toast('Contact saved');
+    const fields = {
+      sal: draft.sal,
+      name: draft.name.trim(),
+      dep: draft.dep,
+      des: draft.des,
+      ph: draft.ph,
+      auth: draft.auth,
+    };
+    const saving = draft.id
+      ? updateContact({id: draft.id, changes: fields})
+      : createContact({...fields, biz: draft.biz.trim(), segment: corp ? 'corporate' : 'customer'});
+    saving
+      .unwrap()
+      .then(result => {
+        setDraft(null);
+        showSnack(result.message);
+      })
+      .catch(error => {
+        // The snackbar has shown the message; put each problem under its field too.
+        if (isApiError(error) && error.errors) {
+          setErrors({
+            name: error.errors.name?.[0],
+            ph: error.errors.ph?.[0],
+            biz: error.errors.biz?.[0],
+          });
+        }
+      });
   };
 
   const activeFilters = [department, authority].filter(Boolean).length;
@@ -125,8 +145,13 @@ export default function ContactsScreen({corp}: {corp?: boolean}) {
   return (
     <Screen
       title={corp ? 'Corporate contacts' : 'Your contacts'}
-      subtitle={`${contacts.length} contacts`}
+      subtitle={`${counts.all.toLocaleString('en-IN')} contacts`}
       back
+      // Real data from the server, so no "SAMPLE DATA" marker.
+      sample={false}
+      // Pull down to fetch the list again.
+      onRefresh={list.refresh}
+      refreshing={list.isRefreshing}
       onBack={() => navigation.goBack()}
       right={
         <Pressable onPress={() => openForm()} accessibilityLabel="New contact">
@@ -139,20 +164,20 @@ export default function ContactsScreen({corp}: {corp?: boolean}) {
         </Pressable>
       }>
       <Grid>
-        <Kpi label="Contacts" value={String(contacts.length)} tint={0} />
-        <Kpi label="With phone" value={String(withPhone)} tint={2} />
-        <Kpi label="Missing phone" value={String(missingPhone)} tint={3} />
-        <Kpi label="No department" value={String(noDepartment)} tint={1} />
+        <Kpi label="Contacts" value={list.isLoading ? '…' : String(counts.all)} tint={0} />
+        <Kpi label="With phone" value={String(counts.with_phone)} tint={2} />
+        <Kpi label="Missing phone" value={String(counts.nophone)} tint={3} />
+        <Kpi label="No department" value={String(counts.nodep)} tint={1} />
       </Grid>
 
       <Segmented
         value={segment}
         onChange={setSegment}
         options={[
-          {key: 'all', label: 'All contacts', count: contacts.length},
-          {key: 'nophone', label: 'Missing phone', count: missingPhone},
-          {key: 'nodep', label: 'No department', count: noDepartment},
-          {key: 'nodes', label: 'No designation', count: noDesignation},
+          {key: 'all', label: 'All contacts', count: counts.all},
+          {key: 'nophone', label: 'Missing phone', count: counts.nophone},
+          {key: 'nodep', label: 'No department', count: counts.nodep},
+          {key: 'nodes', label: 'No designation', count: counts.nodes},
         ]}
       />
 
@@ -183,16 +208,43 @@ export default function ContactsScreen({corp}: {corp?: boolean}) {
         />
       </View>
 
-      {visible.length ? (
-        visible.map(contact => (
-          <ContactCard
-            key={contact.id}
-            contact={contact}
-            onEdit={() => openForm(contact)}
-          />
-        ))
+      {list.isLoading ? (
+        <Skeleton kind="rows" />
+      ) : list.error && !visible.length ? (
+        <View style={styles.failed}>
+          <Icon name="cloud-offline-outline" size={30} color={colors.mute} />
+          <AppText bold style={styles.failedText}>
+            {list.error.message}
+          </AppText>
+          <View style={styles.retry}>
+            <Button small variant="outline" icon="refresh" title="Try again" onPress={list.refresh} />
+          </View>
+        </View>
+      ) : visible.length ? (
+        // Dimmed while a new search or filter is on its way.
+        <View style={list.isSearching && styles.dimmed}>
+          {visible.map(contact => (
+            <ContactCard key={contact.id} contact={contact} onEdit={() => openForm(contact)} />
+          ))}
+          {list.hasMore && (
+            <View style={styles.more}>
+              <Button
+                variant="outline"
+                title={list.isLoadingMore ? 'Loading…' : `Show more (${left.toLocaleString('en-IN')} left)`}
+                loading={list.isLoadingMore}
+                onPress={list.loadMore}
+              />
+            </View>
+          )}
+        </View>
       ) : (
-        <EmptyState text="No contacts match your filters." />
+        <EmptyState
+          text={
+            query || department || authority || segment !== 'all'
+              ? 'No contacts match your filters.'
+              : 'No contacts yet. Tap New to add one.'
+          }
+        />
       )}
 
       <Sheet
@@ -216,13 +268,13 @@ export default function ContactsScreen({corp}: {corp?: boolean}) {
           label="Department"
           value={department}
           onChange={option => setDepartment(department === option ? '' : option)}
-          options={DEPARTMENTS}
+          options={departments}
         />
         <ChoiceChips
           label="Authority"
           value={authority}
           onChange={option => setAuthority(authority === option ? '' : option)}
-          options={AUTHORITIES}
+          options={authorities}
         />
       </Sheet>
 
@@ -230,6 +282,10 @@ export default function ContactsScreen({corp}: {corp?: boolean}) {
         draft={draft}
         onChange={setDraft}
         errors={errors}
+        authorities={authorities}
+        departments={departments}
+        salutations={salutations}
+        saving={creating || updating}
         onSave={saveContact}
         onClose={() => setDraft(null)}
       />
@@ -248,4 +304,11 @@ const styles = StyleSheet.create({
     gap: ms(4),
   },
   toolbar: {flexDirection: 'row', gap: ms(8), marginBottom: vs(12)},
+  loading: {paddingVertical: vs(40)},
+  failed: {alignItems: 'center', padding: ms(24), gap: ms(6)},
+  failedText: {textAlign: 'center'},
+  // Button stretches with flex: 1, so it needs a row to size against.
+  retry: {flexDirection: 'row', width: s(170), marginTop: vs(8)},
+  dimmed: {opacity: 0.5},
+  more: {flexDirection: 'row'},
 });

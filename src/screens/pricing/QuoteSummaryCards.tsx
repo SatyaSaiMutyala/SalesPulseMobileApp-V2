@@ -1,10 +1,10 @@
 import React from 'react';
 import {StyleSheet, View} from 'react-native';
-import {AppText, Card, Icon, Pill} from '../../components/ui';
-import {BN, INR, ready, standOf, tot} from '../../services/pricing';
+import {AppText, Card, Icon} from '../../components/ui';
+import {BN, INR, ready, tot} from '../../services/pricing';
 import {colors, fs, ms, s, vs} from '../../theme';
 import {MiniButton} from './PricingControls';
-import {QuoteSession, str} from './pricingHelpers';
+import {QuoteSession} from './pricingHelpers';
 
 /** Teal totals panel: approved / requested monthly value, key counts and the submission checklist. */
 export function QuoteTotalsCard({quote, editable}: {quote: any; editable: boolean}) {
@@ -68,72 +68,6 @@ export function QuoteTotalsCard({quote, editable}: {quote: any; editable: boolea
         </View>
       )}
     </View>
-  );
-}
-
-/** Billing history of the client code, to weigh the request against. */
-export function AccountStandingCard({quote}: {quote: any}) {
-  const standing = standOf(quote.code);
-  const requested = tot(quote).req;
-  // How many times the current monthly revenue the request is worth.
-  const multiple = standing.rev > 0 && requested > 0 ? requested / standing.rev : 0;
-  const facts: [string, any][] = [
-    ['Outstanding', standing.out == null ? '—' : INR(standing.out)],
-    ['Customer rating', standing.rate || '—'],
-    ['ARPP', standing.arpp ? INR(standing.arpp) : '—'],
-    ['ARPT', standing.arpt ? INR(standing.arpt) : '—'],
-    ['PT ratio', str(standing.ptr) || '—'],
-    ['Payment defaults', standing.def || '—'],
-  ];
-
-  return (
-    <Card>
-      <View style={styles.cardHead}>
-        <AppText mono sm muted bold>
-          ACCOUNT STANDING
-        </AppText>
-        <Pill label="sample figures" tone="warn" />
-      </View>
-      {standing.rev === 0 && standing.arpp === null ? (
-        <View style={styles.noHistory}>
-          <AppText sm color="#7A4800">
-            No billing history on this code yet, so the commitment is the approver's only safeguard.
-          </AppText>
-        </View>
-      ) : (
-        <>
-          <AppText mono sm muted>
-            AVG REVENUE / MONTH · LAST 6 MONTHS
-          </AppText>
-          <AppText lg bold>
-            {INR(standing.rev)}
-          </AppText>
-          <View style={styles.facts}>
-            {facts.map(([label, value]) => (
-              <View key={label} style={styles.half}>
-                <AppText mono sm muted style={styles.tiny}>
-                  {label.toUpperCase()}
-                </AppText>
-                <AppText sm bold>
-                  {value}
-                </AppText>
-              </View>
-            ))}
-          </View>
-          {multiple > 0 && (
-            <View style={[styles.multiple, {backgroundColor: multiple > 2 ? '#FFF3D9' : '#EAF4EE'}]}>
-              <AppText sm>
-                Requested monthly value is{' '}
-                <AppText sm bold>
-                  {multiple.toFixed(1)}×
-                </AppText>{' '}
-                the current monthly revenue.
-              </AppText>
-            </View>
-          )}
-        </>
-      )}
-    </Card>
   );
 }
 

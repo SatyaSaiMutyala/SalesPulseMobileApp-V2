@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { AppText, Button, Card, ChoiceChips } from '../../components/ui';
+import { AppText, Button, Card, ChoiceChips, SelectField } from '../../components/ui';
 import { ms, vs } from '../../theme';
 import { EntryHead, PathField, StepProps } from './formBits';
 import {
@@ -11,11 +11,15 @@ import {
   blankDoctor,
   ordersPerMonth,
 } from './helpers';
+import { CustomerAccountSheet, DoctorSheet } from './Lookups';
 import { CheckRow } from './parts';
 
 /** Step 3 — the prescribing doctors, and volume going to competitors. */
 export function FormOrderStep({ request, setValue, mutate }: StepProps) {
   const bind = { request, setValue };
+  /** The doctor card a contact or a customer account is being picked for. */
+  const [doctorFor, setDoctorFor] = useState<number | null>(null);
+  const [accountFor, setAccountFor] = useState<number | null>(null);
   return (
     <>
       <AppText bold lg>
@@ -45,6 +49,9 @@ export function FormOrderStep({ request, setValue, mutate }: StepProps) {
             title={doctor.name || 'Doctor ' + (index + 1)}
             onRemove={() => mutate(draft => draft.doctors.splice(index, 1))}
           />
+          <View style={styles.lookup}>
+            <Button small variant="outline" icon="search" title="Choose from your contacts" onPress={() => setDoctorFor(index)} />
+          </View>
           <PathField
             {...bind}
             label="Doctor *"
@@ -66,6 +73,9 @@ export function FormOrderStep({ request, setValue, mutate }: StepProps) {
             label="Customer account"
             path={`doctors.${index}.cust`}
           />
+          <View style={styles.lookupAfter}>
+            <Button small variant="outline" icon="search" title="Choose from your pipeline" onPress={() => setAccountFor(index)} />
+          </View>
           <PathField
             {...bind}
             label="Test orders / month"
@@ -144,11 +154,45 @@ export function FormOrderStep({ request, setValue, mutate }: StepProps) {
         onPress={() => mutate(draft => draft.comps.push(blankCompetitor()))}
       />
       <View style={styles.spacer} />
-      <ChoiceChips
+      <SelectField
         label="We win this on"
         value={request.win}
         onChange={value => setValue('win', value)}
         options={WIN_ON}
+        placeholder="Choose what we win on"
+      />
+      <DoctorSheet
+        visible={doctorFor !== null}
+        onClose={() => setDoctorFor(null)}
+        onPick={contact =>
+          mutate(draft => {
+            const doctor = draft.doctors[doctorFor as number];
+            if (!doctor) {
+              return;
+            }
+            doctor.name = [contact.sal, contact.name].filter(Boolean).join(' ');
+            // The contact's business is both where the doctor sits and, unless typed already, the account.
+            doctor.hosp = contact.biz || doctor.hosp;
+            if (!String(doctor.cust || '').trim()) {
+              doctor.cust = contact.biz || '';
+            }
+            if (!String(doctor.spec || '').trim()) {
+              doctor.spec = contact.des || '';
+            }
+          })
+        }
+      />
+      <CustomerAccountSheet
+        visible={accountFor !== null}
+        onClose={() => setAccountFor(null)}
+        onPick={customer =>
+          mutate(draft => {
+            const doctor = draft.doctors[accountFor as number];
+            if (doctor) {
+              doctor.cust = customer.name;
+            }
+          })
+        }
       />
     </>
   );
@@ -163,6 +207,8 @@ const styles = StyleSheet.create({
     marginVertical: vs(6),
   },
   card: { padding: ms(12) },
+  lookup: { marginTop: vs(8), marginBottom: vs(10), alignItems: 'flex-start' },
+  lookupAfter: { marginTop: vs(-4), marginBottom: vs(12), alignItems: 'flex-start' },
   competitorsTitle: { marginTop: vs(14) },
   competitorsSub: { marginBottom: vs(6) },
   spacer: { height: vs(12) },

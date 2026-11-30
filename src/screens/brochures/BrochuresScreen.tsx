@@ -1,82 +1,71 @@
-import React, {useState} from 'react';
-import {Pressable, Share, StyleSheet, View} from 'react-native';
+import React, {useMemo, useState} from 'react';
+import {Linking, Pressable, StyleSheet, View} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
+import {useSelector} from 'react-redux';
+import {AppText, Button, EmptyState, Screen, SearchBar, Segmented, Skeleton, showSnack} from '../../components/ui';
+import {isApiError} from '../../api/types';
 import {
-  AppText,
-  Button,
-  Card,
-  EmptyState,
-  Icon,
-  Screen,
-  SearchBar,
-  Segmented,
-  useToast,
-} from '../../components/ui';
+  useBrochureLinkMutation,
+  useBrochuresInfiniteQuery,
+  useEmailBrochureMutation,
+  useRemoveBrochureMutation,
+  useUploadBrochureMutation,
+} from '../../features/brochures/brochuresApi';
+import {useDebounced} from '../../hooks/useDebounced';
+import {pickPdf} from '../../services/filePicker';
 import {colors, ms, s, vs} from '../../theme';
 import {BrochureCard} from './BrochureCard';
-import {
-  BrochurePreviewSheet,
-  EmailBrochureSheet,
-  UploadAccessSheet,
-  UploadBrochureSheet,
-  ViewingAsSheet,
-} from './BrochureSheets';
-import {
-  BROCHURE_USERS,
-  Brochure,
-  CATEGORY_COLORS,
-  DEFAULT_UPLOADERS,
-  EmailDraft,
-  INITIAL_BROCHURES,
-  LEVEL_LABELS,
-  SORT_OPTIONS,
-  UploadDraft,
-  isEmail,
-  pdfFileName,
-} from './brochureHelpers';
+import {BrochureDetailsSheet, EmailBrochureSheet, RemoveBrochureSheet, UploadAccessSheet, UploadBrochureSheet} from './BrochureSheets';
+import {Brochure, EmailDraft, SORT_OPTIONS, UploadDraft, addresses, isEmail} from './brochureHelpers';
 
-/** Brochure library: everyone downloads; uploads are limited to the people the admin ticks. */
+/**
+ * Brochure library: everyone opens the PDFs; management and the people it ticks upload and remove.
+ *
+ * Everything is on the server (features/brochures/brochuresApi.ts): the brochures, their files,
+ * the categories, the counts on the tabs and who may upload. Search, category and sort are done there.
+ */
 export default function BrochuresScreen() {
   const navigation = useNavigation<any>();
-  const {toast} = useToast();
-  const [brochures, setBrochures] = useState<Brochure[]>(INITIAL_BROCHURES);
-  const [viewerId, setViewerId] = useState('u14');
-  const [uploaders, setUploaders] = useState<string[]>(DEFAULT_UPLOADERS);
+  const me = useSelector((state: any) => state.auth.user);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
   const [sort, setSort] = useState('new');
-  const [viewerOpen, setViewerOpen] = useState(false);
   const [accessOpen, setAccessOpen] = useState(false);
   const [uploadDraft, setUploadDraft] = useState<UploadDraft | null>(null);
-  const [preview, setPreview] = useState<Brochure | null>(null);
+  const [details, setDetails] = useState<Brochure | null>(null);
   const [emailDraft, setEmailDraft] = useState<EmailDraft | null>(null);
+  const [removeFor, setRemoveFor] = useState<Brochure | null>(null);
+  const [openingId, setOpeningId] = useState<number | null>(null);
   const [error, setError] = useState('');
 
-  const viewer = BROCHURE_USERS.find(user => user.id === viewerId)!;
-  const canUpload = uploaders.includes(viewerId) || !!viewer.admin;
+  const search = useDebounced(query.trim(), 400);
+  const list = useBrochuresInfiniteQuery({search, sort, category: category === 'All' ? undefined : category});
+  const [getLink] = useBrochureLinkMutation();
+  const [uploadBrochure, {isLoading: uploading}] = useUploadBrochureMutation();
+  const [removeBrochure, {isLoading: removing}] = useRemoveBrochureMutation();
+  const [emailBrochure, {isLoading: sending}] = useEmailBrochureMutation();
+  const [refreshing, setRefreshing] = useState(false);
 
-  const countIn = (cat: string) =>
-    cat === 'All' ? brochures.length : brochures.filter(b => b.cat === cat).length;
-  // Only categories that currently hold a brochure get a tab.
-  const categories = ['All', ...Object.keys(CATEGORY_COLORS).filter(cat => countIn(cat))];
+  const first = list.data?.pages[0];
+  const brochures = useMemo(() => (list.data ? list.data.pages.flatMap(page => page.rows) : []), [list.data]);
+  const counts = first?.counts || {};
+  const can = first?.can || {upload: false, manage_access: false};
+  const allCategories = first?.categories || [];
+  // Only categories that currently hold a brochure get a tab (plus any the admin has since renamed).
+  const tabs = ['All', ...allCategories.filter(cat => counts[cat]), ...Object.keys(counts).filter(cat => cat !== 'all' && !allCategories.includes(cat))];
 
-  const shown = brochures
-    .filter(
-      b =>
-        (category === 'All' || b.cat === category) &&
-        (!query || (b.title + b.desc + b.cat).toLowerCase().includes(query.toLowerCase())),
-    )
-    .sort((a, b) =>
-      sort === 'az'
-        ? a.title.localeCompare(b.title)
-        : sort === 'big'
-        ? b.size - a.size
-        : b.date.localeCompare(a.date),
-    );
-
-  const download = (brochure: Brochure) => {
-    Share.share({message: `${brochure.title} (${pdfFileName(brochure)})`}).catch(() => {});
-    toast('Downloading ' + pdfFileName(brochure) + ' (placeholder file in this build)');
+  /** Asks the server for a short-lived link and hands it to the phone's PDF viewer. */
+  const openPdf = async (brochure: Brochure) => {
+    setOpeningId(brochure.id);
+    try {
+      const link = await getLink(brochure.id).unwrap();
+      await Linking.openURL(link.data.url);
+    } catch (reason) {
+      if (!isApiError(reason)) {
+        showSnack('This phone could not open the PDF.', 'error');
+      }
+    }
+    setOpeningId(null);
   };
 
   const openEmail = (brochure: Brochure) => {
@@ -86,12 +75,27 @@ export default function BrochuresScreen() {
       to: '',
       cc: '',
       s: 'TrustLab – ' + brochure.title,
-      m: `Dear Sir/Madam,\n\nThank you for your time. Please find attached our ${brochure.title} for your reference.\n\nWe would be happy to discuss it further whenever convenient.\n\nRegards,\n${viewer.n}\nTrustLab Diagnostics`,
+      m: `Dear Sir/Madam,\n\nThank you for your time. Please find attached our ${brochure.title} for your reference.\n\nWe would be happy to discuss it further whenever convenient.\n\nRegards,\n${me?.name || ''}\nTrustLab Diagnostics`,
       me: true,
     });
   };
 
-  const upload = () => {
+  const chooseFile = async () => {
+    if (!uploadDraft) {
+      return;
+    }
+    try {
+      const file = await pickPdf(25);
+      if (file) {
+        setError('');
+        setUploadDraft({...uploadDraft, file});
+      }
+    } catch (reason: any) {
+      setError(reason?.message || 'The file could not be opened.');
+    }
+  };
+
+  const upload = async () => {
     if (!uploadDraft) {
       return;
     }
@@ -99,34 +103,29 @@ export default function BrochuresScreen() {
       setError('Please enter a title.');
       return;
     }
-    if (!uploadDraft.f.trim()) {
+    if (!uploadDraft.c) {
+      setError('Please choose the category.');
+      return;
+    }
+    if (!uploadDraft.file) {
       setError('Please choose a PDF file.');
       return;
     }
-    if (!/\.pdf$/i.test(uploadDraft.f.trim())) {
-      setError('Only PDF files can be uploaded.');
-      return;
+    try {
+      const done = await uploadBrochure({title: uploadDraft.t.trim(), desc: uploadDraft.d.trim(), cat: uploadDraft.c, file: uploadDraft.file}).unwrap();
+      setUploadDraft(null);
+      showSnack(done.message);
+    } catch (reason) {
+      setError(isApiError(reason) ? reason.message : 'The brochure could not be uploaded.');
     }
-    const added: Brochure = {
-      id: 'b' + Date.now(),
-      title: uploadDraft.t.trim(),
-      desc: uploadDraft.d.trim(),
-      cat: uploadDraft.c,
-      size: 512e3,
-      date: '2026-11-23',
-      by: viewer.n,
-    };
-    setBrochures(list => [added, ...list]);
-    setUploadDraft(null);
-    toast('Brochure uploaded');
   };
 
-  const sendEmail = () => {
+  const sendEmail = async () => {
     if (!emailDraft) {
       return;
     }
-    const to = emailDraft.to.split(/[,;\s]+/).filter(Boolean);
-    const cc = emailDraft.cc.split(/[,;\s]+/).filter(Boolean);
+    const to = addresses(emailDraft.to);
+    const cc = addresses(emailDraft.cc);
     const badTo = to.find(address => !isEmail(address));
     if (badTo) {
       setError(`“${badTo}” is not a valid email address.`);
@@ -145,47 +144,44 @@ export default function BrochuresScreen() {
       setError('Please enter a subject.');
       return;
     }
-    const title = emailDraft.b.title;
-    setEmailDraft(null);
-    toast(
-      `Email with “${title}” sent to ${to.length} ${
-        to.length === 1 ? 'address' : 'addresses'
-      } (demo: nothing is actually sent)`,
-    );
+    try {
+      const done = await emailBrochure({id: emailDraft.b.id, to, cc, subject: emailDraft.s.trim(), message: emailDraft.m, copy_me: emailDraft.me}).unwrap();
+      setEmailDraft(null);
+      showSnack(done.message);
+    } catch (reason) {
+      setError(isApiError(reason) ? reason.message : 'The email could not be sent.');
+    }
+  };
+
+  const remove = async () => {
+    if (!removeFor) {
+      return;
+    }
+    try {
+      const done = await removeBrochure(removeFor.id).unwrap();
+      showSnack(done.message);
+    } catch {
+      // The snackbar has said why.
+    }
+    setRemoveFor(null);
   };
 
   return (
     <Screen
       title="Brochure library"
-      subtitle={`${brochures.length} brochures · everyone can download`}
+      subtitle={`${counts.all || 0} brochures · everyone can open them`}
       back
-      onBack={() => navigation.goBack()}>
-      <Pressable onPress={() => setViewerOpen(true)}>
-        <Card style={styles.viewerCard}>
-          <AppText mono sm muted bold>
-            VIEWING AS
-          </AppText>
-          <View style={styles.viewerRow}>
-            <AppText bold style={styles.flex}>
-              {viewer.n} · {LEVEL_LABELS[viewer.lv]}
-            </AppText>
-            <Icon name="chevron-down" size={20} />
-          </View>
-        </Card>
-      </Pressable>
-
-      {(!!viewer.admin || canUpload) && (
+      onBack={() => navigation.goBack()}
+      sample={false}
+      onRefresh={() => {
+        setRefreshing(true);
+        Promise.resolve(list.refetch()).finally(() => setRefreshing(false));
+      }}
+      refreshing={refreshing}>
+      {(can.manage_access || can.upload) && (
         <View style={styles.adminRow}>
-          {!!viewer.admin && (
-            <Button
-              small
-              variant="outline"
-              icon="people"
-              title="Upload access"
-              onPress={() => setAccessOpen(true)}
-            />
-          )}
-          {canUpload && (
+          {can.manage_access && <Button small variant="outline" icon="people" title="Upload access" onPress={() => setAccessOpen(true)} />}
+          {can.upload && (
             <Button
               small
               variant="gold"
@@ -193,7 +189,7 @@ export default function BrochuresScreen() {
               title="Upload brochure"
               onPress={() => {
                 setError('');
-                setUploadDraft({t: '', d: '', c: 'Franchise', f: ''});
+                setUploadDraft({t: '', d: '', c: allCategories[0] || '', file: null});
               }}
             />
           )}
@@ -203,16 +199,12 @@ export default function BrochuresScreen() {
       <Segmented
         value={category}
         onChange={setCategory}
-        options={categories.map(cat => ({key: cat, label: cat, count: countIn(cat)}))}
+        options={tabs.map(cat => ({key: cat, label: cat, count: (cat === 'All' ? counts.all : counts[cat]) || 0}))}
       />
       <SearchBar value={query} onChangeText={setQuery} placeholder="Search brochures…" />
-
       <View style={styles.sortRow}>
         {SORT_OPTIONS.map(([key, label]) => (
-          <Pressable
-            key={key}
-            onPress={() => setSort(key)}
-            style={[styles.sortChip, sort === key && styles.sortChipOn]}>
+          <Pressable key={key} onPress={() => setSort(key)} style={[styles.sortChip, sort === key && styles.sortChipOn]}>
             <AppText sm bold color={sort === key ? colors.white : colors.ink}>
               {label}
             </AppText>
@@ -220,68 +212,52 @@ export default function BrochuresScreen() {
         ))}
       </View>
 
-      {shown.length ? (
-        shown.map(brochure => (
+      {list.isLoading ? (
+        <Skeleton kind="cards" count={3} />
+      ) : brochures.length ? (
+        brochures.map(brochure => (
           <BrochureCard
             key={brochure.id}
             brochure={brochure}
-            canUpload={canUpload}
-            onPreview={() => setPreview(brochure)}
-            onDownload={() => download(brochure)}
+            opening={openingId === brochure.id}
+            onDetails={() => setDetails(brochure)}
+            onOpen={() => openPdf(brochure)}
             onEmail={() => openEmail(brochure)}
-            onRemove={() => {
-              setBrochures(list => list.filter(b => b.id !== brochure.id));
-              toast('Brochure removed');
-            }}
+            onRemove={() => setRemoveFor(brochure)}
           />
         ))
       ) : (
-        <EmptyState text="No brochures match." />
+        <EmptyState
+          text={
+            counts.all || search || category !== 'All'
+              ? 'No brochures match.'
+              : can.upload
+              ? 'The library is empty. Tap "Upload brochure" to add the first one.'
+              : 'The library is empty.'
+          }
+        />
       )}
+      {list.hasNextPage && <Button variant="outline" title="Show more" loading={list.isFetchingNextPage} onPress={() => list.fetchNextPage()} />}
 
-      <ViewingAsSheet
-        visible={viewerOpen}
-        onClose={() => setViewerOpen(false)}
-        viewerId={viewerId}
-        uploaders={uploaders}
-        onPick={id => {
-          setViewerId(id);
-          setViewerOpen(false);
-        }}
-      />
-      <UploadAccessSheet
-        visible={accessOpen}
-        onClose={() => setAccessOpen(false)}
-        uploaders={uploaders}
-        onChange={setUploaders}
-      />
+      <UploadAccessSheet visible={accessOpen} onClose={() => setAccessOpen(false)} />
       <UploadBrochureSheet
         draft={uploadDraft}
+        categories={allCategories}
         error={error}
+        uploading={uploading}
         onChange={setUploadDraft}
+        onChooseFile={chooseFile}
         onClose={() => setUploadDraft(null)}
         onUpload={upload}
       />
-      <BrochurePreviewSheet
-        brochure={preview}
-        onClose={() => setPreview(null)}
-        onDownload={download}
-      />
-      <EmailBrochureSheet
-        draft={emailDraft}
-        error={error}
-        onChange={setEmailDraft}
-        onClose={() => setEmailDraft(null)}
-        onSend={sendEmail}
-      />
+      <BrochureDetailsSheet brochure={details} opening={!!details && openingId === details.id} onClose={() => setDetails(null)} onOpen={openPdf} />
+      <EmailBrochureSheet draft={emailDraft} error={error} sending={sending} onChange={setEmailDraft} onClose={() => setEmailDraft(null)} onSend={sendEmail} />
+      <RemoveBrochureSheet brochure={removeFor} removing={removing} onClose={() => setRemoveFor(null)} onRemove={remove} />
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  flex: {flex: 1},
-  viewerCard: {padding: ms(12)},
-  viewerRow: {flexDirection: 'row', justifyContent: 'space-between'},
   adminRow: {flexDirection: 'row', gap: ms(8), marginBottom: vs(12)},
   sortRow: {flexDirection: 'row', gap: ms(6), marginBottom: vs(12)},
   sortChip: {

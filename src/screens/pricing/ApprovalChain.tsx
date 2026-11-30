@@ -1,64 +1,55 @@
 import React from 'react';
 import {StyleSheet, View} from 'react-native';
-import {AppText, Card, Icon, Pill} from '../../components/ui';
-import {tiersFor, tot} from '../../services/pricing';
+import {AppText, Card, Icon} from '../../components/ui';
 import {colors, fs, ms, s, vs} from '../../theme';
 
-/** Approval chain: the salesperson, then the approver tiers the quote's monthly value requires. */
+/** Who the quote goes through: the person who raised it, then management, who decide each line. */
 export function ApprovalChain({quote}: {quote: any}) {
-  const tiers = tiersFor(tot(quote).req);
-  const submitted = quote.submitted;
-  const decided = quote.st === 'Approved' || quote.st === 'Accepted' || quote.st === 'Partial';
+  const submitted = quote.st !== 'Draft';
+  const decided = ['Approved', 'Accepted', 'Partial', 'Rejected'].includes(quote.st);
+  const waitingOnSales = quote.st === 'Countered';
 
   return (
     <Card>
-      <View style={styles.head}>
-        <AppText mono sm muted bold>
-          APPROVAL CHAIN
-        </AppText>
-        <Pill label="sample tiers" tone="warn" />
-      </View>
+      <AppText mono sm muted bold style={styles.head}>
+        APPROVAL
+      </AppText>
       <View style={styles.row}>
         <Icon name="checkmark-circle" color={colors.ok} size={22} />
         <View style={styles.flex}>
           <AppText bold>Salesperson</AppText>
           <AppText sm muted>
             Raised by {quote.by}
+            {waitingOnSales ? ' · a counter is waiting for a reply' : ''}
           </AppText>
         </View>
       </View>
-      {tiers.map((tier: string, index: number) => {
-        // Only the first tier is "current" while a submitted quote is still open.
-        const current = !(decided || quote.st === 'Rejected') && submitted && index === 0;
-        return (
-          <View key={tier} style={styles.row}>
-            {decided ? (
-              <Icon name="checkmark-circle" color={colors.ok} size={22} />
-            ) : (
-              <View style={[styles.stepDot, {borderColor: current ? colors.gold : colors.mute}]}>
-                <AppText sm bold style={styles.stepNo}>
-                  {index + 2}
-                </AppText>
-              </View>
-            )}
-            <View style={styles.flex}>
-              <AppText bold>{tier}</AppText>
-              <AppText sm muted>
-                {decided
-                  ? 'Decision recorded'
-                  : current
-                  ? 'Awaiting decision'
-                  : submitted
-                  ? 'After the previous tier'
-                  : 'Required for this value'}
-              </AppText>
-            </View>
+      <View style={styles.row}>
+        {decided ? (
+          <Icon name="checkmark-circle" color={quote.st === 'Rejected' ? colors.bad : colors.ok} size={22} />
+        ) : (
+          <View style={[styles.stepDot, {borderColor: submitted && !waitingOnSales ? colors.gold : colors.mute}]}>
+            <AppText sm bold style={styles.stepNo}>
+              2
+            </AppText>
           </View>
-        );
-      })}
+        )}
+        <View style={styles.flex}>
+          <AppText bold>Management</AppText>
+          <AppText sm muted>
+            {decided
+              ? 'Decision recorded' + (quote.note ? ' · ' + quote.note : '')
+              : waitingOnSales
+              ? 'Countered. Waiting for the salesperson'
+              : submitted
+              ? 'Awaiting decision'
+              : 'Decides each line after you submit'}
+          </AppText>
+        </View>
+      </View>
       <AppText sm muted style={styles.note}>
-        Tiers follow the monthly value: up to ₹1,00,000 Area Manager; above that Regional Manager; above ₹5,00,000
-        State Manager as well.
+        Management approves, counters or rejects each line. Nobody decides a quote they raised themselves, and no
+        price can be agreed below the approver's base price in the Price Master.
       </AppText>
     </Card>
   );
@@ -66,7 +57,7 @@ export function ApprovalChain({quote}: {quote: any}) {
 
 const styles = StyleSheet.create({
   flex: {flex: 1},
-  head: {flexDirection: 'row', justifyContent: 'space-between', marginBottom: vs(8)},
+  head: {marginBottom: vs(8)},
   row: {flexDirection: 'row', gap: ms(10), paddingVertical: vs(6)},
   stepDot: {
     width: s(22),

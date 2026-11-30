@@ -26,9 +26,6 @@ export type AppStore = {
   /** Camp requests */
   camps: any[];
   setCamps: React.Dispatch<React.SetStateAction<any[]>>;
-  /** Notifications */
-  notifs: any[];
-  setNotifs: React.Dispatch<React.SetStateAction<any[]>>;
   /** Simple leads list (home / approvals) */
   leads: any[];
   setLeads: React.Dispatch<React.SetStateAction<any[]>>;
@@ -74,7 +71,6 @@ export function AppStoreProvider({children}: {children: React.ReactNode}) {
   const [tours, setTours] = useState<any[]>(() => clone(tourSeed));
   const [visits, setVisits] = useState<any[]>(() => clone(VISIT_SEED));
   const [camps, setCamps] = useState<any[]>(() => clone(campsData.SEED));
-  const [notifs, setNotifs] = useState<any[]>(seed.NOTIFS);
   const [leads, setLeads] = useState<any[]>(seed.LEADS);
   const [dcrs, setDcrs] = useState<any[]>(seed.DCRS);
   const [exps, setExps] = useState<any[]>(seed.EXPS);
@@ -92,7 +88,6 @@ export function AppStoreProvider({children}: {children: React.ReactNode}) {
       tours, setTours,
       visits, setVisits,
       camps, setCamps,
-      notifs, setNotifs,
       leads, setLeads,
       dcrs, setDcrs,
       exps, setExps,
@@ -106,7 +101,7 @@ export function AppStoreProvider({children}: {children: React.ReactNode}) {
       props, setProps,
       pl, setPl,
     }),
-    [tours, visits, camps, notifs, leads, dcrs, exps, pricing, att, punched, role, test, partner, props, pl],
+    [tours, visits, camps, leads, dcrs, exps, pricing, att, punched, role, test, partner, props, pl],
   );
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

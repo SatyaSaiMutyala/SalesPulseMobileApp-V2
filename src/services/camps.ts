@@ -6,12 +6,16 @@
  * prototype's fixed dates and stay as they are until the APIs are wired in.
  */
 import {campsData} from '../data';
+import {todayISO} from '../utils/dates';
 import {BPM} from './pricing';
 
-/** The prototype's fixed "today" (YYYY-MM-DD); camp dates must be after it. */
+/** Today (YYYY-MM-DD) on the phone; camp dates must be after it. The server checks with its own clock. */
+export const today = (): string => todayISO();
+
+/** The prototype's fixed "today": only the sample camps on the Home and Approvals screens still use it. */
 export const TODAY: string = campsData.TODAY;
 
-/** The signed-in salesperson who raises camp requests. */
+/** The salesperson on the sample camps (Home and Approvals screens). */
 export const ME: string = campsData.ME;
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -38,7 +42,15 @@ export const days = (camp: any): number =>
 /** Catalogue code of a test / package name from the base-price master ('' when unknown). */
 export const tcd = (testName: string): string => {
   const item = BPM.items.find((entry: any) => entry.n === testName);
-  return item ? item.c : '';
+  return item ? item.c : CODES[testName] || '';
+};
+
+/** Catalogue codes of the tests seen in the server's price list, by name. */
+const CODES: Record<string, string> = {};
+export const rememberCode = (name: string, code: string): void => {
+  if (code) {
+    CODES[name] = code;
+  }
 };
 
 /** Test name prefixed with its catalogue code when it has one. */
@@ -276,7 +288,7 @@ export function check(form: any, step: number): Record<string, string> {
     ['title', 'purpose', 'time', 'd1', 'd2', 'org', 'orgt', 'contact'].forEach(required);
     if (form.d1 && !/^\d{4}-\d{2}-\d{2}$/.test(form.d1)) {
       errors.d1 = 'Use YYYY-MM-DD';
-    } else if (form.d1 && form.d1 <= TODAY) {
+    } else if (form.d1 && form.d1 <= today()) {
       errors.d1 = 'Must be after today';
     }
     if (form.d2 && !/^\d{4}-\d{2}-\d{2}$/.test(form.d2)) {
@@ -342,9 +354,46 @@ export function check(form: any, step: number): Record<string, string> {
   return errors;
 }
 
+/** How each kind of camp can be paid for, once the server has sent them. */
+const PAY: Record<string, string[]> = {};
+
+/**
+ * Puts the server's choices (Dropdown Master, Geo Master) into the lists the camp screens
+ * read. The lists are filled in place, so every step of the form shows the same, current choices.
+ */
+export function applyCampOptions(options: {
+  types: {key: string; title: string; description: string}[];
+  purposes: string[];
+  organiser_types: string[];
+  labs: string[];
+  permissions: string[];
+  materials: string[];
+  payment_methods: string[];
+  pay_options: Record<string, string[]>;
+  states: string[];
+  fulfilment: Record<string, string>;
+}): void {
+  const fill = (list: any[], values: any[]) => list.splice(0, list.length, ...values);
+  fill(TYPES, options.types.map(type => [type.key, type.title, type.description]));
+  options.types.forEach(type => {
+    TYN[type.key] = type.title;
+  });
+  fill(PURP, options.purposes);
+  fill(ORGT, options.organiser_types);
+  fill(LABS, options.labs);
+  fill(PERMS, options.permissions);
+  fill(MATS, options.materials);
+  fill(PAYM, options.payment_methods);
+  fill(STATES, options.states);
+  Object.assign(PAY, options.pay_options);
+  Object.assign(OWN, options.fulfilment);
+}
+
 /** Payment-term options for a camp type. */
 export const payOpts = (campType: string): string[] =>
-  campType === 'free'
+  PAY[campType]
+    ? PAY[campType]
+    : campType === 'free'
     ? ['None. Free for participants']
     : campType === 'org'
     ? ['Organiser invoice, 30 days', 'Organiser pays in advance', 'Organiser invoice, after the camp']

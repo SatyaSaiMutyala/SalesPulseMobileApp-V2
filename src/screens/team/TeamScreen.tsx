@@ -14,20 +14,27 @@ import {
   SearchBar,
   Segmented,
   Sheet,
+  Skeleton,
 } from '../../components/ui';
+import {useTeamInfiniteQuery, useTeamTreeQuery} from '../../features/team/teamApi';
+import type {TeamMember, TeamStats} from '../../features/team/teamApi';
+import {useDebounced} from '../../hooks/useDebounced';
+import {usePagedList} from '../../hooks/usePagedList';
 import {colors, ms, s, vs} from '../../theme';
 import {HierarchyNode} from './HierarchyNode';
 import {MemberActions} from './MemberActions';
 import {MemberSheet} from './MemberSheet';
-import {
-  avatarColor,
-  DUPLICATE_CODES,
-  hasMissingDetails,
-  initialsOf,
-  MEMBERS,
-} from './teamUtils';
+import {avatarColor, initialsOf, rootsOf} from './teamUtils';
 
-/** My Team: member directory (list or cards) and the assumed reporting hierarchy. */
+const PAGE_SIZE = 30;
+const NO_STATS: TeamStats = {total: 0, shown: 0, roles: 0, missing: 0, duplicates: 0};
+const NO_MEMBERS: TeamMember[] = [];
+const NO_LIST: string[] = [];
+
+/**
+ * My Team: the member directory (list or cards) and the reporting hierarchy.
+ * Read from the server (features/team/teamApi.ts): the team itself is kept on the website.
+ */
 export default function TeamScreen() {
   const navigation = useNavigation<any>();
   const [tab, setTab] = useState('t');
@@ -37,82 +44,77 @@ export default function TeamScreen() {
   const [location, setLocation] = useState('');
   /** '' | 'miss' (missing details) | 'dup' (duplicate IDs) — set by tapping the KPI tiles. */
   const [flag, setFlag] = useState('');
-  const [selected, setSelected] = useState<any | null>(null);
+  const [selected, setSelected] = useState<TeamMember | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [expanded, setExpanded] = useState<Set<number>>(
-    () => new Set([1, 2, 4, 6, 8]),
-  );
+  /** Members whose direct reports are hidden in the hierarchy (everything is open to start with). */
+  const [collapsed, setCollapsed] = useState<Set<number>>(() => new Set());
 
-  const needle = query.trim().toLowerCase();
-  const visible = MEMBERS.filter(
-    member =>
-      (!needle ||
-        (
-          member.name +
-          member.code +
-          (member.loc || '') +
-          member.ph +
-          member.role
-        )
-          .toLowerCase()
-          .includes(needle)) &&
-      (!role || member.role === role) &&
-      (!location || member.loc === location) &&
-      (flag !== 'miss' || hasMissingDetails(member)) &&
-      (flag !== 'dup' || DUPLICATE_CODES.has(member.code)),
-  );
+  // The server is asked once typing pauses; it searches the whole team, not only the rows loaded.
+  const search = useDebounced(query.trim(), 400);
+  const list = usePagedList<TeamMember>(useTeamInfiniteQuery as any, {
+    per_page: PAGE_SIZE,
+    search,
+    filter: {role: role || undefined, location: location || undefined, flag: flag || undefined},
+  });
+  const treeQuery = useTeamTreeQuery();
+  const members = treeQuery.data || NO_MEMBERS;
 
-  const roles: string[] = [...new Set(MEMBERS.map(member => member.role))].sort();
-  const locations: string[] = [
-    ...new Set(MEMBERS.map(member => member.loc).filter(Boolean)),
-  ].sort();
-  const missingCount = MEMBERS.filter(hasMissingDetails).length;
-  // Extra records beyond the first holder of each duplicated ID.
-  const duplicateCount = DUPLICATE_CODES.size
-    ? MEMBERS.filter(member => DUPLICATE_CODES.has(member.code)).length -
-      DUPLICATE_CODES.size
-    : 0;
+  const visible = list.rows;
+  const stats = (list.stats as TeamStats | undefined) || NO_STATS;
+  const roles = list.options?.roles || NO_LIST;
+  const locations = list.options?.locations || NO_LIST;
+  const left = Math.max(0, list.total - visible.length);
   const activeFilters = [role, location].filter(Boolean).length;
+  const roots = rootsOf(members);
+  // HierarchyNode takes the set of open members.
+  const expanded = new Set(members.map(member => member.n).filter(n => !collapsed.has(n)));
 
   const toggleExpanded = (n: number) => {
-    const nextSet = new Set(expanded);
+    const nextSet = new Set(collapsed);
     if (nextSet.has(n)) {
       nextSet.delete(n);
     } else {
       nextSet.add(n);
     }
-    setExpanded(nextSet);
+    setCollapsed(nextSet);
   };
 
   return (
     <Screen
       title="My Team"
-      subtitle={`${visible.length} of 49 in your team`}
+      subtitle={`${stats.shown} of ${stats.total} in your team`}
       back
+      // Real data from the server, so no "SAMPLE DATA" marker.
+      sample={false}
+      onRefresh={() => {
+        list.refresh();
+        treeQuery.refetch();
+      }}
+      refreshing={list.isRefreshing}
       onBack={() => navigation.goBack()}>
       <Grid>
         <Kpi
           label="Members shown"
-          value={String(visible.length)}
-          sub="of 49 in your team"
+          value={list.isLoading ? '…' : String(stats.shown)}
+          sub={`of ${stats.total} in your team`}
           tint={0}
         />
         <Kpi
           label="Roles"
-          value={String(new Set(visible.map(member => member.role)).size)}
+          value={String(stats.roles)}
           sub="distinct designations"
           tint={2}
         />
         <Kpi
           label="Missing details"
-          value={String(missingCount)}
+          value={String(stats.missing)}
           sub="no location or email"
           tint={3}
           onPress={() => setFlag(flag === 'miss' ? '' : 'miss')}
         />
         <Kpi
           label="Duplicate IDs"
-          value={String(duplicateCount)}
+          value={String(stats.duplicates)}
           sub="same employee ID twice"
           tint={1}
           onPress={() => setFlag(flag === 'dup' ? '' : 'dup')}
@@ -122,9 +124,7 @@ export default function TeamScreen() {
       {!!flag && (
         <Card tint={1} style={styles.notice}>
           <AppText sm bold color={colors.warn}>
-            Showing only{' '}
-            {flag === 'miss' ? 'members with missing details' : 'duplicate IDs'}
-            . Tap the card again to clear.
+            {`Showing only ${flag === 'miss' ? 'members with missing details' : 'duplicate IDs'}. Tap the card again to clear.`}
           </AppText>
         </Card>
       )}
@@ -173,7 +173,11 @@ export default function TeamScreen() {
             />
           </View>
 
-          {!visible.length ? (
+          {list.isLoading ? (
+            <Skeleton kind="rows" />
+          ) : list.error && !visible.length ? (
+            <EmptyState text={list.error.message} />
+          ) : !visible.length ? (
             <EmptyState text="No team members match. Try changing the filters." />
           ) : layout === 'l' ? (
             <Card style={styles.listCard}>
@@ -188,12 +192,10 @@ export default function TeamScreen() {
                   <View style={styles.flex}>
                     <AppText bold>{member.name}</AppText>
                     <AppText sm muted>
-                      {member.code}
-                      {DUPLICATE_CODES.has(member.code) ? ' · duplicate' : ''} ·{' '}
-                      {member.role}
+                      {[member.code + (member.dup ? ' · duplicate' : ''), member.role].filter(Boolean).join(' · ')}
                     </AppText>
                     <AppText sm muted>
-                      {member.loc || 'Location not set'} · {member.ph}
+                      {[member.loc || 'Location not set', member.ph].filter(Boolean).join(' · ')}
                     </AppText>
                   </View>
                 </Pressable>
@@ -218,7 +220,7 @@ export default function TeamScreen() {
                   <View style={styles.flex}>
                     <AppText bold>{member.name}</AppText>
                     <AppText sm muted>
-                      {member.code} · {member.role}
+                      {[member.code, member.role].filter(Boolean).join(' · ')}
                     </AppText>
                   </View>
                 </View>
@@ -226,45 +228,53 @@ export default function TeamScreen() {
                   <AppText sm>{member.loc || 'Location not set'}</AppText>
                   <MemberActions member={member} />
                 </View>
-                {(hasMissingDetails(member) ||
-                  DUPLICATE_CODES.has(member.code)) && (
+                {(member.missing || member.dup) && (
                   <View style={styles.flags}>
-                    {hasMissingDetails(member) && (
-                      <Pill label="Missing details" tone="warn" />
-                    )}
-                    {DUPLICATE_CODES.has(member.code) && (
-                      <Pill label="Duplicate ID" tone="bad" />
-                    )}
+                    {member.missing && <Pill label="Missing details" tone="warn" />}
+                    {member.dup && <Pill label="Duplicate ID" tone="bad" />}
                   </View>
                 )}
               </Card>
             ))
           )}
 
+          {left > 0 && (
+            <View style={styles.more}>
+              <Button
+                variant="outline"
+                title={list.isLoadingMore ? 'Loading…' : `Show more (${left} left)`}
+                disabled={list.isLoadingMore}
+                onPress={list.loadMore}
+              />
+            </View>
+          )}
           <AppText sm muted style={styles.footnote}>
-            Showing {visible.length} of 8 loaded members (your team has 49).
-            Sample data.
+            {`Showing ${visible.length} of ${stats.total} members`}
           </AppText>
         </>
       )}
 
       {tab === 'h' && (
         <>
-          <Card tint={1} style={styles.notice}>
-            <AppText sm bold color={colors.warn}>
-              Reporting lines here are my assumption from job titles. Your real
-              hierarchy data needs to replace them.
-            </AppText>
-          </Card>
-          <Card>
-            <HierarchyNode
-              member={MEMBERS[0]}
-              depth={0}
-              expanded={expanded}
-              onToggle={toggleExpanded}
-              onOpen={setSelected}
-            />
-          </Card>
+          {treeQuery.isLoading ? (
+            <Skeleton kind="rows" count={5} />
+          ) : roots.length ? (
+            <Card>
+              {roots.map(root => (
+                <HierarchyNode
+                  key={root.n}
+                  member={root}
+                  members={members}
+                  depth={0}
+                  expanded={expanded}
+                  onToggle={toggleExpanded}
+                  onOpen={setSelected}
+                />
+              ))}
+            </Card>
+          ) : (
+            <EmptyState text="No team members yet. The hierarchy appears once the team is set up on the website." />
+          )}
         </>
       )}
 
@@ -299,7 +309,7 @@ export default function TeamScreen() {
         />
       </Sheet>
 
-      <MemberSheet member={selected} onClose={() => setSelected(null)} />
+      <MemberSheet member={selected} members={members} onClose={() => setSelected(null)} />
     </Screen>
   );
 }
@@ -308,6 +318,7 @@ const styles = StyleSheet.create({
   flex: {flex: 1},
   notice: {padding: ms(10)},
   toolbar: {flexDirection: 'row', gap: ms(8), marginBottom: vs(12)},
+  more: {flexDirection: 'row', marginTop: vs(8)},
   listCard: {padding: 0, overflow: 'hidden'},
   listRow: {
     padding: ms(12),

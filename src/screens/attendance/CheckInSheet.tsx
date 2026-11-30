@@ -3,23 +3,28 @@ import {Linking, Pressable, StyleSheet, View} from 'react-native';
 import {AppText, Button, Icon, Sheet} from '../../components/ui';
 import {colors, fs, ms, vs} from '../../theme';
 import {Photo, stampOf} from '../field/VisitsScreen';
-import {liveStatus, prettyDate, time12} from './helpers';
+import {AttendanceRow, CheckInTile, liveStatus, prettyDate, time12} from './helpers';
 
 const DASH = '—';
 
 /** Two-column facts: full detail for a live field visit, a fixed set for seeded records. */
-const factsOf = (checkIn: any): [string, string][] => {
+const factsOf = (checkIn: CheckInTile): [string, string][] => {
   const live = checkIn.live;
   if (!live) {
+    // Brought over from the previous app: only what it recorded.
+    const yesNo = (value: boolean | null | undefined) => (value === null || value === undefined ? DASH : value ? 'Yes' : 'No');
     return [
       ['Time', time12(checkIn.t)],
-      ['Status', 'Checked in · Completed'],
-      ['Meeting', 'Yes'],
-      ['Follow-up', 'No'],
+      ['Status', 'Checked in'],
+      ['Meeting', yesNo(checkIn.visit.meeting)],
+      ['Follow-up', yesNo(checkIn.visit.followUp)],
+      ['Doctor', checkIn.visit.doctor || DASH],
+      ['Planned time', checkIn.visit.time ? time12(checkIn.visit.time) : DASH],
     ];
   }
+  const checkedIn = live.in!;
   return [
-    ['Check-in', time12(live.in.t)],
+    ['Check-in', time12(checkedIn.t)],
     ['Check-out', live.out ? time12(live.out.t) : 'Not yet'],
     ['Time at client', live.out ? live.out.mins + ' min' : DASH],
     ['Status', liveStatus(live)],
@@ -34,20 +39,20 @@ const factsOf = (checkIn: any): [string, string][] => {
     ],
     ['Asked for payment', live.ask || DASH],
     ['Follow-up', live.fu ? live.fu.date + ' ' + live.fu.time : 'No'],
-    ['GPS accuracy', '±' + Math.round(live.in.acc) + ' m'],
+    ['GPS accuracy', checkedIn.acc === null ? DASH : '±' + Math.round(checkedIn.acc) + ' m'],
     [
       'Location check',
-      live.in.range === 'ok'
-        ? 'Within range · ' + live.in.dist + ' m'
-        : live.in.range === 'out'
-        ? 'Out of range · ' + live.in.dist + ' m'
+      checkedIn.range === 'ok'
+        ? 'Within range · ' + checkedIn.dist + ' m'
+        : checkedIn.range === 'out'
+        ? 'Out of range · ' + checkedIn.dist + ' m' + (checkedIn.reason ? ' · ' + checkedIn.reason : '')
         : 'Reference point set',
     ],
   ];
 };
 
 /** Full-width rows under the facts grid. */
-const rowsOf = (checkIn: any): [string, string][] => {
+const rowsOf = (checkIn: CheckInTile): [string, string][] => {
   const live = checkIn.live;
   const rows: [string, string][] = [];
   if (live && live.why) {
@@ -57,8 +62,10 @@ const rowsOf = (checkIn: any): [string, string][] => {
     ]);
   }
   rows.push(['Location', checkIn.a]);
-  rows.push(['GPS at check-in', checkIn.la.toFixed(5) + ', ' + checkIn.lo.toFixed(5)]);
-  if (live && live.out) {
+  if (checkIn.la !== null && checkIn.lo !== null) {
+    rows.push(['GPS at check-in', checkIn.la.toFixed(5) + ', ' + checkIn.lo.toFixed(5)]);
+  }
+  if (live && live.out && live.out.la !== null && live.out.lo !== null) {
     rows.push([
       'GPS at check-out',
       live.out.la.toFixed(5) +
@@ -74,7 +81,7 @@ const rowsOf = (checkIn: any): [string, string][] => {
 
 type Props = {
   /** The opened check-in with its DCR, or null when the sheet is closed. */
-  selected: {dcr: any; checkIn: any} | null;
+  selected: {dcr: AttendanceRow; checkIn: CheckInTile} | null;
   onClose: () => void;
 };
 
@@ -86,28 +93,22 @@ export function CheckInSheet({selected, onClose}: Props) {
     <Sheet
       visible={!!selected}
       onClose={onClose}
-      title={selected ? `Check-in #${checkIn.n} at ${time12(checkIn.t)}` : ''}
+      title={checkIn ? `Check-in #${checkIn.n} at ${time12(checkIn.t)}` : ''}
       footer={<Button variant="gold" title="Close" onPress={onClose} />}>
-      {selected && (
+      {checkIn && dcr && (
         <>
           <AppText sm muted>
-            {dcr.emp} {'·'} {prettyDate(dcr.date)}
+            {dcr.emp + ' · ' + prettyDate(dcr.date)}
           </AppText>
-          {checkIn.live ? (
+          {checkIn.photo ? (
             <View style={styles.photoWrap}>
-              <Photo
-                uri={checkIn.live.in.photo}
-                sample={checkIn.live.in.photoSample}
-                h={330}
-                st={stampOf(checkIn.live)}
-                burned={checkIn.live.in.stamped}
-              />
+              <Photo uri={checkIn.photo} h={330} st={stampOf(checkIn.visit)} />
             </View>
           ) : (
             <View style={styles.placeholder}>
               <Icon name="camera" color="#8A857A" size={48} />
               <AppText sm muted>
-                Photo placeholder
+                No photo
               </AppText>
             </View>
           )}

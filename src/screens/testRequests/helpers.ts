@@ -1,18 +1,20 @@
 import type { PillTone } from '../../components/ui';
 import { colors } from '../../theme';
 
-/** The prototype's fixed "today". */
-export const TODAY = '2026-11-23';
-const TODAY_MS = new Date('2026-11-23T00:00:00').getTime();
+import { todayISO } from '../../utils/dates';
+
+/** Today on the phone (YYYY-MM-DD). The server stamps its own dates when it saves. */
+export const TODAY = todayISO();
+const TODAY_MS = new Date(TODAY + 'T00:00:00').getTime();
 
 /** The review chain. Index = stage number; 6 is the terminal "Approved" stage. */
 export const STAGES = [
   { n: 'Draft', who: 'Requestor', pn: '' },
-  { n: 'Commercial', who: 'CGO / Business Head', pn: 'R. Krishnan' },
-  { n: 'Operations', who: 'COO & Quality Manager', pn: 'V. Subramanian' },
-  { n: 'Economics', who: 'CFO', pn: 'N. Sharma' },
-  { n: 'Clinical', who: 'Lab Head', pn: 'Dr. P. Reddy' },
-  { n: 'CMD', who: 'Chairman', pn: 'Venkata Suman' },
+  { n: 'Commercial', who: 'CGO / Business Head', pn: '' },
+  { n: 'Operations', who: 'COO & Quality Manager', pn: '' },
+  { n: 'Economics', who: 'CFO', pn: '' },
+  { n: 'Clinical', who: 'Lab Head', pn: '' },
+  { n: 'CMD', who: 'Chairman', pn: '' },
   { n: 'Approved', who: 'eDOS build', pn: '' },
 ];
 
@@ -48,78 +50,57 @@ export const STAGE_SCORES: Record<string, [string, string, number, string]> = {
   ],
 };
 
-/** The desks you can sign in as. `st` is the stage that desk owns. */
-export const DESKS = [
-  { st: 0, who: 'Ganghadhar Naggalla', lb: 'Stage 00 · Requestor' },
-  { st: 1, who: 'R. Krishnan', lb: 'Stage 01 · Commercial (CGO)' },
-  { st: 2, who: 'V. Subramanian', lb: 'Stage 02 · Operations (COO)' },
-  { st: 3, who: 'N. Sharma', lb: 'Stage 03 · Economics (CFO)' },
-  { st: 4, who: 'Dr. P. Reddy', lb: 'Stage 04 · Clinical (Lab Head)' },
-  { st: 5, who: 'Venkata Suman', lb: 'Stage 05 · CMD, Final Approval' },
-];
+/** A desk as the screens use it: the stage it owns, who is at it, and its label. */
+export type Desk = { st: number; who: string; lb: string };
 
-export const DISCIPLINES = [
-  'Biochemistry',
-  'Haematology',
-  'Serology',
-  'Immunology',
-  'Microbiology',
-  'Histopathology',
-  'Cytogenetics',
-  'Molecular',
-];
+/**
+ * The desk of the signed-in person. A reviewer (management) sits at the CMD desk and can decide
+ * at every stage; everyone else is a requestor. Which requests they can act on is the server's
+ * answer (`request.mine`, `request.can`), not worked out here.
+ */
+export const deskOf = (reviewer: boolean, name: string): Desk =>
+  reviewer
+    ? { st: 5, who: name, lb: 'Stage 05 · CMD, Final Approval' }
+    : { st: 0, who: name, lb: 'Stage 00 · Requestor' };
 
-export const METHODS = [
-  'Not specified — lab decides',
-  'ELISA',
-  'CLIA',
-  'PCR',
-  'FISH',
-  'Karyotype',
-  'Other',
-];
+/**
+ * Puts the server's choices (Dropdown Master) into the lists the form reads. They are filled
+ * in place, so every step of the form shows the same, current choices.
+ */
+export function applyTestOptions(options: {
+  disciplines: string[];
+  methods: string[];
+  provisions: string[];
+  branches: string[];
+  bases: string[];
+  how_known: string[];
+  win_reasons: string[];
+}): void {
+  const fill = (list: string[], values: string[]) => {
+    if (values && values.length) {
+      list.splice(0, list.length, ...values);
+    }
+  };
+  fill(DISCIPLINES, options.disciplines);
+  fill(METHODS, options.methods);
+  fill(DONE_TODAY, options.provisions);
+  fill(BRANCHES, options.branches);
+  fill(ORDER_BASIS, options.bases);
+  fill(COMPETITOR_SOURCES, options.how_known);
+  fill(WIN_ON, options.win_reasons);
+}
 
-export const DONE_TODAY = [
-  'Outhoused to an external referral lab',
-  'Not offered anywhere in our network today',
-  'Already run in-house for other tests',
-  'Offered only by a competitor',
-];
-
-export const ORDER_BASIS = [
-  'Past orders to us',
-  'Current referrals to another lab',
-  'Doctor told us',
-  'My own estimate',
-];
-
-export const COMPETITOR_SOURCES = [
-  'Doctor told us',
-  'Saw their report',
-  'Saw their price list or quote',
-  'My own estimate',
-];
-
-export const WIN_ON = [
-  'Turnaround time',
-  'Price',
-  'Accuracy and quality',
-  'Test not available elsewhere',
-  'Home collection and convenience',
-  'Relationship',
-];
-
-export const BRANCHES = [
-  'ADILABAD',
-  'HYDERABAD – BEGUMPET',
-  'WARANGAL',
-  'KARIMNAGAR',
-  'NIZAMABAD',
-  'VIJAYAWADA',
-  'VISAKHAPATNAM',
-  'BENGALURU',
-  'NOIDA',
-];
+/*
+ * The form's choices. They are the server's (GET /test-requests/options, from the Dropdown Master)
+ * and are filled in place by `applyTestOptions`. They start empty: nothing is built into the app.
+ */
+export const DISCIPLINES: string[] = [];
+export const METHODS: string[] = [];
+export const DONE_TODAY: string[] = [];
+export const ORDER_BASIS: string[] = [];
+export const COMPETITOR_SOURCES: string[] = [];
+export const WIN_ON: string[] = [];
+export const BRANCHES: string[] = [];
 
 export type BandTone = 'bad' | 'warn' | 'ok';
 export type Band = [string, BandTone & PillTone];
@@ -168,13 +149,10 @@ export const stageNo = (stage: number | string) =>
   String(stage).padStart(2, '0');
 
 /**
- * Who can act on a request: the desk that owns its stage (a draft only by its
- * own requestor), and the CMD desk on anything that has left Draft.
+ * Who can act on a request is decided by the server: one's own draft, or a request one can
+ * review (`request.mine`). A draft still being written on the phone is its writer's.
  */
-export const canAct = (request: any, desk: any) =>
-  request.status === 'live' &&
-  ((request.stage === desk.st && (desk.st !== 0 || request.by === desk.who)) ||
-    (desk.st === 5 && request.stage >= 1));
+export const canAct = (request: any, _desk?: any) => !!request.mine;
 
 export const ordersPerMonth = (request: any): number =>
   request.doctors.reduce(
@@ -344,21 +322,23 @@ export const blankCompetitor = () => ({
 
 /** A fresh draft raised by the signed-in desk. */
 export const blankRequest = (by: string) => ({
-  id: 'TPR-' + Math.random().toString(36).slice(2, 7).toUpperCase(),
+  // The server gives the request its number when the draft is first saved.
+  id: 'New request',
+  fresh: 1,
   name: '',
   stage: 0,
   status: 'live',
   by,
-  branch: BRANCHES[0],
+  branch: BRANCHES[0] || '',
   date: TODAY,
   moved: TODAY,
   isNew: true,
   code: '',
   proc: 'in',
   disc: '',
-  meth: METHODS[0],
+  meth: METHODS[0] || '',
   methO: '',
-  pos: DONE_TODAY[0],
+  pos: DONE_TODAY[0] || '',
   ord: 'panel',
   purpose: '',
   params: [blankParameter('in')],
@@ -370,4 +350,5 @@ export const blankRequest = (by: string) => ({
   rv: {},
   sc: {},
   sample: 0,
+  mine: true,
 });

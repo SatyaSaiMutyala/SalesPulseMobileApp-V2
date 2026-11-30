@@ -1,6 +1,7 @@
 import React from 'react';
 import {DefaultTheme, NavigationContainer} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
+import {navigationRef} from './navigationRef';
 import {AccountsScreen} from '../screens/accounts/AccountsScreen';
 import {ACLScreen} from '../screens/admin/ACLScreen';
 import {APMScreen} from '../screens/admin/APMScreen';
@@ -13,7 +14,13 @@ import {SettleScreen} from '../screens/admin/SettleScreen';
 import AIScreen from '../screens/ai/AIScreen';
 import {ApprovalsScreen} from '../screens/approvals/ApprovalsScreen';
 import AttendanceScreen from '../screens/attendance/AttendanceScreen';
+import {BootScreen} from '../screens/auth/BootScreen';
+import {ChangePasswordScreen} from '../screens/auth/ChangePasswordScreen';
+import {LoginScreen} from '../screens/auth/LoginScreen';
 import BroadcastScreen from '../screens/broadcast/BroadcastScreen';
+import ChatScreen from '../screens/broadcast/ChatScreen';
+import NewBroadcastScreen from '../screens/broadcast/NewBroadcastScreen';
+import SentScreen from '../screens/broadcast/SentScreen';
 import BrochuresScreen from '../screens/brochures/BrochuresScreen';
 import {CampNewScreen} from '../screens/camps/CampNewScreen';
 import {CampScreen} from '../screens/camps/CampScreen';
@@ -22,6 +29,7 @@ import CommitScreen from '../screens/commitment/CommitScreen';
 import ContactsScreen from '../screens/contacts/ContactsScreen';
 import CorpLeadsScreen from '../screens/corporate/CorpLeadsScreen';
 import DcrScreen from '../screens/dcr/DcrScreen';
+import DosScreen from '../screens/dos/DosScreen';
 import ExpensesScreen from '../screens/expenses/ExpensesScreen';
 import IncentivesScreen from '../screens/incentives/IncentivesScreen';
 import {MISScreen} from '../screens/mis/MISScreen';
@@ -39,6 +47,8 @@ import ReportsScreen from '../screens/reports/ReportsScreen';
 import TeamScreen from '../screens/team/TeamScreen';
 import TestRequestsScreen from '../screens/testRequests/TestRequestsScreen';
 import TourScreen from '../screens/tour/TourScreen';
+import {selectAuthStatus} from '../features/auth/authSlice';
+import {useAppSelector} from '../store/hooks';
 import {colors} from '../theme';
 import type {RootStackParamList} from './routes';
 import {TabNavigator} from './TabNavigator';
@@ -81,10 +91,14 @@ const SCREENS: [keyof RootStackParamList, React.ComponentType<any>][] = [
   ['Camp', CampScreen],
   ['CampNew', CampNewScreen],
   ['Notifications', NotificationsScreen],
+  ['Dos', DosScreen],
   ['PSetup', ProposalsSetup],
   ['PSaved', ProposalsSaved],
   ['Brochures', BrochuresScreen],
   ['Broadcast', BroadcastScreen],
+  ['BroadcastChat', ChatScreen],
+  ['BroadcastSent', SentScreen],
+  ['BroadcastNew', NewBroadcastScreen],
   ['AI', AIScreen],
   ['MIS', MISScreen],
   ['Reports', ReportsScreen],
@@ -98,18 +112,39 @@ const SCREENS: [keyof RootStackParamList, React.ComponentType<any>][] = [
   ['ACL', ACLScreen],
   ['APM', APMScreen],
   ['BPM', BPMScreen],
+  ['ChangePassword', ChangePasswordScreen],
 ];
 
+/**
+ * Which screens exist depends on the sign-in state, so a signed-out person can
+ * never reach an app screen and signing in or out swaps the whole stack.
+ */
 export function RootNavigator() {
+  const status = useAppSelector(selectAuthStatus);
+
+  if (status === 'booting') {
+    return <BootScreen />;
+  }
+
   return (
-    <NavigationContainer theme={theme}>
-      <Stack.Navigator
-        screenOptions={{headerShown: false, animation: 'slide_from_right'}}>
-        <Stack.Screen name="Tabs" component={TabNavigator} />
-        {SCREENS.map(([name, component]) => (
-          <Stack.Screen key={name} name={name} component={component} />
-        ))}
-      </Stack.Navigator>
+    <NavigationContainer theme={theme} ref={navigationRef}>
+      {status === 'signedIn' ? (
+        <Stack.Navigator
+          // Detail screens have a teal header, so the clock and battery are white.
+          screenOptions={{headerShown: false, animation: 'slide_from_right', statusBarStyle: 'light'}}>
+          {/* The tab screens have a white brand bar, so the clock and battery are dark. */}
+          <Stack.Screen name="Tabs" component={TabNavigator} options={{statusBarStyle: 'dark'}} />
+          {SCREENS.map(([name, component]) => (
+            <Stack.Screen key={name} name={name} component={component} />
+          ))}
+        </Stack.Navigator>
+      ) : (
+        <Stack.Navigator
+          // Teal header on the login screen: white clock and battery.
+          screenOptions={{headerShown: false, animation: 'fade', statusBarStyle: 'light'}}>
+          <Stack.Screen name="Login" component={LoginScreen} />
+        </Stack.Navigator>
+      )}
     </NavigationContainer>
   );
 }

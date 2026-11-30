@@ -3,6 +3,7 @@ import {Pressable, ScrollView, StyleSheet, View} from 'react-native';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import {
   AppText,
+  Button,
   EmptyState,
   Grid,
   Icon,
@@ -10,33 +11,37 @@ import {
   Screen,
   SearchBar,
   Segmented,
-  useToast,
+  Skeleton,
 } from '../../components/ui';
-import {INR, ME} from '../../services/pricing';
-import {useAppStore} from '../../store/AppStore';
+import {useQuotesInfiniteQuery} from '../../features/quotes/quotesApi';
+import type {QuoteCard} from '../../features/quotes/quotesApi';
+import {useDebounced} from '../../hooks/useDebounced';
+import {usePagedList} from '../../hooks/usePagedList';
 import {colors, ms, s, vs} from '../../theme';
 import {NewQuoteSheet} from './NewQuoteSheet';
 import {QuoteListCard} from './QuoteListCard';
-import {STATUS_FILTERS, timeOf} from './pricingHelpers';
+import {STATUS_FILTERS} from './pricingHelpers';
 
+/** [key, label] */
 const OWNER_FILTERS: [string, string][] = [
   ['all', 'All requests'],
   ['mine', 'Raised by me'],
-  ['others', 'Raised by others'],
+  ['todo', 'Waiting for me'],
 ];
 
-const SORTS: [string, string][] = [
-  ['new', 'Newest first'],
-  ['old', 'Oldest first'],
-  ['val', 'Value: high to low'],
+/** [key, label, what the server is asked to sort by] */
+const SORTS: [string, string, string][] = [
+  ['new', 'Newest first', '-raised'],
+  ['old', 'Oldest first', 'raised'],
+  ['val', 'Value: high to low', '-value'],
 ];
 
-/** "My pricing requests": every special-price quote, with status, owner and sort filters. */
+const PAGE_SIZE = 20;
+
+/** "My pricing requests": the special-price quotes this person may see, from the server. */
 export function PricingScreen() {
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
-  const {pricing, pl} = useAppStore();
-  const {toast} = useToast();
   const [status, setStatus] = useState('All');
   const [query, setQuery] = useState('');
   const [owner, setOwner] = useState('all');
@@ -44,34 +49,34 @@ export function PricingScreen() {
   // Reached through the 'NewQuote' route with no params: open the request sheet straight away.
   const [sheetOpen, setSheetOpen] = useState(route.name === 'NewQuote');
 
-  const countOf = (key: string) =>
-    key === 'All' ? pricing.length : pricing.filter((quote: any) => quote.st === key).length;
+  // The server is asked once typing pauses; it searches every quote, not only the ones loaded.
+  const search = useDebounced(query.trim(), 400);
+  const list = usePagedList<QuoteCard>(useQuotesInfiniteQuery as any, {
+    per_page: PAGE_SIZE,
+    search,
+    sort: SORTS.find(entry => entry[0] === sort)![2],
+    filter: {
+      status: status === 'All' ? undefined : status,
+      mine: owner === 'mine' ? true : undefined,
+      todo: owner === 'todo' ? true : undefined,
+    },
+  });
 
-  const rows = pricing
-    .filter(
-      (quote: any) =>
-        (status === 'All' || quote.st === status) &&
-        (!query ||
-          (quote.id + ' ' + quote.cust + ' ' + quote.code).toLowerCase().includes(query.trim().toLowerCase())) &&
-        (owner === 'all' || (owner === 'mine') === (quote.by === ME)),
-    )
-    .sort((a: any, b: any) =>
-      sort === 'val'
-        ? b.val - a.val
-        : sort === 'old'
-        ? timeOf(a.on) - timeOf(b.on) || a.id.localeCompare(b.id)
-        : timeOf(b.on) - timeOf(a.on) || b.id.localeCompare(a.id),
-    );
-
-  const pendingValue = pricing
-    .filter((quote: any) => quote.st === 'Pending')
-    .reduce((sum: number, quote: any) => sum + (quote.val || 0), 0);
+  const rows = list.rows;
+  const counts = list.counts || {};
+  const countOf = (key: string) => (key === 'All' ? counts.all : counts[key]) ?? 0;
+  const left = Math.max(0, list.total - rows.length);
+  const filtered = !!query || status !== 'All' || owner !== 'all';
 
   return (
     <Screen
       title="My pricing requests"
-      subtitle={`${pricing.length} quotes`}
+      subtitle={`${countOf('All')} quotes`}
       back
+      sample={false}
+      // Pull down to fetch the list again.
+      onRefresh={list.refresh}
+      refreshing={list.isRefreshing}
       onBack={() => navigation.goBack()}
       right={
         <Pressable onPress={() => setSheetOpen(true)} accessibilityLabel="New quote">
@@ -86,22 +91,22 @@ export function PricingScreen() {
       <Grid>
         <Kpi
           label="Total quotes"
-          value={String(pricing.length)}
-          sub="across the network"
+          value={list.isLoading ? '…' : String(countOf('All'))}
+          sub="in this view"
           tint={0}
           onPress={() => setStatus('All')}
         />
         <Kpi
           label="Awaiting decision"
           value={String(countOf('Pending'))}
-          sub="needs your action"
+          sub="with management"
           tint={1}
           onPress={() => setStatus('Pending')}
         />
         <Kpi
           label="Approved"
-          value={String(countOf('Approved'))}
-          sub="this view"
+          value={String(countOf('Approved') + countOf('Accepted'))}
+          sub="approved or accepted"
           tint={2}
           onPress={() => setStatus('Approved')}
         />
@@ -112,15 +117,17 @@ export function PricingScreen() {
           tint={3}
           onPress={() => setStatus('Countered')}
         />
-        <Kpi label="Value at stake" value={INR(pendingValue)} sub="pending · monthly" tint={1} />
       </Grid>
       <Segmented
         value={status}
         onChange={setStatus}
+        // Counts follow the search and the owner filter, so each tab shows what it will list.
         options={STATUS_FILTERS.map(key => ({key, label: key, count: countOf(key)}))}
       />
-      <SearchBar value={query} onChangeText={setQuery} placeholder="Search quote, customer or code" />
+      <SearchBar value={query} onChangeText={setQuery} placeholder="Search quote, customer, code or lead" />
       <ScrollView
+        bounces={false}
+        overScrollMode="never"
         horizontal
         showsHorizontalScrollIndicator={false}
         style={styles.filters}
@@ -145,43 +152,67 @@ export function PricingScreen() {
             </AppText>
           </Pressable>
         ))}
-        <Pressable
-          onPress={() => toast('Bulk upload is a demo, as on the web. No file is read.')}
-          style={[styles.filter, styles.filterPlain]}>
-          <AppText sm bold>
-            ↑ Bulk upload
-          </AppText>
-        </Pressable>
       </ScrollView>
-      {rows.length ? (
-        rows.map((quote: any, index: number) => {
-          // A date heading starts each day's group (not when sorted by value).
-          const previousDate = index ? rows[index - 1].on : '';
-          const showDate = sort !== 'val' && quote.on !== previousDate;
-          return (
-            <View key={quote.id}>
-              {showDate && (
-                <AppText mono sm muted bold style={styles.dateHead}>
-                  {String(quote.on).toUpperCase()} · {rows.filter((other: any) => other.on === quote.on).length}
-                </AppText>
-              )}
-              <QuoteListCard quote={quote} onPress={() => navigation.navigate('Quote', {id: quote.id})} />
+      {list.isLoading ? (
+        <Skeleton kind="cards" style={styles.loading} />
+      ) : list.error && !rows.length ? (
+        <View style={styles.failed}>
+          <Icon name="cloud-offline-outline" size={30} color={colors.mute} />
+          <AppText bold style={styles.failedText}>
+            {list.error.message}
+          </AppText>
+          <View style={styles.retry}>
+            <Button small variant="outline" icon="refresh" title="Try again" onPress={list.refresh} />
+          </View>
+        </View>
+      ) : rows.length ? (
+        // Dimmed while a new search or filter is on its way.
+        <View style={list.isSearching && styles.dimmed}>
+          {rows.map((quote, index) => {
+            // A date heading starts each day's group (not when sorted by value).
+            const showDate = sort !== 'val' && quote.on !== (index ? rows[index - 1].on : '');
+            return (
+              <View key={quote.id}>
+                {showDate && (
+                  <AppText mono sm muted bold style={styles.dateHead}>
+                    {String(quote.on).toUpperCase()}
+                  </AppText>
+                )}
+                <QuoteListCard quote={quote} onPress={() => navigation.navigate('Quote', {id: quote.id})} />
+              </View>
+            );
+          })}
+          {list.hasMore && (
+            <View style={styles.more}>
+              <Button
+                variant="outline"
+                title={list.isLoadingMore ? 'Loading…' : `Show more (${left.toLocaleString('en-IN')} left)`}
+                loading={list.isLoadingMore}
+                onPress={list.loadMore}
+              />
             </View>
-          );
-        })
+          )}
+        </View>
       ) : (
-        <EmptyState text="No quotes match. Try another status or clear the search." />
+        <EmptyState
+          text={
+            filtered
+              ? 'No quotes match. Try another status or clear the search.'
+              : 'No price quotes yet. Tap New quote to start one.'
+          }
+        />
       )}
-      <AppText sm muted style={styles.count}>
-        {rows.length} of {pricing.length} quotes · tap a quote to review
-      </AppText>
+      {!!rows.length && (
+        <AppText sm muted style={styles.count}>
+          {rows.length} of {list.total} quotes · tap a quote to open it
+        </AppText>
+      )}
       <NewQuoteSheet
         visible={sheetOpen}
         onClose={() => setSheetOpen(false)}
-        pipeline={pl}
-        onStart={draft => {
+        onStarted={id => {
           setSheetOpen(false);
-          navigation.navigate('Quote', {draft});
+          navigation.navigate('Quote', {id});
         }}
       />
     </Screen>
@@ -208,7 +239,13 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.line,
   },
-  filterPlain: {backgroundColor: colors.white},
   dateHead: {marginTop: vs(4), marginBottom: vs(6)},
   count: {textAlign: 'center', marginTop: vs(4)},
+  loading: {paddingVertical: vs(40)},
+  failed: {alignItems: 'center', padding: ms(24), gap: ms(6)},
+  failedText: {textAlign: 'center'},
+  // Button stretches with flex: 1, so it needs a row to size against.
+  retry: {flexDirection: 'row', width: s(170), marginTop: vs(8)},
+  dimmed: {opacity: 0.5},
+  more: {flexDirection: 'row'},
 });

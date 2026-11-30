@@ -62,7 +62,7 @@ export function RequestDetailSheet({
   const mine = !!request && canAct(request, desk);
   // The CMD deciding at a stage that belongs to another desk.
   const overriding =
-    !!request && mine && request.stage >= 1 && request.stage !== desk.st;
+    !!request && mine && request.stage >= 1 && !!request.can?.override;
   const missing = request ? missingOf(request) : [];
   const scoring = request ? STAGE_SCORES[request.stage] : undefined;
 
@@ -100,7 +100,7 @@ export function RequestDetailSheet({
           <AppText sm muted>
             {request.branch}
           </AppText>
-          <ScrollView
+          <ScrollView bounces={false} overScrollMode="never"
             horizontal
             showsHorizontalScrollIndicator={false}
             style={styles.strip}
@@ -147,9 +147,7 @@ export function RequestDetailSheet({
               <AppText bold>Your decision — {STAGES[request.stage].n}</AppText>
               <AppText sm style={styles.decisionSub}>
                 {overriding
-                  ? `This is with ${STAGES[request.stage].pn} (${
-                      STAGES[request.stage].who
-                    }). As CMD you can decide for them; it is recorded as a CMD decision.`
+                  ? `This is with the ${STAGES[request.stage].n} desk (${STAGES[request.stage].who}). As management you can decide for them; it is recorded as a CMD decision.`
                   : 'This is with you. Read the request below, then decide.'}
               </AppText>
               {scoring && (
@@ -205,11 +203,7 @@ export function RequestDetailSheet({
             <Card>
               <AppText sm>
                 {request.status === 'live' && request.stage >= 1
-                  ? `With ${
-                      STAGES[request.stage].pn || STAGES[request.stage].who
-                    } (${STAGES[request.stage].who}) at Stage ${stageNo(
-                      request.stage,
-                    )}. Nothing here is yours to decide.`
+                  ? `With the ${STAGES[request.stage].n} desk (${STAGES[request.stage].who}) at Stage ${stageNo(request.stage)}. Nothing here is yours to decide.`
                   : request.status !== 'live'
                   ? request.status === 'approved'
                     ? 'Approved and handed to the eDOS build.'

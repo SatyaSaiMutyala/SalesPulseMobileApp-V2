@@ -37,8 +37,8 @@ function HandoffCell({label, value}: {label: string; value?: React.ReactNode}) {
 }
 
 /** "Activity & reviews" tab. */
-export function ActivitySection({lead, record, update, onLogActivity}: Props) {
-  const park = record && record.park;
+export function ActivitySection({lead, update, onLogActivity}: Props) {
+  const park = lead.park;
   const pricing =
     lead.pp === 'same'
       ? 'L2L Prices'

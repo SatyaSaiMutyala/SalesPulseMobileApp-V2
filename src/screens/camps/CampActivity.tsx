@@ -1,9 +1,8 @@
 import React, {useState} from 'react';
 import {Pressable, StyleSheet, TextInput, View} from 'react-native';
-import {AppText, Button, useToast} from '../../components/ui';
-import {CHATR, nowS, RN, ROLES} from '../../services/camps';
+import {AppText, Button, showSnack} from '../../components/ui';
 import {colors, fonts, fs, ms, s, vs} from '../../theme';
-import {ActionButton, ChipChoice, SectionCard} from './CampParts';
+import {ActionButton, SectionCard} from './CampParts';
 import {campView} from './campHelpers';
 
 type Props = {
@@ -11,25 +10,24 @@ type Props = {
   isApprover: boolean;
   /** Updates the salesperson has not acknowledged yet */
   unacked: number;
-  /** Applies a change to a copy of the camp and stores it */
-  mutate: (change: (camp: any) => void) => void;
-  /** Re-renders the screen after the shared view state changes */
-  refresh: () => void;
+  /** Sends a chat message (the server decides who it is from). */
+  onSend: (text: string) => void;
+  /** Acknowledges one update, by its position in the list. */
+  onAcknowledge: (index: number) => void;
   onAcknowledgeAll: () => void;
 };
 
 /** "Activity" card: the trail, the chat with the fulfilment teams, and updates to acknowledge. */
-export function CampActivityCard({camp, isApprover, unacked, mutate, refresh, onAcknowledgeAll}: Props) {
-  const {toast} = useToast();
+export function CampActivityCard({camp, isApprover, unacked, onSend, onAcknowledge, onAcknowledgeAll}: Props) {
   const [message, setMessage] = useState('');
+  // The tab is this screen's own; it starts on the trail every time a request is opened.
+  const [tab, setTab] = useState(campView.atab);
 
   const trail: any[] = camp.trail.slice().reverse();
   const chat: any[] = camp.chat || [];
   const updates: any[] = camp.nt || [];
   const acknowledged = updates.filter(update => update.ack).length;
-  const tab = campView.atab;
-  const writingAs = campView.nas;
-  const canWrite = CHATR.includes(writingAs);
+  const canWrite = !!camp.can?.chat;
   // Chat opens once the camp is approved.
   const chatOpen = camp.st === 'Approved';
 
@@ -42,26 +40,11 @@ export function CampActivityCard({camp, isApprover, unacked, mutate, refresh, on
   const send = () => {
     const text = message.trim();
     if (!text) {
-      toast('Write a message first.');
+      showSnack('Write a message first.', 'error');
       return;
     }
-    mutate(draft => {
-      draft.chat = draft.chat || [];
-      draft.chat.push({by: writingAs, text, at: nowS()});
-      // Messages from the teams also reach the salesperson as an update to acknowledge.
-      if (writingAs !== 'Salesperson') {
-        draft.nt = draft.nt || [];
-        draft.nt.push({
-          to: 'Salesperson',
-          by: writingAs,
-          msg: 'Message: ' + (text.length > 90 ? text.slice(0, 90) + '…' : text),
-          at: nowS(),
-          ack: null,
-        });
-      }
-    });
+    onSend(text);
     setMessage('');
-    toast('Message sent.');
   };
 
   return (
@@ -74,7 +57,7 @@ export function CampActivityCard({camp, isApprover, unacked, mutate, refresh, on
               key={key}
               onPress={() => {
                 campView.atab = key;
-                refresh();
+                setTab(key);
               }}
               style={[
                 styles.tab,
@@ -106,7 +89,7 @@ export function CampActivityCard({camp, isApprover, unacked, mutate, refresh, on
         trail.map((entry, index) => (
           <View key={index} style={[styles.entry, {borderTopWidth: index ? 1 : 0}]}>
             <AppText sm muted style={styles.meta}>
-              {entry[0]} · {entry[1]}
+              {[entry[0], entry[1], entry[3] && entry[3] !== entry[1] ? entry[3] : ''].filter(Boolean).join(' · ')}
             </AppText>
             <AppText sm>{entry[2]}</AppText>
           </View>
@@ -132,8 +115,7 @@ export function CampActivityCard({camp, isApprover, unacked, mutate, refresh, on
                     },
                   ]}>
                   <AppText sm muted bold style={styles.meta}>
-                    {entry.by}
-                    {RN[entry.by] ? ' · ' + RN[entry.by] : ''} · {entry.at}
+                    {[entry.by, entry.name && entry.name !== entry.by ? entry.name : '', entry.at].filter(Boolean).join(' · ')}
                   </AppText>
                   <AppText sm>{entry.text}</AppText>
                 </View>
@@ -146,15 +128,6 @@ export function CampActivityCard({camp, isApprover, unacked, mutate, refresh, on
           )}
           {chatOpen ? (
             <>
-              <ChipChoice
-                label="Writing as"
-                value={writingAs}
-                onChange={role => {
-                  campView.nas = role;
-                  refresh();
-                }}
-                options={ROLES.map(role => [role, role])}
-              />
               {canWrite ? (
                 <>
                   <TextInput
@@ -162,11 +135,7 @@ export function CampActivityCard({camp, isApprover, unacked, mutate, refresh, on
                     onChangeText={setMessage}
                     multiline
                     accessibilityLabel="Message"
-                    placeholder={
-                      writingAs === 'Salesperson'
-                        ? 'Reply to the team'
-                        : 'Ask the originator about the camp requirements'
-                    }
+                    placeholder={camp.can?.raiser ? 'Reply to the team' : 'Ask the originator about the camp requirements'}
                     placeholderTextColor={colors.placeholder}
                     style={styles.input}
                   />
@@ -174,7 +143,7 @@ export function CampActivityCard({camp, isApprover, unacked, mutate, refresh, on
                 </>
               ) : (
                 <AppText sm muted>
-                  {writingAs} can read this chat but not write in it.
+                  You can read this chat but not write in it.
                 </AppText>
               )}
             </>
@@ -189,12 +158,7 @@ export function CampActivityCard({camp, isApprover, unacked, mutate, refresh, on
       {tab === 'upd' && (
         <>
           <AppText sm muted style={styles.intro}>
-            Each time a department completes its work, {camp.by} is told, so they know the camp is being fulfilled.
-            They acknowledge each update to confirm they have read it.{' '}
-            <AppText sm bold>
-              {acknowledged} of {updates.length}
-            </AppText>{' '}
-            acknowledged.
+            {`Each time a department completes its work, ${camp.by} is told, so they know the camp is being fulfilled. They acknowledge each update to confirm they have read it. ${acknowledged} of ${updates.length} acknowledged.`}
           </AppText>
           {!isApprover && unacked > 0 && (
             <View style={styles.ackAll}>
@@ -213,12 +177,12 @@ export function CampActivityCard({camp, isApprover, unacked, mutate, refresh, on
                       {update.msg}
                     </AppText>
                     <AppText sm muted>
-                      From {update.by} · sent {update.at}
+                      {'From ' + update.by + ' · sent ' + update.at}
                     </AppText>
                     <View style={styles.ack}>
                       {update.ack ? (
                         <AppText sm bold color={colors.ok}>
-                          ✓ {update.ack.at}
+                          {'✓ ' + update.ack.at}
                         </AppText>
                       ) : isApprover ? (
                         <AppText sm bold color={colors.bad}>
@@ -227,12 +191,7 @@ export function CampActivityCard({camp, isApprover, unacked, mutate, refresh, on
                       ) : (
                         <ActionButton
                           title="Acknowledge"
-                          onPress={() => {
-                            mutate(draft => {
-                              draft.nt[index].ack = {at: nowS()};
-                            });
-                            toast('Acknowledged.');
-                          }}
+                          onPress={() => onAcknowledge(index)}
                         />
                       )}
                     </View>

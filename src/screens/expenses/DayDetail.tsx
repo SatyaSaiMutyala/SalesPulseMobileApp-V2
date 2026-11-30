@@ -2,11 +2,16 @@ import React from 'react';
 import {StyleSheet, View} from 'react-native';
 import {AppText} from '../../components/ui';
 import {colors, fs, ms, s, vs} from '../../theme';
-import {DOW_LONG, callsColor, clock, rupees} from './helpers';
+import {Skeleton} from '../../components/ui';
+import type {ExpenseDay} from '../../features/expenses/expensesApi';
+import {DOW_LONG, callsColor, clock, prettyDay, rupees} from './helpers';
 
 /** The selected day inside the employee sheet: headline, three stats, call-by-call list. */
-export function DayDetail({day}: {day: any}) {
-  const dd = String(day.d).padStart(2, '0');
+export function DayDetail({day}: {day: ExpenseDay}) {
+  // The calls of the day arrive with the person's detail; until then only the totals are known.
+  const list = day.list;
+  const first = list && list.find(call => call.inn !== null);
+  const last = list && [...list].reverse().find(call => call.inn !== null);
   const stats: [string, string, string][] = [
     ['Calls', day.calls + ' / 8', callsColor(day.calls)],
     ['Allowance', day.earn ? rupees(day.earn) : '—', colors.ink],
@@ -26,17 +31,12 @@ export function DayDetail({day}: {day: any}) {
   return (
     <>
       <AppText bold style={styles.title}>
-        {DOW_LONG[day.dow]}, {dd} Nov 2026
+        {DOW_LONG[day.dow] + ', ' + prettyDay(day.date)}
       </AppText>
       <AppText sm muted>
         {day.hq ? 'Headquarters day' : 'Ex-HQ day'} · {day.calls}{' '}
         {day.calls === 1 ? 'call' : 'calls'} logged
-        {day.list[0]
-          ? ' · first visit ' +
-            clock(day.list[0].inn) +
-            ', last ' +
-            clock(day.list[day.list.length - 1].inn)
-          : ''}
+        {first && last ? ' · first visit ' + clock(first.inn) + ', last ' + clock(last.inn) : ''}
       </AppText>
 
       <View style={styles.stats}>
@@ -52,10 +52,12 @@ export function DayDetail({day}: {day: any}) {
         ))}
       </View>
 
-      {day.list.length ? (
-        day.list.map((call: any, index: number) => {
-          // Minutes between the planned time and the actual check-in.
-          const late = call.inn - call.pl;
+      {!list ? (
+        <Skeleton kind="lines" count={4} />
+      ) : list.length ? (
+        list.map((call, index) => {
+          // Minutes between the planned time and the actual check-in, when both are known.
+          const late = call.inn !== null && call.pl !== null ? call.inn - call.pl : null;
           return (
             <View key={index} style={styles.callRow}>
               <View style={styles.callNo}>
@@ -70,38 +72,42 @@ export function DayDetail({day}: {day: any}) {
                       {call.biz}
                     </AppText>
                     <AppText sm muted style={styles.small}>
-                      Doctor not recorded
+                      {call.doctor ? 'Dr. ' + call.doctor.replace(/^dr\.?\s*/i, '') : 'Doctor not recorded'}
                     </AppText>
                   </View>
-                  <AppText sm bold color="#17603B" style={styles.small}>
-                    ✓ Completed
+                  <AppText sm bold color={call.inn !== null ? '#17603B' : '#6B4200'} style={styles.small}>
+                    {call.inn !== null ? '✓ Checked in' : 'No check-in'}
                   </AppText>
                 </View>
-                <AppText sm muted style={styles.route}>
-                  📍 {call.from}
-                  {call.to && call.to !== call.from ? ' → ' + call.to : ''}
-                </AppText>
-                <AppText sm muted>
-                  📍 {call.addr} · {dd}/11/2026 {clock(call.inn)}
-                </AppText>
+                {!!(call.from || call.to) && (
+                  <AppText sm muted style={styles.route}>
+                    {'📍 ' + [call.from, call.to && call.to !== call.from ? call.to : ''].filter(Boolean).join(' → ')}
+                  </AppText>
+                )}
+                {!!call.addr && (
+                  <AppText sm muted>
+                    {'📍 ' + call.addr}
+                  </AppText>
+                )}
                 <View style={styles.tags}>
                   <View style={[styles.tag, styles.tagPlanned]}>
                     <AppText sm bold style={styles.small}>
-                      Planned {clock(call.pl)}
+                      {call.pl !== null ? 'Planned ' + clock(call.pl) : 'No planned time'}
                     </AppText>
                   </View>
                   <View
                     style={[
                       styles.tag,
-                      {backgroundColor: late > 0 ? '#FCEBC8' : '#DDF1E6'},
+                      {backgroundColor: late !== null && late > 0 ? '#FCEBC8' : '#DDF1E6'},
                     ]}>
                     <AppText
                       sm
                       bold
-                      color={late > 0 ? '#6B4200' : '#17603B'}
+                      color={late !== null && late > 0 ? '#6B4200' : '#17603B'}
                       style={styles.small}>
-                      Checked in {clock(call.inn)}
-                      {late > 0 ? ' (+' + late + ' min)' : ' · on time'}
+                      {call.inn === null
+                        ? 'Not checked in'
+                        : 'Checked in ' + clock(call.inn) + (late === null ? '' : late > 0 ? ' (+' + late + ' min)' : ' · on time')}
                     </AppText>
                   </View>
                 </View>

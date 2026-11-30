@@ -1,101 +1,105 @@
-import React, {useReducer, useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {ScrollView, StyleSheet, View} from 'react-native';
 import {useNavigation, useRoute} from '@react-navigation/native';
-import {AppText, Card, Pill, Screen, useToast} from '../../components/ui';
-import {calc, elig, INR, lfl, ME, nowS, NUM, nUn, OWN, PN, stage, stl, T, TYN} from '../../services/camps';
-import {useAppStore} from '../../store/AppStore';
-import {colors, ms, vs} from '../../theme';
+import {AppText, Button, Card, Pill, Screen, Skeleton, showSnack} from '../../components/ui';
+import type {ApiError} from '../../api/types';
+import {useCampActionMutation, useCampOptionsQuery, useCampQuery} from '../../features/camps/campsApi';
+import {applyCampOptions, INR, NUM, OWN, stl, TYN} from '../../services/camps';
+import {GUTTER, colors, ms, s, vs} from '../../theme';
 import {CampActivityCard} from './CampActivity';
 import {CampChain} from './CampChain';
 import {buildChecks, CampChecksCard} from './CampChecks';
 import {CampCostCards, CampOverviewCards, CampPackagesCard} from './CampDetailCards';
 import {CampMaterialsCard} from './CampMaterials';
-import {ActionButton, ChipChoice, RoleSwitch, StatTile} from './CampParts';
+import {ActionButton, StatTile} from './CampParts';
 import {CampPrompt, CampPromptModal} from './CampPromptModal';
 import {CampResultsCard} from './CampResultsCard';
 import {CampResultsSheet} from './CampResultsSheet';
-import {campView, clone, dateRange, decidingPosition, STATUS_TONE} from './campHelpers';
+import {dateRange, STATUS_TONE} from './campHelpers';
 
-/** One camp request (`route.params.id`): status, figures, details and the viewer's next action. */
+/**
+ * One camp request (`route.params.id`): status, figures, details and the viewer's next action.
+ *
+ * The request and what the signed-in person may do with it (`can`) come from the server
+ * (features/camps/campsApi.ts). Every action is sent there; the server checks the rule again,
+ * writes the trail and answers with the request as it now is.
+ */
 export function CampScreen() {
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
-  const {camps, setCamps} = useAppStore();
-  const {toast} = useToast();
-  const [, refresh] = useReducer((count: number) => count + 1, 0);
+  const id: string = route.params.id;
   const [prompt, setPrompt] = useState<CampPrompt | null>(null);
   const [resultsOpen, setResultsOpen] = useState(false);
+  /** Material ticks made on this screen, waiting to go with the step's button: name → flags. */
+  const [ticks, setTicks] = useState<Record<string, any>>({});
 
-  const camp = camps.find(item => item.id === route.params.id);
+  const {data: camp, isLoading, error, refetch} = useCampQuery(id);
+  const {data: options} = useCampOptionsQuery();
+  const [sendAction, {isLoading: acting}] = useCampActionMutation();
+  if (options) {
+    // Type names and step owners are the server's.
+    applyCampOptions(options);
+  }
+
+  const step = camp ? camp.fs : null;
+  useEffect(() => setTicks({}), [id, step]);
+
   if (!camp) {
+    const failure = error as ApiError | undefined;
     return (
-      <Screen title="Camp request" back onBack={() => navigation.goBack()}>
-        <Card>
-          <AppText muted>This camp request was not found.</AppText>
-        </Card>
+      <Screen title="Camp request" subtitle={id} back sample={false} onBack={() => navigation.goBack()}>
+        {isLoading || !failure ? (
+          <Skeleton kind="detail" />
+        ) : (
+          <Card>
+            <AppText bold>{failure.message}</AppText>
+            <View style={styles.retry}>
+              <Button title="Try again" icon="refresh" small variant="outline" onPress={() => refetch()} />
+            </View>
+          </Card>
+        )}
       </Screen>
     );
   }
 
-  /** Applies a change to a copy of this camp and stores it. */
-  const mutate = (change: (draft: any) => void) =>
-    setCamps(list =>
-      list.map(item => {
-        if (item.id !== camp.id) {
-          return item;
-        }
-        const draft = clone(item);
-        change(draft);
-        return draft;
-      }),
-    );
+  /** Sends one action. The snackbar shows the server's answer, or its refusal. */
+  const run = (action: string, payload: Record<string, any> = {}, after?: () => void) => {
+    if (acting) {
+      return;
+    }
+    sendAction({id, action, ...payload})
+      .unwrap()
+      .then(result => {
+        showSnack(result.message);
+        after?.();
+      })
+      .catch(() => {});
+  };
 
-  const fin = calc(camp);
-  const isApprover = campView.role === 'appr';
-  const position = decidingPosition(camp);
-  const eligible = elig(camp);
-  const waitingWith = stage(camp);
-  const canDecide = isApprover && camp.st === 'Pending' && eligible.includes(position);
-  const floorOf = (line: any) => lfl(line, position);
-  // An approver cannot approve a paid camp priced below their own base price.
-  const belowFloor =
-    isApprover &&
-    camp.type !== 'free' &&
-    camp.lines.some((line: any) => {
-      const floor = floorOf(line);
-      return floor != null && line.cp < floor;
-    });
+  const fin = camp.calc;
+  // Whoever did not raise the request looks at it as an approver / fulfilment team.
+  const isApprover = !camp.can.raiser;
+  const canDecide = camp.can.decide;
+  const belowFloor = camp.can.below_floor;
+  const waitingWith = camp.with;
+  const floorOf = (line: any): number | null => {
+    const index = camp.lines.findIndex((other: any) => other.n === line.n);
+    return index >= 0 ? camp.floors[index] ?? null : null;
+  };
 
   // After approval the request passes through audit → procurement → material management.
   const fulfilStep: string | null = camp.st === 'Approved' ? camp.fs : null;
   const stepOwner: string | null = fulfilStep && fulfilStep !== 'done' ? OWN[fulfilStep] : null;
-  const actors = stepOwner ? [stepOwner, 'CMD'] : [];
-  if (!(campView.act && actors.includes(campView.act))) {
-    campView.act = actors[0];
-  }
-  const actingAs = campView.act;
-  const canAct = !!(isApprover && stepOwner && (actingAs === stepOwner || actingAs === 'CMD'));
-  const materials: any[] = camp.mats || [];
-  const unacked = nUn(camp);
-
-  const blockedByFloor = () => toast('A camp price is below your base price.');
+  const canAct = !!fulfilStep && camp.can.fulfil === fulfilStep;
+  // What the server has, with the ticks made here on top.
+  const materials: any[] = (camp.mats || []).map((material: any) => ({...material, ...(ticks[material.n] || {})}));
+  const sentMaterials = () => materials.map(material => ({n: material.n, av: material.av, pc: material.pc, pk: material.pk}));
+  const unacked = camp.unread;
 
   const decide = (kind: 'ok' | 'cond' | 'info' | 'chg' | 'no') => {
-    const actor = PN[position];
     if (kind === 'ok') {
-      if (belowFloor) {
-        return blockedByFloor();
-      }
-      mutate(draft => {
-        draft.st = 'Approved';
-        draft.fs = 'audit';
-        T(draft, actor, 'Approved. Sent to Auditor');
-      });
-      toast(camp.id + ' approved.');
+      run('approve');
     } else if (kind === 'cond') {
-      if (belowFloor) {
-        return blockedByFloor();
-      }
       setPrompt({
         title: 'Approve with conditions',
         subtitle:
@@ -105,15 +109,7 @@ export function CampScreen() {
         extra: 'Total camp cost must not exceed ₹ (optional)',
         button: 'Approve with conditions',
         need: 'Write the conditions.',
-        onSubmit: (text, limit) => {
-          mutate(draft => {
-            draft.cond = text + (limit ? ' Total cost must not exceed ' + INR(limit) + '.' : '');
-            draft.condBy = actor;
-            draft.st = 'Conditionally approved';
-            T(draft, actor, 'Approved with conditions: ' + draft.cond);
-          });
-          toast('Sent to the salesperson to accept the conditions.');
-        },
+        onSubmit: (text, limit) => run('approve_conditions', {note: text, limit: limit || undefined}),
       });
     } else if (kind === 'info') {
       setPrompt({
@@ -123,14 +119,7 @@ export function CampScreen() {
         placeholder: 'e.g. How many flats are in the society? Has the RWA agreed in writing?',
         button: 'Send question',
         need: 'Write your question.',
-        onSubmit: text => {
-          mutate(draft => {
-            draft.st = 'Info requested';
-            draft.infoBy = actor;
-            T(draft, actor, 'Asked for information: ' + text);
-          });
-          toast('Question sent to the salesperson.');
-        },
+        onSubmit: text => run('ask_info', {note: text}),
       });
     } else if (kind === 'chg') {
       setPrompt({
@@ -139,13 +128,7 @@ export function CampScreen() {
         label: 'What should the salesperson change?',
         button: 'Send back',
         need: 'Say what to change.',
-        onSubmit: text => {
-          mutate(draft => {
-            draft.st = 'Changes requested';
-            T(draft, actor, 'Asked for changes: ' + text);
-          });
-          toast('Sent back to the salesperson.');
-        },
+        onSubmit: text => run('ask_changes', {note: text}),
       });
     } else {
       setPrompt({
@@ -155,19 +138,12 @@ export function CampScreen() {
         button: 'Reject',
         danger: true,
         need: 'A reason is needed.',
-        onSubmit: text => {
-          mutate(draft => {
-            draft.st = 'Rejected';
-            T(draft, actor, 'Rejected: ' + text);
-          });
-          toast('Rejected.');
-        },
+        onSubmit: text => run('reject', {note: text}),
       });
     }
   };
 
   const fulfil = (kind: 'back' | 'audit' | 'proc' | 'mm') => {
-    const actor = campView.act === 'CMD' ? 'CMD' : OWN[camp.fs];
     if (kind === 'back') {
       return setPrompt({
         title: 'Send back to salesperson',
@@ -175,63 +151,20 @@ export function CampScreen() {
         label: 'What is wrong with the materials list?',
         button: 'Send back',
         need: 'A reason is needed.',
-        onSubmit: text => {
-          mutate(draft => {
-            draft.st = 'Changes requested';
-            draft.fs = null;
-            draft.rk = null;
-            T(draft, actor, 'Sent back from audit: ' + text);
-          });
-          toast('Sent back to the salesperson.');
-        },
+        onSubmit: text => run('audit_back', {note: text, mats: sentMaterials()}),
       });
     }
-    if (kind === 'audit') {
-      if (materials.some(material => !material.av)) {
-        return toast('Mark every material first.');
-      }
-      const missing = materials.filter(material => material.av === 'no').length;
-      if (missing) {
-        mutate(draft => {
-          draft.fs = 'proc';
-          T(
-            draft,
-            actor,
-            'Availability checked: ' + missing + ' of ' + materials.length + ' not available. Sent to Procurement',
-          );
-        });
-        toast('Passed to Procurement.');
-      } else {
-        mutate(draft => {
-          draft.fs = 'mm';
-          T(
-            draft,
-            actor,
-            'Availability checked: everything is available. Procurement skipped. Sent to Material Management',
-          );
-        });
-        toast('All available. Passed to Material Management.');
-      }
-      return;
+    // Said here too, so the person need not wait for the server to refuse.
+    if (kind === 'audit' && materials.some(material => !material.av)) {
+      return showSnack('Mark every material first.', 'error');
     }
-    if (kind === 'proc') {
-      if (materials.some(material => material.av === 'no' && !material.pc)) {
-        return toast('Tick every material you have procured.');
-      }
-      mutate(draft => {
-        draft.fs = 'mm';
-        T(draft, actor, 'Procured all unavailable materials. Sent to Material Management');
-      });
-      return toast('Passed to Material Management.');
+    if (kind === 'proc' && materials.some(material => material.av === 'no' && !material.pc)) {
+      return showSnack('Tick every material you have procured.', 'error');
     }
-    if (materials.some(material => !material.pk)) {
-      return toast('Tick every material you have packed.');
+    if (kind === 'mm' && materials.some(material => !material.pk)) {
+      return showSnack('Tick every material you have packed.', 'error');
     }
-    mutate(draft => {
-      draft.fs = 'done';
-      T(draft, actor, 'Picked and packed every material. Ready for the camp');
-    });
-    toast('Packed and ready.');
+    run({audit: 'audit_done', proc: 'proc_done', mm: 'mm_done'}[kind], {mats: sentMaterials()});
   };
 
   const replyWithInfo = () =>
@@ -241,23 +174,12 @@ export function CampScreen() {
       label: 'Your reply',
       button: 'Send reply',
       need: 'Write your reply.',
-      onSubmit: text => {
-        mutate(draft => {
-          draft.st = 'Pending';
-          T(draft, ME, 'Replied: ' + text);
-        });
-        toast('Reply sent. Back with the approver.');
-      },
+      onSubmit: text => run('reply', {note: text}),
     });
 
   const answerConditions = (accept: boolean) => {
     if (accept) {
-      mutate(draft => {
-        draft.st = 'Approved';
-        draft.fs = 'audit';
-        T(draft, ME, 'Accepted the conditions. Sent to Auditor');
-      });
-      return toast('Conditions accepted. Sent to the Auditor.');
+      return run('accept');
     }
     setPrompt({
       title: 'Decline the conditions',
@@ -265,48 +187,22 @@ export function CampScreen() {
       label: 'Why can the conditions not be met?',
       button: 'Decline and revise',
       need: 'Give a reason.',
-      onSubmit: text => {
-        mutate(draft => {
-          draft.st = 'Changes requested';
-          T(draft, ME, 'Declined the conditions: ' + text);
-        });
-        toast('Declined. You can edit and resubmit.');
-      },
+      onSubmit: text => run('decline', {note: text}),
     });
   };
 
-  const acknowledgeAll = () => {
-    mutate(draft =>
-      draft.nt.forEach((update: any) => {
-        if (!update.ack) {
-          update.ack = {at: nowS()};
-        }
-      }),
-    );
-    toast('All acknowledged.');
-  };
+  const acknowledgeAll = () => run('ack');
 
   // ── The viewer's next action (bar pinned under the page) ──
   let actionTitle: string | null = null;
   let actionHint = '';
   let actionWarning = '';
-  let actionSelector: React.ReactNode = null;
   let actionButtons: React.ReactNode[] = [];
 
   if (isApprover && camp.st === 'Pending') {
-    actionSelector = (
-      <ChipChoice
-        label="Deciding as"
-        value={position}
-        onChange={key => {
-          campView.pos = key;
-          refresh();
-        }}
-        options={eligible.map(key => [key, PN[key]])}
-      />
-    );
     if (canDecide) {
       actionTitle = 'Waiting for your decision';
+      actionHint = 'Deciding as ' + camp.can.decide_as + '.';
       if (belowFloor) {
         actionWarning = 'A camp price is below your base price';
       }
@@ -320,19 +216,8 @@ export function CampScreen() {
     } else {
       actionTitle = 'With ' + waitingWith;
     }
-  } else if (isApprover && stepOwner) {
+  } else if (isApprover && stepOwner && canAct) {
     actionTitle = stepOwner + ': your step';
-    actionSelector = (
-      <ChipChoice
-        label="Acting as"
-        value={actingAs}
-        onChange={key => {
-          campView.act = key;
-          refresh();
-        }}
-        options={[stepOwner, 'CMD'].map(key => [key, key])}
-      />
-    );
     actionHint =
       fulfilStep === 'audit'
         ? 'Mark each material in the table as available or not.'
@@ -348,7 +233,7 @@ export function CampScreen() {
         : fulfilStep === 'proc'
         ? [<ActionButton key="1" kind="p" title="Procurement done" onPress={() => fulfil('proc')} />]
         : [<ActionButton key="1" kind="p" title="Picked and packed" onPress={() => fulfil('mm')} />];
-  } else if (!isApprover && camp.st === 'Changes requested') {
+  } else if (camp.can.edit) {
     actionTitle = 'Sent back to you';
     actionHint = 'Read the note in the activity feed, then edit and resubmit.';
     actionButtons = [
@@ -359,17 +244,17 @@ export function CampScreen() {
         onPress={() => navigation.navigate('CampNew', {edit: camp.id})}
       />,
     ];
-  } else if (!isApprover && camp.st === 'Info requested') {
+  } else if (camp.can.reply) {
     actionTitle = (camp.infoBy || 'The approver') + ' needs more information';
     actionButtons = [<ActionButton key="1" kind="p" title="Reply" onPress={replyWithInfo} />];
-  } else if (!isApprover && camp.st === 'Conditionally approved') {
+  } else if (camp.can.accept) {
     actionTitle = 'Approved with conditions';
     actionHint = camp.cond;
     actionButtons = [
       <ActionButton key="1" kind="p" title="Accept the conditions" onPress={() => answerConditions(true)} />,
       <ActionButton key="2" title="Decline and revise" onPress={() => answerConditions(false)} />,
     ];
-  } else if (!isApprover && camp.st === 'Approved' && camp.fs === 'done' && !camp.act) {
+  } else if (camp.can.results && !camp.act) {
     actionTitle = 'Packed and ready';
     actionHint = 'After the camp, record what actually happened.';
     actionButtons = [
@@ -377,7 +262,7 @@ export function CampScreen() {
     ];
   }
 
-  if (!isApprover && unacked) {
+  if (camp.can.ack && unacked) {
     const updatesWord = ' update' + (unacked > 1 ? 's' : '');
     if (actionTitle) {
       actionButtons.push(
@@ -394,27 +279,23 @@ export function CampScreen() {
       title={camp.title}
       subtitle={`${camp.id} · ${TYN[camp.type]}`}
       back
+      // Real data from the server, so no "SAMPLE DATA" marker.
+      sample={false}
       onBack={() => navigation.goBack()}
       scroll={false}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <RoleSwitch onChange={refresh} />
+      <ScrollView bounces={false} overScrollMode="never" contentContainerStyle={styles.content}>
         <AppText sm muted style={styles.summary}>
-          {camp.org} · {dateRange(camp)} · {camp.area}, {camp.state}
+          {`${camp.org} · ${dateRange(camp)} · ${camp.area}, ${camp.state}`}
         </AppText>
         <View style={styles.status}>
           <Pill
             label={
-              stl(camp) +
-              (camp.st === 'Pending'
-                ? ' · with ' + waitingWith
-                : camp.st === 'Approved' && camp.fs !== 'done'
-                ? ' · with ' + OWN[camp.fs]
-                : '')
+              stl(camp) + (waitingWith ? ' · with ' + waitingWith : '')
             }
             tone={STATUS_TONE[camp.st]}
           />
         </View>
-        <CampChain camp={camp} approvers={eligible.map(key => PN[key]).join(' / ')} />
+        <CampChain camp={camp} approvers={camp.approvers.join(' / ')} />
         <View style={styles.tiles}>
           <StatTile
             label="Expected footfall"
@@ -443,19 +324,20 @@ export function CampScreen() {
           materials={materials}
           canAct={canAct}
           step={fulfilStep}
-          onSet={(index, key, value) =>
-            mutate(draft => {
-              draft.mats[index][key] = value;
-            })
-          }
+          onSet={(index, key, value) => {
+            const name = materials[index].n;
+            // Kept here and saved quietly, so a tick survives leaving the screen; the step's button confirms it.
+            setTicks(current => ({...current, [name]: {...(current[name] || {}), [key]: value}}));
+            sendAction({id, action: 'materials', mats: [{n: name, [key]: value}]});
+          }}
         />
         <CampCostCards camp={camp} fin={fin} />
         <CampActivityCard
           camp={camp}
           isApprover={isApprover}
           unacked={unacked}
-          mutate={mutate}
-          refresh={refresh}
+          onSend={text => run('chat', {note: text})}
+          onAcknowledge={index => run('ack', {index})}
           onAcknowledgeAll={acknowledgeAll}
         />
       </ScrollView>
@@ -473,7 +355,6 @@ export function CampScreen() {
               {actionHint}
             </AppText>
           )}
-          {actionSelector && <View style={styles.actionSelector}>{actionSelector}</View>}
           {actionButtons.length > 0 && <View style={styles.actionButtons}>{actionButtons}</View>}
         </View>
       )}
@@ -483,24 +364,7 @@ export function CampScreen() {
         <CampResultsSheet
           camp={camp}
           onClose={() => setResultsOpen(false)}
-          onSave={(actuals, totals, isEdit) => {
-            mutate(draft => {
-              draft.act = actuals;
-              T(
-                draft,
-                ME,
-                (isEdit ? 'Updated camp results: ' : 'Recorded camp results: ') +
-                  totals.tv +
-                  ' tests, ' +
-                  INR(totals.amt) +
-                  ' camp amount, ' +
-                  INR(totals.rc) +
-                  ' received',
-              );
-            });
-            setResultsOpen(false);
-            toast('Camp results saved.');
-          }}
+          onSave={actuals => run('results', {act: actuals}, () => setResultsOpen(false))}
         />
       )}
     </Screen>
@@ -508,7 +372,7 @@ export function CampScreen() {
 }
 
 const styles = StyleSheet.create({
-  content: {padding: ms(16), paddingBottom: vs(24)},
+  content: {paddingTop: ms(16), paddingHorizontal: s(GUTTER), paddingBottom: vs(24)},
   summary: {marginTop: vs(10)},
   status: {marginTop: vs(8), marginBottom: vs(12)},
   tiles: {flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between'},
@@ -518,6 +382,6 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
     padding: ms(12),
   },
-  actionSelector: {marginTop: vs(8), marginBottom: vs(-8)},
+  retry: {flexDirection: 'row', width: ms(170), marginTop: vs(8)},
   actionButtons: {flexDirection: 'row', flexWrap: 'wrap', gap: ms(8), marginTop: vs(8)},
 });

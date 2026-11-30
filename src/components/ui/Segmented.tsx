@@ -22,7 +22,7 @@ export function Segmented<K extends string = string>({
   options,
 }: Props<K>) {
   return (
-    <ScrollView
+    <ScrollView bounces={false} overScrollMode="never"
       horizontal
       showsHorizontalScrollIndicator={false}
       style={styles.scroll}

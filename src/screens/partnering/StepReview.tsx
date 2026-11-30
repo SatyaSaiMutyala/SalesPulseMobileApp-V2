@@ -4,14 +4,13 @@ import {AppText, Card, Grid, Icon, Kpi} from '../../components/ui';
 import {calc, inr, inrL, JB, pctF, POL} from '../../services/partnering';
 import {colors, ms, s, vs} from '../../theme';
 import CashProfileChart from './CashProfileChart';
-import {RequestForm, Role} from './helpers';
+import {RequestForm} from './helpers';
 import {DataTable, Note, StepTitle, SubHead} from './parts';
 import ReviewActions from './ReviewActions';
 import type {Decision} from './RequestEditor';
 
 type Props = {
   form: RequestForm;
-  role: Role;
   decisionNote: string;
   setDecisionNote: (note: string) => void;
   noteError: boolean;
@@ -49,7 +48,6 @@ const SCENARIOS: [string, string, {v: number; r: number; o: number}][] = [
 /** Step 8 — approval chain, the case in one screen, P&L, sensitivity, gates, justification, trail and actions. */
 export default function StepReview({
   form,
-  role,
   decisionNote,
   setDecisionNote,
   noteError,
@@ -63,9 +61,6 @@ export default function StepReview({
   const missing: string[] = [];
   if (!request.title.trim()) {
     missing.push('title');
-  }
-  if (!String(request.by).trim()) {
-    missing.push('raiser');
   }
   if (scored.jd < 10) {
     missing.push('just');
@@ -278,7 +273,6 @@ export default function StepReview({
 
       <ReviewActions
         form={form}
-        role={role}
         missing={missing}
         decisionNote={decisionNote}
         setDecisionNote={setDecisionNote}

@@ -9,6 +9,8 @@ type Props = {
   count: number;
   /** How many of those still have calls that are not named. */
   attentionCount: number;
+  /** The server is publishing. */
+  busy?: boolean;
   onCancel: () => void;
   onPublish: () => void;
 };
@@ -18,6 +20,7 @@ export function PublishDialog({
   visible,
   count,
   attentionCount,
+  busy,
   onCancel,
   onPublish,
 }: Props) {
@@ -31,17 +34,14 @@ export function PublishDialog({
         <View style={styles.dialog}>
           <AppText lg>Publish to DCR?</AppText>
           <AppText muted style={styles.message}>
-            {count} unpublished plan{count > 1 ? 's' : ''} in the current view
-            will be sent to the Daily Call Report.
-            {attentionCount
-              ? ` ${attentionCount} of them ${
-                  attentionCount > 1 ? 'have' : 'has'
-                } calls that are not named and will be published as they are.`
-              : ''}
+            {`${count} unpublished plan${count > 1 ? 's' : ''} in the current view will be sent to the Daily Call Report. A published plan can no longer be changed.` +
+              (attentionCount
+                ? ` ${attentionCount} of them ${attentionCount > 1 ? 'have' : 'has'} calls that are not named and will be published as they are.`
+                : '')}
           </AppText>
           <View style={styles.actions}>
             <Button variant="outline" title="Cancel" onPress={onCancel} />
-            <Button variant="gold" title="Publish" onPress={onPublish} />
+            <Button variant="gold" title="Publish" loading={busy} onPress={onPublish} />
           </View>
         </View>
       </View>

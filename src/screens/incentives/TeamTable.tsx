@@ -125,7 +125,7 @@ export default function TeamTable({
         onChangeText={onSearch}
         placeholder="Search name, code or designation"
       />
-      <ScrollView
+      <ScrollView bounces={false} overScrollMode="never"
         horizontal
         showsHorizontalScrollIndicator={false}
         style={styles.sortScroll}

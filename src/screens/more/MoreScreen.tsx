@@ -1,15 +1,43 @@
-import React from 'react';
-import {StyleSheet, Switch, View} from 'react-native';
-import {AppText, Card, ListRow, Screen, SectionHeader} from '../../components/ui';
-import {ME} from '../../data/seed';
+import React, {useState} from 'react';
+import {StyleSheet} from 'react-native';
+import {useNavigation} from '@react-navigation/native';
+import {Card, ConfirmDialog, ListRow, Screen, SectionHeader, showSnack} from '../../components/ui';
+import {useLogoutAllMutation} from '../../features/auth/authApi';
+import {selectUser, signedOut} from '../../features/auth/authSlice';
+import {signOut} from '../../features/auth/authThunks';
 import {useAppStore} from '../../store/AppStore';
+import {useAppDispatch, useAppSelector} from '../../store/hooks';
 import {colors} from '../../theme';
 import {canMIS} from '../mis/MISScreen';
 import {HubItem, HubList} from '../shared/HubList';
 
 export function MoreScreen() {
-  const {role, setRole} = useAppStore();
+  const navigation = useNavigation<any>();
+  const dispatch = useAppDispatch();
+  const user = useAppSelector(selectUser);
+  // The role comes from the signed-in person (App.tsx keeps the two in step).
+  const {role} = useAppStore();
   const isSales = role === 'sales';
+  const [logoutAll, {isLoading: signingOutAll}] = useLogoutAllMutation();
+
+  /** Which sign-out is being confirmed: this phone only, or every device. */
+  const [asking, setAsking] = useState<'here' | 'everywhere' | null>(null);
+
+  const signOutEverywhere = async () => {
+    try {
+      const result = await logoutAll().unwrap();
+      setAsking(null);
+      dispatch(signedOut());
+      showSnack(result.message);
+    } catch {
+      // The API layer has already shown the reason in the snackbar.
+      setAsking(null);
+    }
+  };
+
+  const profileLine = [user?.designation || user?.designation_short, user?.employee_code]
+    .filter(Boolean)
+    .join(' · ');
 
   const analysisItems: HubItem[] = isSales
     ? [
@@ -29,19 +57,18 @@ export function MoreScreen() {
   return (
     <Screen title="More" sample={false}>
       <Card style={styles.listCard}>
-        {isSales ? (
-          <ListRow
-            icon="person-circle"
-            title="Gururaja P Devadiga"
-            subtitle="Territory Growth Manager · TLE0388 · sample employee login"
-          />
-        ) : (
-          <ListRow icon="person-circle" title={ME.name} subtitle={`${ME.pos} · ${ME.emp}`} />
-        )}
+        <ListRow
+          icon="person-circle"
+          title={user?.name || ''}
+          subtitle={[profileLine, user?.email].filter(Boolean).join('\n')}
+        />
       </Card>
 
       <SectionHeader title="Analysis" />
       <HubList items={analysisItems} />
+
+      <SectionHeader title="DOS" />
+      <HubList items={[['DOS', 'Dos', 'flask', 'Tests, profiles and packages with prices']]} />
 
       <SectionHeader title="Proposals" />
       <HubList
@@ -62,32 +89,50 @@ export function MoreScreen() {
         ]}
       />
 
-      <SectionHeader title="Preview" />
-      <Card>
-        <View style={styles.previewRow}>
-          <View style={styles.flex}>
-            <AppText bold>Preview as sales team member</AppText>
-            <AppText sm muted>
-              Shows the app as an employee sees it: no AI analysis, no profitability, own reports only
-            </AppText>
-          </View>
-          <Switch
-            value={isSales}
-            onValueChange={on => setRole(on ? 'sales' : 'mgmt')}
-            trackColor={{true: colors.green}}
-          />
-        </View>
+      <SectionHeader title="Account" />
+      <Card style={styles.listCard}>
+        <ListRow
+          icon="lock-closed"
+          title="Change password"
+          onPress={() => navigation.navigate('ChangePassword')}
+        />
+        <ListRow
+          icon="phone-portrait"
+          title={signingOutAll ? 'Signing out…' : 'Sign out of all devices'}
+          subtitle="Use this if a phone is lost"
+          onPress={signingOutAll ? undefined : () => setAsking('everywhere')}
+        />
+        <ListRow icon="log-out" tint={colors.badBg} title="Sign out" onPress={() => setAsking('here')} />
       </Card>
+
+      <ConfirmDialog
+        visible={asking === 'here'}
+        icon="log-out-outline"
+        title="Sign out?"
+        message="You will be signed out of Sales Pulse 365 on this phone. You can sign in again any time."
+        confirmText="Sign out"
+        variant="danger"
+        onCancel={() => setAsking(null)}
+        onConfirm={() => {
+          setAsking(null);
+          dispatch(signOut());
+        }}
+      />
+      <ConfirmDialog
+        visible={asking === 'everywhere'}
+        icon="phone-portrait-outline"
+        title="Sign out of all devices?"
+        message="Every phone signed in with your account, including this one, will be signed out."
+        confirmText="Sign out all"
+        variant="danger"
+        busy={signingOutAll}
+        onCancel={() => setAsking(null)}
+        onConfirm={signOutEverywhere}
+      />
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  flex: {flex: 1},
   listCard: {padding: 0, overflow: 'hidden'},
-  previewRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
 });

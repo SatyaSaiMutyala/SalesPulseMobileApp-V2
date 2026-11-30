@@ -1,11 +1,8 @@
 import React from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
-import { AppText, Button, ChoiceChips, Icon, Sheet } from '../../components/ui';
-import { colors, ms, vs } from '../../theme';
+import { Button, ChoiceChips, Sheet } from '../../components/ui';
 import {
   BANDS,
   BRANCHES,
-  DESKS,
   NO_FILTERS,
   RegisterFilters,
   STAGES,
@@ -16,45 +13,6 @@ const STAGE_OPTIONS = STAGES.map(
   (stage, index) => `${stageNo(index)} · ${stage.n}`,
 );
 const SCORE_OPTIONS = ['Not supported', 'Borderline', 'Supported'];
-
-type DeskSheetProps = {
-  visible: boolean;
-  onClose: () => void;
-  deskIndex: number;
-  onPick: (index: number) => void;
-};
-
-/** "Signed in as": switch between the desks of the review chain. */
-export function DeskSheet({
-  visible,
-  onClose,
-  deskIndex,
-  onPick,
-}: DeskSheetProps) {
-  return (
-    <Sheet visible={visible} onClose={onClose} title="Signed in as">
-      {DESKS.map((desk, index) => (
-        <Pressable
-          key={index}
-          onPress={() => onPick(index)}
-          style={[styles.deskRow, { borderTopWidth: index ? 1 : 0 }]}
-        >
-          <Icon
-            name={deskIndex === index ? 'radio-button-on' : 'radio-button-off'}
-            color={colors.green}
-            size={22}
-          />
-          <View>
-            <AppText bold>{desk.who}</AppText>
-            <AppText sm muted>
-              {desk.lb}
-            </AppText>
-          </View>
-        </Pressable>
-      ))}
-    </Sheet>
-  );
-}
 
 type FiltersSheetProps = {
   visible: boolean;
@@ -121,13 +79,3 @@ export function FiltersSheet({
     </Sheet>
   );
 }
-
-const styles = StyleSheet.create({
-  deskRow: {
-    paddingVertical: vs(12),
-    borderColor: colors.line,
-    flexDirection: 'row',
-    gap: ms(10),
-    alignItems: 'center',
-  },
-});

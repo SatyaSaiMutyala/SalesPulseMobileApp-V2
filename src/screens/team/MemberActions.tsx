@@ -4,7 +4,11 @@ import {Icon} from '../../components/ui';
 import {colors, ms} from '../../theme';
 
 /** Call / WhatsApp / copy-number icons for a team member. */
-export function MemberActions({member}: {member: any}) {
+export function MemberActions({member}: {member: {name: string; ph: string}}) {
+  // Nothing to call or message without a number.
+  if (!member.ph) {
+    return null;
+  }
   return (
     <View style={styles.row}>
       <Pressable

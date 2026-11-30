@@ -4,6 +4,7 @@ import {Logo} from '../../components/ui';
 import {fonts, fs, ms, s, vs} from '../../theme';
 import {
   FIELD_RE,
+  FINAL_STATUSES,
   addDays,
   amountInWords,
   fieldValue,
@@ -69,8 +70,12 @@ function ItemsTable({draft, kind}: {draft: any; kind: string}) {
   return (
     <View style={styles.table}>
       <View style={styles.tableHead}>
-        <Text style={[styles.th, styles.flex]}>{rateCard ? 'Test' : 'Description'}</Text>
-        <Text style={[styles.th, styles.right, col2]}>{rateCard ? 'MRP' : 'Qty'}</Text>
+        <Text style={[styles.th, styles.flex]}>
+          {rateCard ? 'Test' : 'Description'}
+        </Text>
+        <Text style={[styles.th, styles.right, col2]}>
+          {rateCard ? 'MRP' : 'Qty'}
+        </Text>
         <Text style={[styles.th, styles.right, styles.col3]}>
           {rateCard ? 'Disc.' : 'Rate'}
         </Text>
@@ -82,9 +87,13 @@ function ItemsTable({draft, kind}: {draft: any; kind: string}) {
         rows.map((item: any, index: number) => (
           <View key={index} style={styles.tableRow}>
             <View style={styles.flex}>
-              {!rateCard && !!item.c && <Text style={styles.itemCode}>{item.c}</Text>}
+              {!rateCard && !!item.c && (
+                <Text style={styles.itemCode}>{item.c}</Text>
+              )}
               <Text style={styles.itemName}>{item.n}</Text>
-              {!rateCard && !!item.d && <Text style={styles.itemNote}>{item.d}</Text>}
+              {!rateCard && !!item.d && (
+                <Text style={styles.itemNote}>{item.d}</Text>
+              )}
               {!rateCard && +item.disc > 0 && (
                 <Text style={styles.itemNote}>Discount {item.disc}%</Text>
               )}
@@ -106,7 +115,11 @@ function ItemsTable({draft, kind}: {draft: any; kind: string}) {
       {!rateCard && (
         <View style={styles.totals}>
           <Text style={styles.totalLine}>{'Sub-total  ' + money(sum.sub)}</Text>
-          {sum.ds > 0 && <Text style={styles.totalLine}>{'Discount  − ' + money(sum.ds)}</Text>}
+          {sum.ds > 0 && (
+            <Text style={styles.totalLine}>
+              {'Discount  − ' + money(sum.ds)}
+            </Text>
+          )}
           {+draft.gst > 0 && (
             <Text style={styles.totalLine}>
               {'GST ' + draft.gst + '%  ' + money(sum.gst)}
@@ -153,7 +166,9 @@ export function Paper({s: draft}: {s: any}) {
         {client.org.trim() ? (
           <Text style={styles.org}>{client.org}</Text>
         ) : (
-          <Text style={[styles.missing, styles.missingBlock]}>[Organisation]</Text>
+          <Text style={[styles.missing, styles.missingBlock]}>
+            [Organisation]
+          </Text>
         )}
         {!!client.att && (
           <Text style={styles.toLine}>
@@ -172,9 +187,19 @@ export function Paper({s: draft}: {s: any}) {
             kind={block.replace(/[{}\s]/g, '').toLowerCase()}
           />
         ) : /^# /.test(block) ? (
-          <FilledText key={index} draft={draft} text={block.slice(2)} style={styles.h1} />
+          <FilledText
+            key={index}
+            draft={draft}
+            text={block.slice(2)}
+            style={styles.h1}
+          />
         ) : /^## /.test(block) ? (
-          <FilledText key={index} draft={draft} text={block.slice(3)} style={styles.h2} />
+          <FilledText
+            key={index}
+            draft={draft}
+            text={block.slice(3)}
+            style={styles.h2}
+          />
         ) : block.split('\n').every(line => /^- /.test(line)) ? (
           <View key={index} style={styles.list}>
             {block.split('\n').map((line, lineIndex) => (
@@ -187,14 +212,22 @@ export function Paper({s: draft}: {s: any}) {
             ))}
           </View>
         ) : (
-          <FilledText key={index} draft={draft} text={block} style={styles.para} />
+          <FilledText
+            key={index}
+            draft={draft}
+            text={block}
+            style={styles.para}
+          />
         ),
       )}
 
       <View style={styles.signBlock}>
         <Text style={styles.sign}>We look forward to working with you.</Text>
         <Text style={styles.sign}>
-          For <Text style={styles.strong}>TrustLab Diagnostics Private Limited</Text>
+          For{' '}
+          <Text style={styles.strong}>
+            TrustLab Diagnostics Private Limited
+          </Text>
         </Text>
         <View style={styles.signLine} />
         <Text style={styles.tiny}>Authorised signature</Text>
@@ -212,6 +245,15 @@ export function Paper({s: draft}: {s: any}) {
           {draft.ref}
         </Text>
       </View>
+
+      {/* Until it is approved, the document is marked so it is not handed to a client. */}
+      {!FINAL_STATUSES.includes(draft.status) && (
+        <View pointerEvents="none" style={styles.watermarkWrap}>
+          <Text numberOfLines={1} style={styles.watermark}>
+            DRAFT · NOT FOR CLIENT
+          </Text>
+        </View>
+      )}
     </View>
   );
 }
@@ -229,6 +271,30 @@ const styles = StyleSheet.create({
     padding: ms(16),
     borderWidth: 1,
     borderColor: '#D8D3C3',
+    overflow: 'hidden',
+  },
+  watermarkWrap: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  watermark: {
+    width: s(330),
+    textAlign: 'center',
+    transform: [{rotate: '-32deg'}],
+    fontSize: fs(21),
+    fontFamily: fonts.bold,
+    color: 'rgba(179,38,30,0.16)',
+    borderWidth: 4,
+    borderColor: 'rgba(179,38,30,0.16)',
+    paddingHorizontal: s(12),
+    paddingVertical: vs(2),
+    borderRadius: ms(12),
+    letterSpacing: 1,
   },
   letterhead: {
     flexDirection: 'row',
@@ -245,7 +311,11 @@ const styles = StyleSheet.create({
   tiny: {fontFamily: fonts.regular, fontSize: fs(9.5), color: '#666'},
   org: {fontFamily: fonts.bold, fontSize: fs(13), color: BLACK},
   toLine: {fontFamily: fonts.regular, fontSize: fs(11.5), color: BLACK},
-  missing: {backgroundColor: '#FCEBC8', color: '#6B4200', fontFamily: fonts.bold},
+  missing: {
+    backgroundColor: '#FCEBC8',
+    color: '#6B4200',
+    fontFamily: fonts.bold,
+  },
   missingBlock: {alignSelf: 'flex-start', fontSize: fs(14)},
   body: {
     fontFamily: fonts.regular,
@@ -271,7 +341,11 @@ const styles = StyleSheet.create({
   listNo: {fontFamily: fonts.regular, fontSize: fs(12.5), color: BLACK},
 
   table: {marginVertical: vs(6)},
-  tableHead: {flexDirection: 'row', backgroundColor: '#1A7F71', padding: ms(5)},
+  tableHead: {
+    flexDirection: 'row',
+    backgroundColor: '#1A7F71',
+    padding: ms(5),
+  },
   th: {color: '#fff', fontSize: fs(10.5), fontFamily: fonts.bold},
   col3: {width: s(50)},
   col4: {width: s(68)},

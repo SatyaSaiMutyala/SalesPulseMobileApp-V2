@@ -2,7 +2,7 @@ import React from 'react';
 import {Pressable, StyleSheet, View} from 'react-native';
 import {AppText} from '../../components/ui';
 import {colors, fs, ms, s, vs} from '../../theme';
-import {AVATAR_COLORS, initialsOf} from './tourHelpers';
+import {avatarColor, initialsOf} from './tourHelpers';
 
 type StatTileProps = {
   label: string;
@@ -81,7 +81,7 @@ export function Avatar({name, size = 40}: {name: string; size?: number}) {
           width: s(size),
           height: s(size),
           borderRadius: s(size) / 2,
-          backgroundColor: AVATAR_COLORS[name] || '#6B4FB8',
+          backgroundColor: avatarColor(name),
         },
       ]}>
       <AppText

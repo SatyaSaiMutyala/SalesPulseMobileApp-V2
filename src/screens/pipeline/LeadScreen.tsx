@@ -1,27 +1,39 @@
-import React, {useState} from 'react';
-import {Linking, Pressable, ScrollView, StyleSheet, View} from 'react-native';
+import React, {useCallback, useState} from 'react';
+import {
+  Linking,
+  Pressable,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  View,
+} from 'react-native';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import {
   AppText,
   Button,
   Card,
   ChoiceChips,
+  DateField,
   Field,
+  formatDate,
   KeyValue,
   Pill,
   Screen,
   SectionHeader,
+  SelectField,
   Sheet,
+  showSnack,
+  Skeleton,
   useToast,
 } from '../../components/ui';
-import {useAppStore} from '../../store/AppStore';
-import {colors, ms, s, vs} from '../../theme';
+import type {ApiError} from '../../api/types';
+import {useLeadOptionsQuery, useLeadQuery, useUpdateLeadMutation} from '../../features/leads/leadsApi';
+import {GUTTER, colors, ms, s, vs} from '../../theme';
 import {INR} from '../../utils/format';
 import CustomerRecord from './CustomerRecord';
 import {LeadStagePanel} from './LeadStagePanel';
 import {
   ACCOUNT_STAGES,
-  BUSINESS_TYPES,
   HEALTH_LABEL,
   HEALTH_TONE,
   ST,
@@ -41,28 +53,83 @@ const EDIT_FIELDS: [string, string][] = [
   ['comp', 'Competitor'],
   ['val', 'Estimated value ₹'],
   ['wp', 'Win probability %'],
-  ['close', 'Expected close (YYYY-MM-DD)'],
 ];
 
 const orNotAdded = (value: any): string => (value ? String(value) : 'Not added');
 
-/** One lead: stage progress and profile while in the pipeline, the customer record once it is an account. */
+/**
+ * One lead. Loads it from the server, then shows stage progress and profile while it is in the
+ * pipeline, or the customer record once it is an account.
+ */
 export function LeadScreen() {
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
-  const {pl, setPl} = useAppStore();
-  const {toast} = useToast();
-  const lead = pl.find(item => item.id === route.params.id);
+  const id: string = route.params.id;
+  const {data: lead, error, isLoading, refetch} = useLeadQuery(id);
+  const [updateLead] = useUpdateLeadMutation();
 
-  /** Patches this lead and marks it changed; `logText` adds an activity-log entry dated today. */
-  const update = (patch: any, logText?: string) =>
-    setPl(list =>
-      list.map(item =>
-        item.id === lead.id
-          ? {...item, ...patch, dirty: 1, log: logText ? [...(item.log || []), [logText, TODAY]] : item.log}
-          : item,
-      ),
+  /**
+   * Saves a change to this lead; `logText` adds an activity-log entry dated today.
+   * The screen shows the change at once. If the server refuses it, the change is
+   * taken back and the reason appears in the snackbar.
+   */
+  const update = useCallback(
+    (patch: any, logText?: string) => {
+      updateLead({id, patch, log: logText})
+        .unwrap()
+        .then(result => {
+          // Stage moves and the like come back with their own message.
+          if (result.message && result.message !== 'Saved.') {
+            showSnack(result.message);
+          }
+        })
+        .catch(() => {});
+    },
+    [id, updateLead],
+  );
+
+  if (!lead) {
+    const failure = error as ApiError | undefined;
+    return (
+      <Screen title="Lead" subtitle={id} back onBack={() => navigation.goBack()} sample={false}>
+        {isLoading || !failure ? (
+          <Skeleton kind="detail" />
+        ) : (
+          <Card style={styles.failed}>
+            <AppText bold style={styles.failedText}>
+              {failure.message}
+            </AppText>
+            {failure.status !== 403 && failure.status !== 404 && (
+              <View style={styles.retry}>
+                <Button small variant="outline" icon="refresh" title="Try again" onPress={refetch} />
+              </View>
+            )}
+          </Card>
+        )}
+      </Screen>
     );
+  }
+
+  return <LeadView lead={lead} update={update} onRefresh={refetch} />;
+}
+
+function LeadView({
+  lead,
+  update,
+  onRefresh,
+}: {
+  lead: any;
+  update: (patch: any, logText?: string) => void;
+  /** Fetches the lead again (pull down). */
+  onRefresh: () => unknown;
+}) {
+  const [refreshing, setRefreshing] = useState(false);
+  const refresh = () => {
+    setRefreshing(true);
+    Promise.resolve(onRefresh()).finally(() => setRefreshing(false));
+  };
+  const navigation = useNavigation<any>();
+  const {toast} = useToast();
 
   const [sheet, setSheet] = useState('');
   const [activityType, setActivityType] = useState('Call');
@@ -71,6 +138,7 @@ export function LeadScreen() {
   const [nextDate, setNextDate] = useState(lead.nd || '');
   const [nextDateError, setNextDateError] = useState('');
   const [profile, setProfile] = useState<any>({});
+  const {data: options} = useLeadOptionsQuery();
 
   const isAccount = ACCOUNT_STAGES.includes(lead.st);
   const state = health(lead);
@@ -113,7 +181,13 @@ export function LeadScreen() {
       val: String(lead.val || ''),
       wp: String(lead.wp || ''),
       close: lead.close || '',
-      t: lead.t,
+      t: lead.t || '',
+      lt: lead.lt || '',
+      src: lead.src || '',
+      sal: lead.sal || '',
+      dept: lead.dept || '',
+      des: lead.des || '',
+      auth: lead.auth || '',
     });
     setSheet('edit');
   };
@@ -132,6 +206,12 @@ export function LeadScreen() {
         wp: Math.min(100, +profile.wp || 0),
         close: profile.close,
         t: profile.t,
+        lt: profile.lt,
+        src: profile.src,
+        sal: profile.sal,
+        dept: profile.dept,
+        des: profile.des,
+        auth: profile.auth,
       },
       'Profile updated',
     );
@@ -144,8 +224,14 @@ export function LeadScreen() {
       subtitle={`${lead.id} · ${ST.find(entry => entry[0] === lead.st)![1]}`}
       back
       onBack={() => navigation.goBack()}
+      sample={false}
       scroll={false}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView
+        // This screen can be pulled down to fetch the lead again.
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={colors.green} colors={[colors.green]} />
+        }
+        contentContainerStyle={styles.content}>
         {isAccount ? (
           <CustomerRecord l={lead} up={update} toast={toast} logAct={openLogActivity} />
         ) : (
@@ -180,17 +266,24 @@ export function LeadScreen() {
               <SectionHeader
                 title="Profile"
                 right={
-                  <Pressable onPress={openEditProfile}>
-                    <AppText sm bold color={colors.green}>
-                      Edit
-                    </AppText>
-                  </Pressable>
+                  // From Contract Verification to TDPL Approval only management changes the lead.
+                  lead.can?.edit === false ? undefined : (
+                    <Pressable onPress={openEditProfile}>
+                      <AppText sm bold color={colors.green}>
+                        Edit
+                      </AppText>
+                    </Pressable>
+                  )
                 }
               />
               <KeyValue label="Business type" value={orNotAdded(lead.t)} />
+              <KeyValue label="Legal type" value={orNotAdded(lead.lt)} />
               <KeyValue label="State" value={orNotAdded(lead.s)} />
               <KeyValue label="Owner" value={lead.o} />
-              <KeyValue label="Contact" value={orNotAdded(lead.c)} />
+              <KeyValue label="Contact" value={orNotAdded([lead.sal, lead.c].filter(Boolean).join(' '))} />
+              <KeyValue label="Department" value={orNotAdded(lead.dept)} />
+              <KeyValue label="Designation" value={orNotAdded(lead.des)} />
+              <KeyValue label="Authority" value={orNotAdded(lead.auth)} />
               <KeyValue label="Phone" value={orNotAdded(lead.ph)} />
               <KeyValue label="Email" value={orNotAdded(lead.em)} />
               <KeyValue label="PIN code" value={orNotAdded(lead.pin)} />
@@ -206,7 +299,7 @@ export function LeadScreen() {
               <KeyValue label="Expected samples / day" value={orNotAdded(lead.spd)} />
               <KeyValue label="Payment option expected" value={orNotAdded(lead.payp)} />
               <KeyValue label="Win probability" value={lead.wp ? lead.wp + '%' : 'Not added'} />
-              <KeyValue label="Expected close" value={orNotAdded(lead.close)} />
+              <KeyValue label="Expected close" value={lead.close ? formatDate(lead.close) : 'Not added'} />
               {!!lead.code && <KeyValue label="Client code" value={lead.code} />}
             </Card>
           </>
@@ -273,12 +366,16 @@ export function LeadScreen() {
           onChangeText={setNextAction}
           placeholder="e.g. Send revised rate list"
         />
-        <Field
+        <DateField
           label="Next action date"
           value={nextDate}
-          onChangeText={setNextDate}
+          onChange={date => {
+            setNextDate(date);
+            setNextDateError('');
+          }}
+          // A next action is today or later.
+          min={TODAY}
           error={nextDateError}
-          hint="YYYY-MM-DD, today or later"
         />
       </Sheet>
 
@@ -292,13 +389,66 @@ export function LeadScreen() {
             <Button title="Save" onPress={saveProfile} />
           </>
         }>
-        <ChoiceChips
+        {/* The same dropdowns as the new-lead form; their choices come from the server. */}
+        <SelectField
           label="Business type"
           value={profile.t || ''}
-          onChange={option => setProfile({...profile, t: option})}
-          options={BUSINESS_TYPES}
+          onChange={t => setProfile({...profile, t})}
+          options={options?.types || []}
+          loading={!options}
+          clearable={false}
         />
-        {EDIT_FIELDS.map(([key, label]) => (
+        <SelectField
+          label="Legal business type"
+          value={profile.lt || ''}
+          onChange={lt => setProfile({...profile, lt})}
+          options={options?.legal_types || []}
+          loading={!options}
+        />
+        <SelectField
+          label="Lead source"
+          value={profile.src || ''}
+          onChange={src => setProfile({...profile, src})}
+          options={options?.sources || []}
+          loading={!options}
+        />
+        <SelectField
+          label="Salutation"
+          value={profile.sal || ''}
+          onChange={sal => setProfile({...profile, sal})}
+          options={options?.salutations || []}
+          loading={!options}
+        />
+        <Field
+          label="Contact person"
+          value={String(profile.c ?? '')}
+          onChangeText={text => setProfile({...profile, c: text})}
+        />
+        <SelectField
+          label="Department"
+          value={profile.dept || ''}
+          onChange={dept => setProfile({...profile, dept})}
+          options={options?.departments || []}
+          loading={!options}
+        />
+        <Field
+          label="Designation"
+          value={String(profile.des ?? '')}
+          onChangeText={text => setProfile({...profile, des: text})}
+        />
+        <SelectField
+          label="Authority"
+          value={profile.auth || ''}
+          onChange={auth => setProfile({...profile, auth})}
+          options={options?.authorities || []}
+          loading={!options}
+        />
+        <DateField
+          label="Expected close date"
+          value={profile.close || ''}
+          onChange={close => setProfile({...profile, close})}
+        />
+        {EDIT_FIELDS.filter(([key]) => key !== 'c').map(([key, label]) => (
           <Field
             key={key}
             label={label}
@@ -313,8 +463,12 @@ export function LeadScreen() {
 }
 
 const styles = StyleSheet.create({
+  loading: {paddingVertical: vs(60)},
+  failed: {alignItems: 'center', padding: ms(24)},
+  failedText: {textAlign: 'center'},
+  retry: {flexDirection: 'row', width: s(170), marginTop: vs(12)},
   flex: {flex: 1},
-  content: {padding: ms(16), paddingBottom: vs(30)},
+  content: {paddingTop: ms(16), paddingHorizontal: s(GUTTER), paddingBottom: vs(30)},
   statusHead: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'},
   lastActivity: {marginTop: vs(6)},
   statusActions: {flexDirection: 'row', gap: ms(8), marginTop: vs(12)},

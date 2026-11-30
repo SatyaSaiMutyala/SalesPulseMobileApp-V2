@@ -44,7 +44,7 @@ export function CampChain({camp, approvers}: Props) {
     (camp.fs === 'mm' || camp.fs === 'done');
 
   return (
-    <ScrollView
+    <ScrollView bounces={false} overScrollMode="never"
       horizontal
       showsHorizontalScrollIndicator={false}
       style={styles.scroll}

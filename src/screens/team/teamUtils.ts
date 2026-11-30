@@ -1,7 +1,4 @@
-import {team} from '../../data';
-
-/** The loaded team members (sample: 8 of the 49 in the team). */
-export const MEMBERS: any[] = team;
+import type {TeamMember} from '../../features/team/teamApi';
 
 const AVATAR_COLORS = [
   '#6B5BD2',
@@ -23,24 +20,19 @@ export const avatarColor = (name: string): string =>
 /** First letters of the first two words. */
 export const initialsOf = (name: string): string =>
   name
-    .split(' ')
-    .map(word => word[0])
+    .trim()
+    .split(/\s+/)
+    .map(word => word[0] || '')
     .slice(0, 2)
-    .join('');
+    .join('')
+    .toUpperCase();
 
-export const memberByNo = (n: number): any =>
-  MEMBERS.find(member => member.n === n);
+export const memberByNo = (members: TeamMember[], n: number): TeamMember | undefined =>
+  members.find(member => member.n === n);
 
-export const reportsOf = (n: number): any[] =>
-  MEMBERS.filter(member => member.boss === n);
+/** The people who report directly to a member. */
+export const reportsOf = (members: TeamMember[], n: number): TeamMember[] =>
+  members.filter(member => member.boss === n && member.n !== n);
 
-/** Employee IDs that appear on more than one member. */
-export const DUPLICATE_CODES = new Set<string>(
-  MEMBERS.map(member => member.code).filter(
-    (code, index, all) => all.indexOf(code) !== index,
-  ),
-);
-
-/** No location, or email explicitly not set (null). */
-export const hasMissingDetails = (member: any): boolean =>
-  !member.loc || member.email === null;
+/** The tops of the reporting trees: members who report to nobody. */
+export const rootsOf = (members: TeamMember[]): TeamMember[] => members.filter(member => !member.boss);

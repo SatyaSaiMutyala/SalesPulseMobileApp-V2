@@ -1,0 +1,16 @@
+import {useEffect, useState} from 'react';
+
+/**
+ * Returns `value` after it has stopped changing for `delay` ms. Used for search
+ * boxes: the server is asked once the person pauses, not on every key.
+ */
+export function useDebounced<T>(value: T, delay = 400): T {
+  const [settled, setSettled] = useState(value);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setSettled(value), delay);
+    return () => clearTimeout(timer);
+  }, [value, delay]);
+
+  return settled;
+}

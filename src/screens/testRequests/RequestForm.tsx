@@ -1,21 +1,13 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import {
-  AppText,
-  Button,
-  Card,
-  Icon,
-  Screen,
-  useToast,
-} from '../../components/ui';
-import { colors, fs, ms, s, vs } from '../../theme';
+import {AppText, Button, Card, Icon, Screen} from '../../components/ui';
+import {GUTTER, colors, fs, ms, s, vs} from '../../theme';
 import { FormOrderStep } from './FormOrderStep';
 import { FormParametersStep } from './FormParametersStep';
 import { FormWhatStep } from './FormWhatStep';
 import {
   BAND_COLORS,
   FORM_STEPS,
-  TODAY,
   bandOf,
   clone,
   missingOf,
@@ -29,8 +21,10 @@ type Props = {
   setRequest: (request: any) => void;
   step: number;
   setStep: (step: number) => void;
-  /** Insert or replace the request in the register. */
-  save: (request: any) => void;
+  /** Saves the draft on the server; with `submit`, also sends it for review. Resolves true when done. */
+  save: (request: any, submit?: boolean) => Promise<boolean>;
+  /** The server is saving. */
+  saving?: boolean;
   onSubmitted: () => void;
 };
 
@@ -41,9 +35,9 @@ export function RequestForm({
   step,
   setStep,
   save,
+  saving,
   onSubmitted,
 }: Props) {
-  const { toast } = useToast();
   const missing = missingOf(request);
   const blockers = missing.filter(item => item.h);
   const score = scoreOf(request);
@@ -72,33 +66,31 @@ export function RequestForm({
 
   // Closing keeps the draft only if something worth keeping was entered.
   const saveAndClose = () => {
+    if (saving) {
+      return;
+    }
     if (
       request.name.trim() ||
       request.purpose.trim() ||
       request.doctors.some((doctor: any) => doctor.name.trim())
     ) {
-      save({ ...request, name: request.name.trim() });
-      toast('Draft saved');
+      // The form stays open if the server refuses, so nothing typed is lost.
+      save({ ...request, name: request.name.trim() }).then(saved => saved && setRequest(null));
+      return;
     }
     setRequest(null);
   };
 
   const submit = () => {
-    if (blockers.length) {
+    if (blockers.length || saving) {
       return;
     }
-    save({
-      ...request,
-      name: request.name.trim(),
-      stage: 1,
-      moved: TODAY,
-      rv: {},
-      sc: {},
-      ret: null,
+    save({ ...request, name: request.name.trim() }, true).then(saved => {
+      if (saved) {
+        setRequest(null);
+        onSubmitted();
+      }
     });
-    setRequest(null);
-    onSubmitted();
-    toast(`${request.id} routed to R. Krishnan (CGO)`);
   };
 
   const stepProps = { request, setValue, mutate };
@@ -113,7 +105,7 @@ export function RequestForm({
       onBack={saveAndClose}
       scroll={false}
     >
-      <ScrollView
+      <ScrollView bounces={false} overScrollMode="never"
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
       >
@@ -219,7 +211,7 @@ export function RequestForm({
                   ? `${blockers.length} thing${
                       blockers.length > 1 ? 's' : ''
                     } to fix before you can submit. They are listed below; tap one to jump to it.`
-                  : 'Ready to submit. On submission it routes to R. Krishnan (CGO). Steps 1–3 are yours and are scored out of 50; the other desks score the rest.'}
+                  : 'Ready to submit. On submission it routes to the Commercial desk (CGO). Steps 1–3 are yours and are scored out of 50; the other desks score the rest.'}
               </AppText>
             </Card>
           </>
@@ -282,6 +274,7 @@ export function RequestForm({
           <Button
             variant="gold"
             title="Submit request"
+            loading={saving}
             disabled={blockers.length > 0}
             onPress={submit}
           />
@@ -293,7 +286,7 @@ export function RequestForm({
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  content: { padding: ms(16), paddingBottom: vs(24) },
+  content: {paddingTop: ms(16), paddingHorizontal: s(GUTTER), paddingBottom: vs(24)},
   steps: { flexDirection: 'row', gap: ms(6), marginBottom: vs(10) },
   step: {
     flex: 1,

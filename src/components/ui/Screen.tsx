@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Pressable,
+  RefreshControl,
   ScrollView,
   StatusBar,
   StyleSheet,
@@ -8,8 +9,8 @@ import {
   View,
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import {SafeAreaView} from 'react-native-safe-area-context';
-import {colors, fonts, fs, ms, s, shadow, vs} from '../../theme';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {GUTTER, colors, fonts, fs, ms, s, shadow, vs} from '../../theme';
 import {Footer, Logo, SampleTag} from './Brand';
 import {Icon} from './Icon';
 
@@ -28,11 +29,33 @@ type Props = {
   scroll?: boolean;
   /** Show the "SAMPLE DATA" marker at the top of the body (default true). */
   sample?: boolean;
-  /** 16px padding around the body (default true). */
+  /** Padding around the body: the screen gutter left and right, 16 above (default true). */
   padded?: boolean;
+  /**
+   * Pull down to refresh. Only screens that pass this can be pulled; every other
+   * screen stops at its edges with no bounce.
+   */
+  onRefresh?: () => void;
+  refreshing?: boolean;
 };
 
 const GRADIENT = [...colors.headerGradient];
+
+/**
+ * The teal header background. It fills its parent and carries no padding of its own:
+ * on iOS a gradient with padding is drawn inset by that padding, which made the header
+ * narrower than the screen. The padding belongs to the plain View around it.
+ */
+function HeaderGradient() {
+  return (
+    <LinearGradient
+      colors={GRADIENT}
+      start={{x: 0, y: 0}}
+      end={{x: 1, y: 1}}
+      style={StyleSheet.absoluteFill}
+    />
+  );
+}
 
 /**
  * Page frame used by every screen.
@@ -52,11 +75,30 @@ export function Screen({
   scroll = true,
   sample = true,
   padded = true,
+  onRefresh,
+  refreshing = false,
 }: Props) {
+  // The space taken by the notch / status bar. Applied as plain padding, which is
+  // right from the first frame on both iOS and Android.
+  const insets = useSafeAreaInsets();
   const body = scroll ? (
     <ScrollView
+      // No rubber-band at the edges, except where pulling down refreshes the screen.
+      bounces={!!onRefresh}
+      overScrollMode={onRefresh ? 'auto' : 'never'}
+      refreshControl={
+        onRefresh ? (
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={colors.green}
+            colors={[colors.green]}
+          />
+        ) : undefined
+      }
       contentContainerStyle={{
-        padding: padded ? ms(16) : 0,
+        paddingTop: padded ? ms(16) : 0,
+        paddingHorizontal: padded ? s(GUTTER) : 0,
         paddingBottom: vs(40),
       }}
       keyboardShouldPersistTaps="handled"
@@ -78,13 +120,10 @@ export function Screen({
 
   if (back) {
     return (
-      <SafeAreaView edges={['top']} style={styles.backRoot}>
-        <StatusBar barStyle="light-content"/>
-        <LinearGradient
-          colors={GRADIENT}
-          start={{x: 0, y: 0}}
-          end={{x: 1, y: 1}}
-          style={styles.backHeader}>
+      <View style={[styles.backRoot, {paddingTop: insets.top}]}>
+        <StatusBar barStyle="light-content" />
+        <View style={styles.backHeader}>
+          <HeaderGradient />
           <Pressable
             onPress={onBack}
             hitSlop={12}
@@ -104,15 +143,15 @@ export function Screen({
             )}
           </View>
           {right}
-        </LinearGradient>
+        </View>
         <View style={styles.body}>{body}</View>
-      </SafeAreaView>
+      </View>
     );
   }
 
   return (
-    <SafeAreaView edges={['top']} style={styles.tabRoot}>
-      <StatusBar barStyle="dark-content"/>
+    <View style={[styles.tabRoot, {paddingTop: insets.top}]}>
+      <StatusBar barStyle="dark-content" />
       <View style={styles.brandBar}>
         <Logo height={44} />
         <View style={styles.brandRight}>
@@ -121,11 +160,11 @@ export function Screen({
         </View>
       </View>
       <View style={styles.body}>
-        <LinearGradient
-          colors={GRADIENT}
-          start={{x: 0, y: 0}}
-          end={{x: 1, y: 1}}
-          style={styles.band}>
+        <View style={styles.band}>
+          {/* The clip sits on its own layer, so the band keeps its shadow. */}
+          <View style={styles.bandFill}>
+            <HeaderGradient />
+          </View>
           <View style={styles.flex}>
             <Text style={styles.title} numberOfLines={1}>
               {title}
@@ -142,10 +181,10 @@ export function Screen({
             )}
           </View>
           {right}
-        </LinearGradient>
+        </View>
         <View style={styles.flex}>{body}</View>
       </View>
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -155,7 +194,9 @@ const styles = StyleSheet.create({
   body: {flex: 1, backgroundColor: colors.bg},
   backRoot: {flex: 1, backgroundColor: colors.deep},
   backHeader: {
-    paddingHorizontal: s(16),
+    // The colour under the gradient, in case it has not been drawn yet.
+    backgroundColor: colors.deep,
+    paddingHorizontal: s(GUTTER),
     paddingVertical: vs(14),
     flexDirection: 'row',
     alignItems: 'center',
@@ -164,7 +205,7 @@ const styles = StyleSheet.create({
   tabRoot: {flex: 1, backgroundColor: colors.white},
   brandBar: {
     backgroundColor: colors.white,
-    paddingHorizontal: s(16),
+    paddingHorizontal: s(GUTTER),
     paddingTop: vs(8),
     paddingBottom: vs(10),
     flexDirection: 'row',
@@ -185,7 +226,19 @@ const styles = StyleSheet.create({
     backgroundColor: colors.gold,
     marginTop: vs(4),
   },
+  bandFill: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    borderBottomLeftRadius: ms(24),
+    borderBottomRightRadius: ms(24),
+    overflow: 'hidden',
+  },
   band: {
+    // A solid colour gives the shadow something to be cast by on iOS.
+    backgroundColor: colors.deep,
     paddingHorizontal: s(18),
     paddingTop: vs(14),
     paddingBottom: vs(16),

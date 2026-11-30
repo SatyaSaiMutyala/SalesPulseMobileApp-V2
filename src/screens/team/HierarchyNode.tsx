@@ -1,28 +1,32 @@
 import React from 'react';
 import {Pressable, StyleSheet, View} from 'react-native';
 import {AppText, Icon} from '../../components/ui';
+import type {TeamMember} from '../../features/team/teamApi';
 import {colors, ms, s, vs} from '../../theme';
 import {avatarColor, initialsOf, reportsOf} from './teamUtils';
 
 type Props = {
-  member: any;
+  member: TeamMember;
+  /** Every member, to find who reports to this one. */
+  members: TeamMember[];
   /** 0 for the root; each level is indented and gets a guide line. */
   depth: number;
   /** Member numbers whose direct reports are shown. */
   expanded: Set<number>;
   onToggle: (n: number) => void;
-  onOpen: (member: any) => void;
+  onOpen: (member: TeamMember) => void;
 };
 
 /** One person in the reporting tree, followed by their reports when expanded. */
 export function HierarchyNode({
   member,
+  members,
   depth,
   expanded,
   onToggle,
   onOpen,
 }: Props) {
-  const reports = reportsOf(member.n);
+  const reports = reportsOf(members, member.n);
   const open = expanded.has(member.n);
   return (
     <View style={depth ? styles.indent : undefined}>
@@ -34,7 +38,7 @@ export function HierarchyNode({
             styles.avatar,
             {
               backgroundColor:
-                member.n === 1 ? '#2A6A4E' : avatarColor(member.name),
+                !member.boss ? '#2A6A4E' : avatarColor(member.name),
             },
           ]}>
           <AppText sm bold color={colors.white}>
@@ -68,6 +72,7 @@ export function HierarchyNode({
           <HierarchyNode
             key={report.n}
             member={report}
+            members={members}
             depth={depth + 1}
             expanded={expanded}
             onToggle={onToggle}

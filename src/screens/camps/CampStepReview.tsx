@@ -1,7 +1,7 @@
 import React from 'react';
 import {StyleSheet, View} from 'react-native';
 import {AppText} from '../../components/ui';
-import {elig, INR, NUM, PN, tcd, TYN} from '../../services/camps';
+import {INR, NUM, tcd, TYN} from '../../services/camps';
 import {ms, vs} from '../../theme';
 import {DetailRows, FigureStrip} from './CampParts';
 import {FormField, WizardStepProps} from './CampWizardBits';
@@ -42,13 +42,8 @@ export function CampStepReview(wizard: WizardStepProps) {
       />
       <View style={styles.note}>
         <AppText sm>
-          This will go to{' '}
-          <AppText sm bold>
-            {elig(form)
-              .map(position => PN[position])
-              .join(' or ')}
-          </AppText>{' '}
-          for approval. After approval: Auditor reviews the materials, Procurement checks what must be bought, then
+          This will go to the approvers for a decision (CMD, and the positions the Approval Master allows for a camp
+          of this cost). After approval: Auditor reviews the materials, Procurement checks what must be bought, then
           Material Management picks and packs.
         </AppText>
       </View>

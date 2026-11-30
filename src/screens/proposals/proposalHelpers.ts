@@ -1,14 +1,11 @@
-import {proposals} from '../../data';
 import type {PillTone} from '../../components/ui';
-
-export const CATALOG: any[] = proposals.CAT;
-export const CLIENTS: any[] = proposals.CLI;
-export const TERRITORIES: Record<string, any> = proposals.TERR;
-export const USERS: any[] = proposals.USERS;
-
-/** Highest line discount (%) allowed without a Special Pricing Request. */
-export const MAX_DISCOUNT = 10;
-export const TODAY = '2026-11-23';
+import type {
+  ProposalDraft,
+  ProposalForm,
+  ProposalOptions,
+  ProposalTemplate,
+  Tier,
+} from '../../features/proposals/proposalsApi';
 
 /** Template keys that are filled from the client / proposal header, not by hand. */
 export const BUILTIN_FIELDS: Record<string, string> = {
@@ -24,39 +21,63 @@ export const BUILTIN_FIELDS: Record<string, string> = {
   signatory_designation: 'Signatory designation',
 };
 
-export const LEVEL_LABELS: Record<string, string> = {
-  staff: 'Head office',
-  territory: 'Territory Manager',
-  area: 'Area Manager',
-  region: 'Regional Manager',
-  state: 'State Manager',
-  zone: 'Zonal Manager',
-  country: 'Country Head',
-  cmd: 'CMD',
-};
-
-const LEVEL_ORDER = ['territory', 'area', 'region', 'state', 'zone', 'country'];
-
-export const STATUSES = ['Draft', 'Completed', 'Sent', 'Accepted', 'Rejected'];
+/** The statuses, until the server's list has loaded. */
+export const STATUSES = [
+  'Draft',
+  'In approval',
+  'Returned',
+  'Approved',
+  'Sent',
+  'Accepted',
+  'Lost',
+  'Expired',
+  'Not approved',
+];
 
 export const STATUS_TONE: Record<string, PillTone> = {
   Draft: 'neutral',
-  Completed: 'blue',
-  Sent: 'warn',
+  'In approval': 'warn',
+  Returned: 'warn',
+  Approved: 'ok',
+  Sent: 'blue',
   Accepted: 'ok',
-  Rejected: 'bad',
+  Lost: 'bad',
+  Expired: 'neutral',
+  'Not approved': 'bad',
 };
+
+/** Approved and after: the document is final and can go to the client. */
+export const FINAL_STATUSES = [
+  'Approved',
+  'Sent',
+  'Accepted',
+  'Lost',
+  'Expired',
+];
+
+export const TIER_LABELS: Record<Tier, string> = {
+  L: 'Light',
+  S: 'Standard',
+  F: 'Full',
+};
+
+export const TIER_TONE: Record<Tier, PillTone> = {L: 'ok', S: 'warn', F: 'bad'};
+
+/** Card tint that goes with a tier. */
+export const tierTint = (tier: Tier) =>
+  tier === 'L' ? 0 : tier === 'S' ? 1 : 3;
 
 /** `{{key}}`, `{{key|Label}}` or `{{key|Label|type}}`. */
 export const FIELD_RE =
   /\{\{\s*([a-z0-9_]+)\s*(?:\|([^|}]*))?(?:\|([^}]*))?\}\}/gi;
 
-export const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value));
+export const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value));
 
 export const money = (value: any): string =>
   '₹' + (+value || 0).toLocaleString('en-IN', {maximumFractionDigits: 2});
 
-export const num = (value: any): string => (+value || 0).toLocaleString('en-IN');
+export const num = (value: any): string =>
+  (+value || 0).toLocaleString('en-IN');
 
 const MONTHS = [
   'Jan',
@@ -78,7 +99,9 @@ export const fmtDate = (value: any): string => {
     return String(value || '');
   }
   const date = new Date(value + 'T00:00:00');
-  return date.getDate() + ' ' + MONTHS[date.getMonth()] + ' ' + date.getFullYear();
+  return (
+    date.getDate() + ' ' + MONTHS[date.getMonth()] + ' ' + date.getFullYear()
+  );
 };
 
 export const addDays = (value: string, days: number): string => {
@@ -124,12 +147,26 @@ export function amountInWords(amount: number): string {
     'Eighteen',
     'Nineteen',
   ];
-  const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+  const tens = [
+    '',
+    '',
+    'Twenty',
+    'Thirty',
+    'Forty',
+    'Fifty',
+    'Sixty',
+    'Seventy',
+    'Eighty',
+    'Ninety',
+  ];
   const twoDigits = (v: number) =>
-    v < 20 ? ones[v] : tens[Math.floor(v / 10)] + (v % 10 ? ' ' + ones[v % 10] : '');
+    v < 20
+      ? ones[v]
+      : tens[Math.floor(v / 10)] + (v % 10 ? ' ' + ones[v % 10] : '');
   const threeDigits = (v: number) =>
-    (v > 99 ? ones[Math.floor(v / 100)] + ' Hundred' + (v % 100 ? ' ' : '') : '') +
-    (v % 100 ? twoDigits(v % 100) : '');
+    (v > 99
+      ? ones[Math.floor(v / 100)] + ' Hundred' + (v % 100 ? ' ' : '')
+      : '') + (v % 100 ? twoDigits(v % 100) : '');
   let words = '';
   const crore = Math.floor(n / 1e7);
   n %= 1e7;
@@ -158,7 +195,10 @@ export type TemplateField = {k: string; l: string; t: string};
  * Reads a template's fill-in fields (first occurrence of each key wins) and
  * which table it embeds: `{{items}}` or `{{ratecard}}`.
  */
-export function parseTemplate(src: any): {f: TemplateField[]; tbl: string | null} {
+export function parseTemplate(src: any): {
+  f: TemplateField[];
+  tbl: string | null;
+} {
   const fields: TemplateField[] = [];
   const byKey: Record<string, TemplateField> = {};
   let table: string | null = null;
@@ -197,73 +237,6 @@ export function parseTemplate(src: any): {f: TemplateField[]; tbl: string | null
   });
   return {f: fields, tbl: table};
 }
-
-export const userById = (id: string): any => USERS.find(u => u.id === id) || USERS[0];
-
-/** The hierarchy nodes (area … zone) a user sits under, keyed by level. */
-const scopeOf = (user: any): any => {
-  if (user.lv === 'territory') {
-    return TERRITORIES[user.t];
-  }
-  if (user.lv === 'cmd' || user.lv === 'country') {
-    return {};
-  }
-  const territory: any = Object.values(TERRITORIES).find(
-    (t: any) => t[user.lv] === user.node,
-  );
-  const scope: any = {};
-  const from = LEVEL_ORDER.indexOf(user.lv);
-  LEVEL_ORDER.slice(from, 5).forEach(level => (scope[level] = territory[level]));
-  return scope;
-};
-
-/** Can `viewer` see proposals saved by `owner`? Own ones, plus everyone below a manager. */
-export const canSee = (viewer: any, owner: any): boolean =>
-  owner
-    ? viewer.lv === 'cmd' ||
-      viewer.lv === 'country' ||
-      viewer.id === owner.id ||
-      (viewer.lv !== 'territory' &&
-        viewer.lv !== 'staff' &&
-        scopeOf(owner)[viewer.lv] === viewer.node)
-    : viewer.lv === 'cmd' || viewer.lv === 'country';
-
-export const placeOf = (user: any): string =>
-  user.lv === 'staff'
-    ? 'Head office'
-    : user.lv === 'territory'
-    ? TERRITORIES[user.t].n + ' Territory'
-    : user.lv === 'cmd' || user.lv === 'country'
-    ? 'All zones'
-    : user.node +
-      (user.lv === 'area'
-        ? ' Area'
-        : user.lv === 'region'
-        ? ' Region'
-        : user.lv === 'state'
-        ? ''
-        : ' Zone');
-
-export const visibilityNote = (user: any): string => {
-  if (user.lv === 'cmd' || user.lv === 'country') {
-    return 'You can see every proposal in every zone.';
-  }
-  if (user.lv === 'territory' || user.lv === 'staff') {
-    return 'You can see only the proposals you saved.';
-  }
-  const count = Object.values(TERRITORIES).filter(
-    (t: any) => t[user.lv] === user.node,
-  ).length;
-  return (
-    'You can see the proposals you saved and those saved by everyone below you in ' +
-    placeOf(user) +
-    ' (' +
-    count +
-    ' territor' +
-    (count === 1 ? 'y' : 'ies') +
-    ').'
-  );
-};
 
 export const totals = (draft: any) => {
   let sub = 0;
@@ -316,83 +289,85 @@ export const checklist = (draft: any): [string, boolean][] => {
   const client = draft.cl;
   const custom = parsed.f.filter(field => !BUILTIN_FIELDS[field.k]);
   const filled = custom.filter(
-    field => String(draft.f[field.k] == null ? '' : draft.f[field.k]).trim() !== '',
+    field =>
+      String(draft.f[field.k] == null ? '' : draft.f[field.k]).trim() !== '',
   ).length;
   const list: [string, boolean][] = [];
   list.push(['Client', !!client.org.trim()]);
   list.push(['Email', /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(client.email.trim())]);
   if (custom.length) {
-    list.push(['Details ' + filled + '/' + custom.length, filled === custom.length]);
+    list.push([
+      'Details ' + filled + '/' + custom.length,
+      filled === custom.length,
+    ]);
   }
   if (parsed.tbl) {
     list.push([
       'Priced items',
       (draft.items || []).some((item: any) => +item.qty > 0 && +item.rate > 0),
     ]);
-    const maxDisc = Math.max(0, ...(draft.items || []).map((item: any) => +item.disc || 0));
-    list.push(['Discount within 10%', maxDisc <= MAX_DISCOUNT]);
+    if (parsed.tbl === 'ratecard') {
+      list.push(['Expected monthly business', +draft.mval > 0]);
+    }
   }
   list.push(['Signatory', !!draft.signn.trim()]);
   return list;
 };
 
-/** The row kept in the saved list for a draft (with a full snapshot to reopen it). */
-export const toSavedRow = (draft: any) => ({
-  id: draft.id,
-  ref: draft.ref,
-  org: draft.cl.org,
-  tn: draft.tname,
-  value: parseTemplate(draft.src).tbl === 'items' ? totals(draft).tot : null,
-  date: draft.date,
-  status: draft.status,
-  ext: false,
-  o: draft.owner,
-  snap: clone(draft),
-});
-
-const catalogItem = (code: string, qty: number, disc: number) => {
-  const entry = CATALOG.find(c => c.c === code);
-  return {c: entry.c, n: entry.n, d: entry.d, qty, rate: entry.r, disc: disc || 0};
-};
-
-/** A blank draft from a template; the reference continues the highest saved number. */
-export const newDraft = (template: any, user: any, saved: any[]) => ({
+/** A blank draft from a template. The server gives the reference when it is first saved. */
+export const newDraft = (
+  template: ProposalTemplate,
+  options: ProposalOptions,
+): ProposalDraft => ({
   id: null,
   tid: template.id,
   tname: template.name,
+  tcat: template.cat,
   src: template.src,
-  ref:
-    'TL-PRP-2627-' +
-    String(
-      saved.reduce(
-        (max, p) => Math.max(max, +(String(p.ref).match(/(\d+)$/) || [0, 0])[1]),
-        0,
-      ) + 1,
-    ).padStart(4, '0'),
-  date: TODAY,
+  ref: '',
+  date: options.today,
   days: 30,
   cl: {sel: '', org: '', att: '', des: '', email: '', city: ''},
   f: {},
-  items: (template.items || []).map(([code, qty]: [string, number]) =>
-    catalogItem(code, qty, template.disc || 0),
-  ),
+  items: clone(template.items || []),
   gst: 0,
-  signn: user.n,
-  signd: user.lv === 'cmd' ? 'CMD' : LEVEL_LABELS[user.lv],
-  owner: user.id,
+  mval: '',
+  signn: options.me.name,
+  signd: options.me.designation,
+  owner: options.me.code,
   status: 'Draft',
+  ver: 1,
+});
+
+/** What a save sends for a draft. */
+export const toForm = (draft: ProposalDraft): ProposalForm => ({
+  tid: draft.tid,
+  date: draft.date,
+  days: draft.days,
+  cl: draft.cl,
+  f: draft.f,
+  items: draft.items,
+  gst: draft.gst,
+  mval: draft.mval,
+  signn: draft.signn,
+  signd: draft.signd,
 });
 
 /** Plain-text version of the proposal, used for Download and Print / share. */
-export const proposalText = (draft: any): string => {
+export const proposalText = (draft: any): string =>
+  (FINAL_STATUSES.includes(draft.status)
+    ? ''
+    : 'DRAFT · NOT FOR CLIENT (awaiting approval)\n\n') + proposalBody(draft);
+
+const proposalBody = (draft: any): string => {
   const sum = totals(draft);
   const table = parseTemplate(draft.src).tbl;
   return (
-    `TrustLab Diagnostics Private Limited\nPROPOSAL ${draft.ref} · ${fmtDate(
-      draft.date,
-    )} · valid until ${fmtDate(addDays(draft.date, +draft.days || 0))}\nTo: ${
-      draft.cl.org
-    }\n\n` +
+    `TrustLab Diagnostics Private Limited\nPROPOSAL ${
+      draft.ref || '(not saved yet)'
+    } · ${fmtDate(draft.date)} · valid until ${fmtDate(
+      addDays(draft.date, +draft.days || 0),
+    )}\nTo: ${draft.cl.org}\n\n` +
     String(draft.src)
       .replace(
         /\{\{\s*(items|ratecard)\s*\}\}/gi,
@@ -406,10 +381,30 @@ export const proposalText = (draft: any): string => {
                     : num(item.qty) + ' × ' + money(item.rate)
                 }`,
             )
-            .join('\n') + (table === 'items' ? `\nTotal ${money(sum.tot)}` : ''),
+            .join('\n') +
+          (table === 'items' ? `\nTotal ${money(sum.tot)}` : ''),
       )
-      .replace(FIELD_RE, (_match, key) => String(fieldValue(draft, key.toLowerCase()) ?? ''))
+      .replace(FIELD_RE, (_match, key) =>
+        String(fieldValue(draft, key.toLowerCase()) ?? ''),
+      )
       .replace(/^#+ /gm, '') +
     `\n\n${draft.signn}\n${draft.signd}`
+  );
+};
+
+/** "23 Nov, 14:05" from a server time stamp. */
+export const fmtStamp = (iso: string | null | undefined): string => {
+  const date = iso ? new Date(iso) : null;
+  if (!date || isNaN(+date)) {
+    return '';
+  }
+  return (
+    date.getDate() +
+    ' ' +
+    MONTHS[date.getMonth()] +
+    ', ' +
+    String(date.getHours()).padStart(2, '0') +
+    ':' +
+    String(date.getMinutes()).padStart(2, '0')
   );
 };

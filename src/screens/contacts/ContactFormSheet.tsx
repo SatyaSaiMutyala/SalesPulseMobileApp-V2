@@ -1,12 +1,17 @@
 import React from 'react';
-import {Button, ChoiceChips, Field, Sheet} from '../../components/ui';
-import {AUTHORITIES, DEPARTMENTS, SALUTATIONS} from './contactUtils';
+import {Button, Field, SelectField, Sheet} from '../../components/ui';
 
 type Props = {
   /** The contact being added / edited; null hides the sheet. */
   draft: any | null;
   onChange: (draft: any) => void;
-  errors: {name?: string; ph?: string};
+  errors: {name?: string; ph?: string; biz?: string};
+  /** Choices for the three dropdowns, from the server (Dropdown Master in the database). */
+  authorities: string[];
+  departments: string[];
+  salutations: string[];
+  /** True while the contact is being sent to the server. */
+  saving?: boolean;
   onSave: () => void;
   onClose: () => void;
 };
@@ -16,6 +21,10 @@ export function ContactFormSheet({
   draft,
   onChange,
   errors,
+  authorities,
+  departments,
+  salutations,
+  saving,
   onSave,
   onClose,
 }: Props) {
@@ -28,16 +37,22 @@ export function ContactFormSheet({
       footer={
         <>
           <Button variant="outline" title="Cancel" onPress={onClose} />
-          <Button variant="gold" title="Save contact" onPress={onSave} />
+          <Button
+            variant="gold"
+            title={saving ? 'Saving…' : 'Save contact'}
+            loading={saving}
+            onPress={onSave}
+          />
         </>
       }>
       {draft && (
         <>
-          <ChoiceChips
+          <SelectField
             label="Salutation"
-            value={draft.sal}
+            value={draft.sal || ''}
             onChange={sal => set({sal})}
-            options={SALUTATIONS}
+            options={salutations}
+            placeholder="Select"
           />
           <Field
             label="Name *"
@@ -45,16 +60,21 @@ export function ContactFormSheet({
             onChangeText={name => set({name})}
             error={errors.name}
           />
+          {/* The business is chosen when the contact is added and stays fixed afterwards. */}
           <Field
-            label="Business"
+            label={draft.id ? 'Business' : 'Business *'}
             value={draft.biz}
             onChangeText={biz => set({biz})}
+            readOnly={!!draft.id}
+            error={errors.biz}
+            hint={draft.id ? undefined : 'Type the name as it is in the pipeline to link the contact to it.'}
           />
-          <ChoiceChips
+          <SelectField
             label="Department"
-            value={draft.dep}
-            onChange={dep => set({dep: draft.dep === dep ? '' : dep})}
-            options={DEPARTMENTS}
+            value={draft.dep || ''}
+            onChange={dep => set({dep})}
+            options={departments}
+            placeholder="Select department"
           />
           <Field
             label="Designation"
@@ -70,11 +90,12 @@ export function ContactFormSheet({
             error={errors.ph}
             hint="10-digit mobile"
           />
-          <ChoiceChips
+          <SelectField
             label="Authority"
-            value={draft.auth}
-            onChange={auth => set({auth})}
-            options={AUTHORITIES}
+            value={draft.auth === 'N/A' ? '' : draft.auth || ''}
+            onChange={auth => set({auth: auth || 'N/A'})}
+            options={authorities}
+            placeholder="Select authority"
           />
         </>
       )}

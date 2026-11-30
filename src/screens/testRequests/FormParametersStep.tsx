@@ -1,9 +1,10 @@
-import React from 'react';
-import { StyleSheet } from 'react-native';
+import React, { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { AppText, Button, Card, Field } from '../../components/ui';
 import { ms, vs } from '../../theme';
 import { EntryHead, PathField, StepProps } from './formBits';
 import { blankParameter } from './helpers';
+import { EdosTestSheet } from './Lookups';
 import { CheckRow, TwoWay } from './parts';
 
 const noop = () => {};
@@ -11,6 +12,8 @@ const noop = () => {};
 /** Step 2 — every parameter in the request. */
 export function FormParametersStep({ request, setValue, mutate }: StepProps) {
   const bind = { request, setValue };
+  /** The parameter whose eDOS test is being looked up. */
+  const [findFor, setFindFor] = useState<number | null>(null);
   const total = request.params.length;
   const newCount = request.params.filter((param: any) => param.isNew).length;
   const inHouse = request.params.filter(
@@ -65,12 +68,17 @@ export function FormParametersStep({ request, setValue, mutate }: StepProps) {
               readOnly
             />
           ) : (
-            <PathField
-              {...bind}
-              label="eDOS code"
-              path={`params.${index}.code`}
-              placeholder="Existing code"
-            />
+            <>
+              <PathField
+                {...bind}
+                label="eDOS code"
+                path={`params.${index}.code`}
+                placeholder="Existing code"
+              />
+              <View style={styles.lookup}>
+                <Button small variant="outline" icon="search" title="Find it in eDOS" onPress={() => setFindFor(index)} />
+              </View>
+            </>
           )}
           <TwoWay
             label="Processing"
@@ -109,6 +117,26 @@ export function FormParametersStep({ request, setValue, mutate }: StepProps) {
           mutate(draft => draft.params.push(blankParameter(request.proc)))
         }
       />
+      <EdosTestSheet
+        visible={findFor !== null}
+        onClose={() => setFindFor(null)}
+        onPick={item =>
+          mutate(draft => {
+            const param = draft.params[findFor as number];
+            if (!param) {
+              return;
+            }
+            // The code is eDOS's; name and price are filled only when nothing was typed yet.
+            param.code = item.code;
+            if (!String(param.name || '').trim()) {
+              param.name = item.name;
+            }
+            if ((param.price === '' || param.price == null || +param.price === 0) && item.mrp != null) {
+              param.price = item.mrp;
+            }
+          })
+        }
+      />
     </>
   );
 }
@@ -116,4 +144,5 @@ export function FormParametersStep({ request, setValue, mutate }: StepProps) {
 const styles = StyleSheet.create({
   summary: { marginVertical: vs(8) },
   card: { padding: ms(12) },
+  lookup: { marginTop: vs(-4), marginBottom: vs(12), alignItems: 'flex-start' },
 });

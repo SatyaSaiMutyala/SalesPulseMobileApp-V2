@@ -21,8 +21,8 @@ import { Gauge, SampleMark, StatusPill } from './parts';
 
 type Props = {
   /** Every request, open or closed. */
-  requests: any[];
-  live: any[];
+  /** Requests at each stage 0-6 (6 = approved), counted by the server. */
+  stageCounts: number[];
   /** Live requests the signed-in desk can act on. */
   mine: any[];
   /** Live requests with other desks. */
@@ -35,8 +35,7 @@ type Props = {
 
 /** "My desk": stage tiles, what needs the signed-in desk, and the rest of the chain. */
 export function DeskView({
-  requests,
-  live,
+  stageCounts,
   mine,
   elsewhere,
   desk,
@@ -46,17 +45,14 @@ export function DeskView({
 }: Props) {
   return (
     <>
-      <ScrollView
+      <ScrollView bounces={false} overScrollMode="never"
         horizontal
         showsHorizontalScrollIndicator={false}
         style={styles.tiles}
         contentContainerStyle={styles.tilesContent}
       >
         {STAGES.map((stage, index) => {
-          const count =
-            index === 6
-              ? requests.filter(request => request.status === 'approved').length
-              : live.filter(request => request.stage === index).length;
+          const count = stageCounts[index] || 0;
           const own = index === desk.st;
           return (
             <Pressable
@@ -95,8 +91,7 @@ export function DeskView({
         }
       />
       <AppText sm muted style={styles.mb8}>
-        {desk.lb} — {desk.who}
-        {desk.st === 5 ? '. As CMD you can decide at every stage.' : ''}
+        {desk.who + (desk.st === 5 ? ' · reviewer. You can decide at every stage.' : ' · requestor')}
       </AppText>
       {mine.length ? (
         mine.map(request => (
@@ -111,10 +106,7 @@ export function DeskView({
         <Card tint={0}>
           <AppText bold>✓ Nothing at your stage</AppText>
           <AppText sm muted>
-            {elsewhere.length} live request
-            {elsewhere.length === 1 ? ' is' : 's are'} with other desks. You
-            will see them here when they reach Stage {stageNo(desk.st)} ·{' '}
-            {STAGES[desk.st].n}.
+            {`${elsewhere.length} live request${elsewhere.length === 1 ? ' is' : 's are'} with other desks. ${desk.st === 0 ? 'Raise a request and it will show here until you submit it.' : 'They show here when they are yours to decide.'}`}
           </AppText>
           <View style={styles.gap8} />
           <Button

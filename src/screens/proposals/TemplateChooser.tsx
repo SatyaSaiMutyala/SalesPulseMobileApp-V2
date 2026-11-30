@@ -5,52 +5,70 @@ import {
   AppText,
   Button,
   Card,
-  Icon,
+  EmptyState,
   Pill,
   Screen,
   SearchBar,
   Sheet,
-  useToast,
+  Skeleton,
+  showSnack,
 } from '../../components/ui';
-import {colors, ms, vs} from '../../theme';
-import {ActingAsSheet} from './ActingAsSheet';
-import {ExternalProposalSheet} from './ExternalProposalSheet';
-import {TemplateEditSheet} from './TemplateEditSheet';
+import {isApiError} from '../../api/types';
 import {
-  BUILTIN_FIELDS,
-  LEVEL_LABELS,
-  TODAY,
-  clone,
-  fmtDate,
-  parseTemplate,
-} from './proposalHelpers';
-import {setProposalsState, useProposalsState} from './proposalsStore';
+  useDeleteProposalTemplateMutation,
+  useProposalTemplatesQuery,
+  useRegisterExternalProposalMutation,
+  useSaveProposalTemplateMutation,
+} from '../../features/proposals/proposalsApi';
+import type {
+  ProposalOptions,
+  ProposalTemplate,
+} from '../../features/proposals/proposalsApi';
+import {useDebounced} from '../../hooks/useDebounced';
+import {colors, ms, vs} from '../../theme';
+import {ExternalProposalSheet, NEXT_STEPS} from './ExternalProposalSheet';
+import {TemplateEditSheet} from './TemplateEditSheet';
+import {fmtDate} from './proposalHelpers';
 
 const BLANK_TEMPLATE_SRC =
   '# Proposal for {{service|Service offered}}\n\nDear {{client_contact}},\n\nThank you for your interest in TrustLab Diagnostics.\n\n{{items}}\n\n## Terms & conditions\n\n{{terms|Terms & conditions|long}}';
 
 type Props = {
-  me: any;
-  search: string;
-  onSearch: (text: string) => void;
-  onUse: (template: any) => void;
+  /** The server's choices and who is signed in; undefined while loading. */
+  options: ProposalOptions | undefined;
+  onUse: (template: ProposalTemplate) => void;
 };
 
-/** "New proposal": the template list, plus template management and external proposals. */
-export function TemplateChooser({me, search, onSearch, onUse}: Props) {
+/** "New proposal": the template list (from the server), plus template management and external proposals. */
+export function TemplateChooser({options, onUse}: Props) {
   const navigation = useNavigation<any>();
-  const {toast} = useToast();
-  const state = useProposalsState();
-  const [whoOpen, setWhoOpen] = useState(false);
+  const [query, setQuery] = useState('');
   const [templatesOpen, setTemplatesOpen] = useState(false);
   const [editing, setEditing] = useState<any>(null);
   const [external, setExternal] = useState<any>(null);
   const [error, setError] = useState('');
 
-  // Only head office and management can add or change templates.
-  const canManage = !!me.admin || me.lv === 'country' || me.lv === 'staff';
+  const search = useDebounced(query.trim(), 400);
+  const {
+    data: templates,
+    isLoading,
+    isError,
+    refetch,
+  } = useProposalTemplatesQuery(search || undefined);
+  // The "Templates" sheet lists every template, whatever is typed in the search.
+  const {data: allTemplates} = useProposalTemplatesQuery(undefined, {
+    skip: !templatesOpen,
+  });
+  const [saveTemplate, {isLoading: savingTemplate}] =
+    useSaveProposalTemplateMutation();
+  const [deleteTemplate] = useDeleteProposalTemplateMutation();
+  const [registerExternal, {isLoading: registering}] =
+    useRegisterExternalProposalMutation();
 
-  const saveTemplate = () => {
+  // Only management can add or change templates.
+  const canManage = !!options?.can_manage_templates;
+
+  const submitTemplate = async () => {
     if (!editing.name.trim()) {
       setError('Give the template a name.');
       return;
@@ -59,46 +77,48 @@ export function TemplateChooser({me, search, onSearch, onUse}: Props) {
       setError('The template has no text.');
       return;
     }
-    const template = {
-      ...editing,
-      id: editing.id || 't-' + Date.now(),
-      by: editing.by || me.n,
-      on: editing.on || TODAY,
-      file: editing.file || 'created in Sales Pulse',
-    };
-    setProposalsState({
-      TL: editing.id
-        ? state.TL.map(t => (t.id === template.id ? template : t))
-        : [...state.TL, template],
-    });
-    setEditing(null);
-    toast('Template saved');
+    try {
+      const saved = await saveTemplate({
+        id: editing.id,
+        name: editing.name,
+        cat: editing.cat,
+        desc: editing.desc,
+        src: editing.src,
+      }).unwrap();
+      setEditing(null);
+      showSnack(saved.message);
+    } catch (reason) {
+      setError(
+        isApiError(reason)
+          ? reason.message
+          : 'The template could not be saved.',
+      );
+    }
   };
 
-  const registerExternal = () => {
+  const submitExternal = async () => {
     if (!external.org.trim()) {
       setError('Enter the client.');
       return;
     }
-    const id = state.P.reduce((max, p) => Math.max(max, p.id || 0), 0) + 1;
-    setProposalsState({
-      P: [
-        {
-          id,
-          ref: external.ref.trim() || 'EXT-' + id,
-          org: external.org.trim(),
-          tn: 'External' + (external.fl ? ' · ' + external.fl : ''),
-          value: external.val === '' ? null : +external.val,
-          date: external.dt,
-          status: external.st,
-          ext: true,
-          o: me.id,
-        },
-        ...state.P,
-      ],
-    });
-    setExternal(null);
-    toast('External proposal registered');
+    try {
+      const saved = await registerExternal({
+        org: external.org,
+        ref: external.ref,
+        date: external.dt,
+        value: external.val,
+        file: external.fl,
+        submit: external.st === NEXT_STEPS[0],
+      }).unwrap();
+      setExternal(null);
+      showSnack(saved.message);
+    } catch (reason) {
+      setError(
+        isApiError(reason)
+          ? reason.message
+          : 'The proposal could not be registered.',
+      );
+    }
   };
 
   return (
@@ -106,20 +126,20 @@ export function TemplateChooser({me, search, onSearch, onUse}: Props) {
       title="New proposal"
       subtitle="Choose a pre-drafted template"
       back
-      onBack={() => navigation.goBack()}>
-      <Pressable onPress={() => setWhoOpen(true)}>
+      onBack={() => navigation.goBack()}
+      sample={false}
+      onRefresh={refetch}>
+      {!!options && (
         <Card style={styles.pad12}>
           <AppText mono sm muted bold>
-            ACTING AS
+            PREPARED BY
           </AppText>
-          <View style={styles.between}>
-            <AppText bold style={styles.flex}>
-              {me.n} · {LEVEL_LABELS[me.lv]}
-            </AppText>
-            <Icon name="chevron-down" size={20} />
-          </View>
+          <AppText bold>
+            {options.me.name +
+              (options.me.designation ? ' · ' + options.me.designation : '')}
+          </AppText>
         </Card>
-      </Pressable>
+      )}
 
       <View style={styles.tools}>
         <Button
@@ -135,8 +155,18 @@ export function TemplateChooser({me, search, onSearch, onUse}: Props) {
           icon="cloud-upload"
           title="External"
           onPress={() => {
+            if (!options) {
+              return;
+            }
             setError('');
-            setExternal({org: '', ref: '', dt: TODAY, val: '', st: 'Sent', fl: ''});
+            setExternal({
+              org: '',
+              ref: '',
+              dt: options.today,
+              val: '',
+              st: NEXT_STEPS[0],
+              fl: '',
+            });
           }}
         />
         <Button
@@ -148,17 +178,21 @@ export function TemplateChooser({me, search, onSearch, onUse}: Props) {
         />
       </View>
 
-      <SearchBar value={search} onChangeText={onSearch} placeholder="Search templates" />
+      <SearchBar
+        value={query}
+        onChangeText={setQuery}
+        placeholder="Search templates"
+      />
 
-      {state.TL.filter(
-        t =>
-          !search ||
-          (t.name + t.cat + t.desc).toLowerCase().includes(search.toLowerCase()),
-      ).map((template, index) => {
-        const parsed = parseTemplate(template.src);
-        const toFill = parsed.f.filter(field => !BUILTIN_FIELDS[field.k]);
-        const table = parsed.tbl;
-        return (
+      {isLoading || !options ? (
+        <Skeleton kind="cards" count={4} />
+      ) : isError ? (
+        <>
+          <EmptyState text="The templates could not be loaded." />
+          <Button variant="outline" title="Try again" onPress={refetch} />
+        </>
+      ) : templates && templates.length ? (
+        templates.map((template, index) => (
           <Card
             key={template.id}
             tint={index}
@@ -174,21 +208,29 @@ export function TemplateChooser({me, search, onSearch, onUse}: Props) {
               {template.desc}
             </AppText>
             <AppText sm style={styles.mt6}>
-              {toFill.length} detail{toFill.length === 1 ? '' : 's'} to fill
-              {table ? (table === 'ratecard' ? ' · rate card' : ' · priced items') : ''}
+              {`${template.to_fill} detail${
+                template.to_fill === 1 ? '' : 's'
+              } to fill` +
+                (template.table
+                  ? template.table === 'ratecard'
+                    ? ' · rate card'
+                    : ' · priced items'
+                  : '')}
             </AppText>
             <AppText sm bold color={colors.green} style={styles.mt4}>
               Use this template →
             </AppText>
           </Card>
-        );
-      })}
-
-      <ActingAsSheet
-        who={state.who}
-        visible={whoOpen}
-        onClose={() => setWhoOpen(false)}
-      />
+        ))
+      ) : (
+        <EmptyState
+          text={
+            search
+              ? 'No template matches. Clear the search to see them all.'
+              : 'There are no proposal templates yet.'
+          }
+        />
+      )}
 
       <Sheet
         visible={templatesOpen}
@@ -206,7 +248,7 @@ export function TemplateChooser({me, search, onSearch, onUse}: Props) {
                   setEditing({
                     id: null,
                     name: '',
-                    cat: 'Other',
+                    cat: options?.categories.slice(-1)[0] || 'Other',
                     desc: '',
                     src: BLANK_TEMPLATE_SRC,
                   });
@@ -221,68 +263,87 @@ export function TemplateChooser({me, search, onSearch, onUse}: Props) {
           </>
         }>
         <AppText sm muted style={styles.mb8}>
-          Pre-drafted proposals your sales team fills in.
-          {canManage ? '' : ' Only head office and management can add or change templates.'}
+          {'Pre-drafted proposals your sales team fills in.' +
+            (canManage ? '' : ' Only management can add or change templates.')}
         </AppText>
-        {state.TL.map(template => (
-          <Card key={template.id} style={styles.pad12}>
-            <AppText bold>{template.name}</AppText>
-            <AppText sm muted>
-              {template.cat} · {template.file || 'created in Sales Pulse'} · by{' '}
-              {template.by} on {fmtDate(template.on)}
-            </AppText>
-            <View style={styles.templateActions}>
-              <Pressable
-                onPress={() => {
-                  setTemplatesOpen(false);
-                  onUse(template);
-                }}>
-                <AppText sm bold color={colors.green}>
-                  Use
-                </AppText>
-              </Pressable>
-              {canManage && (
+        {!allTemplates ? (
+          <Skeleton kind="rows" count={4} />
+        ) : (
+          allTemplates.map(template => (
+            <Card key={template.id} style={styles.pad12}>
+              <AppText bold>{template.name}</AppText>
+              <AppText sm muted>
+                {`${template.cat} · ${
+                  template.file || 'created in Sales Pulse'
+                } · by ${template.by} on ${fmtDate(template.on)}`}
+              </AppText>
+              <View style={styles.templateActions}>
                 <Pressable
                   onPress={() => {
                     setTemplatesOpen(false);
-                    setError('');
-                    setEditing(clone(template));
+                    onUse(template);
                   }}>
                   <AppText sm bold color={colors.green}>
-                    Edit
+                    Use
                   </AppText>
                 </Pressable>
-              )}
-              {/* Built-in templates cannot be deleted. */}
-              {canManage && !template.seed && (
-                <Pressable
-                  onPress={() =>
-                    setProposalsState({TL: state.TL.filter(t => t.id !== template.id)})
-                  }>
-                  <AppText sm bold color={colors.bad}>
-                    Delete
-                  </AppText>
-                </Pressable>
-              )}
-            </View>
-          </Card>
-        ))}
+                {/* A template designed on the website (rich layout) is changed there. */}
+                {template.can.edit && (
+                  <Pressable
+                    onPress={() => {
+                      setTemplatesOpen(false);
+                      setError('');
+                      setEditing({
+                        id: template.id,
+                        name: template.name,
+                        cat: template.cat,
+                        desc: template.desc,
+                        src: template.src,
+                      });
+                    }}>
+                    <AppText sm bold color={colors.green}>
+                      Edit
+                    </AppText>
+                  </Pressable>
+                )}
+                {/* Built-in templates cannot be deleted. */}
+                {template.can.delete && (
+                  <Pressable
+                    onPress={() =>
+                      deleteTemplate(template.id)
+                        .unwrap()
+                        .then(done => showSnack(done.message))
+                        .catch(() => {})
+                    }>
+                    <AppText sm bold color={colors.bad}>
+                      Delete
+                    </AppText>
+                  </Pressable>
+                )}
+              </View>
+            </Card>
+          ))
+        )}
       </Sheet>
 
       <TemplateEditSheet
         template={editing}
+        categories={options?.categories || []}
         error={error}
+        saving={savingTemplate}
         onChange={setEditing}
         onCancel={() => setEditing(null)}
-        onSave={saveTemplate}
+        onSave={submitTemplate}
       />
 
       <ExternalProposalSheet
         form={external}
+        tier={options ? options.tiers[options.rules.ext] : ''}
         error={error}
+        saving={registering}
         onChange={setExternal}
         onCancel={() => setExternal(null)}
-        onRegister={registerExternal}
+        onRegister={submitExternal}
       />
     </Screen>
   );

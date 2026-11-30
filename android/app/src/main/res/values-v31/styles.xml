@@ -1,0 +1,10 @@
+<resources>
+
+    <!-- Android 12 and newer draw the splash themselves: teal background, logo in the middle. -->
+    <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
+        <item name="android:windowSplashScreenBackground">#27B198</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/android12splash</item>
+    </style>
+
+</resources>

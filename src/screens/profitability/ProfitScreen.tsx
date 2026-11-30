@@ -222,7 +222,7 @@ export default function ProfitScreen() {
           </Pressable>
         }
       />
-      <ScrollView
+      <ScrollView bounces={false} overScrollMode="never"
         horizontal
         showsHorizontalScrollIndicator={false}
         style={styles.chipScroll}
@@ -241,7 +241,7 @@ export default function ProfitScreen() {
         onChangeText={setTestQuery}
         placeholder="Search test…"
       />
-      <ScrollView
+      <ScrollView bounces={false} overScrollMode="never"
         horizontal
         showsHorizontalScrollIndicator={false}
         style={styles.chipScroll}

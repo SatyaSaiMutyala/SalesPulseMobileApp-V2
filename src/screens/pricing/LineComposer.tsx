@@ -1,7 +1,10 @@
 import React from 'react';
-import {Pressable, StyleSheet, View} from 'react-native';
+import {ActivityIndicator, Pressable, StyleSheet, View} from 'react-native';
 import {AppText, Button, Field} from '../../components/ui';
-import {CATX, INR, PERS, dp, endOf, fD, ladOk, ladRp, ladTop, pt} from '../../services/pricing';
+import {useCatalogueItemsQuery} from '../../features/quotes/quotesApi';
+import type {CatalogueItem} from '../../features/quotes/quotesApi';
+import {useDebounced} from '../../hooks/useDebounced';
+import {INR, PERS, dp, endOf, fD, ladOk, ladRp, ladTop, pt} from '../../services/pricing';
 import {colors, ms, vs} from '../../theme';
 import {FieldRow, OptionChips, ReadOnlyValue} from './PricingControls';
 import {QuoteSession, digits, str} from './pricingHelpers';
@@ -23,22 +26,33 @@ export function LineComposer({session, error, setError, refresh, touch}: Props) 
   const form = session.comp;
   const onLadder = quote.basis === 'ladder';
   const perTest = pt(quote);
-  const catalogue: any[] = CATX[form.kind];
-  const matches = catalogue.filter(
-    (item: any) => !form.q || (item.n + ' ' + item.c).toLowerCase().includes(String(form.q).toLowerCase()),
+  // The catalogue is eDOS, searched on the server once typing pauses. A picked item is
+  // remembered by its code, so the server prices the line from eDOS, not from what was typed.
+  const picked = !!form.code;
+  const search = useDebounced(String(form.q || '').trim(), 350);
+  const {data, isFetching} = useCatalogueItemsQuery(
+    {search, kind: form.kind},
+    {skip: !quote.basis || picked || search.length < 2},
   );
-  const exactPick = catalogue.some((item: any) => item.n === form.q);
+  const matches: CatalogueItem[] = search.length >= 2 && !picked ? data?.items || [] : [];
+  const more = Math.max(0, (data?.meta.total || 0) - matches.length);
   const discount = onLadder ? ladTop(quote) : dp(+form.lp, +form.rp);
 
   const setField = (key: string, value: any) => {
     form[key] = value;
-    // Picking a catalogue item fills its listed price.
+    // Typing a new name lets go of the item picked before.
     if (key === 'q') {
-      const item = catalogue.find((entry: any) => entry.n === value);
-      if (item) {
-        form.lp = String(item.lp);
-      }
+      form.code = '';
     }
+    setError('');
+    refresh();
+  };
+
+  /** Takes a catalogue item: its name, code and L2L price fill the form. */
+  const pick = (item: CatalogueItem) => {
+    form.q = item.name;
+    form.code = item.code;
+    form.lp = item.listed ? String(item.listed) : '';
     setError('');
     refresh();
   };
@@ -63,19 +77,18 @@ export function LineComposer({session, error, setError, refresh, touch}: Props) 
       message = 'The requested price must be below the listed price.';
     } else if (perTest && !(+form.cn > 0)) {
       message = 'Enter the commitment for this test.';
-    } else if (quote.items.some((line: any) => line.t === name)) {
+    } else if (quote.items.some((line: any) => String(line.t).toLowerCase() === name.toLowerCase())) {
       message = 'This test is already on the quote. Edit its line instead.';
     }
     if (message) {
       setError(message);
       return;
     }
-    // A name that exists in a catalogue takes that catalogue's kind, whatever tab was open.
-    const kind =
-      ['Test', 'Package', 'CYO'].find(key => CATX[key].some((item: any) => item.n === name)) || form.kind;
     quote.items.push({
       id: Date.now(),
-      kind,
+      kind: form.kind,
+      // The eDOS code of a picked item; empty for a test typed by hand.
+      code: form.code || '',
       t: name,
       lp: +form.lp,
       rp: +form.rp,
@@ -94,6 +107,7 @@ export function LineComposer({session, error, setError, refresh, touch}: Props) 
     session.comp = {
       kind: form.kind,
       q: '',
+      code: '',
       lp: '',
       rp: '',
       ck: form.ck,
@@ -117,56 +131,71 @@ export function LineComposer({session, error, setError, refresh, touch}: Props) 
         value={form.kind}
         disabled={!quote.basis}
         onChange={kind => {
-          session.comp = Object.assign({}, form, {kind, q: '', lp: '', rp: ''});
+          session.comp = Object.assign({}, form, {kind, q: '', code: '', lp: '', rp: ''});
           setError('');
           refresh();
         }}
         options={[
           ['Test', 'Tests'],
+          ['Profile', 'Profiles'],
           ['Package', 'Packages'],
-          ['CYO', 'CYO package'],
         ]}
       />
       <Field
-        label={
-          (form.kind === 'Test' ? 'Test' : form.kind === 'Package' ? 'Package' : 'Create-your-own package') +
-          ' · search by name or code'
-        }
+        label={form.kind + ' · search by name or code'}
         value={str(form.q)}
         onChangeText={text => setField('q', text)}
         placeholder="Start typing…"
         readOnly={!quote.basis}
       />
-      {!!quote.basis && !exactPick && (
+      {!!quote.basis && !picked && search.length >= 2 && (
         <View style={styles.results}>
-          {matches.slice(0, 6).map((item: any, index: number) => (
-            <Pressable
-              key={item.c}
-              onPress={() => setField('q', item.n)}
-              style={[styles.result, {borderTopWidth: index ? 1 : 0}]}>
-              <AppText sm style={styles.flex}>
-                {item.n}
-              </AppText>
-              <AppText sm muted>
-                {item.c} · {INR(item.lp)}
-              </AppText>
-            </Pressable>
-          ))}
-          {!matches.length && (
+          {isFetching && !matches.length ? (
+            <View style={styles.resultNote}>
+              <ActivityIndicator color={colors.green} />
+            </View>
+          ) : (
+            matches.map((item, index) => (
+              <Pressable
+                key={item.code}
+                onPress={() => pick(item)}
+                accessibilityRole="button"
+                accessibilityLabel={item.name}
+                style={[styles.result, {borderTopWidth: index ? 1 : 0}]}>
+                <View style={styles.flex}>
+                  <AppText sm bold>
+                    {item.name}
+                  </AppText>
+                  <AppText sm muted>
+                    {[item.code, item.department, item.sample_type].filter(Boolean).join(' · ')}
+                  </AppText>
+                </View>
+                <AppText sm bold>
+                  {item.listed ? INR(item.listed) : 'No L2L price'}
+                </AppText>
+              </Pressable>
+            ))
+          )}
+          {!isFetching && !matches.length && (
             <View style={styles.resultNote}>
               <AppText sm muted>
-                Not in the list. Type the name and enter the listed price.
+                Not in the test list. You can still add it: keep the name you typed and enter the listed price.
               </AppText>
             </View>
           )}
-          {matches.length > 6 && (
+          {more > 0 && (
             <View style={styles.more}>
               <AppText sm muted>
-                {matches.length - 6} more. Type to narrow.
+                {more} more. Type more of the name or the code to narrow.
               </AppText>
             </View>
           )}
         </View>
+      )}
+      {picked && (
+        <AppText sm bold color={colors.ok} style={styles.pickedNote}>
+          ✓ From the test list ({form.code}). The listed price is its L2L price.
+        </AppText>
       )}
       <FieldRow>
         <Field
@@ -174,8 +203,9 @@ export function LineComposer({session, error, setError, refresh, touch}: Props) 
           value={str(form.lp)}
           onChangeText={text => setField('lp', digits(text))}
           keyboardType="numeric"
-          placeholder="from master"
-          readOnly={!quote.basis}
+          placeholder="L2L price"
+          // A picked item is priced by the test list; only a hand-typed test takes a typed price.
+          readOnly={!quote.basis || (picked && +form.lp > 0)}
         />
         {onLadder ? (
           <ReadOnlyValue label="Price at top step ₹" value={+form.lp > 0 ? INR(ladRp(+form.lp, quote)) : '—'} />
@@ -269,7 +299,8 @@ const styles = StyleSheet.create({
     marginTop: vs(-6),
     marginBottom: vs(12),
   },
-  result: {flexDirection: 'row', padding: ms(10), borderColor: colors.line},
+  result: {flexDirection: 'row', alignItems: 'center', gap: ms(10), padding: ms(10), borderColor: colors.line},
+  pickedNote: {marginTop: vs(-6), marginBottom: vs(10)},
   resultNote: {padding: ms(10)},
   more: {padding: ms(8)},
   startNote: {marginBottom: vs(10)},

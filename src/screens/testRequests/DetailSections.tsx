@@ -177,9 +177,8 @@ export function DetailSections({ request }: { request: any }) {
                   : '') +
                 (review.note ? ' — ' + review.note : '') +
                 `\n${
-                  review.ov
-                    ? 'CMD, for ' + (stage.pn || stage.who)
-                    : stage.pn || stage.who
+                  // Who actually decided, and on which desk's behalf.
+                  (review.by ? review.by + ' · ' : '') + (review.ov ? 'CMD, for ' + stage.who : stage.who)
                 } · ${formatDate(review.at)}`;
             } else if (
               request.status === 'live' &&

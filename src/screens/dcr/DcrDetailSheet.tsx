@@ -8,37 +8,50 @@ import {
   Kpi,
   Pill,
   Sheet,
+  Skeleton,
 } from '../../components/ui';
+import {useDcrReportQuery} from '../../features/dcr/dcrApi';
+import type {DcrReport, Visit} from '../../features/dcr/dcrApi';
+import {t12} from '../../services/visits';
 import {colors, ms, vs} from '../../theme';
 import {
-  ClientInfo,
   WEEKDAYS,
   blankCalls,
   formatDate,
   namedCalls,
   placeKey,
   repeatPlaces,
-  stageTone,
   toDate,
 } from './dcrHelpers';
 
 type Props = {
-  report: any | null;
+  report: DcrReport | null;
   onClose: () => void;
-  /** Stage and before / after account visit counts for a call location. */
-  infoFor: (call: string) => ClientInfo;
 };
 
-/** One report in full: totals, warnings and every call with its client stage. */
-export function DcrDetailSheet({report, onClose, infoFor}: Props) {
-  const renderBody = () => {
-    const calls = namedCalls(report);
-    const repeats = repeatPlaces(report);
-    const blanks = blankCalls(report);
+const statusOf = (visit: Visit): [string, 'ok' | 'warn' | 'blue' | 'neutral'] =>
+  visit.st === 'done'
+    ? ['Completed', 'ok']
+    : visit.st === 'out'
+    ? ['Notes pending', 'warn']
+    : visit.st === 'in'
+    ? ['In meeting', 'blue']
+    : ['Planned', 'neutral'];
+
+/** One report in full: totals, warnings and every call with its times and flags. */
+export function DcrDetailSheet({report, onClose}: Props) {
+  // The list carries only the place names; the visits come with the report itself.
+  const {data: full, isFetching} = useDcrReportQuery(report?.id || 0, {skip: !report});
+  const visits = full && report && full.id === report.id ? full.visits || [] : [];
+
+  const renderBody = (shown: DcrReport) => {
+    const calls = namedCalls(shown);
+    const repeats = repeatPlaces(shown);
+    const blanks = blankCalls(shown);
     return (
       <>
         <AppText sm muted>
-          {WEEKDAYS[toDate(report.date).getDay()]} · {formatDate(report.date)}
+          {`${WEEKDAYS[toDate(shown.date).getDay()]} · ${formatDate(shown.date)} · ${shown.hq}`}
         </AppText>
         <Grid>
           <Kpi label="Calls made" value={String(calls.length)} tint={0} />
@@ -56,43 +69,47 @@ export function DcrDetailSheet({report, onClose, infoFor}: Props) {
         {(repeats.size > 0 || blanks > 0) && (
           <Card tint={1}>
             <AppText sm>
-              {repeats.size
-                ? 'Same place visited more than once: ' +
-                  [...repeats].join(', ') +
-                  '. '
-                : ''}
-              {blanks ? blanks + ' call slot has no location.' : ''}
+              {(repeats.size ? 'Same place visited more than once: ' + [...repeats].join(', ') + '. ' : '') +
+                (blanks ? `${blanks} call slot${blanks > 1 ? 's have' : ' has'} no location.` : '')}
             </AppText>
           </Card>
         )}
-        {report.calls.map((call: string, index: number) => {
+        {shown.calls.map((call, index) => {
           if (!call.trim()) {
             return (
               <AppText key={index} sm muted style={styles.blank}>
-                {index + 1}. No location recorded
+                {`${index + 1}. No location recorded`}
               </AppText>
             );
           }
-          const info = infoFor(call);
+          const visit = visits[index];
+          const [label, tone] = visit ? statusOf(visit) : ['', 'neutral' as const];
           return (
             <View key={index} style={styles.callRow}>
               <View style={styles.callHead}>
                 <AppText bold style={styles.flex}>
-                  {index + 1}. {call}
+                  {`${index + 1}. ${call}`}
                 </AppText>
-                <Pill
-                  label={info.st || 'Not mapped'}
-                  tone={stageTone(info.st)}
-                />
+                {!!label && <Pill label={label} tone={tone} />}
               </View>
-              <AppText sm muted>
-                {info.since
-                  ? `before ${info.b} / after ${info.a}`
-                  : `visits ${info.b}`}
-              </AppText>
+              {visit && (
+                <AppText sm muted>
+                  {visit.in
+                    ? 'In ' + t12(visit.in.t) + (visit.out ? ' → Out ' + t12(visit.out.t) + ' · ' + visit.out.mins + ' min' : '')
+                    : 'No check-in recorded'}
+                  {visit.pur ? ' · ' + visit.pur : ''}
+                  {visit.res ? ' · ' + visit.res : ''}
+                </AppText>
+              )}
+              {!!visit && visit.flags.length > 0 && (
+                <AppText sm bold color={colors.warn} style={styles.flags}>
+                  {'⚠ ' + visit.flags.join(' · ')}
+                </AppText>
+              )}
             </View>
           );
         })}
+        {isFetching && !visits.length && <Skeleton kind="lines" count={3} />}
       </>
     );
   };
@@ -103,13 +120,15 @@ export function DcrDetailSheet({report, onClose, infoFor}: Props) {
       onClose={onClose}
       title={report ? report.emp : ''}
       footer={<Button variant="outline" title="Close" onPress={onClose} />}>
-      {report && renderBody()}
+      {report && renderBody(report)}
     </Sheet>
   );
 }
 
 const styles = StyleSheet.create({
   flex: {flex: 1},
+  loading: {paddingVertical: vs(20)},
+  flags: {marginTop: vs(2)},
   blank: {paddingVertical: vs(6)},
   callRow: {
     paddingVertical: vs(8),

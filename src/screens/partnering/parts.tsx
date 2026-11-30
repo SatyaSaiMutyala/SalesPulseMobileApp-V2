@@ -1,8 +1,7 @@
 import React from 'react';
-import {Pressable, ScrollView, StyleSheet, View} from 'react-native';
+import {ScrollView, StyleSheet, View} from 'react-native';
 import {AppText, Card} from '../../components/ui';
 import {colors, ms, s, vs} from '../../theme';
-import {Role, ROLE_LABEL, ROLES} from './helpers';
 
 type DataTableProps = {
   header?: React.ReactNode[];
@@ -14,7 +13,7 @@ type DataTableProps = {
 /** Horizontally scrolling table: a wide first column, right-aligned figures after it. */
 export function DataTable({header, rows, bold}: DataTableProps) {
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+    <ScrollView bounces={false} overScrollMode="never" horizontal showsHorizontalScrollIndicator={false}>
       <View>
         {header && (
           <View style={styles.headRow}>
@@ -62,27 +61,6 @@ export function Note({text, kind}: {text: string; kind?: 'g' | 'r'}) {
   );
 }
 
-/** "VIEW AS" role switch — the prototype lets one user preview each approver's view. */
-export function RoleSwitch({role, setRole}: {role: Role; setRole: (role: Role) => void}) {
-  return (
-    <View style={styles.roleRow}>
-      <AppText mono sm muted bold>
-        VIEW AS
-      </AppText>
-      {ROLES.map(option => (
-        <Pressable
-          key={option}
-          onPress={() => setRole(option)}
-          style={[styles.roleChip, {backgroundColor: role === option ? colors.green : colors.white}]}>
-          <AppText sm bold color={role === option ? colors.white : colors.ink}>
-            {ROLE_LABEL[option]}
-          </AppText>
-        </Pressable>
-      ))}
-    </View>
-  );
-}
-
 /** Step heading: "01 · Format & identity" with a one-line description. */
 export function StepTitle({num, title, sub}: {num: string; title: string; sub: string}) {
   return (
@@ -118,15 +96,6 @@ const styles = StyleSheet.create({
   cellFirst: {width: s(170), textAlign: 'left'},
   cellFigure: {width: s(104), textAlign: 'right'},
   note: {padding: ms(10)},
-  roleRow: {flexDirection: 'row', alignItems: 'center', gap: ms(6), marginBottom: vs(10)},
-  roleChip: {
-    paddingHorizontal: s(10),
-    height: vs(32),
-    borderRadius: ms(10),
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: colors.line,
-  },
   stepTitle: {marginBottom: vs(4)},
   subHead: {marginTop: vs(10), marginBottom: vs(6)},
 });

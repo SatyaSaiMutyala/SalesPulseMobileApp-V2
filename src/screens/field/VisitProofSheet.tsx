@@ -18,11 +18,9 @@ export function VisitProofSheet({visit, onClose}: Props) {
       footer={<Button variant="outline" title="Close" onPress={onClose} />}>
       {visit && visit.in && (
         <Photo
-          uri={visit.in.photo}
-          sample={visit.in.photoSample}
+          uri={visit.in.photo || undefined}
           h={330}
           st={stampOf(visit)}
-          burned={visit.in.stamped}
         />
       )}
     </Sheet>

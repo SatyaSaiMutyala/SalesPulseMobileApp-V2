@@ -8,11 +8,9 @@ require Pod::Executable.execute_command('node', ['-p',
 platform :ios, min_ios_version_supported
 prepare_react_native_project!
 
-linkage = ENV['USE_FRAMEWORKS']
-if linkage != nil
-  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
-  use_frameworks! :linkage => linkage.to_sym
-end
+# Firebase (push notifications) comes through Swift Package Manager and needs dynamic frameworks:
+# see node_modules/@react-native-firebase/app/README.md, "iOS Dependency Resolution".
+use_frameworks! :linkage => :dynamic
 
 target 'SalesPulse' do
   config = use_native_modules!
@@ -30,5 +28,21 @@ target 'SalesPulse' do
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
+
+    # With dynamic frameworks every pod is linked on its own, so it must name each Apple
+    # framework it uses. These pods leave some out (a static build picked them up from the app):
+    #   react-native-image-picker  UTType... (file types of a chosen photo)
+    extra_frameworks = {
+      'react-native-image-picker' => ['MobileCoreServices', 'UniformTypeIdentifiers'],
+    }
+    installer.pods_project.targets.each do |target|
+      frameworks = extra_frameworks[target.name]
+      next unless frameworks
+      target.build_configurations.each do |config|
+        flags = Array(config.build_settings['OTHER_LDFLAGS'] || '$(inherited)')
+        frameworks.each { |name| flags += ['-framework', name] unless flags.include?(name) }
+        config.build_settings['OTHER_LDFLAGS'] = flags
+      end
+    end
   end
 end

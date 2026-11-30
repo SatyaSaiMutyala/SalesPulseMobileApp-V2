@@ -1,7 +1,9 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {Pressable, StyleSheet, View} from 'react-native';
-import {AppText, Field} from '../../components/ui';
-import {CAT, INR, NUM, payOpts, tcd, tn} from '../../services/camps';
+import {AppText, Field, SearchBar, Skeleton} from '../../components/ui';
+import {useCampCatalogueQuery} from '../../features/camps/campsApi';
+import {useDebounced} from '../../hooks/useDebounced';
+import {INR, NUM, payOpts, rememberCode, tn} from '../../services/camps';
 import {colors, fs, ms, vs} from '../../theme';
 import {ActionButton, FigureStrip} from './CampParts';
 import {FormChoice, WizardStepProps} from './CampWizardBits';
@@ -27,8 +29,12 @@ export function CampStepTests(props: Props) {
     }
   };
 
-  // Catalogue entries ([name, listed price]) not yet on the request.
-  const available = CAT.filter((entry: any[]) => !form.lines.some((line: any) => line.n === entry[0]));
+  // The price list is on the server: it is searched there, a page of matches at a time.
+  const [query, setQuery] = useState('');
+  const search = useDebounced(query.trim(), 350);
+  const {data: found, isFetching} = useCampCatalogueQuery(search, {skip: !listOpen});
+  // Tests not yet on the request.
+  const available = (found || []).filter(test => !form.lines.some((line: any) => line.n === test.n));
 
   return (
     <>
@@ -98,28 +104,44 @@ export function CampStepTests(props: Props) {
         onPress={() => setListOpen(!listOpen)}
       />
       {listOpen && (
-        <View style={styles.list}>
-          {available.map((entry: any[], index: number) => (
-            <Pressable
-              key={entry[0]}
-              onPress={() => {
-                const next = clone(form);
-                next.lines.push({n: entry[0], lp: entry[1], cp: form.type === 'free' ? 0 : '', vol: ''});
-                setForm(next);
-                setListOpen(false);
-                setErrors({...errors, lines: ''});
-              }}
-              style={[styles.listRow, {borderTopWidth: index ? 1 : 0}]}>
-              <AppText sm style={styles.flex}>
-                {tcd(entry[0]) ? tcd(entry[0]) + '  ' : ''}
-                {entry[0]}
-              </AppText>
-              <AppText sm muted>
-                {INR(entry[1])}
-              </AppText>
-            </Pressable>
-          ))}
-        </View>
+        <>
+          <View style={styles.search}>
+            <SearchBar value={query} onChangeText={setQuery} placeholder="Search test or package" />
+          </View>
+          {isFetching && !found ? (
+            <Skeleton kind="lines" count={4} />
+          ) : available.length ? (
+            <View style={styles.list}>
+              {available.map((test, index) => (
+                <Pressable
+                  key={test.n}
+                  onPress={() => {
+                    const next = clone(form);
+                    // The listed price shown here is for the sums; the server puts its own on the request.
+                    next.lines.push({n: test.n, lp: test.lp, cp: form.type === 'free' ? 0 : '', vol: ''});
+                    rememberCode(test.n, test.code);
+                    setForm(next);
+                    setListOpen(false);
+                    setQuery('');
+                    setErrors({...errors, lines: ''});
+                  }}
+                  accessibilityRole="button"
+                  style={[styles.listRow, {borderTopWidth: index ? 1 : 0}]}>
+                  <AppText sm style={styles.flex}>
+                    {(test.code ? test.code + '  ' : '') + test.n}
+                  </AppText>
+                  <AppText sm muted>
+                    {INR(test.lp)}
+                  </AppText>
+                </Pressable>
+              ))}
+            </View>
+          ) : (
+            <AppText sm muted style={styles.linesError}>
+              {search ? 'No test or package matches.' : 'Every test is already on the request.'}
+            </AppText>
+          )}
+        </>
       )}
       {!!errors.lines && (
         <AppText sm bold color={colors.bad} style={styles.linesError}>
@@ -136,13 +158,14 @@ export function CampStepTests(props: Props) {
         ]}
       />
       <AppText sm muted style={styles.sampleNote}>
-        Listed prices are sample figures until the live price list is connected.
+        Listed prices come from the Price Master.
       </AppText>
     </>
   );
 }
 
 const styles = StyleSheet.create({
+  search: {marginTop: vs(10)},
   flex: {flex: 1},
   note: {backgroundColor: '#F7F4EA', borderRadius: ms(12), padding: ms(12), marginBottom: vs(12)},
   line: {

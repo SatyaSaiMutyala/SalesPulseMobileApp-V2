@@ -10,9 +10,10 @@ type Props = SectionProps;
 type Step = [0 | 1 | 2, string, string];
 
 /** "Approvals & client creation" tab. */
-export function ApprovalsSection({lead, record, toast}: Props) {
+export function ApprovalsSection({lead, toast}: Props) {
   const checks = lead.ck || {};
-  const park = record && record.park;
+  // The parked price is the server's: the latest approved or accepted quote of the lead.
+  const park = lead.park;
   const verified = lead.vs && lead.vby;
   // Client code = state (2 letters) + sequence (3 digits) + business type (2 letters) + payment option.
   const codeParts = /^([A-Z]{2})(\d{3})([A-Z]{2})(CA|PP|CR)$/.exec(

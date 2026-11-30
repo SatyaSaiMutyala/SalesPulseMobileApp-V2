@@ -66,7 +66,7 @@ export default function ReportsScreen() {
         </AppText>
       </Card>
 
-      <ScrollView
+      <ScrollView bounces={false} overScrollMode="never"
         horizontal
         showsHorizontalScrollIndicator={false}
         style={styles.strip}
@@ -119,7 +119,7 @@ export default function ReportsScreen() {
       {!isEmployee && (
         <>
           <SectionHeader title="Report lens" />
-          <ScrollView
+          <ScrollView bounces={false} overScrollMode="never"
             horizontal
             showsHorizontalScrollIndicator={false}
             style={styles.strip}
@@ -141,7 +141,7 @@ export default function ReportsScreen() {
             ))}
           </ScrollView>
           <SectionHeader title="Reports" />
-          <ScrollView
+          <ScrollView bounces={false} overScrollMode="never"
             horizontal
             showsHorizontalScrollIndicator={false}
             style={styles.strip}

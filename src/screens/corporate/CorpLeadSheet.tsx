@@ -5,7 +5,9 @@ import {
   Button,
   Card,
   ChoiceChips,
+  DateField,
   Field,
+  SelectField,
   Icon,
   Sheet,
 } from '../../components/ui';
@@ -21,13 +23,14 @@ import {
   PACKAGES,
   SALES_MANAGERS,
   SITE_STATUSES,
-  STATE_CITIES,
+  STATES,
   STEPS,
   TIMELINES,
   toNumber,
 } from './corpLeadUtils';
 
-export type CorpLeadErrors = {name?: string; gst?: string; ehc?: string};
+/** What is wrong, by field (the app's own checks, or the server's answer). */
+export type CorpLeadErrors = Record<string, string | undefined>;
 
 type Props = {
   /** The lead being added / edited; null hides the sheet. */
@@ -39,6 +42,8 @@ type Props = {
   onBack: () => void;
   onNext: () => void;
   onSave: () => void;
+  /** The save is on its way. */
+  saving?: boolean;
   onClose: () => void;
 };
 
@@ -72,6 +77,7 @@ export function CorpLeadSheet({
   onBack,
   onNext,
   onSave,
+  saving,
   onClose,
 }: Props) {
   const set = (patch: any) => onChange({...draft, ...patch});
@@ -96,8 +102,6 @@ export function CorpLeadSheet({
       ),
     });
 
-  const cities = STATE_CITIES[draft?.state] || [];
-
   return (
     <Sheet
       visible={!!draft}
@@ -120,7 +124,7 @@ export function CorpLeadSheet({
             {step < 4 ? (
               <Button title="Next →" onPress={onNext} />
             ) : (
-              <Button variant="gold" title="Save lead" onPress={onSave} />
+              <Button variant="gold" title="Save lead" loading={saving} onPress={onSave} />
             )}
           </>
         )
@@ -158,31 +162,27 @@ export function CorpLeadSheet({
             error={errors.gst}
             hint="15-character GSTIN"
           />
-          <ChoiceChips
+          <SelectField
             label="State"
             value={draft.state}
-            onChange={state => set({state, city: ''})}
-            options={Object.keys(STATE_CITIES)}
+            onChange={setText('state')}
+            options={STATES}
+            placeholder="Choose the state"
+            clearable
           />
-          {!!cities.length && (
-            <ChoiceChips
-              label="City"
-              value={draft.city}
-              onChange={setText('city')}
-              options={cities}
-            />
-          )}
+          <Field label="City" value={draft.city} onChangeText={setText('city')} />
           <Field
             label="Registered address"
             value={draft.addr}
             onChangeText={setText('addr')}
             multiline
           />
-          <ChoiceChips
+          <SelectField
             label="Assigned sales manager"
             value={draft.mgr}
             onChange={setText('mgr')}
             options={SALES_MANAGERS}
+            error={errors.mgr}
           />
         </>
       )}
@@ -401,11 +401,12 @@ export function CorpLeadSheet({
             value={draft.next}
             onChangeText={setText('next')}
           />
-          <Field
+          <DateField
             label="Follow-up date"
             value={draft.fup}
-            onChangeText={setText('fup')}
-            hint="YYYY-MM-DD"
+            onChange={fup => set({fup})}
+            error={errors.fup}
+            clearable
           />
           <Field
             label="Notes"

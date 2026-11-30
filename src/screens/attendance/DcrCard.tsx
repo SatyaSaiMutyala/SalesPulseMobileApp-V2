@@ -1,11 +1,12 @@
 import React from 'react';
 import {Pressable, StyleSheet, View} from 'react-native';
 import {AppText, Card, Icon} from '../../components/ui';
-import {flagsOf, reportFlags} from '../../services/visits';
 import {colors, fs, ms, s, vs} from '../../theme';
 import {Photo} from '../field/VisitsScreen';
 import {
-  AVATAR_COLORS,
+  AttendanceRow,
+  CheckInTile,
+  avatarColor,
   WEEKDAYS,
   dayStats,
   duplicateIndexes,
@@ -53,17 +54,15 @@ function Stamp({text, ok}: StampProps) {
 }
 
 type Props = {
-  dcr: any;
-  /** All field visits from the store, for the repeat-visit flags. */
-  visits: any[];
-  onOpenCheckIn: (dcr: any, checkIn: any) => void;
+  dcr: AttendanceRow;
+  onOpenCheckIn: (dcr: AttendanceRow, checkIn: CheckInTile) => void;
 };
 
 /** One employee's day: header, summary chips and a tile per check-in. */
-export function DcrCard({dcr, visits, onOpenCheckIn}: Props) {
+export function DcrCard({dcr, onOpenCheckIn}: Props) {
   const stats = dayStats(dcr);
   const duplicates = duplicateIndexes(dcr);
-  const times: string[] = dcr.ci.map((checkIn: any) => checkIn.t).sort();
+  const times: string[] = dcr.ci.map(checkIn => checkIn.t).sort();
   const weekday = WEEKDAYS[new Date(dcr.date + 'T00:00:00').getDay()];
 
   return (
@@ -72,7 +71,7 @@ export function DcrCard({dcr, visits, onOpenCheckIn}: Props) {
         <View
           style={[
             styles.avatar,
-            {backgroundColor: AVATAR_COLORS[dcr.emp] || colors.green},
+            {backgroundColor: avatarColor(dcr.emp)},
           ]}>
           <AppText bold color={colors.white}>
             {initials(dcr.emp)}
@@ -105,7 +104,7 @@ export function DcrCard({dcr, visits, onOpenCheckIn}: Props) {
         )}
       </View>
 
-      {dcr.ci.map((checkIn: any, index: number) =>
+      {dcr.ci.map((checkIn, index) =>
         checkIn.partial ? (
           <View key={index} style={styles.partial}>
             <View style={styles.partialRow}>
@@ -145,13 +144,9 @@ export function DcrCard({dcr, visits, onOpenCheckIn}: Props) {
                 </View>
               )}
               <View style={styles.photoSlot}>
-                {checkIn.live ? (
+                {checkIn.photo ? (
                   <View style={styles.thumb}>
-                    <Photo
-                      uri={checkIn.live.in.photo}
-                      sample={checkIn.live.in.photoSample}
-                      h={58}
-                    />
+                    <Photo uri={checkIn.photo} h={58} />
                   </View>
                 ) : (
                   <Icon name="camera" color="#8A857A" size={26} />
@@ -169,12 +164,12 @@ export function DcrCard({dcr, visits, onOpenCheckIn}: Props) {
                 {checkIn.a}
               </AppText>
               <AppText sm mono muted style={styles.coords}>
-                {checkIn.la.toFixed(5)}, {checkIn.lo.toFixed(5)}
+                {(checkIn.la as number).toFixed(5) + ', ' + (checkIn.lo as number).toFixed(5)}
               </AppText>
               {checkIn.live ? (
                 <>
                   <AppText sm bold style={styles.inOut}>
-                    In {time12(checkIn.live.in.t)}
+                    {'In ' + time12(checkIn.t)}
                     {checkIn.live.out
                       ? ' → Out ' +
                         time12(checkIn.live.out.t) +
@@ -194,7 +189,7 @@ export function DcrCard({dcr, visits, onOpenCheckIn}: Props) {
                       text={'Follow-up: ' + (checkIn.live.fu ? checkIn.live.fu.date : 'No')}
                     />
                     <Stamp ok={checkIn.live.st === 'done'} text={liveStatus(checkIn.live)} />
-                    {[...flagsOf(checkIn.live), ...reportFlags(visits, checkIn.live)].map(
+                    {checkIn.live.flags.map(
                       flag => (
                         <View key={flag} style={styles.flag}>
                           <AppText sm bold color="#6B4200" style={styles.stampText}>
@@ -209,9 +204,13 @@ export function DcrCard({dcr, visits, onOpenCheckIn}: Props) {
               ) : (
                 <View style={styles.stamps}>
                   <Stamp ok text="Checked in" />
-                  <Stamp ok text="Meeting: Yes" />
-                  <Stamp text="Follow-up: No" />
-                  <Stamp text="Completed" />
+                  {checkIn.visit.meeting !== null && checkIn.visit.meeting !== undefined && (
+                    <Stamp ok={checkIn.visit.meeting} text={'Meeting: ' + (checkIn.visit.meeting ? 'Yes' : 'No')} />
+                  )}
+                  {checkIn.visit.followUp !== null && checkIn.visit.followUp !== undefined && (
+                    <Stamp ok={checkIn.visit.followUp} text={'Follow-up: ' + (checkIn.visit.followUp ? 'Yes' : 'No')} />
+                  )}
+                  {!!checkIn.visit.doctor && <Stamp text={checkIn.visit.doctor} />}
                 </View>
               )}
               <AppText sm style={styles.italic}>

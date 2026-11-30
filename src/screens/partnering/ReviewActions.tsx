@@ -3,13 +3,12 @@ import {StyleSheet, View} from 'react-native';
 import {AppText, Button, Card, Field} from '../../components/ui';
 import {POL} from '../../services/partnering';
 import {colors, ms, vs} from '../../theme';
-import {RequestForm, Role, ROLE_LABEL, STATUS_OWNER} from './helpers';
+import {RequestForm, STATUS_OWNER} from './helpers';
 import type {Decision} from './RequestEditor';
 
 type Props = {
   form: RequestForm;
-  role: Role;
-  /** What still blocks submission: 'title', 'raiser', 'just'. */
+  /** What still blocks submission: 'title', 'just'. */
   missing: string[];
   decisionNote: string;
   setDecisionNote: (note: string) => void;
@@ -21,12 +20,11 @@ type Props = {
 };
 
 /**
- * The action card at the foot of the review, by who is looking:
- * the raiser of a draft submits; the stage owner (or the CMD, at any stage) decides; everyone else is told who has it.
+ * The action card at the foot of the review, by what the server lets this person do (`request.can`):
+ * the raiser of a draft submits; an approver decides (for the CGO or CFO desk too); everyone else is told who has it.
  */
 export default function ReviewActions({
   form,
-  role,
   missing,
   decisionNote,
   setDecisionNote,
@@ -38,10 +36,10 @@ export default function ReviewActions({
 }: Props) {
   const {request, scored} = form;
   const editable = request.st === 'Draft' || request.st === 'Returned';
-  const owner: Role | undefined = STATUS_OWNER[request.st];
+  const owner: string | undefined = STATUS_OWNER[request.st];
   const failedGates: any[][] = scored.gate.filter((gate: any[]) => !gate[1]);
 
-  if (editable && role === 'sales') {
+  if (!form.readOnly) {
     const canSubmit = missing.length === 0 && scored.tot >= POL.min;
     return (
       <Card tint={1}>
@@ -53,7 +51,7 @@ export default function ReviewActions({
         />
         <AppText sm muted style={styles.submitNote}>
           {missing.length
-            ? 'Title, raiser and all ten justification blocks are required.'
+            ? 'A title and all ten justification blocks are required.'
             : scored.tot < POL.min
             ? 'The score must be ' + POL.min + ' or more to submit.'
             : scored.hard
@@ -65,19 +63,18 @@ export default function ReviewActions({
     );
   }
 
-  const canAct = !!owner && (owner === role || role === 'cmd');
-  if (canAct && owner) {
-    const cmdStage = owner === 'cmd';
-    const cmdOverride = role === 'cmd' && !cmdStage;
+  if (request.can?.decide && owner) {
+    const cmdStage = owner === 'CMD';
+    const cmdOverride = !!request.can.for;
     return (
       <Card tint={1}>
         {cmdOverride && (
           <AppText sm style={styles.gapBelow}>
-            This is with the {ROLE_LABEL[owner]}. As CMD you can decide for them; it is recorded as a CMD decision.
+            {`This is with the ${owner}. You can decide for them; it is recorded as a CMD decision for the ${owner}.`}
           </AppText>
         )}
         <Field
-          label={`Decision note (${ROLE_LABEL[role]})`}
+          label="Decision note"
           value={decisionNote}
           onChangeText={text => {
             setDecisionNote(text);
@@ -98,7 +95,7 @@ export default function ReviewActions({
           </AppText>
         )}
         <Button
-          title={cmdStage ? 'Sanction' : owner === 'cgo' ? 'Endorse & send to CFO' : 'Verify & send to CMD'}
+          title={cmdStage ? 'Sanction' : owner === 'CGO' ? 'Endorse & send to CFO' : 'Verify & send to CMD'}
           onPress={() => decide('ok')}
         />
         <View style={styles.spacer} />
@@ -122,9 +119,9 @@ export default function ReviewActions({
     <Card>
       <AppText sm muted>
         {editable
-          ? 'Switch View as to Salesperson to edit and submit.'
+          ? 'Only ' + (request.by || 'the person who raised it') + ' can edit and submit this request.'
           : owner
-          ? 'This request is with the ' + ROLE_LABEL[owner] + '. Switch View as to ' + ROLE_LABEL[owner] + ' to act on it.'
+          ? 'This request is with the ' + owner + '.'
           : 'This request is closed.'}
         {request.dn ? '\nLast decision note: ' + request.dn : ''}
       </AppText>

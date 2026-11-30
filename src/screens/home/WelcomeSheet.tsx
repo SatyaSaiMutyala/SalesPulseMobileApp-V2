@@ -2,7 +2,8 @@ import React from 'react';
 import {Modal, Pressable, ScrollView, StyleSheet, View} from 'react-native';
 import {AppText, Button, Icon} from '../../components/ui';
 import {incentives} from '../../data';
-import {ME} from '../../data/seed';
+import {selectUser} from '../../features/auth/authSlice';
+import {useAppSelector} from '../../store/hooks';
 import {colors, fs, ms, s, vs} from '../../theme';
 import {INR} from '../../utils/format';
 
@@ -100,6 +101,7 @@ type Props = {
 };
 
 export default function WelcomeSheet({show, onClose, goInc}: Props) {
+  const user = useAppSelector(selectUser);
   const p = perf();
   const paceRatio = p.pace ? p.pct / p.pace : 0;
   const paceColor = paceRatio >= 1 ? colors.ok : paceRatio >= 0.8 ? colors.gold : colors.bad;
@@ -120,7 +122,7 @@ export default function WelcomeSheet({show, onClose, goInc}: Props) {
               WELCOME
             </AppText>
             <AppText lg color={colors.white}>
-              {ME.name}
+              {user?.name}
             </AppText>
             <AppText sm color={colors.headerSub}>
               Team performance to date · {MONTH_NAME}, day {DAY_OF_MONTH} of {DAYS_IN_MONTH}
@@ -134,7 +136,7 @@ export default function WelcomeSheet({show, onClose, goInc}: Props) {
             </Pressable>
           </View>
 
-          <ScrollView contentContainerStyle={styles.content}>
+          <ScrollView bounces={false} overScrollMode="never" contentContainerStyle={styles.content}>
             <Gauge pct={p.pct} pace={p.pace} color={paceColor} />
             <AppText xl color={paceColor} style={styles.bigPct}>
               {asPercent(p.pct)}

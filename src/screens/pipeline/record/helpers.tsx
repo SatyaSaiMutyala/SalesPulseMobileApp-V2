@@ -1,18 +1,16 @@
 import React from 'react';
 import {Pressable, ScrollView, StyleSheet, View} from 'react-native';
-import {AppText, Card} from '../../../components/ui';
+import {AppText} from '../../../components/ui';
 import type {PillTone} from '../../../components/ui';
-import {profitability} from '../../../data';
 import {colors, ms, s, vs} from '../../../theme';
+import {todayISO} from '../../../utils/dates';
 
-/** Fixed "today" of the prototype's sample data. */
-export const TODAY = '2026-11-23';
+/** Today (YYYY-MM-DD). */
+export const TODAY = todayISO();
 /** An active account with no sample for this many days is flagged as quiet. */
 export const QUIET_DAYS = 45;
-/** Current financial year (the year it starts in). */
-export const CURRENT_FY: number = profitability.FYC;
-/** Price-book start dates; the first one opens the 5-year window. */
-export const PRICE_BOOK_STARTS: string[] = profitability.PBS;
+/** Current financial year (the year it starts in): April to March. */
+export const CURRENT_FY: number = +TODAY.slice(5, 7) >= 4 ? +TODAY.slice(0, 4) : +TODAY.slice(0, 4) - 1;
 
 export const PAY_LABEL: Record<string, string> = {
   CA: 'Cash',
@@ -72,8 +70,6 @@ export const RECORD_TABS: [RecordTabKey, string, string][] = [
 export type SectionProps = {
   /** The lead / account row from the pipeline. */
   lead: any;
-  /** The customer record held for this lead (`leadRecords[lead.id]`), if any. */
-  record: any | null;
   /** Patches the lead and (when given) adds a line to its activity log. */
   update: (patch: Record<string, any>, logText?: string) => void;
   toast: (message: string) => void;
@@ -237,7 +233,7 @@ export function ChipRow({
   marginBottom?: number;
 }) {
   return (
-    <ScrollView
+    <ScrollView bounces={false} overScrollMode="never"
       horizontal
       showsHorizontalScrollIndicator={false}
       style={[styles.chipRow, {marginBottom: vs(marginBottom)}]}
@@ -268,17 +264,6 @@ export function FyChips({
           />
         ))}
     </ChipRow>
-  );
-}
-
-/** Shown by Sales / Ledger / Commitments when the app holds no record for the lead. */
-export function NoFigures() {
-  return (
-    <Card>
-      <AppText sm muted>
-        No billing figures are held in the app for this customer yet.
-      </AppText>
-    </Card>
   );
 }
 

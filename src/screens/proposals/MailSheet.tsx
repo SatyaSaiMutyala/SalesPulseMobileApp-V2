@@ -12,10 +12,19 @@ type Props = {
   onChange: (mail: any) => void;
   onCancel: () => void;
   onSend: () => void;
+  sending?: boolean;
 };
 
-/** "Send proposal by mail": nothing is emailed in this build, sending marks it Sent. */
-export function MailSheet({mail, draft, checks, onChange, onCancel, onSend}: Props) {
+/** "Send proposal by mail": the server does not email yet, so sending records the proposal as Sent. */
+export function MailSheet({
+  mail,
+  draft,
+  checks,
+  sending,
+  onChange,
+  onCancel,
+  onSend,
+}: Props) {
   const notReady = checks.some(c => !c[1]);
   return (
     <Sheet
@@ -29,6 +38,7 @@ export function MailSheet({mail, draft, checks, onChange, onCancel, onSend}: Pro
             variant="gold"
             icon="mail"
             title="Send proposal"
+            loading={sending}
             disabled={notReady}
             onPress={onSend}
           />
@@ -37,7 +47,9 @@ export function MailSheet({mail, draft, checks, onChange, onCancel, onSend}: Pro
       {mail && (
         <>
           <AppText sm muted style={styles.mb8}>
-            {draft.ref} · {draft.cl.org || 'No client'}
+            {(draft.ref || 'Not saved yet') +
+              ' · ' +
+              (draft.cl.org || 'No client')}
           </AppText>
           {notReady && (
             <Card tint={3} style={styles.pad10}>
@@ -53,7 +65,11 @@ export function MailSheet({mail, draft, checks, onChange, onCancel, onSend}: Pro
               </AppText>
             </Card>
           )}
-          <Field label="To" value={mail.to} onChangeText={to => onChange({...mail, to})} />
+          <Field
+            label="To"
+            value={mail.to}
+            onChangeText={to => onChange({...mail, to})}
+          />
           <Field
             label="Cc"
             value={mail.cc}
@@ -73,15 +89,16 @@ export function MailSheet({mail, draft, checks, onChange, onCancel, onSend}: Pro
           />
           <Card style={styles.pad10}>
             <AppText sm bold>
-              {draft.ref}.pdf
+              {(draft.ref || 'Proposal') + '.pdf'}
             </AppText>
             <AppText sm muted>
               generated from the proposal
             </AppText>
           </Card>
           <AppText sm muted>
-            Nothing is emailed from this build. Sending marks the proposal as Sent and
-            saves it.
+            Sales Pulse does not send email yet. Only approved proposals can be
+            sent. This marks the proposal as Sent and saves it; send the
+            document from your own mail with Print / share.
           </AppText>
         </>
       )}

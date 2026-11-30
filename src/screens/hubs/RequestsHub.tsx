@@ -1,21 +1,25 @@
 import React from 'react';
 import {Screen} from '../../components/ui';
-import {useAppStore} from '../../store/AppStore';
+import {useApprovalsInfiniteQuery} from '../../features/approvals/approvalsApi';
+import {usePagedList} from '../../hooks/usePagedList';
 import {HubList} from '../shared/HubList';
 
+/** "N waiting for you", or nothing when there is none. */
+const waiting = (count: number | undefined): string | undefined => (count ? `${count} waiting for you` : undefined);
+
 export function RequestsHub() {
-  const {camps, pricing} = useAppStore();
-  const pendingPricing = pricing.filter((r: any) => r.st === 'Pending').length;
-  const pendingCamps = camps.filter((c: any) => c.st === 'Pending').length;
+  // What waits for the signed-in person, counted by the server (the Approvals inbox).
+  const inbox = usePagedList<any>(useApprovalsInfiniteQuery as any, {per_page: 1});
+  const counts = inbox.counts || {};
   return (
-    <Screen title="Requests" subtitle="Ask, approve, track" sample={false}>
+    <Screen title="Requests" subtitle="Ask, approve, track" sample={false} onRefresh={inbox.refresh} refreshing={inbox.isRefreshing}>
       <HubList
         items={[
-          ['Special Pricing Request', 'Pricing', 'pricetag', `${pendingPricing} pending`],
+          ['Special Pricing Request', 'Pricing', 'pricetag', waiting(counts.quote)],
           ['Add Test Request', 'TestReq', 'flask'],
           ['Partnering Requests', 'Partner', 'hand-left'],
-          ['Camp Requests', 'Camps', 'medkit', `${pendingCamps} pending`],
-          ['Approvals', 'Approvals', 'checkmark-done', 'Everything waiting for you'],
+          ['Camp Requests', 'Camps', 'medkit', waiting(counts.camp)],
+          ['Approvals', 'Approvals', 'checkmark-done', waiting(counts.all) || 'Everything waiting for you'],
         ]}
       />
     </Screen>

@@ -14,10 +14,12 @@ type Props = {
   lead: any;
   onEdit: () => void;
   onConvert: () => void;
+  /** The convert is on its way. */
+  converting?: boolean;
 };
 
 /** One corporate lead: score ring, locations, headcount, contact and status. */
-export function CorpLeadCard({lead, onEdit, onConvert}: Props) {
+export function CorpLeadCard({lead, onEdit, onConvert, converting}: Props) {
   const contact = primaryContact(lead);
   const eligiblePct = lead.hc
     ? Math.min(100, Math.round((lead.ehc / lead.hc) * 100))
@@ -77,9 +79,9 @@ export function CorpLeadCard({lead, onEdit, onConvert}: Props) {
 
       <View style={styles.foot}>
         <Pill label={lead.st} tone={STATUS_TONE[lead.st]} />
-        {lead.st === 'Qualified' ? (
+        {lead.can_convert ? (
           <View style={styles.convert}>
-            <Button small variant="gold" title="Convert →" onPress={onConvert} />
+            <Button small variant="gold" title="Convert →" loading={converting} onPress={onConvert} />
           </View>
         ) : (
           <AppText sm bold color={colors.green}>

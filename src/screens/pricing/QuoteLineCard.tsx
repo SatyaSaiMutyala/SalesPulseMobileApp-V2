@@ -89,8 +89,9 @@ export function QuoteLineCard({session, line, index, editable, actions, refresh,
   const quote = session.q;
   const onLadder = quote.basis === 'ladder';
   const countered = line.st === 'Countered';
-  const canDecide = session.role === 'appr' && line.st === 'Pending';
-  const canRespond = session.role === 'sales' && countered;
+  // The server says whether this person may decide or answer; a reader can do neither.
+  const canDecide = session.role === 'appr' && line.st === 'Pending' && !!quote.can?.decide;
+  const canRespond = session.role === 'sales' && countered && !!quote.can?.respond;
   const monthlyValue = lm(quote, line, countered && line.cp ? +line.cp : +line.rp);
   const validTill = endOf(countered && line.cterm ? line.cterm : line.term);
   const base = actions.basePrice(line);

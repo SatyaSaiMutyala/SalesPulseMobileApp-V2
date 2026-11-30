@@ -26,7 +26,6 @@ type Props = SectionProps & {
 /** "Business, contact & address" tab. */
 export function BusinessSection({
   lead,
-  record,
   update,
   onEdit,
   onEditContact,
@@ -283,7 +282,7 @@ export function BusinessSection({
               ['State', lead.s],
               [
                 'Zone',
-                lead.zone || (record ? record.zone : '') || geoLookup(lead.pin).z,
+                lead.zone || geoLookup(lead.pin).z,
               ],
             ] as [string, any][]
           ).map(([label, value]) => (

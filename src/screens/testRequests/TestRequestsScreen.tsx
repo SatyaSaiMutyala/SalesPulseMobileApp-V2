@@ -3,46 +3,58 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import {
   AppText,
+  Button,
   Card,
   Icon,
   Screen,
   Segmented,
-  toastUndo,
+  Skeleton,
+  showSnack,
 } from '../../components/ui';
-import { testRequests } from '../../data';
+import { isApiError } from '../../api/types';
+import {
+  useDeleteTestDraftMutation,
+  useSaveTestDraftMutation,
+  useTestActionMutation,
+  useTestOptionsQuery,
+  useTestRequestsInfiniteQuery,
+} from '../../features/tests/testRequestsApi';
+import type { TestCounts, TestRequest } from '../../features/tests/testRequestsApi';
+import { useDebounced } from '../../hooks/useDebounced';
+import { usePagedList } from '../../hooks/usePagedList';
 import { colors, ms, s, vs } from '../../theme';
 import { DeskView } from './DeskView';
 import { RegisterView } from './RegisterView';
 import { RequestDetailSheet } from './RequestDetailSheet';
 import { RequestForm } from './RequestForm';
-import { DeskSheet, FiltersSheet } from './RequestSheets';
+import { FiltersSheet } from './RequestSheets';
 import {
   BANDS,
-  DESKS,
   Decision,
   NO_FILTERS,
   RegisterFilters,
-  STAGES,
   STAGE_SCORES,
-  TODAY,
-  bandOf,
+  applyTestOptions,
   blankRequest,
-  canAct,
   clone,
+  deskOf,
 } from './helpers';
 
-const DECISION_LABELS: Record<Decision, string> = {
-  ok: 'Approved',
-  back: 'Sent back',
-  def: 'Deferred',
-  rej: 'Rejected',
-};
+const ACTIONS: Record<Decision, string> = { ok: 'approve', back: 'back', def: 'defer', rej: 'reject' };
+/** The request's own fields: what the form sends (the workflow's fields stay on the server). */
+const FORM_KEYS = ['name', 'branch', 'isNew', 'code', 'proc', 'disc', 'meth', 'methO', 'pos', 'ord', 'purpose', 'win', 'd1', 'd2', 'params', 'doctors', 'comps'];
+const NO_ROWS: TestRequest[] = [];
+const NO_COUNTS: TestCounts = { all: 0, mine: 0, live: 0, approved: 0, rejected: 0, deferred: 0, stages: [0, 0, 0, 0, 0, 0, 0] };
 
-/** New-test requests: my desk, the register, the request form and the review pipeline. */
+/**
+ * New-test requests: my desk, the register, the request form and the review pipeline.
+ *
+ * Everything is on the server (features/tests/testRequestsApi.ts). Who can do what is the
+ * server's answer on each request (`mine`, `can`): a requestor works on their own drafts, and
+ * management reviews at every desk, never their own request.
+ */
 export default function TestRequestsScreen() {
   const navigation = useNavigation<any>();
-  const [requests, setRequests] = useState<any[]>(() => clone(testRequests));
-  const [deskIndex, setDeskIndex] = useState(5);
   const [tab, setTab] = useState('desk');
   const [filters, setFilters] = useState<RegisterFilters>({ ...NO_FILTERS });
   const [draft, setDraft] = useState<any>(null);
@@ -51,25 +63,71 @@ export default function TestRequestsScreen() {
   const [note, setNote] = useState('');
   const [scoreText, setScoreText] = useState('');
   const [error, setError] = useState('');
-  const [deskSheet, setDeskSheet] = useState(false);
   const [filterSheet, setFilterSheet] = useState(false);
 
-  const desk = DESKS[deskIndex];
-  const live = requests.filter(request => request.status === 'live');
+  const { data: options } = useTestOptionsQuery();
+  if (options) {
+    // The form's choices are the server's (Dropdown Master).
+    applyTestOptions(options);
+  }
+  // My desk: every live request the person may see (a short list by nature).
+  const liveList = usePagedList<TestRequest>(useTestRequestsInfiniteQuery as any, { per_page: 100, filter: { status: 'live' } });
+  // Register: searched and filtered on the server.
+  const search = useDebounced(filters.q.trim(), 400);
+  const register = usePagedList<TestRequest>(
+    useTestRequestsInfiniteQuery as any,
+    {
+      per_page: 50,
+      search,
+      filter: {
+        status: filters.f === 'all' ? undefined : filters.f,
+        stage: filters.st === '' ? undefined : filters.st,
+        branch: filters.br || undefined,
+        band: filters.sc ? BANDS[filters.sc][0] : undefined,
+      },
+    },
+    { skip: tab !== 'reg' },
+  );
+  const [saveDraft, { isLoading: saving }] = useSaveTestDraftMutation();
+  const [deleteDraftOnServer] = useDeleteTestDraftMutation();
+  const [sendAction, { isLoading: acting }] = useTestActionMutation();
 
-  /** Replace the request with the same id, or add it at the top. */
-  const save = (request: any) =>
-    setRequests(list =>
-      list.some(item => item.id === request.id)
-        ? list.map(item => (item.id === request.id ? request : item))
-        : [request, ...list],
-    );
+  const desk = deskOf(!!options?.reviewer, options?.me || '');
+  const live = liveList.rows.length ? liveList.rows : NO_ROWS;
+  const counts = (liveList.counts as unknown as TestCounts | undefined) || NO_COUNTS;
+  const shown = register.rows;
+  // Stage tiles and the detail sheet look requests up in everything loaded.
+  const requests = [...live, ...shown.filter(row => !live.some(other => other.id === row.id))];
 
   const openRequest = (id: string | null) => {
     setOpenId(id);
     setNote('');
     setScoreText('');
     setError('');
+  };
+
+  /** Saves the form's draft; with `submit`, sends it for review too. */
+  const saveForm = async (request: any, submit?: boolean): Promise<boolean> => {
+    const form: Record<string, any> = {};
+    FORM_KEYS.forEach(key => {
+      form[key] = request[key];
+    });
+    try {
+      const saved = await saveDraft({ id: request.fresh ? undefined : request.id, form }).unwrap();
+      if (!submit) {
+        showSnack(saved.message);
+        return true;
+      }
+      const sent = await sendAction({ id: saved.data.id, action: 'submit' }).unwrap();
+      showSnack(sent.message);
+      return true;
+    } catch (reason) {
+      // The snackbar has said why. A draft saved before a refused submit is kept: open it again.
+      if (submit && isApiError(reason) && request.fresh) {
+        liveList.refresh();
+      }
+      return false;
+    }
   };
 
   if (draft) {
@@ -79,86 +137,53 @@ export default function TestRequestsScreen() {
         setRequest={setDraft}
         step={step}
         setStep={setStep}
-        save={save}
+        save={saveForm}
+        saving={saving || acting}
         onSubmitted={() => setTab('desk')}
       />
     );
   }
 
-  const open = openId ? requests.find(request => request.id === openId) : null;
+  const open = openId ? requests.find(request => request.id === openId) || null : null;
 
   const decide = (decision: Decision) => {
-    if (!open) {
+    if (!open || acting) {
       return;
     }
-    const stage = open.stage;
-    const scoring = STAGE_SCORES[stage];
-    let points: number | null = null;
+    const scoring = STAGE_SCORES[open.stage];
+    let points: number | undefined;
+    // Said here too, so the person need not wait for the server to refuse.
     if (decision !== 'ok' && note.trim().length < 3) {
       setError('Add a short note so the requestor knows why.');
       return;
     }
     if (decision === 'ok' && scoring) {
       points = Math.round(+scoreText);
-      if (
-        scoreText === '' ||
-        isNaN(points) ||
-        points < 0 ||
-        points > scoring[2]
-      ) {
+      if (scoreText === '' || isNaN(points) || points < 0 || points > scoring[2]) {
         setError(`Enter your ${scoring[1]} score, 0 to ${scoring[2]}.`);
         return;
       }
     }
-    const next = clone(open);
-    next.rv[stage] = {
-      dec: DECISION_LABELS[decision],
-      note: note.trim(),
-      at: TODAY,
-      // Decided by a desk other than the stage's own (the CMD stepping in).
-      ov: desk.st !== stage ? 1 : 0,
-    };
-    if (decision === 'ok') {
-      if (scoring) {
-        next.sc[scoring[0]] = points;
-      }
-      next.stage = stage + 1;
-      next.moved = TODAY;
-      if (next.stage === 6) {
-        next.status = 'approved';
-      }
-    } else if (decision === 'back') {
-      next.stage = 0;
-      next.ret = { by: desk.who, note: note.trim() };
-      next.moved = TODAY;
-    } else {
-      next.status = decision === 'def' ? 'deferred' : 'rejected';
-    }
-    const before = clone(open);
-    save(next);
-    setOpenId(null);
-    toastUndo(
-      decision === 'ok'
-        ? next.stage === 6
-          ? 'Approved and sent to the eDOS build'
-          : `Moved to ${STAGES[next.stage].n}`
-        : decision === 'back'
-        ? 'Sent back to the requestor'
-        : decision === 'def'
-        ? 'Deferred'
-        : 'Rejected',
-      () => save(before),
-    );
+    sendAction({ id: open.id, action: ACTIONS[decision], note: note.trim(), score: points })
+      .unwrap()
+      .then(result => {
+        setOpenId(null);
+        showSnack(result.message);
+      })
+      .catch(reason => setError(isApiError(reason) ? reason.message : 'Could not save the decision. Try again.'));
   };
 
   const deleteDraft = () => {
     if (!open) {
       return;
     }
-    const removed = clone(open);
-    setRequests(list => list.filter(item => item.id !== open.id));
-    setOpenId(null);
-    toastUndo('Draft deleted', () => setRequests(list => [removed, ...list]));
+    deleteDraftOnServer(open.id)
+      .unwrap()
+      .then(result => {
+        setOpenId(null);
+        showSnack(result.message);
+      })
+      .catch(() => {});
   };
 
   const editDraft = (atStep: number) => {
@@ -171,63 +196,44 @@ export default function TestRequestsScreen() {
   };
 
   const submitDraft = () => {
-    if (!open) {
+    if (!open || acting) {
       return;
     }
-    const before = clone(open);
-    save({ ...open, stage: 1, moved: TODAY, rv: {}, sc: {}, ret: null });
-    setOpenId(null);
-    setTab('desk');
-    toastUndo(`${open.id} routed to R. Krishnan (CGO)`, () => save(before));
+    sendAction({ id: open.id, action: 'submit' })
+      .unwrap()
+      .then(result => {
+        setOpenId(null);
+        setTab('desk');
+        showSnack(result.message);
+      })
+      .catch(() => {});
   };
 
-  // Own stage first, then furthest along.
-  const mine = live
-    .filter(request => canAct(request, desk))
-    .sort(
-      (a, b) =>
-        +(b.stage === desk.st) - +(a.stage === desk.st) || b.stage - a.stage,
-    );
-  const elsewhere = live.filter(request => !mine.includes(request));
+  // What I can act on first (the server says which), furthest along at the top.
+  const mine = live.filter(request => request.mine).sort((a, b) => b.stage - a.stage);
+  const elsewhere = live.filter(request => !request.mine);
 
-  const query = filters.q.trim().toLowerCase();
-  const shown = requests.filter(
-    request =>
-      (filters.f === 'all' || request.status === filters.f) &&
-      // Stage 6 means "approved"; any other stage filter only matches live requests.
-      (filters.st === '' ||
-        (+filters.st === 6
-          ? request.status === 'approved'
-          : request.stage === +filters.st && request.status === 'live')) &&
-      (!filters.br || request.branch === filters.br) &&
-      (!filters.sc || bandOf(request)[0] === BANDS[filters.sc][0]) &&
-      !(
-        query &&
-        ![
-          request.name,
-          request.id,
-          request.by,
-          ...request.params.map((param: any) => param.name),
-        ]
-          .join(' ')
-          .toLowerCase()
-          .includes(query)
-      ),
-  );
-  const activeFilters = [filters.st !== '', filters.br, filters.sc].filter(
-    Boolean,
-  ).length;
-
+  const activeFilters = [filters.st !== '', filters.br, filters.sc].filter(Boolean).length;
   const raise = () => {
     setDraft(blankRequest(desk.who));
     setStep(1);
   };
+  const failure = liveList.error;
 
   return (
     <Screen
       title="Test request"
-      subtitle={`${live.length} live`}
+      subtitle={liveList.isLoading ? 'Loading' : `${counts.live} live`}
       back
+      // Real data from the server, so no "SAMPLE DATA" marker.
+      sample={false}
+      onRefresh={() => {
+        liveList.refresh();
+        if (tab === 'reg') {
+          register.refresh();
+        }
+      }}
+      refreshing={liveList.isRefreshing}
       onBack={() => navigation.goBack()}
       right={
         <Pressable onPress={raise} accessibilityLabel="Raise a request">
@@ -240,34 +246,35 @@ export default function TestRequestsScreen() {
         </Pressable>
       }
     >
-      <Pressable onPress={() => setDeskSheet(true)}>
-        <Card style={styles.signedIn}>
-          <AppText mono sm muted bold>
-            SIGNED IN AS
-          </AppText>
-          <View style={styles.signedInRow}>
-            <AppText bold style={styles.flex}>
-              {desk.lb} — {desk.who}
-            </AppText>
-            <Icon name="chevron-down" size={20} />
-          </View>
-        </Card>
-      </Pressable>
+      <Card style={styles.signedIn}>
+        <AppText mono sm muted bold>
+          SIGNED IN AS
+        </AppText>
+        <AppText bold>{desk.who ? `${desk.who} · ${desk.st === 5 ? 'Reviewer (all desks)' : 'Requestor'}` : ' '}</AppText>
+      </Card>
       <Segmented
         value={tab}
         onChange={setTab}
         options={[
           { key: 'desk', label: 'My desk', count: mine.length },
-          { key: 'reg', label: 'Register', count: live.length },
+          { key: 'reg', label: 'Register', count: counts.live },
         ]}
       />
-      {tab === 'desk' ? (
+      {liveList.isLoading ? (
+        <Skeleton kind="cards" count={3} />
+      ) : failure && !live.length ? (
+        <Card>
+          <AppText bold>{failure.message}</AppText>
+          <View style={styles.retry}>
+            <Button title="Try again" icon="refresh" small variant="outline" onPress={liveList.refresh} />
+          </View>
+        </Card>
+      ) : tab === 'desk' ? (
         <DeskView
-          requests={requests}
-          live={live}
           mine={mine}
           elsewhere={elsewhere}
           desk={desk}
+          stageCounts={counts.stages}
           onOpen={openRequest}
           onPickStage={stage => {
             setFilters({ ...NO_FILTERS, st: String(stage) });
@@ -275,10 +282,12 @@ export default function TestRequestsScreen() {
           }}
           onSeeRegister={() => setTab('reg')}
         />
+      ) : register.isLoading ? (
+        <Skeleton kind="cards" count={3} />
       ) : (
         <RegisterView
-          requests={requests}
-          liveCount={live.length}
+          liveCount={counts.live}
+          total={register.total}
           shown={shown}
           filters={filters}
           setFilters={setFilters}
@@ -287,16 +296,6 @@ export default function TestRequestsScreen() {
           onOpen={openRequest}
         />
       )}
-
-      <DeskSheet
-        visible={deskSheet}
-        onClose={() => setDeskSheet(false)}
-        deskIndex={deskIndex}
-        onPick={index => {
-          setDeskIndex(index);
-          setDeskSheet(false);
-        }}
-      />
       <FiltersSheet
         visible={filterSheet}
         onClose={() => setFilterSheet(false)}
@@ -333,9 +332,5 @@ const styles = StyleSheet.create({
     gap: ms(4),
   },
   signedIn: { padding: ms(12) },
-  signedInRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
+  retry: { flexDirection: 'row', width: ms(170), marginTop: vs(8) },
 });

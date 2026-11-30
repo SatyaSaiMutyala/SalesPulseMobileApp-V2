@@ -1,13 +1,14 @@
 /** Shared constants and date / plan helpers for the Tour plan screen. */
 
-export const EMPLOYEES = ['Trapti Chauhan', 'Javeed Syed'];
+const AVATAR_PALETTE = ['#2E8B7A', '#3F7BC4', '#6B4FB8', '#B8643F', '#3F8F4F', '#A8497A', '#4F6B8F', '#8A7A2E'];
 
-/** The prototype's fixed "today". */
-export const TODAY = '2026-11-23';
-
-export const AVATAR_COLORS: Record<string, string> = {
-  'Trapti Chauhan': '#2E8B7A',
-  'Javeed Syed': '#3F7BC4',
+/** A steady colour per person, worked out from the name. */
+export const avatarColor = (name: string): string => {
+  let sum = 0;
+  for (let i = 0; i < name.length; i++) {
+    sum = (sum * 31 + name.charCodeAt(i)) % 9973;
+  }
+  return AVATAR_PALETTE[sum % AVATAR_PALETTE.length];
 };
 
 export const MONTHS_SHORT = [
@@ -42,12 +43,27 @@ export const MONTHS_LONG = [
 
 export const WEEKDAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 
+/** One call box of the plan form. `accountId` is set when the business was picked from the list. */
+export type DraftCall = {name: string; accountId: number | null};
+
 export type TourDraft = {
+  /** 0 for a new plan. */
   id: number;
+  /** Employee code or, for someone without a code, the name: the value of the Employee picker. */
+  who: string;
   emp: string;
   date: string;
-  calls: string[];
+  calls: DraftCall[];
   ta: string;
+  /** Published plans can be reopened by management from the form. */
+  pub: boolean;
+  canReopen: boolean;
+};
+
+/** The last day of a month, e.g. ("2026-11-28") → "2026-11-30". */
+export const monthEnd = (date: string): string => {
+  const [y, m] = date.split('-').map(Number);
+  return date.slice(0, 8) + String(new Date(Date.UTC(y, m, 0)).getUTCDate()).padStart(2, '0');
 };
 
 /** Splits YYYY-MM-DD into year, month index, day and weekday (UTC, so no timezone drift). */
@@ -80,9 +96,7 @@ export const initialsOf = (name: string): string =>
 export const needsAttention = (plan: any): boolean =>
   plan.total > plan.calls.length || plan.total === 0;
 
-/** Empty is allowed (no filter); otherwise it must be a real YYYY-MM-DD date. */
-export const isValidDate = (value: string): boolean =>
-  !value || (/^\d{4}-\d{2}-\d{2}$/.test(value) && !isNaN(Date.parse(value)));
-
 export const travelAllowance = (plan: any): string =>
-  plan.ta ? '₹' + (+plan.ta).toLocaleString('en-IN') : 'N/A';
+  plan.ta !== null && plan.ta !== undefined && plan.ta !== ''
+    ? '₹' + (+plan.ta).toLocaleString('en-IN')
+    : 'N/A';

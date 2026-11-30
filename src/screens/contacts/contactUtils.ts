@@ -1,33 +1,17 @@
 import type {PillTone} from '../../components/ui';
 
-export const SALUTATIONS = ['Mr.', 'Mrs.', 'Ms.', 'Dr.', 'Prof.'];
-
-export const DEPARTMENTS = [
-  'Administration',
-  'Laboratory',
-  'Clinical',
-  'Management',
-  'Finance',
-  'Purchase',
-  'Other',
-];
-
-export const AUTHORITIES = [
-  'N/A',
-  'Decision maker',
-  'Influencer',
-  'Budget holder',
-  'User',
-  'Gatekeeper',
-];
-
-export const AUTHORITY_TONE: Record<string, PillTone> = {
-  'N/A': 'neutral',
-  'Decision maker': 'ok',
-  Influencer: 'blue',
-  'Budget holder': 'warn',
-  User: 'neutral',
-  Gatekeeper: 'bad',
+/** Pill colour for an authority. The names are data (Dropdown Master), so unknown ones are neutral. */
+export const authorityTone = (authority: string): PillTone => {
+  const name = (authority || '').toLowerCase();
+  return name.includes('decision')
+    ? 'ok'
+    : name.includes('influenc')
+    ? 'blue'
+    : name.includes('budget')
+    ? 'warn'
+    : name.includes('gatekeeper')
+    ? 'bad'
+    : 'neutral';
 };
 
 const AVATAR_COLORS = [
@@ -90,7 +74,7 @@ export const CORPORATE_CONTACTS: any[] = [
 }));
 
 export const blankContact = (): any => ({
-  sal: 'Mr.',
+  sal: '',
   name: '',
   biz: '',
   dep: '',

@@ -1,8 +1,9 @@
-import React from 'react';
-import { StyleSheet } from 'react-native';
-import { AppText, ChoiceChips, Field } from '../../components/ui';
+import React, { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { AppText, Button, ChoiceChips, Field, SelectField } from '../../components/ui';
 import { vs } from '../../theme';
 import { PathField, StepProps } from './formBits';
+import { EdosTestSheet } from './Lookups';
 import {
   BRANCHES,
   DISCIPLINES,
@@ -15,8 +16,9 @@ import { TwoWay } from './parts';
 const noop = () => {};
 
 /** Step 1 — what the test is. */
-export function FormWhatStep({ request, setValue }: StepProps) {
+export function FormWhatStep({ request, setValue, mutate }: StepProps) {
   const bind = { request, setValue };
+  const [findTest, setFindTest] = useState(false);
   return (
     <>
       <AppText bold lg>
@@ -55,12 +57,17 @@ export function FormWhatStep({ request, setValue }: StepProps) {
           readOnly
         />
       ) : (
-        <PathField
-          {...bind}
-          label="eDOS test code"
-          path="code"
-          placeholder="e.g. BIO-0123"
-        />
+        <>
+          <PathField
+            {...bind}
+            label="eDOS test code"
+            path="code"
+            placeholder="e.g. BIO-0123"
+          />
+          <View style={styles.lookup}>
+            <Button small variant="outline" icon="search" title="Find it in eDOS" onPress={() => setFindTest(true)} />
+          </View>
+        </>
       )}
       <PathField
         {...bind}
@@ -68,17 +75,19 @@ export function FormWhatStep({ request, setValue }: StepProps) {
         path="name"
         placeholder="e.g. Female Fertility & Ovarian Reserve Panel"
       />
-      <ChoiceChips
+      <SelectField
         label="Discipline"
         value={request.disc}
         onChange={value => setValue('disc', value)}
         options={DISCIPLINES}
+        placeholder="Choose the discipline"
       />
-      <ChoiceChips
+      <SelectField
         label="Test method"
         value={request.meth}
         onChange={value => setValue('meth', value)}
         options={METHODS}
+        placeholder="Choose the method"
       />
       {request.meth === 'Other' ? (
         <PathField {...bind} label="If method is other" path="methO" />
@@ -129,11 +138,25 @@ export function FormWhatStep({ request, setValue }: StepProps) {
         onChangeText={noop}
         readOnly
       />
-      <ChoiceChips
+      <SelectField
         label="Branch / territory"
         value={request.branch}
         onChange={value => setValue('branch', value)}
         options={BRANCHES}
+        placeholder="Choose the branch"
+      />
+      <EdosTestSheet
+        visible={findTest}
+        onClose={() => setFindTest(false)}
+        onPick={item =>
+          mutate(draft => {
+            // The code is eDOS's; the name is filled only when nothing was typed yet.
+            draft.code = item.code;
+            if (!String(draft.name || '').trim()) {
+              draft.name = item.name;
+            }
+          })
+        }
       />
     </>
   );
@@ -142,4 +165,5 @@ export function FormWhatStep({ request, setValue }: StepProps) {
 const styles = StyleSheet.create({
   intro: { marginBottom: vs(10) },
   note: { marginTop: vs(-6), marginBottom: vs(10) },
+  lookup: { marginTop: vs(-4), marginBottom: vs(12), alignItems: 'flex-start' },
 });

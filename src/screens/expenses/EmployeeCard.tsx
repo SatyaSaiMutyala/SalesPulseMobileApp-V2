@@ -1,18 +1,21 @@
 import React from 'react';
 import {Pressable, StyleSheet, View} from 'react-native';
 import {AppText, Card, Icon} from '../../components/ui';
+import type {ExpenseRow} from '../../features/expenses/expensesApi';
 import {colors, fs, ms, s, vs} from '../../theme';
 import {Badge, HoldSwitch} from './ExpenseParts';
 import {initials, rupees, slabOf} from './helpers';
 
 type Props = {
-  emp: any;
+  emp: ExpenseRow;
+  /** Only management can hold a payment. */
+  canHold: boolean;
   onOpen: () => void;
   onHold: (hold: boolean) => void;
 };
 
 /** One employee's month: filing stats, average bar, earned amount, hold switch. */
-export function EmployeeCard({emp, onOpen, onHold}: Props) {
+export function EmployeeCard({emp, canHold, onOpen, onHold}: Props) {
   const slab = slabOf(emp.avg);
   return (
     <Card style={[styles.card, {backgroundColor: emp.hold ? '#FBF6EA' : '#fff'}]}>
@@ -124,16 +127,16 @@ export function EmployeeCard({emp, onOpen, onHold}: Props) {
           <AppText mono sm muted style={styles.caps}>
             HOLD
           </AppText>
-          <HoldSwitch on={!!emp.hold} onChange={onHold} label={'Hold ' + emp.name} />
+          <HoldSwitch on={!!emp.hold} onChange={onHold} label={'Hold ' + emp.name} disabled={!canHold || emp.status === 'Paid'} />
         </View>
         <View style={styles.end}>
           <AppText mono sm muted style={styles.capsGap}>
             PAYMENT
           </AppText>
           <Badge
-            text={emp.hold ? 'ON HOLD' : 'PENDING'}
-            bg={emp.hold ? '#F2DAD7' : '#ECEBE4'}
-            fg={emp.hold ? '#8A1F12' : '#4F5B54'}
+            text={emp.status === 'Paid' ? 'PAID' : emp.hold ? 'ON HOLD' : 'PENDING'}
+            bg={emp.status === 'Paid' ? '#DDF1E6' : emp.hold ? '#F2DAD7' : '#ECEBE4'}
+            fg={emp.status === 'Paid' ? '#17603B' : emp.hold ? '#8A1F12' : '#4F5B54'}
           />
         </View>
       </View>

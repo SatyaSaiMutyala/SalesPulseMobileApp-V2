@@ -4,6 +4,12 @@ import {ms} from './metrics';
 export {colors} from './colors';
 export {fs, ms, s, vs} from './metrics';
 
+/**
+ * The gap on the left and right edge of every screen (design units; `s(GUTTER)` in a style).
+ * Change it here and the whole app follows.
+ */
+export const GUTTER = 10;
+
 /** Corner radii. */
 export const radius = {
   card: ms(18),

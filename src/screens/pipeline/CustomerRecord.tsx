@@ -1,7 +1,6 @@
 import React, {useState} from 'react';
 import {Pressable, ScrollView, StyleSheet, View} from 'react-native';
 import {AppText, Button, Card, Icon} from '../../components/ui';
-import {leadRecords} from '../../data';
 import {colors, fs, ms, s, vs} from '../../theme';
 import {ActivitySection} from './record/ActivitySection';
 import {ApprovalsSection} from './record/ApprovalsSection';
@@ -50,14 +49,13 @@ export default function CustomerRecord({
   toast,
   logAct,
 }: CustomerRecordProps) {
-  const record = leadRecords[lead.id] || null;
   const [tab, setTab] = useState<RecordTabKey>('biz');
   // Sales and Ledger share the chosen financial year.
   const [fy, setFy] = useState<number>(CURRENT_FY);
   const [edit, setEdit] = useState<RecordEdit | null>(null);
   const [contact, setContact] = useState<ContactDraft | null>(null);
   const [lostOpen, setLostOpen] = useState(false);
-  const priceBook = usePriceBook(lead, record);
+  const priceBook = usePriceBook();
   const commitmentView = useCommitmentView();
 
   const dormant = lead.st === 'dor';
@@ -67,7 +65,7 @@ export default function CustomerRecord({
     !!lead.ls &&
     daysBetween(TODAY, lead.ls) >= QUIET_DAYS;
 
-  const section: SectionProps = {lead, record, update, toast};
+  const section: SectionProps = {lead, update, toast};
 
   const renderTab = () => {
     switch (tab) {
@@ -117,11 +115,7 @@ export default function CustomerRecord({
             small
             title="Reactivate · sample received"
             onPress={() => {
-              update(
-                {st: 'acc', since: TODAY, last: TODAY, ls: TODAY},
-                'Reactivated · sample received',
-              );
-              toast('Back to My Accounts');
+              update({st: 'acc'}, 'Reactivated · sample received');
             }}
           />
         ) : (
@@ -130,14 +124,13 @@ export default function CustomerRecord({
             variant="outline"
             title="Mark dormant"
             onPress={() => {
-              update({st: 'dor', since: TODAY, last: TODAY}, 'Marked dormant');
-              toast('Marked dormant');
+              update({st: 'dor'}, 'Marked dormant');
             }}
           />
         )}
       </Card>
 
-      <ScrollView
+      <ScrollView bounces={false} overScrollMode="never"
         horizontal
         showsHorizontalScrollIndicator={false}
         style={styles.tabs}

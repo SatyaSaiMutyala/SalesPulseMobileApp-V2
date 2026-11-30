@@ -11,9 +11,9 @@ export type PhotoStamp = {
   emp: string;
   date: string;
   t: string;
-  la: number;
-  lo: number;
-  acc: number;
+  la: number | null;
+  lo: number | null;
+  acc: number | null;
   addr?: string;
   id?: string;
   mock?: boolean;
@@ -99,16 +99,17 @@ export const Photo = React.forwardRef<React.ElementRef<typeof View>, PhotoProps>
                 </AppText>
               )}
               <AppText mono color={colors.white} style={styles.stampLine}>
-                {'Lat ' +
-                  st.la.toFixed(6) +
-                  '°  Long ' +
-                  st.lo.toFixed(6) +
-                  '°  ±' +
-                  Math.round(st.acc) +
-                  ' m'}
+                {st.la === null || st.lo === null
+                  ? 'Position not recorded'
+                  : 'Lat ' +
+                    st.la.toFixed(6) +
+                    '°  Long ' +
+                    st.lo.toFixed(6) +
+                    '°' +
+                    (st.acc === null ? '' : '  ±' + Math.round(st.acc) + ' m')}
               </AppText>
               <AppText mono color={colors.white} style={styles.stampLine}>
-                {dayLabel(st.date) + ' · ' + t12(st.t) + ' GMT+05:30'}
+                {dayLabel(st.date) + ' · ' + t12(st.t) + ' IST'}
               </AppText>
               <AppText color="#FFD98A" style={styles.stampLine}>
                 {st.emp +

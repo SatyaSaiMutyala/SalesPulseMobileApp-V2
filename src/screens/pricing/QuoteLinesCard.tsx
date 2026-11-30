@@ -1,10 +1,10 @@
 import React from 'react';
-import {Pressable, Share, StyleSheet, View} from 'react-native';
+import {StyleSheet, View} from 'react-native';
 import {AppText, Card} from '../../components/ui';
-import {APOS, LADD, SAMPLE, TPL, ladSync, pt, tot} from '../../services/pricing';
-import {colors, ms, vs} from '../../theme';
+import {tot} from '../../services/pricing';
+import {ms, vs} from '../../theme';
 import {LineComposer} from './LineComposer';
-import {MiniButton, OptionChips, StepHeader} from './PricingControls';
+import {StepHeader} from './PricingControls';
 import {QuoteLineCard} from './QuoteLineCard';
 import {QuoteSession} from './pricingHelpers';
 import {LineActions} from './quoteSession';
@@ -16,62 +16,24 @@ type Props = {
   actions: LineActions;
   lineError: string;
   setLineError: (message: string) => void;
-  toast: (text: string) => void;
   /** Re-render only. */
   refresh: () => void;
   /** Mark the quote dirty and re-render. */
   touch: () => void;
 };
 
-/** Step 2: the quote lines, with the add-line form on a draft and the approver's position picker. */
+/** Step 2: the quote lines, with the add-line form on a draft. */
 export function QuoteLinesCard({
   session,
   editable,
   actions,
   lineError,
   setLineError,
-  toast,
   refresh,
   touch,
 }: Props) {
   const quote = session.q;
   const totals = tot(quote);
-
-  const fillSample = () => {
-    if (!quote.basis) {
-      quote.basis = 'test';
-    }
-    SAMPLE.forEach((sample: any) => {
-      if (!quote.items.some((line: any) => line.t === sample[0])) {
-        quote.items.push({
-          id: Date.now() + sample[4],
-          kind: sample[1],
-          t: sample[0],
-          lp: sample[2],
-          rp: sample[3],
-          ck: 'vol',
-          cn: pt(quote) ? sample[4] : '',
-          per: 'month',
-          term: 12,
-          note: '',
-          st: 'Draft',
-          cp: '',
-          ccn: '',
-          cterm: '',
-          rd: 1,
-          ui: null,
-        });
-      }
-    });
-    if (quote.basis === 'overall' && !+quote.mv) {
-      quote.mv = 150000;
-    }
-    if (quote.basis === 'ladder' && !quote.ladder) {
-      quote.ladder = LADD();
-    }
-    ladSync(quote);
-    touch();
-  };
 
   return (
     <Card>
@@ -82,33 +44,6 @@ export function QuoteLinesCard({
           totals.n ? ` · ${totals.ap} approved · ${totals.pend + totals.ct} pending` : ''
         }`}
       />
-      {session.role === 'appr' && (
-        <OptionChips
-          label="Deciding as"
-          value={session.pos}
-          onChange={position => {
-            session.pos = position;
-            refresh();
-          }}
-          options={APOS.map((position: string) => [position, position])}
-        />
-      )}
-      {editable && (
-        <View style={styles.bulk}>
-          <MiniButton
-            title="Bulk template"
-            onPress={() => {
-              Share.share({message: TPL})
-                .then(() => toast('Template columns shared'))
-                .catch(() => toast('Template columns: ' + TPL));
-            }}
-          />
-          <MiniButton
-            title="Bulk upload"
-            onPress={() => toast('Bulk upload is a demo, as on the web. No file is read.')}
-          />
-        </View>
-      )}
       {editable && (
         <LineComposer
           session={session}
@@ -135,16 +70,9 @@ export function QuoteLinesCard({
         <View style={styles.empty}>
           <AppText bold>No tests added yet</AppText>
           {editable ? (
-            <>
-              <AppText sm muted style={styles.center}>
-                Pick a commitment basis, then add a test or package above.
-              </AppText>
-              <Pressable onPress={fillSample} style={styles.sampleLink}>
-                <AppText sm bold color={colors.green} style={styles.underline}>
-                  Fill with sample lines to preview the layout
-                </AppText>
-              </Pressable>
-            </>
+            <AppText sm muted style={styles.center}>
+              Pick a commitment basis, then search and add a test or package above.
+            </AppText>
           ) : (
             <AppText sm muted>
               This quote has no lines.
@@ -170,10 +98,7 @@ export function QuoteLinesCard({
 }
 
 const styles = StyleSheet.create({
-  bulk: {flexDirection: 'row', gap: ms(8), marginBottom: vs(12)},
   empty: {alignItems: 'center', padding: ms(18)},
   center: {textAlign: 'center'},
-  sampleLink: {marginTop: vs(8)},
-  underline: {textDecorationLine: 'underline'},
   foot: {flexDirection: 'row', justifyContent: 'space-between', paddingTop: vs(6)},
 });

@@ -1,59 +1,74 @@
-import React, {useEffect, useReducer, useState} from 'react';
+import React, {useEffect, useReducer, useRef, useState} from 'react';
 import {StyleSheet, View} from 'react-native';
-import {AppText, Button, Card, Field, Sheet} from '../../components/ui';
-import {colors, fs, ms, vs} from '../../theme';
-import {useAppStore} from '../../store/AppStore';
+import {AppText, Button, Card, Field, SelectField, Sheet, showSnack, Skeleton} from '../../components/ui';
+import type {SelectOption} from '../../components/ui';
+import type {ApiError} from '../../api/types';
+import {isApiError} from '../../api/types';
 import {
-  RULES,
-  TODAY,
-  getLoc,
-  metres,
-  mins,
-  nowHM,
-  pinOf,
-  quality,
-  takeSelfie,
-} from '../../services/visits';
+  useAddPlannedVisitMutation,
+  useCheckInMutation,
+  useCheckOutMutation,
+  useDcrDayQuery,
+  useDcrOptionsQuery,
+  useRemovePlannedVisitMutation,
+  useVisitAddressMutation,
+  useVisitQualityQuery,
+} from '../../features/dcr/dcrApi';
+import type {Visit} from '../../features/dcr/dcrApi';
+import {useTourPeopleQuery} from '../../features/tour/tourApi';
+import {getFix, metresBetween, takeSelfie} from '../../services/location';
+import type {Fix} from '../../services/location';
+import {mins, nowHM} from '../../services/visits';
+import {colors, fs, ms, vs} from '../../theme';
 import {CheckInSheet, CheckInState} from './CheckInSheet';
+import {CheckOutForm, CheckOutSheet} from './CheckOutSheet';
 import {UpcomingVisitCard, VisitCard} from './VisitCard';
 import {VisitProofSheet} from './VisitProofSheet';
 import {VisitReportDraft, VisitReportSheet, newReportDraft} from './VisitReportSheet';
-import {Chip, dayLabel} from './visitBits';
+import {dayLabel} from './visitBits';
 
 export {Photo, stampOf} from './VisitPhoto';
 
-type Props = {
-  /** The host screen's toast. */
-  toast: (message: string) => void;
-};
+const NO_VISITS: Visit[] = [];
+const NO_LIST: string[] = [];
+// Used until the server's own limits arrive.
+const RULES = {range: 150, outRange: 200, weakGps: 100, shortMin: 5, repeatDays: 30};
+const errorText = (error: unknown) =>
+  isApiError(error) ? error.message : String((error && (error as any).message) || error);
 
 /**
  * Field Force day: today's visits with check-in (selfie + GPS), check-out and
  * meeting notes, what is coming up in the DCR, and the 30-day quality summary.
  * Rendered inside the host screen's scroll area.
+ *
+ * Everything comes from the server (features/dcr/dcrApi.ts). A person acts only on
+ * their own day; a manager can look at a team member's day without acting on it.
  */
-export default function VisitsScreen({toast}: Props) {
-  const {visits, setVisits} = useAppStore();
+export default function VisitsScreen() {
   const [, tick] = useReducer((count: number) => count + 1, 0);
 
-  const people: string[] = [
-    ...new Set<string>([
-      'Gururaja P Devadiga',
-      ...visits.map((visit: any) => visit.emp),
-      'Javeed Syed',
-      'Trapti Chauhan',
-      'Syed Arafath',
-      'Mohd Yasser',
-      'Ganghadhar Naggalla',
-    ]),
-  ];
-  const [person, setPerson] = useState(people[0]);
+  /** '' = my own day; otherwise the code (or name) of the team member being looked at. */
+  const [person, setPerson] = useState('');
   const [checkIn, setCheckIn] = useState<CheckInState | null>(null);
   const [report, setReport] = useState<VisitReportDraft | null>(null);
   // null = sheet closed; a string (even '') = the client being typed.
   const [unplanned, setUnplanned] = useState<string | null>(null);
-  const [checkingOutId, setCheckingOutId] = useState('');
-  const [proofVisit, setProofVisit] = useState<any | null>(null);
+  const [checkingOut, setCheckingOut] = useState<Visit | null>(null);
+  const [checkOutError, setCheckOutError] = useState('');
+  const outFix = useRef<Fix | null>(null);
+  const [proofVisit, setProofVisit] = useState<Visit | null>(null);
+
+  const dayQuery = useDcrDayQuery(person ? {employee: person} : undefined);
+  const day = dayQuery.data;
+  const {data: options} = useDcrOptionsQuery();
+  const {data: people = []} = useTourPeopleQuery();
+  const {data: summary} = useVisitQualityQuery(person || undefined);
+  const [sendCheckIn, {isLoading: checkingIn}] = useCheckInMutation();
+  const [sendCheckOut, {isLoading: savingCheckOut}] = useCheckOutMutation();
+  const [findAddress] = useVisitAddressMutation();
+  const [addPlanned, {isLoading: adding}] = useAddPlannedVisitMutation();
+  const [removePlanned] = useRemovePlannedVisitMutation();
+  const rules = options?.rules || RULES;
 
   // Keeps the "min so far" and "time with clients" figures moving during a meeting.
   useEffect(() => {
@@ -61,140 +76,158 @@ export default function VisitsScreen({toast}: Props) {
     return () => clearInterval(timer);
   }, []);
 
-  const patchVisit = (id: string, patch: any) =>
-    setVisits((current: any[]) =>
-      current.map(visit => (visit.id === id ? {...visit, ...patch} : visit)),
-    );
-
-  const today = visits.filter((visit: any) => visit.emp === person && visit.date === TODAY);
-  const doneCount = today.filter((visit: any) => visit.st === 'done').length;
-  const inMeeting = today.find((visit: any) => visit.st === 'in');
+  const today = day?.visits || NO_VISITS;
+  const upcoming = day?.upcoming || NO_VISITS;
+  const canAct = !!day?.can.act;
+  const doneCount = today.filter(visit => visit.st === 'done').length;
+  const inMeeting = today.find(visit => visit.st === 'in');
   const clientMinutes = today.reduce(
-    (total: number, visit: any) =>
+    (total, visit) =>
       total +
-      (visit.out
-        ? visit.out.mins
-        : visit.st === 'in' && visit.in
-        ? mins(visit.in.t, nowHM())
-        : 0),
+      (visit.out ? visit.out.mins : visit.st === 'in' && visit.in ? mins(visit.in.t, nowHM()) : 0),
     0,
   );
-  const upcoming = visits
-    .filter((visit: any) => visit.emp === person && visit.date > TODAY)
-    .sort((a: any, b: any) =>
-      (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')),
-    );
 
-  const startCheckIn = async (visit: any) => {
-    // Only one meeting can be open at a time.
+  const peopleOptions: SelectOption[] = people.slice(1).map(one => ({
+    label: one.name,
+    value: one.code || one.name,
+    note: [one.code, one.role].filter(Boolean).join(' · ') || undefined,
+  }));
+
+  /** Looks for the position; the Check In page fills in when it arrives. */
+  const locate = (visit: Visit) => {
+    setCheckIn(state => (state && state.v.id === visit.id ? {...state, loc: undefined, locError: ''} : state));
+    getFix()
+      .then(fix => {
+        // With no reference point yet, this check-in becomes it. The server works this out again.
+        const pin = visit.pin || null;
+        const dist = pin ? metresBetween(pin, fix) : null;
+        const range = pin ? ((dist as number) <= rules.range ? 'ok' : 'out') : 'ref';
+        setCheckIn(state => (state && state.v.id === visit.id ? {...state, loc: fix, locError: '', dist, range, err: ''} : state));
+        // The address is looked up by the server; a check-in still works without one.
+        findAddress({la: fix.la, lo: fix.lo})
+          .unwrap()
+          .then(addr => setCheckIn(state => (state && state.v.id === visit.id ? {...state, addr: addr || 'Address not found'} : state)))
+          .catch(() => setCheckIn(state => (state && state.v.id === visit.id ? {...state, addr: 'Address not found'} : state)));
+      })
+      .catch(error => setCheckIn(state => (state && state.v.id === visit.id ? {...state, locError: errorText(error)} : state)));
+  };
+
+  const startCheckIn = (visit: Visit) => {
+    // Only one meeting can be open at a time (the server refuses a second one too).
     if (inMeeting && inMeeting.id !== visit.id) {
-      toast('Check out of ' + inMeeting.client + ' first.');
+      showSnack('Check out of ' + inMeeting.client + ' first.', 'error');
       return;
     }
-    setCheckIn({v: visit, stage: 'work'});
+    setCheckIn({v: visit, stage: 'ask', t: nowHM(), reason: '', hq: '', err: ''});
+    // The location is looked for while the person takes the selfie.
+    locate(visit);
+  };
+
+  const openCamera = async () => {
+    setCheckIn(state => (state ? {...state, shooting: true, err: ''} : state));
     try {
-      const locating = getLoc();
       const photo = await takeSelfie();
-      if (!photo) {
-        setCheckIn(null);
-        toast('Check-in cancelled. A selfie is needed to check in.');
-        return;
-      }
-      const loc = await locating;
-      // The client's pin is their earliest in-range check-in; with no pin yet,
-      // this check-in becomes the reference point.
-      const pin = pinOf(visits, visit.client, visit.id);
-      const dist = pin ? metres(pin, loc) : null;
-      const range = pin ? ((dist as number) <= RULES.range ? 'ok' : 'out') : 'ref';
-      setCheckIn({
-        v: visit,
-        stage: 'confirm',
-        loc,
-        ph: photo,
-        dist,
-        range,
-        t: nowHM(),
-        reason: '',
-        err: '',
-      });
-    } catch (error: any) {
-      setCheckIn({
-        v: visit,
-        stage: 'error',
-        err: String((error && error.message) || error),
-      });
+      // No photo (camera closed): stay where we were. With one, go to the Check In page.
+      setCheckIn(state =>
+        state ? {...state, shooting: false, ...(photo ? {ph: photo, stage: 'review' as const} : {})} : state,
+      );
+    } catch (error) {
+      setCheckIn(state => (state ? {...state, shooting: false, err: errorText(error)} : state));
     }
   };
 
-  const checkOut = async (visit: any) => {
-    setCheckingOutId(visit.id);
-    try {
-      const loc = await getLoc();
-      const time = nowHM();
-      const out = {
-        t: time,
-        la: loc.la,
-        lo: loc.lo,
-        acc: loc.acc,
-        sample: loc.sample,
-        moved: metres({la: visit.in.la, lo: visit.in.lo}, loc),
-        mins: mins(visit.in.t, time),
-      };
-      patchVisit(visit.id, {st: 'out', out});
-      setReport(newReportDraft(visit));
-    } catch (error: any) {
-      toast(String((error && error.message) || error));
+  const submitCheckIn = (state: CheckInState) => {
+    if (!state.loc || !state.ph || !state.v.ref) {
+      return;
     }
-    setCheckingOutId('');
+    sendCheckIn({
+      ref: state.v.ref,
+      la: state.loc.la,
+      lo: state.loc.lo,
+      acc: state.loc.acc,
+      mock: state.loc.mock,
+      addr: state.addr && state.addr !== 'Address not found' ? state.addr : '',
+      reason: (state.reason || '').trim(),
+      hq: state.hq,
+      photo: state.ph,
+    })
+      .unwrap()
+      .then(result => {
+        setCheckIn(null);
+        showSnack(result.message);
+      })
+      .catch((error: ApiError) => setCheckIn(current => (current ? {...current, err: errorText(error)} : current)));
+  };
+
+  const startCheckOut = (visit: Visit) => {
+    setCheckOutError('');
+    setCheckingOut(visit);
+    // Where the phone is at check-out is recorded when it can be read; it is never waited for.
+    outFix.current = null;
+    getFix()
+      .then(fix => {
+        outFix.current = fix;
+      })
+      .catch(() => {});
+  };
+
+  const submitCheckOut = (form: CheckOutForm) => {
+    const visit = checkingOut;
+    if (!visit || !visit.visitId) {
+      return;
+    }
+    const fix = outFix.current;
+    sendCheckOut({id: visit.visitId, ...form, ...(fix ? {la: fix.la, lo: fix.lo, acc: fix.acc} : {})})
+      .unwrap()
+      .then(result => {
+        setCheckingOut(null);
+        showSnack(result.message);
+      })
+      .catch(error => setCheckOutError(errorText(error)));
   };
 
   const addUnplanned = () => {
     const client = (unplanned || '').trim();
     if (client.length < 2) {
-      toast('Enter the client or place.');
+      showSnack('Enter the client or place.', 'error');
       return;
     }
-    setVisits((current: any[]) => [
-      ...current,
-      {
-        id: 'V-U' + Date.now(),
-        emp: person,
-        date: TODAY,
-        client: client.toUpperCase(),
-        src: 'unplanned',
-        st: 'planned',
-      },
-    ]);
-    setUnplanned(null);
-    toast('Added to today');
+    addPlanned({client})
+      .unwrap()
+      .then(result => {
+        setUnplanned(null);
+        showSnack(result.message);
+      })
+      .catch(() => {});
   };
 
-  const summary = quality(visits, person);
+  const remove = (visit: Visit) =>
+    removePlanned(visit.id)
+      .unwrap()
+      .then(result => showSnack(result.message))
+      .catch(() => {});
 
   return (
     <>
-      <Card style={styles.pad12}>
-        <AppText mono sm muted bold style={styles.workingAs}>
-          WORKING AS
+      {peopleOptions.length > 0 && (
+        <SelectField
+          label="Whose day"
+          value={person}
+          options={peopleOptions}
+          onChange={setPerson}
+          placeholder="My own day"
+        />
+      )}
+      {!!person && !!day && (
+        <AppText sm muted style={styles.viewing}>
+          {'You are looking at ' + day.person.name + "'s day. Only they can check in and out."}
         </AppText>
-        <View style={styles.people}>
-          {people.map(name => (
-            <Chip
-              key={name}
-              on={person === name}
-              label={name}
-              onPress={() => setPerson(name)}
-            />
-          ))}
-        </View>
-        <AppText sm muted style={styles.demoNote}>
-          Demo control. Once login is in place, each person sees only their own day.
-        </AppText>
-      </Card>
+      )}
 
       <View style={styles.hero}>
         <AppText mono sm bold color={colors.headerSub}>
-          {'TODAY · ' + dayLabel(TODAY).toUpperCase()}
+          {'TODAY' + (day ? ' · ' + dayLabel(day.date).toUpperCase() : '') + (day?.hq ? ' · ' + day.hq.toUpperCase() : '')}
         </AppText>
         <AppText xl color={colors.white} style={styles.heroCount}>
           {doneCount + ' of ' + today.length + ' visits done'}
@@ -228,34 +261,49 @@ export default function VisitsScreen({toast}: Props) {
         </View>
       </View>
 
-      {today.length ? (
-        today.map((visit: any, index: number) => (
+      {dayQuery.isLoading ? (
+        <Skeleton kind="day" />
+      ) : dayQuery.error && !day ? (
+        <Card style={styles.loading}>
+          <AppText bold>{errorText(dayQuery.error)}</AppText>
+          <View style={styles.retry}>
+            <Button title="Try again" icon="refresh" small variant="outline" onPress={() => dayQuery.refetch()} />
+          </View>
+        </Card>
+      ) : today.length ? (
+        today.map((visit, index) => (
           <VisitCard
             key={visit.id}
             visit={visit}
             index={index}
-            visits={visits}
-            checkingOut={checkingOutId === visit.id}
+            noResult={options?.no_result || NO_LIST}
+            canAct={canAct}
+            checkingOut={false}
             onCheckIn={() => startCheckIn(visit)}
-            onCheckOut={() => checkOut(visit)}
+            onCheckOut={() => startCheckOut(visit)}
             onAddNotes={() => setReport(newReportDraft(visit))}
             onViewPhoto={() => setProofVisit(visit)}
+            onRemove={visit.src === 'unplanned' && visit.st === 'planned' ? () => remove(visit) : undefined}
           />
         ))
       ) : (
         <Card style={styles.noVisits}>
           <AppText bold>No visits planned for today</AppText>
           <AppText sm muted style={styles.noVisitsText}>
-            {"Publish today's tour plan to the DCR, or add an unplanned visit."}
+            {day?.tour_plan && !day.tour_plan.published
+              ? "Today's tour plan is not published yet. Publish it to the DCR, or add an unplanned visit."
+              : "Publish today's tour plan to the DCR, or add an unplanned visit."}
           </AppText>
         </Card>
       )}
-      <Button
-        variant="outline"
-        icon="add"
-        title="Add unplanned visit"
-        onPress={() => setUnplanned('')}
-      />
+      {canAct && (
+        <Button
+          variant="outline"
+          icon="add"
+          title="Add unplanned visit"
+          onPress={() => setUnplanned('')}
+        />
+      )}
 
       <AppText bold style={styles.heading}>
         Upcoming in the DCR
@@ -264,7 +312,7 @@ export default function VisitsScreen({toast}: Props) {
         Published tour plans and follow-up meetings booked at check-out
       </AppText>
       {upcoming.length ? (
-        upcoming.map((visit: any) => <UpcomingVisitCard key={visit.id} visit={visit} />)
+        upcoming.map(visit => <UpcomingVisitCard key={visit.id} visit={visit} />)
       ) : (
         <Card style={styles.pad14}>
           <AppText sm muted>
@@ -274,12 +322,12 @@ export default function VisitsScreen({toast}: Props) {
       )}
 
       <AppText bold style={styles.heading}>
-        Visit quality · last 30 days
+        {'Visit quality · last ' + rules.repeatDays + ' days'}
       </AppText>
       <AppText sm muted style={styles.subheading}>
-        {person + (summary.sample ? ' · includes SAMPLE visits' : '')}
+        {day ? day.person.name : ''}
       </AppText>
-      {summary.n ? (
+      {summary && summary.n ? (
         <Card style={styles.pad12}>
           <View style={styles.statGrid}>
             {[
@@ -302,7 +350,7 @@ export default function VisitsScreen({toast}: Props) {
           <AppText mono sm muted bold style={styles.byPurpose}>
             BY PURPOSE
           </AppText>
-          {summary.byP.map((row: any) => (
+          {summary.byP.map(row => (
             <View key={row.k} style={styles.purposeRow}>
               <AppText sm style={styles.flex}>
                 {row.k}
@@ -316,7 +364,7 @@ export default function VisitsScreen({toast}: Props) {
       ) : (
         <Card style={styles.pad14}>
           <AppText sm muted>
-            No completed visits in the last 30 days.
+            {'No completed visits in the last ' + rules.repeatDays + ' days.'}
           </AppText>
         </Card>
       )}
@@ -327,32 +375,38 @@ export default function VisitsScreen({toast}: Props) {
         </AppText>
         <AppText sm muted style={styles.howText}>
           {'A live selfie from the front camera (the gallery is never offered), GPS position and accuracy, and the time, at check-in and again at check-out. Check-ins more than ' +
-            RULES.range +
+            rules.range +
             " m from the client's recorded location need a reason and are flagged. Checking out more than " +
-            RULES.outRange +
+            rules.outRange +
             ' m from where you checked in, a mock-location app, weak GPS and visits under ' +
-            RULES.shortMin +
-            ' minutes are flagged. These limits are assumed and can be changed.'}
+            rules.shortMin +
+            ' minutes are flagged.'}
         </AppText>
       </View>
 
       <CheckInSheet
         state={checkIn}
         setState={setCheckIn}
-        onRetry={startCheckIn}
-        patchVisit={patchVisit}
-        toast={toast}
+        onOpenCamera={openCamera}
+        onRetryLocation={() => checkIn && locate(checkIn.v)}
+        onSubmit={submitCheckIn}
+        saving={checkingIn}
+        rules={rules}
+        // Asked once a day: before the first check-in.
+        hqTypes={day && !day.hq ? options?.hq_types || NO_LIST : NO_LIST}
+      />
+
+      <CheckOutSheet
+        visit={checkingOut}
+        onClose={() => setCheckingOut(null)}
+        onSubmit={submitCheckOut}
+        saving={savingCheckOut}
+        error={checkOutError}
       />
 
       <VisitProofSheet visit={proofVisit} onClose={() => setProofVisit(null)} />
 
-      <VisitReportSheet
-        draft={report}
-        setDraft={setReport}
-        visits={visits}
-        setVisits={setVisits}
-        toast={toast}
-      />
+      <VisitReportSheet draft={report} setDraft={setReport} options={options} />
 
       <Sheet
         visible={unplanned !== null}
@@ -361,7 +415,7 @@ export default function VisitsScreen({toast}: Props) {
         footer={
           <>
             <Button variant="outline" title="Cancel" onPress={() => setUnplanned(null)} />
-            <Button variant="gold" title="Add to today" onPress={addUnplanned} />
+            <Button variant="gold" title="Add to today" loading={adding} onPress={addUnplanned} />
           </>
         }>
         <AppText sm muted style={styles.unplannedNote}>
@@ -382,9 +436,9 @@ const styles = StyleSheet.create({
   flex: {flex: 1},
   pad12: {padding: ms(12)},
   pad14: {padding: ms(14)},
-  workingAs: {marginBottom: vs(6)},
-  people: {flexDirection: 'row', flexWrap: 'wrap', gap: ms(6)},
-  demoNote: {marginTop: vs(8), fontSize: fs(11.5)},
+  viewing: {marginTop: vs(-6), marginBottom: vs(10)},
+  loading: {alignItems: 'center', padding: ms(26), gap: ms(8)},
+  retry: {flexDirection: 'row', width: ms(170)},
   hero: {
     backgroundColor: colors.deep,
     borderRadius: ms(18),

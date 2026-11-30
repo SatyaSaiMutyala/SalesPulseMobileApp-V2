@@ -1,74 +1,58 @@
 import React, {useState} from 'react';
-import {Pressable, StyleSheet, View} from 'react-native';
-import {AppText, Button, SearchBar, Sheet} from '../../components/ui';
-import {CUSTS} from '../../services/pricing';
+import {ActivityIndicator, Pressable, StyleSheet, View} from 'react-native';
+import {AppText, Button, SearchBar, Sheet, showSnack} from '../../components/ui';
+import {useCreateQuoteMutation, useQuoteCustomersInfiniteQuery} from '../../features/quotes/quotesApi';
+import type {QuoteCustomer} from '../../features/quotes/quotesApi';
+import {useDebounced} from '../../hooks/useDebounced';
+import {usePagedList} from '../../hooks/usePagedList';
 import {colors, fs, ms, vs} from '../../theme';
 import {OptionChips} from './PricingControls';
-import {LEAD_STAGE_LABEL} from './pricingHelpers';
 
 type Props = {
   visible: boolean;
   onClose: () => void;
-  /** Pipeline leads from the store. */
-  pipeline: any[];
-  /** Called with the draft options once the form is complete. */
-  onStart: (draft: any) => void;
+  /** Called with the new quote's number once the server has started the draft. */
+  onStarted: (quoteNo: string) => void;
 };
 
-/** "New special price request": who it is for (customer or lead) and what kind of price. */
-export function NewQuoteSheet({visible, onClose, pipeline, onStart}: Props) {
-  const [requestFor, setRequestFor] = useState('');
+/**
+ * "New special price request": who it is for and what kind of price. The customer list is the
+ * person's own leads and accounts, searched on the server. "Start quote" creates the draft on
+ * the server, which gives it its number.
+ */
+export function NewQuoteSheet({visible, onClose, onStarted}: Props) {
   const [query, setQuery] = useState('');
-  const [picked, setPicked] = useState<any>(null);
+  const [picked, setPicked] = useState<QuoteCustomer | null>(null);
   const [subject, setSubject] = useState('Test');
   const [error, setError] = useState('');
+  const [createQuote, {isLoading: starting}] = useCreateQuoteMutation();
 
-  // Active accounts: the customer master plus accounts won in the pipeline that are not in it yet.
-  const customers = [
-    ...CUSTS.map((customer: any) => ({n: customer[0], code: customer[1], x: customer[1]})),
-    ...pipeline
-      .filter(
-        (lead: any) =>
-          lead.st === 'acc' &&
-          !CUSTS.some((customer: any) => customer[0].toLowerCase() === String(lead.n).toLowerCase()),
-      )
-      .map((lead: any) => ({n: lead.n, code: lead.code || lead.id, x: lead.code || lead.id})),
-  ];
-  const leads = pipeline
-    .filter((lead: any) => LEAD_STAGE_LABEL[lead.st])
-    .map((lead: any) => ({
-      n: lead.n,
-      code: lead.id,
-      lead: lead.id,
-      owner: lead.o,
-      x: lead.id + ' · ' + LEAD_STAGE_LABEL[lead.st],
-    }));
-  const matches = (requestFor === 'Lead' ? leads : customers).filter(
-    (entry: any) => !query || (entry.n + ' ' + entry.x).toLowerCase().includes(query.trim().toLowerCase()),
+  const search = useDebounced(query.trim(), 350);
+  const list = usePagedList<QuoteCustomer>(
+    useQuoteCustomersInfiniteQuery as any,
+    {search, per_page: 8},
+    {skip: !visible || !!picked},
   );
 
   const start = () => {
-    if (!requestFor) {
-      setError('Choose whether this is for a customer or a lead.');
+    if (starting) {
       return;
     }
     if (!picked) {
-      setError('Choose the ' + requestFor.toLowerCase() + '.');
+      setError('Choose the customer or lead.');
       return;
     }
-    onStart({
-      cust: picked.n,
-      code: picked.code,
-      sub: subject,
-      lead: picked.lead || '',
-      owner: picked.owner || '',
-      reqFor: requestFor,
-    });
-    setRequestFor('');
-    setQuery('');
-    setPicked(null);
-    setSubject('Test');
-    setError('');
+    createQuote({lead: picked.lead, sub: subject})
+      .unwrap()
+      .then(result => {
+        showSnack(result.message);
+        setQuery('');
+        setPicked(null);
+        setSubject('Test');
+        setError('');
+        onStarted(result.data.id);
+      })
+      .catch(() => {}); // the snackbar has said why
   };
 
   return (
@@ -79,100 +63,85 @@ export function NewQuoteSheet({visible, onClose, pipeline, onStart}: Props) {
       footer={
         <>
           <Button variant="outline" title="Cancel" onPress={onClose} />
-          <Button variant="gold" title="Start quote" onPress={start} />
+          <Button variant="gold" title={starting ? 'Starting…' : 'Start quote'} loading={starting} onPress={start} />
         </>
       }>
-      <OptionChips
-        label="1. Request for *"
-        value={requestFor}
-        onChange={value => {
-          setRequestFor(value);
-          setPicked(null);
-          setQuery('');
-          setError('');
-        }}
-        options={[
-          ['Customer', 'Customer'],
-          ['Lead', 'Lead'],
-        ]}
-      />
-      {!!requestFor && (
-        <>
-          <AppText bold style={styles.label}>
-            2. {requestFor} *
+      <AppText bold style={styles.label}>
+        1. Customer or lead *
+      </AppText>
+      {picked ? (
+        <Pressable onPress={() => setPicked(null)} style={styles.picked}>
+          <View style={styles.flex}>
+            <AppText bold>{picked.name}</AppText>
+            <AppText sm muted>
+              {picked.is_account ? picked.code : picked.lead + ' · lead'}
+              {picked.place ? ' · ' + picked.place : ''}
+            </AppText>
+          </View>
+          <AppText sm bold color={colors.green}>
+            Change
           </AppText>
-          {picked ? (
-            <Pressable onPress={() => setPicked(null)} style={styles.picked}>
-              <View style={styles.flex}>
-                <AppText bold>{picked.n}</AppText>
+        </Pressable>
+      ) : (
+        <>
+          <SearchBar value={query} onChangeText={setQuery} placeholder="Search name, client code or lead number" />
+          <View style={styles.results}>
+            {list.isLoading ? (
+              <View style={styles.noMatch}>
+                <ActivityIndicator color={colors.green} />
+              </View>
+            ) : (
+              list.rows.map((entry, index) => (
+                <Pressable
+                  key={entry.lead}
+                  onPress={() => {
+                    setPicked(entry);
+                    setError('');
+                  }}
+                  accessibilityRole="button"
+                  accessibilityLabel={entry.name}
+                  style={[styles.result, {borderTopWidth: index ? 1 : 0}]}>
+                  <AppText bold sm>
+                    {entry.name}
+                  </AppText>
+                  <AppText sm muted>
+                    {entry.is_account ? entry.code : entry.lead + ' · lead'}
+                    {entry.place ? ' · ' + entry.place : ''}
+                  </AppText>
+                </Pressable>
+              ))
+            )}
+            {!list.isLoading && !list.rows.length && (
+              <View style={styles.noMatch}>
                 <AppText sm muted>
-                  {picked.x}
+                  {list.error ? list.error.message : 'No lead or account of yours matches.'}
                 </AppText>
               </View>
-              <AppText sm bold color={colors.green}>
-                Change
-              </AppText>
-            </Pressable>
-          ) : (
-            <>
-              <SearchBar
-                value={query}
-                onChangeText={setQuery}
-                placeholder={
-                  requestFor === 'Lead' ? 'Search lead name or number' : 'Search customer name or client code'
-                }
-              />
-              <View style={styles.results}>
-                {matches.slice(0, 7).map((entry: any, index: number) => (
-                  <Pressable
-                    key={entry.code + index}
-                    onPress={() => {
-                      setPicked(entry);
-                      setError('');
-                    }}
-                    style={[styles.result, {borderTopWidth: index ? 1 : 0}]}>
-                    <AppText bold sm>
-                      {entry.n}
-                    </AppText>
-                    <AppText sm muted>
-                      {entry.x}
-                    </AppText>
-                  </Pressable>
-                ))}
-                {!matches.length && (
-                  <View style={styles.noMatch}>
-                    <AppText sm muted>
-                      No {requestFor.toLowerCase()} matches.
-                    </AppText>
-                  </View>
-                )}
-              </View>
-              <AppText sm muted style={styles.note}>
-                {matches.length > 7
-                  ? `Showing 7 of ${matches.length}. Type to narrow.`
-                  : `${matches.length} ${requestFor.toLowerCase()}${matches.length === 1 ? '' : 's'}`}
-                {requestFor === 'Lead' ? ' · leads up to In Negotiation' : ' · active accounts'}
-              </AppText>
-            </>
-          )}
-          {requestFor === 'Lead' && !!picked && (
-            <AppText sm muted style={styles.note}>
-              This is a prospect, so there is no client code yet. Once the contract is signed and a client code is
-              created, the approved prices are applied to that code.
-            </AppText>
-          )}
-          <OptionChips
-            label="3. Price request for"
-            value={subject}
-            onChange={setSubject}
-            options={[
-              ['Test', 'Test'],
-              ['Package', 'Package'],
-              ['Profile', 'Profile'],
-            ]}
-          />
+            )}
+          </View>
+          <AppText sm muted style={styles.note}>
+            {list.total > list.rows.length
+              ? `Showing ${list.rows.length} of ${list.total.toLocaleString('en-IN')}. Type to narrow.`
+              : `${list.total} of your leads and accounts`}
+          </AppText>
         </>
       )}
+      {!!picked && !picked.is_account && (
+        <AppText sm muted style={styles.note}>
+          This is a prospect, so there is no client code yet. Once the contract is signed and a client code is
+          created, the approved prices are applied to that code.
+        </AppText>
+      )}
+      <OptionChips
+        label="2. Price request for"
+        value={subject}
+        onChange={setSubject}
+        options={[
+          ['Test', 'Test'],
+          ['Package', 'Package'],
+          ['Profile', 'Profile'],
+        ]}
+      />
       {!!error && (
         <AppText sm bold color={colors.bad}>
           {error}

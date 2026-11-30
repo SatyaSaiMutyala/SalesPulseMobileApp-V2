@@ -16,6 +16,7 @@ export function PipelineHub() {
       <SectionHeader title="Corporate" />
       <HubList
         items={[
+          ['Corporate Leads', 'CorpLeads', 'flag'],
           ['Corporate Pipeline', 'CorpPipeline', 'list'],
           ['Corporate Accounts', 'CorpAccounts', 'business'],
           ['Corporate Contacts', 'CorpContacts', 'id-card'],

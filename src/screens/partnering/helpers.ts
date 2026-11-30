@@ -2,12 +2,6 @@ import type React from 'react';
 import type {PillTone} from '../../components/ui';
 import {inrL} from '../../services/partnering';
 
-/** The prototype's fixed "today". */
-export const TODAY = '23 Nov 2026';
-
-/** Day and month only, as stamped on trail entries ("23 Nov"). */
-export const TODAY_SHORT = TODAY.slice(0, 6);
-
 export const STATUSES = [
   'All',
   'Draft',
@@ -29,23 +23,17 @@ export const STATUS_TONE: Record<string, PillTone> = {
   Declined: 'bad',
 };
 
-export type Role = 'sales' | 'cgo' | 'cfo' | 'cmd';
-
-/** Which role a request is waiting on, by status. */
-export const STATUS_OWNER: Record<string, Role> = {
-  'With CGO': 'cgo',
-  'With CFO': 'cfo',
-  'With CMD': 'cmd',
+/** The desk a request is waiting on, by status. */
+export const STATUS_OWNER: Record<string, string> = {
+  'With CGO': 'CGO',
+  'With CFO': 'CFO',
+  'With CMD': 'CMD',
 };
 
-export const ROLE_LABEL: Record<Role, string> = {
-  sales: 'Salesperson',
-  cgo: 'CGO',
-  cfo: 'CFO',
-  cmd: 'CMD',
-};
-
-export const ROLES: Role[] = ['sales', 'cgo', 'cfo', 'cmd'];
+/** The request's own fields: what a save sends (the number, status and trail stay on the server). */
+export const FORM_KEYS = [
+  'f', 'title', 'city', 'state', 'loc', 'golive', 'ct', 'dm', 'rv', 'vc', 'ramp', 'cx', 'dep', 'pre', 'ox', 'just', 'fit', 'risk',
+];
 
 export const STEPS = [
   'Format & identity',

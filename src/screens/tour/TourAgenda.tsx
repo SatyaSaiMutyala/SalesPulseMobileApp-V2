@@ -1,28 +1,32 @@
 import React from 'react';
 import {StyleSheet, View} from 'react-native';
 import {AppText, Card} from '../../components/ui';
+import type {TourPlan} from '../../features/tour/tourApi';
 import {colors, fs, ms, s, vs} from '../../theme';
+import {todayISO} from '../../utils/dates';
 import {Avatar, StatusBadge} from './TourParts';
 import {
   MONTHS_LONG,
   MONTHS_SHORT,
-  TODAY,
   WEEKDAYS,
   dateParts,
   needsAttention,
   travelAllowance,
 } from './tourHelpers';
 
-type Props = {plans: any[]; onOpen: (plan: any) => void};
+type Props = {plans: TourPlan[]; onOpen: (plan: TourPlan) => void};
 
 /** Plans as cards, grouped under a month heading. */
 export function TourAgenda({plans, onOpen}: Props) {
+  const today = todayISO();
+  // A plan from old data can have no date; it is shown under today, as on the website.
+  const dayOf = (plan: TourPlan) => plan.date || today;
   return (
     <>
       {plans.map((plan, index) => {
-        const parts = dateParts(plan.date);
-        const isToday = plan.date === TODAY;
-        const prev = index > 0 ? dateParts(plans[index - 1].date) : null;
+        const parts = dateParts(dayOf(plan));
+        const isToday = dayOf(plan) === today;
+        const prev = index > 0 ? dateParts(dayOf(plans[index - 1])) : null;
         const startsMonth = !prev || prev.y !== parts.y || prev.m !== parts.m;
         const unnamed = plan.total - plan.calls.length;
         return (
@@ -36,7 +40,7 @@ export function TourAgenda({plans, onOpen}: Props) {
                   {'· '}
                   {
                     plans.filter(other => {
-                      const o = dateParts(other.date);
+                      const o = dateParts(dayOf(other));
                       return o.y === parts.y && o.m === parts.m;
                     }).length
                   }
@@ -82,7 +86,7 @@ export function TourAgenda({plans, onOpen}: Props) {
               </View>
 
               <View style={styles.callsRow}>
-                {plan.calls.map((call: string, i: number) => (
+                {plan.calls.map((call, i) => (
                   <React.Fragment key={i}>
                     {i > 0 && <AppText muted>→</AppText>}
                     <View style={styles.callChip}>
@@ -96,7 +100,7 @@ export function TourAgenda({plans, onOpen}: Props) {
                         </AppText>
                       </View>
                       <AppText sm bold>
-                        {call}
+                        {call.name}
                       </AppText>
                     </View>
                   </React.Fragment>
@@ -116,7 +120,7 @@ export function TourAgenda({plans, onOpen}: Props) {
                       </View>
                       <AppText sm bold color="#6B4200">
                         {unnamed > 0
-                          ? unnamed + ' call not named'
+                          ? unnamed + (unnamed > 1 ? ' calls not named' : ' call not named')
                           : 'No calls planned'}
                       </AppText>
                     </View>

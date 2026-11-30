@@ -1,6 +1,7 @@
 import React from 'react';
 import {Pressable, StyleSheet, View} from 'react-native';
-import {AppText, Field, Icon} from '../../components/ui';
+import {AppText, DateField, Field, Icon} from '../../components/ui';
+import {todayISO} from '../../utils/dates';
 import {ORGT, PURP, STATES, TYPES} from '../../services/camps';
 import {colors, ms, vs} from '../../theme';
 import {FormChoice, FormField, StepLabel, WizardStepProps} from './CampWizardBits';
@@ -9,6 +10,10 @@ import {digitsOnly, str} from './campHelpers';
 /** Step 1: camp type, the camp itself and the organiser. */
 export function CampStepBasics(wizard: WizardStepProps) {
   const {form, errors, setForm, setErrors, setField} = wizard;
+  // A camp is asked for ahead of time: the first day is tomorrow at the earliest.
+  const now = todayISO();
+  const next = new Date(Date.UTC(+now.slice(0, 4), +now.slice(5, 7) - 1, +now.slice(8, 10) + 1));
+  const tomorrow = next.toISOString().slice(0, 10);
   return (
     <>
       <StepLabel text="What kind of camp is it?" />
@@ -56,8 +61,21 @@ export function CampStepBasics(wizard: WizardStepProps) {
       <FormField wizard={wizard} name="title" label="Camp title" placeholder="e.g. Free thyroid screening" />
       <FormChoice wizard={wizard} name="purpose" label="Purpose" options={PURP} />
       <FormField wizard={wizard} name="time" label="Timing" placeholder="e.g. 8:00 am to 12:00 pm" />
-      <FormField wizard={wizard} name="d1" label="First day" hint="YYYY-MM-DD, after today (24 Nov 2026)" />
-      <FormField wizard={wizard} name="d2" label="Last day" hint="YYYY-MM-DD" />
+      <DateField
+        label="First day"
+        value={str(form.d1)}
+        min={tomorrow}
+        onChange={date => setField('d1', date)}
+        error={errors.d1 || undefined}
+        hint="Any day after today"
+      />
+      <DateField
+        label="Last day"
+        value={str(form.d2)}
+        min={str(form.d1) || tomorrow}
+        onChange={date => setField('d2', date)}
+        error={errors.d2 || undefined}
+      />
       <StepLabel text="Organiser" />
       <FormField wizard={wizard} name="org" label="Organiser name" placeholder="Company, society, club or doctor" />
       <FormChoice wizard={wizard} name="orgt" label="Organiser type" options={ORGT} />

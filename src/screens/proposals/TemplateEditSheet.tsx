@@ -1,6 +1,13 @@
 import React from 'react';
 import {Pressable, ScrollView, StyleSheet} from 'react-native';
-import {AppText, Button, Card, ChoiceChips, Field, Sheet} from '../../components/ui';
+import {
+  AppText,
+  Button,
+  Card,
+  ChoiceChips,
+  Field,
+  Sheet,
+} from '../../components/ui';
 import {colors, ms, s, vs} from '../../theme';
 import {BUILTIN_FIELDS, parseTemplate} from './proposalHelpers';
 
@@ -20,15 +27,28 @@ const INSERTS: [string, string][] = [
 type Props = {
   /** The template being created / edited; null when the sheet is closed. */
   template: any;
+  /** The categories a template can be filed under (the server's). */
+  categories: string[];
   error: string;
+  saving?: boolean;
   onChange: (template: any) => void;
   onCancel: () => void;
   onSave: () => void;
 };
 
-export function TemplateEditSheet({template, error, onChange, onCancel, onSave}: Props) {
+export function TemplateEditSheet({
+  template,
+  categories,
+  error,
+  saving,
+  onChange,
+  onCancel,
+  onSave,
+}: Props) {
   const parsed = template ? parseTemplate(template.src) : null;
-  const toFill = parsed ? parsed.f.filter(field => !BUILTIN_FIELDS[field.k]) : [];
+  const toFill = parsed
+    ? parsed.f.filter(field => !BUILTIN_FIELDS[field.k])
+    : [];
   return (
     <Sheet
       visible={!!template}
@@ -37,7 +57,12 @@ export function TemplateEditSheet({template, error, onChange, onCancel, onSave}:
       footer={
         <>
           <Button variant="outline" title="Cancel" onPress={onCancel} />
-          <Button variant="gold" title="Save template" onPress={onSave} />
+          <Button
+            variant="gold"
+            title="Save template"
+            loading={saving}
+            onPress={onSave}
+          />
         </>
       }>
       {template && parsed && (
@@ -51,7 +76,7 @@ export function TemplateEditSheet({template, error, onChange, onCancel, onSave}:
             label="Category"
             value={template.cat}
             onChange={cat => onChange({...template, cat})}
-            options={['Corporate', 'Packages', 'Clinic', 'Other']}
+            options={categories}
           />
           <Field
             label="Short description"
@@ -62,6 +87,8 @@ export function TemplateEditSheet({template, error, onChange, onCancel, onSave}:
             Insert a fill-in field
           </AppText>
           <ScrollView
+            bounces={false}
+            overScrollMode="never"
             horizontal
             showsHorizontalScrollIndicator={false}
             style={styles.insertScroll}
@@ -69,7 +96,9 @@ export function TemplateEditSheet({template, error, onChange, onCancel, onSave}:
             {INSERTS.map(([label, token]) => (
               <Pressable
                 key={label}
-                onPress={() => onChange({...template, src: template.src + token})}
+                onPress={() =>
+                  onChange({...template, src: template.src + token})
+                }
                 style={styles.chip}>
                 <AppText sm bold>
                   {label}
@@ -86,10 +115,11 @@ export function TemplateEditSheet({template, error, onChange, onCancel, onSave}:
           />
           <Card tint={0} style={styles.pad10}>
             <AppText sm bold>
-              {toFill.length} field{toFill.length === 1 ? '' : 's'} the salesperson will
-              fill
+              {toFill.length} field{toFill.length === 1 ? '' : 's'} the
+              salesperson will fill
               {parsed.tbl
-                ? ' · ' + (parsed.tbl === 'ratecard' ? 'rate card' : 'items table')
+                ? ' · ' +
+                  (parsed.tbl === 'ratecard' ? 'rate card' : 'items table')
                 : ''}
             </AppText>
             <AppText sm muted>

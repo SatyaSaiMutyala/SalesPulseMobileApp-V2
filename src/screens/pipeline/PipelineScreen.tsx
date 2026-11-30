@@ -1,4 +1,4 @@
-import React, {useMemo, useState} from 'react';
+import React, {useState} from 'react';
 import {Pressable, ScrollView, Share, StyleSheet, View} from 'react-native';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import {
@@ -12,41 +12,76 @@ import {
   Screen,
   SearchBar,
   Segmented,
-  useToast,
+  Skeleton,
 } from '../../components/ui';
-import {pipelineCounts} from '../../data';
-import {useAppStore} from '../../store/AppStore';
+import {
+  useLeadAttentionQuery,
+  useLeadOptionsQuery,
+  useLeadsInfiniteQuery,
+} from '../../features/leads/leadsApi';
+import type {Lead, LeadStats} from '../../features/leads/types';
+import {useDebounced} from '../../hooks/useDebounced';
+import {usePagedList} from '../../hooks/usePagedList';
 import {colors, ms, s, vs} from '../../theme';
 import {LeadCard} from './LeadCard';
 import {NewLeadSheet} from './NewLeadSheet';
 import {PipelineFilterSheet, PipelineFilters} from './PipelineFilterSheet';
-import {
-  ACCOUNT_STAGES,
-  CLOSE_DATE_STAGES,
-  ST,
-  STAGE_LIMITS,
-  TODAY,
-  daysInStage,
-  health,
-  isQuiet,
-  nextActionOverdue,
-  readyToMove,
-  reviewDue,
-  shortINR,
-} from './pipelineHelpers';
+import {ACCOUNT_STAGES, CLOSE_DATE_STAGES, ST, shortINR} from './pipelineHelpers';
 
 export {ST, TODAY, health} from './pipelineHelpers';
 
-const SORTS: [string, string][] = [
-  ['', 'Default'],
-  ['n', 'Name'],
-  ['v', 'Value'],
-  ['c', 'Close date'],
-  ['a', 'Days in stage'],
+/** [key, label, what the server is asked to sort by] */
+const SORTS: [string, string, string][] = [
+  ['', 'Default', ''],
+  ['n', 'Name', 'name'],
+  ['v', 'Value', '-value'],
+  ['c', 'Close date', 'close'],
+  // Oldest in the stage first = most days in the stage.
+  ['a', 'Days in stage', 'since'],
 ];
 
 const DORMANT_OPTIONS = [30, 45, 60, 90];
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 20;
+const NO_STATS: LeadStats = {total: 0, valued: 0, value: 0, weighted: 0, stalled: 0, close_passed: 0, ready: null};
+
+/** One column of the board: the first six leads of a stage. */
+function BoardColumn({
+  stage,
+  label,
+  corp,
+  onOpen,
+}: {
+  stage: string;
+  label: string;
+  corp?: boolean;
+  onOpen: (id: string) => void;
+}) {
+  const list = usePagedList<Lead>(useLeadsInfiniteQuery as any, {
+    per_page: 6,
+    filter: {stage, corp: corp || undefined},
+  });
+  return (
+    <View style={styles.column}>
+      <AppText bold style={styles.columnHead}>
+        {label}{' '}
+        <AppText sm muted>
+          {list.isLoading ? '…' : list.total}
+        </AppText>
+      </AppText>
+      {list.rows.slice(0, 6).map(lead => (
+        <Card key={lead.id} onPress={() => onOpen(lead.id)} style={styles.boardCard}>
+          <AppText bold sm>
+            {lead.n}
+          </AppText>
+          <AppText sm muted>
+            {lead.o}
+          </AppText>
+          <AppText sm>{shortINR(lead.val) || '—'}</AppText>
+        </Card>
+      ))}
+    </View>
+  );
+}
 
 /**
  * Pipeline list, one stage at a time. Also serves the Accounts list (opens on
@@ -55,9 +90,6 @@ const PAGE_SIZE = 10;
 export function PipelineScreen({corp}: {corp?: boolean}) {
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
-  const {pl} = useAppStore();
-  const {toast} = useToast();
-
   const blankFilters: PipelineFilters = {ft: corp ? 'Corporate' : '', fs: '', fo: '', fh: ''};
   const [stage, setStage] = useState<string>(
     (route.params && route.params.st) ||
@@ -67,75 +99,42 @@ export function PipelineScreen({corp}: {corp?: boolean}) {
   const [query, setQuery] = useState('');
   const [filters, setFilters] = useState<PipelineFilters>(blankFilters);
   const [sort, setSort] = useState('');
-  const [pages, setPages] = useState(1);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [newLeadOpen, setNewLeadOpen] = useState(false);
   const [dormantAfter, setDormantAfter] = useState(45);
 
-  const all = useMemo(() => pl.filter(lead => !corp || lead.t === 'Corporate'), [pl, corp]);
-
-  const matchesHealth = (lead: any, flag: string): boolean =>
-    flag === 'nd'
-      ? nextActionOverdue(lead)
-      : flag === 'rv'
-      ? reviewDue(lead)
-      : flag === 'quiet'
-      ? isQuiet(lead, dormantAfter)
-      : health(lead) === flag;
-
-  const filtered = all.filter(
-    lead =>
-      lead.st === stage &&
-      (!filters.ft || lead.t === filters.ft) &&
-      (!filters.fs || lead.s === filters.fs) &&
-      (!filters.fo || lead.o === filters.fo) &&
-      (!filters.fh || matchesHealth(lead, filters.fh)) &&
-      (!query || (lead.n + lead.c + lead.id + lead.city).toLowerCase().includes(query.toLowerCase())),
-  );
-
-  const rows = sort
-    ? [...filtered].sort((a, b) =>
-        sort === 'n'
-          ? a.n.localeCompare(b.n)
-          : sort === 'v'
-          ? b.val - a.val
-          : sort === 'c'
-          ? (a.close || '9999').localeCompare(b.close || '9999')
-          : daysInStage(b) - daysInStage(a),
-      )
-    : filtered;
-
-  // "Needs attention" counts run over every stage, not just the one on screen.
-  const attention = {st: 0, nd: 0, sm: 0, rv: 0, qu: 0};
-  all.forEach(lead => {
-    if (ACCOUNT_STAGES.includes(lead.st)) {
-      if (isQuiet(lead, dormantAfter)) {
-        attention.qu++;
-      }
-      if (reviewDue(lead)) {
-        attention.rv++;
-      }
-      return;
-    }
-    if (health(lead) === 'stalled') {
-      attention.st++;
-    }
-    if (nextActionOverdue(lead)) {
-      attention.nd++;
-    }
-    if (lead.st === 'smp' && daysInStage(lead) >= STAGE_LIMITS.smp[1]) {
-      attention.sm++;
-    }
+  // The server is asked once typing pauses; it searches every lead, not only the ones loaded.
+  const search = useDebounced(query.trim(), 400);
+  const list = usePagedList<Lead>(useLeadsInfiniteQuery as any, {
+    per_page: PAGE_SIZE,
+    search,
+    sort: SORTS.find(entry => entry[0] === sort)![2] || undefined,
+    filter: {
+      stage,
+      type: corp ? undefined : filters.ft || undefined,
+      state: filters.fs || undefined,
+      owner: filters.fo || undefined,
+      health: filters.fh || undefined,
+      corp: corp || undefined,
+      dormant_days: filters.fh === 'quiet' ? dormantAfter : undefined,
+    },
   });
+  const {data: attentionData} = useLeadAttentionQuery({corp: corp || undefined, dormant_days: dormantAfter});
+  const {data: options} = useLeadOptionsQuery();
 
-  const valued = rows.filter(lead => lead.val);
-  const totalValue = valued.reduce((sum, lead) => sum + lead.val, 0);
-  const weightedValue = valued.reduce((sum, lead) => sum + (lead.val * lead.wp) / 100, 0);
-  const readyCount = rows.filter(readyToMove).length;
-  const stalledCount = rows.filter(lead => health(lead) === 'stalled').length;
-  const closePassedCount = rows.filter(
-    lead => lead.close && lead.close < TODAY && CLOSE_DATE_STAGES.includes(lead.st),
-  ).length;
+  const rows = list.rows;
+  const counts = list.counts || {};
+  const stats = (list.stats as LeadStats | undefined) || NO_STATS;
+  // "Needs attention" counts run over every stage, not just the one on screen.
+  const attention = {
+    st: attentionData?.stalled || 0,
+    nd: attentionData?.next_action_overdue || 0,
+    sm: attentionData?.first_sample_overdue || 0,
+    rv: attentionData?.review_due || 0,
+    qu: attentionData?.quiet || 0,
+  };
+  const left = Math.max(0, list.total - rows.length);
+
   const accountStage = ACCOUNT_STAGES.includes(stage);
   const activeFilters = [query, filters.fs, filters.fo, filters.fh, corp ? '' : filters.ft].filter(Boolean).length;
 
@@ -161,10 +160,15 @@ export function PipelineScreen({corp}: {corp?: boolean}) {
           ? 'Accounts'
           : 'Customer Pipeline'
       }
-      subtitle={`${ST.find(entry => entry[0] === stage)![1]} · ${pipelineCounts[stage]?.toLocaleString(
+      subtitle={`${ST.find(entry => entry[0] === stage)![1]} · ${(counts[stage] ?? 0).toLocaleString(
         'en-IN',
       )} in total`}
       back
+      // Real data from the server, so no "SAMPLE DATA" marker.
+      sample={false}
+      // Pull down to fetch the list again.
+      onRefresh={list.refresh}
+      refreshing={list.isRefreshing}
       onBack={() => navigation.goBack()}
       right={
         <Pressable onPress={() => setNewLeadOpen(true)} hitSlop={8} accessibilityLabel="New lead">
@@ -178,16 +182,9 @@ export function PipelineScreen({corp}: {corp?: boolean}) {
       }>
       <Segmented
         value={stage}
-        onChange={key => {
-          setStage(key);
-          setPages(1);
-        }}
-        options={ST.map(([key, label]) => ({
-          key,
-          label,
-          // The corporate view counts its own rows; the full pipeline shows the headline totals.
-          count: corp ? all.filter(lead => lead.st === key).length : pipelineCounts[key],
-        }))}
+        onChange={setStage}
+        // Counts follow the search and filters, so each tab shows what it will list.
+        options={ST.map(([key, label]) => ({key, label, count: counts[key] ?? 0}))}
       />
 
       <Card tint={1} style={styles.attention}>
@@ -197,7 +194,7 @@ export function PipelineScreen({corp}: {corp?: boolean}) {
         <View style={styles.attentionRow}>
           {attentionChip('⚠ # stalled', attention.st, 'stalled')}
           {attentionChip('⏰ # next actions overdue', attention.nd, 'nd')}
-          {attentionChip('🧪 # first samples overdue', attention.sm, 'risk')}
+          {attentionChip('🧪 # first samples overdue', attention.sm, 'sm')}
           {attentionChip('📋 # reviews due', attention.rv, 'rv')}
           {attentionChip('💤 # quiet accounts', attention.qu, 'quiet')}
           {!attention.st && !attention.nd && !attention.sm && !attention.rv && !attention.qu && (
@@ -232,25 +229,25 @@ export function PipelineScreen({corp}: {corp?: boolean}) {
       <Grid>
         <Kpi
           label="In this stage"
-          value={String(rows.length)}
-          sub={activeFilters ? 'matching your filters' : 'loaded'}
+          value={list.isLoading ? '…' : stats.total.toLocaleString('en-IN')}
+          sub={activeFilters ? 'matching your filters' : `${rows.length} loaded`}
           tint={0}
         />
         <Kpi
           label="Value set"
-          value={shortINR(totalValue) || '—'}
-          sub={`${valued.length} with value · weighted ${shortINR(weightedValue) || '—'}`}
+          value={shortINR(stats.value) || '—'}
+          sub={`${stats.valued} with value · weighted ${shortINR(Math.round(stats.weighted)) || '—'}`}
           tint={1}
         />
         <Kpi
           label="Ready for next stage"
-          value={accountStage || stage === 'cli' ? '—' : String(readyCount)}
+          value={accountStage || stage === 'cli' || stats.ready === null ? '—' : String(stats.ready)}
           sub={accountStage ? 'no next stage' : stage === 'cli' ? 'moves when client signs' : 'meet every rule'}
           tint={2}
         />
-        {!accountStage && <Kpi label="Stalled" value={String(stalledCount)} sub="too long in stage" tint={3} />}
+        {!accountStage && <Kpi label="Stalled" value={String(stats.stalled)} sub="too long in stage" tint={3} />}
         {CLOSE_DATE_STAGES.includes(stage) && (
-          <Kpi label="Close date passed" value={String(closePassedCount)} sub="need a new date" tint={3} />
+          <Kpi label="Close date passed" value={String(stats.close_passed)} sub="need a new date" tint={3} />
         )}
       </Grid>
 
@@ -290,7 +287,7 @@ export function PipelineScreen({corp}: {corp?: boolean}) {
         />
       </View>
 
-      <ScrollView
+      <ScrollView bounces={false} overScrollMode="never"
         horizontal
         showsHorizontalScrollIndicator={false}
         style={styles.sortScroll}
@@ -311,49 +308,44 @@ export function PipelineScreen({corp}: {corp?: boolean}) {
       </ScrollView>
 
       {view === 'list' ? (
-        rows.length ? (
-          <>
-            {rows.slice(0, PAGE_SIZE * pages).map(lead => (
+        list.isLoading ? (
+          <Skeleton kind="cards" />
+        ) : list.error && !rows.length ? (
+          <Card style={styles.failed}>
+            <Icon name="cloud-offline-outline" size={30} color={colors.mute} />
+            <AppText bold style={styles.failedText}>
+              {list.error.message}
+            </AppText>
+            <View style={styles.retry}>
+              <Button small variant="outline" icon="refresh" title="Try again" onPress={list.refresh} />
+            </View>
+          </Card>
+        ) : rows.length ? (
+          // Dimmed while a new search or filter is on its way.
+          <View style={list.isSearching && styles.dimmed}>
+            {rows.map(lead => (
               <LeadCard key={lead.id} lead={lead} onPress={() => openLead(lead.id)} />
             ))}
-            {rows.length > PAGE_SIZE * pages && (
-              <Button
-                variant="outline"
-                title={`Show more (${rows.length - PAGE_SIZE * pages} left)`}
-                onPress={() => setPages(pages + 1)}
-              />
+            {list.hasMore && (
+              <View style={styles.more}>
+                <Button
+                  variant="outline"
+                  title={list.isLoadingMore ? 'Loading…' : `Show more (${left.toLocaleString('en-IN')} left)`}
+                  loading={list.isLoadingMore}
+                  onPress={list.loadMore}
+                />
+              </View>
             )}
-          </>
+          </View>
         ) : (
-          <EmptyState text="No businesses match your filters." />
+          <EmptyState text={activeFilters ? 'No businesses match your filters.' : 'No businesses in this stage.'} />
         )
       ) : (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.board}>
-          {ST.map(([key, label]) => {
-            // The board ignores the filters and shows the first six of each stage.
-            const column = all.filter(lead => lead.st === key);
-            return (
-              <View key={key} style={styles.column}>
-                <AppText bold style={styles.columnHead}>
-                  {label}{' '}
-                  <AppText sm muted>
-                    {pipelineCounts[key]}
-                  </AppText>
-                </AppText>
-                {column.slice(0, 6).map(lead => (
-                  <Card key={lead.id} onPress={() => openLead(lead.id)} style={styles.boardCard}>
-                    <AppText bold sm>
-                      {lead.n}
-                    </AppText>
-                    <AppText sm muted>
-                      {lead.o}
-                    </AppText>
-                    <AppText sm>{shortINR(lead.val) || '—'}</AppText>
-                  </Card>
-                ))}
-              </View>
-            );
-          })}
+        <ScrollView bounces={false} overScrollMode="never" horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.board}>
+          {/* The board ignores the filters and shows the first six of each stage. */}
+          {ST.map(([key, label]) => (
+            <BoardColumn key={key} stage={key} label={label} corp={corp} onOpen={openLead} />
+          ))}
         </ScrollView>
       )}
 
@@ -361,6 +353,7 @@ export function PipelineScreen({corp}: {corp?: boolean}) {
         visible={filtersOpen}
         onClose={() => setFiltersOpen(false)}
         corp={corp}
+        options={options}
         filters={filters}
         onChange={setFilters}
         onReset={() => {
@@ -372,16 +365,21 @@ export function PipelineScreen({corp}: {corp?: boolean}) {
         visible={newLeadOpen}
         onClose={() => setNewLeadOpen(false)}
         corp={corp}
-        onDone={id => {
-          toast('Lead created');
-          openLead(id);
-        }}
+        // The server's own message ("Lead LEAD-1234 created.") is shown by the sheet.
+        onDone={openLead}
       />
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  loading: {paddingVertical: vs(40)},
+  failed: {alignItems: 'center', padding: ms(24), gap: ms(6)},
+  failedText: {textAlign: 'center'},
+  // Button stretches with flex: 1, so it needs a row to size against.
+  retry: {flexDirection: 'row', width: s(170), marginTop: vs(8)},
+  dimmed: {opacity: 0.5},
+  more: {flexDirection: 'row'},
   newLead: {
     flexDirection: 'row',
     alignItems: 'center',

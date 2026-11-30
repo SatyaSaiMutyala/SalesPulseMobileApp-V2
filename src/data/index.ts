@@ -28,8 +28,6 @@ export const pricingRequests: any[] = require('./pricingRequests.json');
 export const pipelineLeads: any[] = require('./pipelineLeads.json');
 /** PIN-code → locality / territory / state lookup. */
 export const pins: any = require('./pins.json');
-/** Full customer record for each lead, keyed by lead id. */
-export const leadRecords: Record<string, any> = require('./leadRecords.json');
 /** Test-level profit & loss rows. */
 export const profitability: any = require('./profitability.json');
 /** Headline pipeline counts. */
@@ -41,7 +39,6 @@ export const misReports: any = require('./misReports.json');
 /** Contacts directory. */
 export const contacts: any[] = require('./contacts.json');
 /** Corporate leads. */
-export const corporateLeads: any[] = require('./corporateLeads.json');
 /** Daily call reports. */
 export const dcrReports: any = require('./dcrReports.json');
 /** DCR attendance. */
@@ -50,13 +47,9 @@ export const attendance: any[] = require('./attendance.json');
 export const expenses: Record<string, any[]> = require('./expenses.json');
 /** My Team members. */
 export const team: any[] = require('./team.json');
-/** Partnering requests: policy book, questions and seeded rows. */
-export const partneringData: any = require('./partnering.json');
 /** New-test requests. */
 export const testRequests: any[] = require('./testRequests.json');
 /** Broadcast: geography, employees, templates and sent messages. */
 export const broadcast: any = require('./broadcast.json');
-/** Proposals: templates, catalogue, clients, users. */
-export const proposals: any = require('./proposals.json');
 /** AI Sales Analysis: tabs and metric definitions. */
 export const aiAnalysis: any = require('./aiAnalysis.json');

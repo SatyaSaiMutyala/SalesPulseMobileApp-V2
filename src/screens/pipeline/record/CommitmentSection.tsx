@@ -1,18 +1,17 @@
 import React, {useState} from 'react';
 import {Pressable, StyleSheet, View} from 'react-native';
-import {AppText, Card, Pill} from '../../../components/ui';
+import {AppText, Button, Card, Pill, Skeleton} from '../../../components/ui';
 import type {PillTone} from '../../../components/ui';
+import {useAccountCommitmentsQuery} from '../../../features/accounts/accountFiguresApi';
+import type {CommitmentQuote} from '../../../features/accounts/accountFiguresApi';
 import {colors, fs, ms, s, vs} from '../../../theme';
 import {
-  CURRENT_FY,
   CardHeader,
   Cell,
   Chip,
   ChipRow,
-  NoFigures,
   SectionProps,
   SubHeader,
-  TODAY,
   commitQty,
   fyLabel,
   meetTone,
@@ -20,7 +19,9 @@ import {
 } from './helpers';
 
 /*
- * A quote (`record.cmt[]`): {id, v, demo, d: approved on, bs: basis label,
+ * The quotes come from the server (features/accounts/accountFiguresApi.ts): the commitment is the
+ * approved Special Price Request's, the purchases are the billing feed's.
+ * A quote: {id, v, d: approved on, bs: basis label,
  *   basis: 'overall' | 'test' | 'ladder', mv: monthly value, start, end, pc: achieved %,
  *   vd: [verdict key, verdict label], ended, nA: lines with a commitment, nBad, lines[]}
  * A line: {n, lp: list price, rp: special price, cm: committed / month, ck: 'val' | 'vol',
@@ -40,19 +41,18 @@ const VERDICT_TONE: Record<string, PillTone> = {
   nc: 'neutral',
 };
 
-const PERIOD_RANGE: Record<Period, [string, string]> = {
-  all: ['0000', '9999'],
-  fy: [CURRENT_FY + '-04-01', CURRENT_FY + 1 + '-03-31'],
-  pfy: [CURRENT_FY - 1 + '-04-01', CURRENT_FY + '-03-31'],
-  '12': ['2025-11-24', TODAY],
-};
+/** A day 364 days before `iso` (the website's "last 12 months"). */
+const yearBefore = (iso: string): string => new Date(Date.parse(iso + 'T00:00:00Z') - 364 * 864e5).toISOString().slice(0, 10);
 
-const PERIODS: [Period, string][] = [
-  ['all', 'All time'],
-  ['fy', fyLabel(CURRENT_FY)],
-  ['pfy', fyLabel(CURRENT_FY - 1)],
-  ['12', 'Last 12 months'],
-];
+/** First and last approval day of each period, from the server's today and financial year. */
+const periodRange = (period: Period, today: string, fy: number): [string, string] =>
+  period === 'fy'
+    ? [fy + '-04-01', fy + 1 + '-03-31']
+    : period === 'pfy'
+    ? [fy - 1 + '-04-01', fy + '-03-31']
+    : period === '12'
+    ? [yearBefore(today), today]
+    : ['0000', '9999'];
 
 /** Period and expanded rows; held by the record so they survive switching tabs. */
 export function useCommitmentView() {
@@ -71,12 +71,33 @@ const SUBTITLE =
   'Every special-price quote, what the customer promised, and whether it was kept';
 
 /** "Commitment analysis" tab. */
-export function CommitmentSection({lead, record, view}: Props) {
-  if (!record) {
-    return <NoFigures />;
+export function CommitmentSection({lead, view}: Props) {
+  const {data, isError, refetch} = useAccountCommitmentsQuery(lead.id);
+  if (!data) {
+    return (
+      <Card>
+        <CardHeader title={TITLE} subtitle={SUBTITLE} />
+        {isError ? (
+          <>
+            <AppText sm muted style={styles.noBilling}>
+              The commitments could not be loaded.
+            </AppText>
+            <Button small variant="outline" title="Try again" onPress={refetch} />
+          </>
+        ) : (
+          <Skeleton kind="lines" count={6} />
+        )}
+      </Card>
+    );
   }
-  const quotes: any[] = record.cmt;
-  const [from, to] = PERIOD_RANGE[view.period];
+  const quotes: CommitmentQuote[] = data.quotes;
+  const [from, to] = periodRange(view.period, data.today, data.current_fy);
+  const PERIODS: [Period, string][] = [
+    ['all', 'All time'],
+    ['fy', fyLabel(data.current_fy)],
+    ['pfy', fyLabel(data.current_fy - 1)],
+    ['12', 'Last 12 months'],
+  ];
 
   if (!quotes.length) {
     return (
@@ -112,12 +133,11 @@ export function CommitmentSection({lead, record, view}: Props) {
   return (
     <Card>
       <CardHeader title={TITLE} subtitle={SUBTITLE} />
-      <View style={styles.pills}>
-        {quotes.some(q => q.demo) && (
-          <Pill label="DEMO COMMITMENTS" tone="blue" />
-        )}
-        <Pill label="SAMPLE ACTUALS" tone="warn" />
-      </View>
+      {!data.has_billing && (
+        <AppText sm muted style={styles.noBilling}>
+          No billing has been received for this customer yet, so every actual below is zero.
+        </AppText>
+      )}
       <ChipRow>
         {PERIODS.map(([key, label]) => (
           <Chip
@@ -411,12 +431,7 @@ function MonthTable({months, kind}: {months: any[]; kind: string}) {
 const styles = StyleSheet.create({
   flex: {flex: 1},
   wrapRow: {flexDirection: 'row', flexWrap: 'wrap'},
-  pills: {
-    flexDirection: 'row',
-    gap: ms(6),
-    flexWrap: 'wrap',
-    marginBottom: vs(8),
-  },
+  noBilling: {marginBottom: vs(8)},
   quote: {
     borderWidth: 1,
     borderColor: colors.line,

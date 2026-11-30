@@ -1,24 +1,19 @@
 import React from 'react';
 import {Pressable, StyleSheet, View} from 'react-native';
-import {AppText, Button, Field, Icon, Sheet} from '../../components/ui';
+import {AppText, Button, Field, Icon, Sheet, showSnack} from '../../components/ui';
 import {colors, fs, ms, s, vs} from '../../theme';
-import {
-  BY,
-  GAVE,
-  OUTCOMES,
-  PURPOSES,
-  RESULTS,
-  ROLES,
-  TODAY,
-  ord,
-  repeats,
-  t12,
-} from '../../services/visits';
-import {Chip, dayLabel, isHourMinute, isIsoDate} from './visitBits';
+import {DateField, TimeField} from '../../components/ui';
+import {isApiError} from '../../api/types';
+import {useSaveVisitReportMutation, useVisitRepeatsQuery} from '../../features/dcr/dcrApi';
+import type {DcrOptions, Visit} from '../../features/dcr/dcrApi';
+import {ord, t12} from '../../services/visits';
+import {todayISO} from '../../utils/dates';
+import {Chip, dayLabel, isHourMinute} from './visitBits';
 
 /** The meeting-notes form while it is being filled in. */
 export type VisitReportDraft = {
-  id: string;
+  /** The visit being reported (it is checked out already). */
+  visit: Visit;
   pur: string;
   why: string;
   by: string;
@@ -44,9 +39,9 @@ export type VisitReportDraft = {
 };
 
 /** Blank report for a visit; follow-up visits arrive with their purpose pre-filled. */
-export const newReportDraft = (visit: any): VisitReportDraft => ({
-  id: visit.id,
-  pur: visit.src === 'followup' ? 'Follow-up on proposal or quote' : '',
+export const newReportDraft = (visit: Visit): VisitReportDraft => ({
+  visit,
+  pur: '',
   why: visit.purpose || '',
   by: '',
   role: '',
@@ -69,11 +64,11 @@ export const newReportDraft = (visit: any): VisitReportDraft => ({
   err: '',
 });
 
-const needsGiftDetail = (gave: string) =>
-  gave === 'Gift, meal or hospitality' || gave === 'Other';
-
-/** First problem with the report, or '' when it can be saved. */
-function validate(draft: VisitReportDraft, visit: any, repeatCount: number): string {
+/**
+ * First problem with the report, or '' when it can be sent. The server checks all of this
+ * again (and the list values too); checking here keeps the person from waiting for a refusal.
+ */
+function validate(draft: VisitReportDraft, repeatCount: number, needsGiftDetail: boolean, today: string): string {
   if (!draft.pur) {
     return 'Choose the purpose of the visit.';
   }
@@ -102,7 +97,7 @@ function validate(draft: VisitReportDraft, visit: any, repeatCount: number): str
   if (!draft.gave) {
     return 'Say whether anything was given to the client.';
   }
-  if (needsGiftDetail(draft.gave) && draft.gaveWhat.trim().length < 3) {
+  if (needsGiftDetail && draft.gaveWhat.trim().length < 3) {
     return 'Say what was given and its approximate value.';
   }
   if (!draft.ask) {
@@ -115,16 +110,16 @@ function validate(draft: VisitReportDraft, visit: any, repeatCount: number): str
     return 'Say whether a follow-up meeting is planned.';
   }
   if (draft.fu === 'yes') {
-    if (!isIsoDate(draft.date)) {
-      return 'Enter the follow-up date as YYYY-MM-DD.';
+    if (!draft.date) {
+      return 'Choose the follow-up date.';
     }
-    if (draft.date < TODAY) {
+    if (draft.date < today) {
       return 'The follow-up date cannot be in the past.';
     }
     if (!isHourMinute(draft.time)) {
-      return 'Enter the follow-up time as HH:MM, for example 14:30.';
+      return 'Choose the follow-up time.';
     }
-    if (draft.date === TODAY && visit.out && draft.time <= visit.out.t) {
+    if (draft.date === draft.visit.date && draft.visit.out && draft.time <= draft.visit.out.t) {
       return 'The follow-up time must be after this meeting.';
     }
   }
@@ -137,16 +132,23 @@ function validate(draft: VisitReportDraft, visit: any, repeatCount: number): str
 type Props = {
   draft: VisitReportDraft | null;
   setDraft: (draft: VisitReportDraft | null) => void;
-  visits: any[];
-  setVisits: (update: (visits: any[]) => any[]) => void;
-  toast: (message: string) => void;
+  /** The choices of every question, from the server (Dropdown Master). */
+  options: DcrOptions | undefined;
 };
 
-/** "Visit report": the meeting-notes form filled in after check-out. */
-export function VisitReportSheet({draft, setDraft, visits, setVisits, toast}: Props) {
-  const visit = draft && visits.find(item => item.id === draft.id);
-  // Earlier visits here for the same purpose in 30 days that produced no result.
-  const earlier: any[] = visit && draft && draft.pur ? repeats(visits, visit, draft.pur) : [];
+const NO_LIST: string[] = [];
+
+/** "Visit report": the meeting-notes form filled in after check-out. Saved on the server. */
+export function VisitReportSheet({draft, setDraft, options}: Props) {
+  const visit = draft?.visit;
+  const [saveReport, {isLoading: saving}] = useSaveVisitReportMutation();
+  // Earlier visits here for the same purpose in 30 days that produced no result (the server knows the history).
+  const {data: earlierData} = useVisitRepeatsQuery(
+    {id: visit?.visitId || 0, pur: draft?.pur || ''},
+    {skip: !visit?.visitId || !draft?.pur},
+  );
+  const earlier: string[] = draft?.pur && earlierData ? earlierData.dates : [];
+  const needsGiftDetail = (gave: string) => (options?.gave_needs_detail || NO_LIST).includes(gave);
 
   /** Update fields; `clearError` mirrors the fields that reset the error line. */
   const change = (patch: Partial<VisitReportDraft>, clearError = true) => {
@@ -157,72 +159,50 @@ export function VisitReportSheet({draft, setDraft, visits, setVisits, toast}: Pr
 
   const later = () => {
     setDraft(null);
-    toast('Checked out. Notes are still pending for this visit.');
+    showSnack('Checked out. Notes are still pending for this visit.');
   };
 
   const save = () => {
     const form = draft as VisitReportDraft;
-    const target = visits.find(item => item.id === form.id);
-    const repeatCount = form.pur ? repeats(visits, target, form.pur).length : 0;
-    const problem = validate(form, target, repeatCount);
+    if (saving || !form.visit.visitId) {
+      return;
+    }
+    const problem = validate(form, earlier.length, needsGiftDetail(form.gave), todayISO());
     if (problem) {
       setDraft({...form, err: problem});
       return;
     }
-    const followUp =
-      form.fu === 'yes'
-        ? {date: form.date, time: form.time, purpose: form.purpose.trim()}
-        : null;
-    const report = {
-      st: 'done',
-      pur: form.pur,
-      why: form.why.trim(),
-      by: form.by,
-      role: form.role,
-      met: form.met.trim(),
-      outcome: form.outcome,
-      res: form.res,
-      val: form.val.trim(),
-      note: form.note.trim(),
-      next: form.next.trim(),
-      again: form.again.trim(),
-      gave: form.gave,
-      gaveWhat: form.gaveWhat.trim(),
-      ask: form.ask,
-      askWhat: form.askWhat.trim(),
-      decl: true,
-      fu: followUp,
-    };
-    setVisits(current => {
-      const updated = current.map(item =>
-        item.id === form.id ? {...item, ...report} : item,
-      );
-      // A planned follow-up becomes its own visit in the DCR.
-      return followUp
-        ? [
-            ...updated,
-            {
-              id: 'V-F' + Date.now(),
-              emp: target.emp,
-              date: followUp.date,
-              time: followUp.time,
-              client: target.client,
-              src: 'followup',
-              from: target.id,
-              purpose: followUp.purpose,
-              st: 'planned',
-            },
-          ]
-        : updated;
-    });
-    setDraft(null);
-    toast(
-      followUp
-        ? `Visit saved. Follow-up added to the DCR for ${dayLabel(followUp.date)} at ${t12(
-            followUp.time,
-          )}.`
-        : 'Visit saved.',
-    );
+    saveReport({
+      id: form.visit.visitId,
+      report: {
+        pur: form.pur,
+        why: form.why.trim(),
+        by: form.by,
+        role: form.role,
+        met: form.met.trim(),
+        outcome: form.outcome,
+        res: form.res,
+        val: form.val.trim(),
+        note: form.note.trim(),
+        next: form.next.trim(),
+        again: form.again.trim(),
+        gave: form.gave,
+        gaveWhat: form.gaveWhat.trim(),
+        ask: form.ask,
+        askWhat: form.askWhat.trim(),
+        decl: true,
+        fu: form.fu === 'yes' ? {date: form.date, time: form.time, purpose: form.purpose.trim()} : null,
+      },
+    })
+      .unwrap()
+      .then(result => {
+        setDraft(null);
+        showSnack(result.message);
+      })
+      .catch(error => {
+        // The snackbar has shown it; keep it in the form too, next to the Save button.
+        setDraft({...form, err: isApiError(error) ? error.message : 'Could not save the visit. Try again.'});
+      });
   };
 
   const chips = (
@@ -249,7 +229,7 @@ export function VisitReportSheet({draft, setDraft, visits, setVisits, toast}: Pr
       footer={
         <>
           <Button variant="outline" title="Later" onPress={later} />
-          <Button variant="gold" title="Save visit" onPress={save} />
+          <Button variant="gold" title="Save visit" loading={saving} onPress={save} />
         </>
       }>
       {draft && visit && (
@@ -273,7 +253,7 @@ export function VisitReportSheet({draft, setDraft, visits, setVisits, toast}: Pr
           <AppText bold style={styles.question}>
             Purpose of the visit *
           </AppText>
-          {chips(PURPOSES, 'pur')}
+          {chips(options?.purposes || NO_LIST, 'pur')}
           {earlier.length > 0 && (
             <View
               accessibilityLabel="Repeat visit warning"
@@ -288,7 +268,7 @@ export function VisitReportSheet({draft, setDraft, visits, setVisits, toast}: Pr
                   (earlier.length > 1 ? 'ones' : 'one') +
                   ' (' +
                   earlier
-                    .map(item => dayLabel(item.date).slice(4, 10).trim())
+                    .map(date => dayLabel(date).slice(4, 10).trim())
                     .join(', ') +
                   ') produced no result.'}
               </AppText>
@@ -313,7 +293,7 @@ export function VisitReportSheet({draft, setDraft, visits, setVisits, toast}: Pr
           <AppText bold style={styles.question}>
             Who asked for this visit? *
           </AppText>
-          {chips(BY, 'by')}
+          {chips(options?.asked_by || NO_LIST, 'by')}
 
           <AppText mono sm muted bold style={styles.section}>
             2 · WHAT HAPPENED
@@ -321,7 +301,7 @@ export function VisitReportSheet({draft, setDraft, visits, setVisits, toast}: Pr
           <AppText bold style={styles.question}>
             Who did you meet? *
           </AppText>
-          {chips(ROLES, 'role')}
+          {chips(options?.roles || NO_LIST, 'role')}
           <Field
             label="Name of the person"
             value={draft.met}
@@ -331,11 +311,11 @@ export function VisitReportSheet({draft, setDraft, visits, setVisits, toast}: Pr
           <AppText bold style={styles.question}>
             How did it go? *
           </AppText>
-          {chips(OUTCOMES, 'outcome')}
+          {chips(options?.outcomes || NO_LIST, 'outcome')}
           <AppText bold style={styles.question}>
             Result of the visit *
           </AppText>
-          {chips(RESULTS, 'res')}
+          {chips(options?.results || NO_LIST, 'res')}
           <Field
             label="Value, if any"
             value={draft.val}
@@ -362,7 +342,7 @@ export function VisitReportSheet({draft, setDraft, visits, setVisits, toast}: Pr
           <AppText bold style={styles.question}>
             Was anything given to the client or doctor? *
           </AppText>
-          {chips(GAVE, 'gave')}
+          {chips(options?.gave || NO_LIST, 'gave')}
           {needsGiftDetail(draft.gave) && (
             <Field
               label="What was given, and its approximate value *"
@@ -402,19 +382,20 @@ export function VisitReportSheet({draft, setDraft, visits, setVisits, toast}: Pr
             <>
               <View style={styles.dateRow}>
                 <View style={styles.flex}>
-                  <Field
+                  <DateField
                     label="Follow-up date *"
                     value={draft.date}
-                    onChangeText={text => change({date: text})}
-                    placeholder="YYYY-MM-DD"
+                    onChange={date => change({date})}
+                    min={todayISO()}
+                    clearable={false}
                   />
                 </View>
                 <View style={styles.flex}>
-                  <Field
+                  <TimeField
                     label="Time *"
                     value={draft.time}
-                    onChangeText={text => change({time: text})}
-                    placeholder="HH:MM"
+                    onChange={time => change({time})}
+                    clearable={false}
                   />
                 </View>
               </View>

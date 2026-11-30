@@ -1,13 +1,22 @@
 import React from 'react';
 import {Pressable, ScrollView, StyleSheet} from 'react-native';
-import {AppText, Card, EmptyState, Grid, Kpi, SearchBar, SectionHeader, Segmented} from '../../components/ui';
+import {AppText, Button, Card, EmptyState, Grid, Kpi, SearchBar, SectionHeader, Segmented, Skeleton} from '../../components/ui';
 import {FM} from '../../services/partnering';
 import {colors, ms, s, vs} from '../../theme';
 import {STATUSES} from './helpers';
 import RequestCard from './RequestCard';
 
 type Props = {
+  /** The requests that match, loaded so far (searched and filtered on the server). */
   requests: any[];
+  /** How many there are per status, for the search typed. */
+  counts: Record<string, number>;
+  /** How many match in all. */
+  total: number;
+  loading: boolean;
+  hasMore: boolean;
+  loadingMore: boolean;
+  onMore: () => void;
   status: string;
   setStatus: (status: string) => void;
   query: string;
@@ -21,6 +30,12 @@ type Props = {
 /** "All requests" tab: status tiles, filters, the matching requests and the format cards to raise a new one. */
 export default function RequestList({
   requests,
+  counts,
+  total,
+  loading,
+  hasMore,
+  loadingMore,
+  onMore,
   status,
   setStatus,
   query,
@@ -30,18 +45,8 @@ export default function RequestList({
   onOpen,
   onNew,
 }: Props) {
-  const countOf = (name: string) =>
-    name === 'All' ? requests.length : requests.filter(request => request.st === name).length;
-
-  const shown = requests.filter(
-    request =>
-      (status === 'All' || request.st === status) &&
-      (!format || request.f === format) &&
-      (!query ||
-        (request.id + ' ' + request.title + ' ' + request.city + ' ' + request.loc)
-          .toLowerCase()
-          .includes(query.trim().toLowerCase())),
-  );
+  const countOf = (name: string) => (name === 'All' ? counts.all : counts[name]) || 0;
+  const shown = requests;
 
   const formatChips: [string, string][] = [['', 'All formats'], ...FM.map(row => [row[0], row[1]] as [string, string])];
 
@@ -50,7 +55,7 @@ export default function RequestList({
       <Grid>
         <Kpi
           label="Total requests"
-          value={String(requests.length)}
+          value={String(countOf('All'))}
           sub="all formats"
           tint={0}
           onPress={() => setStatus('All')}
@@ -90,7 +95,7 @@ export default function RequestList({
         options={STATUSES.map(name => ({key: name, label: name, count: countOf(name)}))}
       />
       <SearchBar value={query} onChangeText={setQuery} placeholder="Search request, location or city" />
-      <ScrollView
+      <ScrollView bounces={false} overScrollMode="never"
         horizontal
         showsHorizontalScrollIndicator={false}
         style={styles.chipScroll}
@@ -106,14 +111,25 @@ export default function RequestList({
           </Pressable>
         ))}
       </ScrollView>
-      {shown.length ? (
-        shown.map(request => <RequestCard key={request.id} request={request} onOpen={onOpen} />)
+      {loading ? (
+        <Skeleton kind="cards" count={3} />
+      ) : shown.length ? (
+        shown.map(request => <RequestCard key={request.seq} request={request} onOpen={onOpen} />)
       ) : (
-        <EmptyState text="No requests match. Try another status or clear the search." />
+        <EmptyState
+          text={
+            countOf('All') || query || format || status !== 'All'
+              ? 'No requests match. Try another status or clear the search.'
+              : 'No partnering requests yet. Raise the first one below.'
+          }
+        />
       )}
-      <AppText sm muted style={styles.count}>
-        {shown.length} of {requests.length} requests · tap a request to open · sample requests for preview
-      </AppText>
+      {hasMore && <Button variant="outline" title="Show more" loading={loadingMore} onPress={onMore} />}
+      {!loading && (
+        <AppText sm muted style={styles.count}>
+          {`${shown.length} of ${total} requests · tap a request to open`}
+        </AppText>
+      )}
       <SectionHeader title="Raise a new one" />
       {FM.map((row, index) => (
         <Card key={row[0]} tint={index} onPress={() => onNew(row[0])} style={styles.formatCard}>

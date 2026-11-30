@@ -5,10 +5,14 @@
  */
 import React from 'react';
 import ReactTestRenderer from 'react-test-renderer';
+import {Provider} from 'react-redux';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
+import {createAppStore} from '../src/store';
 import {AppStoreProvider} from '../src/store/AppStore';
-import {pipelineLeads, pricingRequests} from '../src/data';
-import {SEED as CAMPS} from '../src/services/camps';
+import {pipelineLeads} from '../src/data';
+import {installFakeServer} from './helpers/fakeServer';
+import {SIGNED_IN} from './helpers/session';
+import {screenText} from './helpers/text';
 
 let mockRoute: {name: string; params?: any} = {name: 'Home'};
 const mockNavigation = {
@@ -67,13 +71,14 @@ const CASES: Case[] = [
   ['Team', () => require('../src/screens/team/TeamScreen').default],
   ['Pricing', () => require('../src/screens/pricing/PricingScreen').PricingScreen],
   ['NewQuote', () => require('../src/screens/pricing/NewQuoteScreen').NewQuoteScreen],
-  ['Quote', () => require('../src/screens/pricing/QuoteScreen').QuoteScreen, {id: pricingRequests[0].id}],
+  ['Quote', () => require('../src/screens/pricing/QuoteScreen').QuoteScreen, {id: 'QV2-0001'}],
   ['TestReq', () => require('../src/screens/testRequests/TestRequestsScreen').default],
   ['Partner', () => require('../src/screens/partnering/PartnerScreen').default],
   ['Camps', () => require('../src/screens/camps/CampsScreen').CampsScreen],
-  ['Camp', () => require('../src/screens/camps/CampScreen').CampScreen, {id: CAMPS[0].id}],
+  ['Camp', () => require('../src/screens/camps/CampScreen').CampScreen, {id: 'CR-0002'}],
   ['CampNew', () => require('../src/screens/camps/CampNewScreen').CampNewScreen],
   ['Notifications', () => require('../src/screens/notifications/NotificationsScreen').NotificationsScreen],
+  ['Dos', () => require('../src/screens/dos/DosScreen').default],
   ['PSetup', () => require('../src/screens/proposals/ProposalsSetup').ProposalsSetup],
   ['PSaved', () => require('../src/screens/proposals/ProposalsSaved').ProposalsSaved],
   ['Brochures', () => require('../src/screens/brochures/BrochuresScreen').default],
@@ -91,7 +96,20 @@ const CASES: Case[] = [
   ['ACL', () => require('../src/screens/admin/ACLScreen').ACLScreen],
   ['APM', () => require('../src/screens/admin/APMScreen').APMScreen],
   ['BPM', () => require('../src/screens/admin/BPMScreen').BPMScreen],
+  ['ChangePassword', () => require('../src/screens/auth/ChangePasswordScreen').ChangePasswordScreen],
+  ['Login', () => require('../src/screens/auth/LoginScreen').LoginScreen],
 ];
+
+// Screens that are connected to the server get their answers from a stand-in.
+beforeEach(() => {
+  const server = installFakeServer();
+  // One quote for the quote screen to open.
+  server.quotes = [{
+    id: 'QV2-0001', old: 0, cust: 'SEV CLINIC', code: 'LEAD-1', lead: 'LEAD-1', v: 1, reqFor: 'Customer', sub: 'Test', basis: 'test',
+    mv: null, ladder: null, val: 15000, by: 'Someone', on: '28 Nov 2026', st: 'Pending', note: '', notes: {s: '', a: ''}, trail: [],
+    items: [{id: 1, kind: 'Test', t: 'Vitamin D', lp: 300, rp: 200, ck: 'vol', cn: 75, per: 'month', term: 12, note: '', st: 'Pending', rd: 1, cp: '', ccn: '', cper: '', cterm: '', cm: '', rnote: ''}],
+  }];
+});
 
 describe('every screen renders with the dummy data', () => {
   // One argument per row: Jest treats an extra declared parameter as `done`.
@@ -102,15 +120,30 @@ describe('every screen renders with the dummy data', () => {
     let tree: ReactTestRenderer.ReactTestRenderer | undefined;
     await ReactTestRenderer.act(async () => {
       tree = ReactTestRenderer.create(
-        <SafeAreaProvider>
-          <AppStoreProvider>
-            <Component {...props} />
-          </AppStoreProvider>
-        </SafeAreaProvider>,
+        <Provider store={createAppStore(SIGNED_IN)}>
+          <SafeAreaProvider>
+            <AppStoreProvider>
+              <Component {...props} />
+            </AppStoreProvider>
+          </SafeAreaProvider>
+        </Provider>,
       );
     });
+    // Give a server-backed screen a moment to receive its data.
+    await ReactTestRenderer.act(async () => {
+      await new Promise<void>(resolve => setTimeout(() => resolve(), 80));
+    });
     // A screen that rendered nothing at all is as wrong as one that threw.
-    expect(JSON.stringify(tree!.toJSON()).length).toBeGreaterThan(200);
+    const output = screenText(tree!);
+    expect(output.length).toBeGreaterThan(200);
+    if (route === 'Quote') {
+      expect(output).toContain('SEV CLINIC');
+    }
+    if (route === 'Lead') {
+      // The lead itself is on screen, not the loading or error state.
+      expect(output).toContain(params.id);
+      expect(output).not.toContain('Try again');
+    }
     await ReactTestRenderer.act(async () => {
       tree!.unmount();
     });

@@ -1,11 +1,11 @@
 import React from 'react';
 import {Pressable, ScrollView, StyleSheet, View} from 'react-native';
 import {AppText, Card, Pill} from '../../components/ui';
+import type {DcrClient, DcrReport} from '../../features/dcr/dcrApi';
 import {colors, ms, s, vs} from '../../theme';
+import {todayISO} from '../../utils/dates';
 import {
-  ClientInfo,
   MONTHS,
-  TODAY,
   WEEKDAYS,
   avatarColor,
   blankCalls,
@@ -19,10 +19,11 @@ import {
   toDate,
 } from './dcrHelpers';
 
-type ListProps = {reports: any[]; onOpen: (report: any) => void};
+type ListProps = {reports: DcrReport[]; onOpen: (report: DcrReport) => void};
 
 /** "Cards" view: one card per report. */
 export function DcrCards({reports, onOpen}: ListProps) {
+  const today = todayISO();
   return (
     <>
       {reports.map(report => {
@@ -41,7 +42,7 @@ export function DcrCards({reports, onOpen}: ListProps) {
                   styles.dateTile,
                   {
                     backgroundColor:
-                      report.date === TODAY ? colors.gold : colors.neutralPill,
+                      report.date === today ? colors.gold : colors.neutralPill,
                   },
                 ]}>
                 <AppText bold lg>
@@ -125,7 +126,7 @@ const GRID_HEADERS = [
 /** "Grid" view: a sideways-scrolling table of the first seven calls. */
 export function DcrGrid({reports, onOpen}: ListProps) {
   return (
-    <ScrollView horizontal>
+    <ScrollView bounces={false} overScrollMode="never" horizontal>
       <View>
         <View style={styles.gridHead}>
           {GRID_HEADERS.map((header, index) => (
@@ -165,55 +166,43 @@ export function DcrGrid({reports, onOpen}: ListProps) {
   );
 }
 
-export type ClientRow = ClientInfo & {n: string};
-
-/** "Clients" view: every place visited, with before / after account counts. */
-export function DcrClients({clients}: {clients: ClientRow[]}) {
+/** "Clients" view: every place visited, with before / after account counts (worked out by the server). */
+export function DcrClients({clients}: {clients: DcrClient[]}) {
   return (
     <>
-      {clients.map(client => {
-        const lastVisit = client.v
-          .map(visit => visit.d)
-          .sort()
-          .pop();
-        return (
-          <Card key={client.n} style={styles.card}>
-            <View style={styles.clientHead}>
-              <AppText bold style={styles.flex}>
-                {client.n}
-              </AppText>
-              <Pill
-                label={client.st || 'Not mapped'}
-                tone={stageTone(client.st)}
-              />
-            </View>
-            <AppText sm muted style={styles.clientDates}>
-              Account since {client.since ? formatDate(client.since) : '—'} ·
-              last visit {lastVisit ? formatDate(lastVisit) : '—'}
+      {clients.map(client => (
+        <Card key={(client.accountId || '') + client.n} style={styles.card}>
+          <View style={styles.clientHead}>
+            <AppText bold style={styles.flex}>
+              {client.n}
             </AppText>
-            <View style={styles.clientCounts}>
-              <AppText sm>
-                {'Before account '}
-                <AppText sm bold>
-                  {client.b}
-                </AppText>
+            <Pill label={client.st || 'Not mapped'} tone={stageTone(client.st)} />
+          </View>
+          <AppText sm muted style={styles.clientDates}>
+            {`Account since ${client.since ? formatDate(client.since) : '—'} · last visit ${formatDate(client.last)}`}
+          </AppText>
+          <View style={styles.clientCounts}>
+            <AppText sm>
+              {'Before account '}
+              <AppText sm bold>
+                {client.b}
               </AppText>
-              <AppText sm>
-                {'After '}
-                <AppText sm bold>
-                  {client.a == null ? '—' : client.a}
-                </AppText>
+            </AppText>
+            <AppText sm>
+              {'After '}
+              <AppText sm bold>
+                {client.a == null ? '—' : client.a}
               </AppText>
-              <AppText sm>
-                {'Total '}
-                <AppText sm bold>
-                  {client.v.length}
-                </AppText>
+            </AppText>
+            <AppText sm>
+              {'Total '}
+              <AppText sm bold>
+                {client.total}
               </AppText>
-            </View>
-          </Card>
-        );
-      })}
+            </AppText>
+          </View>
+        </Card>
+      ))}
     </>
   );
 }

@@ -14,7 +14,11 @@ export type TabParamList = {
 };
 
 export type RootStackParamList = {
+  // Signed out
+  Login: undefined;
+  // Signed in
   Tabs: undefined;
+  ChangePassword: undefined;
   // Pipeline
   Pipeline: any;
   AccountsList: any;
@@ -45,10 +49,14 @@ export type RootStackParamList = {
   CampNew: any;
   // More
   Notifications: any;
+  Dos: any;
   PSetup: any;
   PSaved: any;
   Brochures: any;
   Broadcast: any;
+  BroadcastChat: {thread: number};
+  BroadcastSent: {id: number};
+  BroadcastNew: any;
   AI: any;
   MIS: any;
   Reports: any;

@@ -125,7 +125,7 @@ export default function AIScreen() {
         )
       ) : (
         <>
-          <ScrollView
+          <ScrollView bounces={false} overScrollMode="never"
             horizontal
             showsHorizontalScrollIndicator={false}
             style={styles.tabs}

@@ -2,13 +2,15 @@
  * Partnering (new-centre investment) requests: the policy book, the fit and
  * risk questionnaires, the financial model and the policy scoring.
  *
+ * The policy book (formats, hurdles, cost books and questions) is the server's: it is loaded from
+ * GET /partner-requests/options and put in place by `applyPartnerOptions`. Nothing is built in.
+ *
  * Record field names (`f`, `ct`, `dm`, `rv`, `vc`, `cx`, `ox`, ...) are the
- * ones the screens and the seeded rows use, so they are kept as they are.
+ * ones the website and the server use, so they are kept as they are.
  */
-import {partneringData} from '../data';
 
-/** Name of the signed-in user, used as the default requester. */
-export const ME: string = partneringData.ME;
+/** Name of the signed-in user, used as the default requester (set from the server's options). */
+export let ME: string = '';
 
 /** Converts any input to a number; blank, null and non-numeric values become 0. */
 export const n = (value: any): number => +value || 0;
@@ -25,7 +27,7 @@ export const inrL = (amount: number): string =>
   Math.abs(amount) >= 1e5 ? (amount < 0 ? '-' : '') + '₹' + (Math.abs(amount) / 1e5).toFixed(2) + ' L' : inr(amount);
 
 /** Centre formats: [code, name, description, payback limit (months), breakeven limit (months), standard investment, tagline]. */
-export const FM: any[][] = partneringData.FM;
+export const FM: any[][] = [];
 
 /**
  * Investment policy: cost of capital %, IRR hurdle %, year-3 EBITDA margin %, horizon (months), tax %,
@@ -41,7 +43,7 @@ export const POL: {
   res: number;
   just: number;
   min: number;
-} = partneringData.POL;
+} = {coc: 0, irr: 0, y3: 0, hz: 0, tax: 0, dep: 0, res: 0, just: 0, min: 0};
 
 /** Returns the format definition row for a format code (undefined if unknown). */
 export const fm = (formatCode: string): any[] | undefined => FM.find(format => format[0] === formatCode);
@@ -53,7 +55,7 @@ const ASSET = 'Asset';
  * demand and revenue defaults. (The capex lines are already scaled so capex + deposit + pre-op equals the
  * format's standard investment.)
  */
-export const BOOK: Record<string, any> = partneringData.BOOK;
+export const BOOK: Record<string, any> = {};
 
 /** Returns the cost book for a format, falling back to Shop-in-Shop for unknown codes. */
 export const bookFor = (formatCode: string): any => BOOK[formatCode] || BOOK.SIS;
@@ -110,53 +112,55 @@ export function blank(formatCode: string): any {
 }
 
 /** The ten justification blocks: [heading, prompt]. */
-export const JB: [string, string][] = partneringData.JB;
+export const JB: [string, string][] = [];
 
 /** Strategic-fit questions: [question, answer options (index = points)]. */
-export const FITQ: [string, string[]][] = partneringData.FITQ;
+export const FITQ: [string, string[]][] = [];
 
 /** Risk-readiness questions: [question, answer options (index = points)]. */
-export const RISKQ: [string, string[]][] = partneringData.RISKQ;
+export const RISKQ: [string, string[]][] = [];
 
-/** Fills a request (in place) with sample catchment, demand, fit, risk and justification values; returns it. */
-export function sampleFill(request: any): any {
-  request.title = request.title || 'Sample partnering request';
-  request.city = request.city || 'Hyderabad';
-  request.state = request.state || 'Telangana';
-  request.loc = request.loc || 'Kompally main road, host pharmacy';
-  Object.assign(request.ct, {
-    radius: 3,
-    pop: 12e4,
-    hh: 28e3,
-    ses: 'B',
-    docs: 85,
-    clinics: 22,
-    pharm: 40,
-    hosp: 4,
-    beds: 320,
-    comp: 6,
-    near: 4.5,
-    cannib: 8,
-    names: 'Example competitors — replace with real names',
-  });
-  Object.assign(request.dm, {rx: 10, path: 20, cap: 26});
-  request.fit = [3, 3, 2, 3];
-  request.risk = [3, 2, 2, 2];
-  request.just = JB.map(block =>
-    (
-      block[0] +
-      ': example text to preview the layout only. Replace with the real evidence: names, counts, dates and sources. '
-    ).repeat(3),
-  );
-  return request;
+/**
+ * The request number for a format and sequence, e.g. SP365/CAPEX/SIS/2026/0050. The server gives
+ * the real number when a draft is saved; this only re-labels one while its format is being changed.
+ */
+export const idFor = (formatCode: string, sequence: number | string, year: number = new Date().getFullYear()): string =>
+  'SP365/CAPEX/' + formatCode + '/' + year + '/' + String(sequence).padStart(4, '0');
+
+/**
+ * Puts the server's policy book in place of the built-in one (GET /partner-requests/options), so
+ * the sums shown while typing use the same formats, hurdles and cost books the server checks with.
+ * The lists are filled in place: every screen keeps importing the same FM, POL, BOOK ...
+ */
+export function applyPartnerOptions(options: {
+  FM?: any[][];
+  POL?: Record<string, number>;
+  BOOK?: Record<string, any>;
+  JB?: [string, string][];
+  FITQ?: [string, string[]][];
+  RISKQ?: [string, string[]][];
+  me?: string;
+}): void {
+  const fill = (list: any[], values?: any[]) => {
+    if (values && values.length) {
+      list.splice(0, list.length, ...values);
+    }
+  };
+  fill(FM, options.FM);
+  fill(JB, options.JB);
+  fill(FITQ, options.FITQ);
+  fill(RISKQ, options.RISKQ);
+  if (options.POL) {
+    Object.assign(POL, options.POL);
+  }
+  if (options.BOOK && Object.keys(options.BOOK).length) {
+    Object.keys(BOOK).forEach(key => delete BOOK[key]);
+    Object.assign(BOOK, options.BOOK);
+  }
+  if (options.me) {
+    ME = options.me;
+  }
 }
-
-/** Builds the request number for a format and sequence, e.g. SP365/CAPEX/SIS/2026/0050. */
-export const idFor = (formatCode: string, sequence: number | string): string =>
-  'SP365/CAPEX/' + formatCode + '/2026/' + String(sequence).padStart(4, '0');
-
-/** Seeded partnering requests. */
-export const rows: any[] = partneringData.rows;
 
 /** Scenario multipliers applied to the plan: `v` volume, `r` realisation (price), `o` fixed opex. */
 export interface Scenario {

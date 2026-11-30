@@ -2,9 +2,11 @@ import React, {useEffect, useRef, useState} from 'react';
 import {Pressable, StyleSheet, Text, View} from 'react-native';
 import {colors, fonts, fs, ms, s, shadow, vs} from '../../theme';
 
-type ToastState = {text: string; undo?: () => void} | null;
+export type SnackTone = 'success' | 'error';
 
-type ShowFn = (text: string, undo?: () => void) => void;
+type ToastState = {text: string; undo?: () => void; tone: SnackTone} | null;
+
+type ShowFn = (text: string, undo?: () => void, tone?: SnackTone) => void;
 
 /**
  * Mounted hosts, oldest first. A message goes to the newest one: the app root
@@ -12,8 +14,18 @@ type ShowFn = (text: string, undo?: () => void) => void;
  * at the root would sit behind it.
  */
 const hosts: ShowFn[] = [];
-const show: ShowFn = (text, undo) => {
-  hosts[hosts.length - 1]?.(text, undo);
+const show: ShowFn = (text, undo, tone) => {
+  hosts[hosts.length - 1]?.(text, undo, tone);
+};
+
+/**
+ * Shows a message from anywhere, including outside React (the API layer uses
+ * it for every server message). Green for success, red for an error.
+ */
+export const showSnack = (text: string, tone: SnackTone = 'success') => {
+  if (text) {
+    show(text, undefined, tone);
+  }
 };
 
 /** Dark bar with an "Undo" action; stays for 7 seconds. */
@@ -26,6 +38,10 @@ export const useToast = () => ({
   toast: (text: string) => {
     show(text);
   },
+  /** A red message for something that went wrong. */
+  toastError: (text: string) => {
+    show(text, undefined, 'error');
+  },
 });
 
 /** Mounted at the app root, and inside every Sheet. */
@@ -34,12 +50,17 @@ export function ToastHost() {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    const present: ShowFn = (text, undo) => {
-      setState({text, undo});
+    const present: ShowFn = (text, undo, tone = 'success') => {
+      setState({text, undo, tone});
+      current.current = {text, undo, tone};
       if (timer.current) {
         clearTimeout(timer.current);
       }
-      timer.current = setTimeout(() => setState(null), undo ? 7000 : 2800);
+      // Errors stay a little longer: they need reading.
+      timer.current = setTimeout(() => {
+        current.current = null;
+        setState(null);
+      }, undo ? 7000 : tone === 'error' ? 4000 : 2800);
     };
     hosts.push(present);
     return () => {
@@ -47,8 +68,18 @@ export function ToastHost() {
       if (timer.current) {
         clearTimeout(timer.current);
       }
+      // A sheet often closes in the same moment it reports "Saved". Its host goes away with
+      // it, so the message is handed to the host underneath instead of being lost.
+      const showing = current.current;
+      if (showing && !showing.undo) {
+        show(showing.text, undefined, showing.tone);
+      }
     };
   }, []);
+
+  // What this host was last asked to show. Kept outside React state because the request and
+  // the unmount can arrive in the same moment, before the host has drawn the message.
+  const current = useRef<ToastState>(null);
 
   if (!state) {
     return null;
@@ -75,9 +106,13 @@ export function ToastHost() {
     );
   }
 
+  const isError = state.tone === 'error';
   return (
     <View pointerEvents="none" style={styles.toastWrap}>
-      <View style={styles.toast}>
+      <View
+        style={[styles.toast, isError && styles.toastError]}
+        accessibilityRole="alert"
+        accessibilityLiveRegion={isError ? 'assertive' : 'polite'}>
         <Text style={styles.toastText}>{state.text}</Text>
       </View>
     </View>
@@ -101,9 +136,10 @@ const styles = StyleSheet.create({
   },
   undoText: {color: colors.white, fontFamily: fonts.bold, flex: 1, fontSize: fs(14)},
   undoAction: {color: colors.gold, fontFamily: fonts.bold, fontSize: fs(16)},
+  // At the bottom centre, clear of the tab bar (the same height as the Undo bar).
   toastWrap: {
     position: 'absolute',
-    top: vs(74),
+    bottom: vs(86),
     left: s(16),
     right: s(16),
     alignItems: 'center',
@@ -116,6 +152,7 @@ const styles = StyleSheet.create({
     maxWidth: '100%',
     ...shadow.raised,
   },
+  toastError: {backgroundColor: colors.bad},
   toastText: {
     color: colors.white,
     fontFamily: fonts.bold,

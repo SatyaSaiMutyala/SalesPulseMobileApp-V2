@@ -1,7 +1,9 @@
 import React from 'react';
 import {Pressable, ScrollView, StyleSheet, View} from 'react-native';
 import {AppText, Card} from '../../components/ui';
+import type {TourPlan} from '../../features/tour/tourApi';
 import {colors, fs, ms, s} from '../../theme';
+import {todayISO} from '../../utils/dates';
 import {Avatar} from './TourParts';
 import {
   WEEKDAYS,
@@ -34,13 +36,13 @@ const headerWidth = (index: number): number =>
     ? s(130)
     : s(150);
 
-type Props = {plans: any[]; onOpen: (plan: any) => void};
+type Props = {plans: TourPlan[]; onOpen: (plan: TourPlan) => void};
 
 /** Spreadsheet-style view of the tour plans; scrolls sideways. */
 export function TourGrid({plans, onOpen}: Props) {
   return (
     <Card style={styles.card}>
-      <ScrollView horizontal>
+      <ScrollView bounces={false} overScrollMode="never" horizontal>
         <View>
           <View style={styles.headRow}>
             {HEADERS.map((header, index) => (
@@ -55,20 +57,21 @@ export function TourGrid({plans, onOpen}: Props) {
             ))}
           </View>
           {plans.map((plan, index) => {
-            const parts = dateParts(plan.date);
+            const date = plan.date || todayISO();
+            const parts = dateParts(date);
             return (
               <Pressable
                 key={plan.id}
                 onPress={() => onOpen(plan)}
                 accessibilityLabel={
-                  'Plan ' + formatDate(plan.date) + ' ' + plan.emp
+                  'Plan ' + formatDate(date) + ' ' + plan.emp
                 }
                 style={[
                   styles.row,
                   {backgroundColor: index % 2 ? '#FAF8F1' : colors.white},
                 ]}>
                 <AppText sm mono bold style={[styles.cell, styles.dateCol]}>
-                  {formatDate(plan.date)}
+                  {formatDate(date)}
                 </AppText>
                 <AppText sm muted bold style={[styles.cell, styles.dayCol]}>
                   {WEEKDAYS[parts.w]}
@@ -85,7 +88,7 @@ export function TourGrid({plans, onOpen}: Props) {
                     sm
                     color={plan.calls[slot] ? colors.ink : colors.mute}
                     style={[styles.cell, styles.callCol]}>
-                    {plan.calls[slot] || '—'}
+                    {plan.calls[slot]?.name || '—'}
                   </AppText>
                 ))}
                 <View style={[styles.cell, styles.totalCol]}>

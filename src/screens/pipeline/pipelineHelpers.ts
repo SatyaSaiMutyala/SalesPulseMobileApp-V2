@@ -4,9 +4,10 @@
  * small date helpers they are built on.
  */
 import type {PillTone} from '../../components/ui';
+import {todayISO} from '../../utils/dates';
 
-/** The prototype's fixed "today". */
-export const TODAY = '2026-11-23';
+/** Today (YYYY-MM-DD), taken when the app starts. Day counts and "overdue" are measured from it. */
+export const TODAY = todayISO();
 
 /** Pipeline stages in order: [key, label]. */
 export const ST: [string, string][] = [
@@ -22,29 +23,6 @@ export const ST: [string, string][] = [
   ['acc', 'My Accounts'],
   ['dor', 'Dormant'],
 ];
-
-export const OWNERS = [
-  'Mohd Yasser',
-  'Gururaja P Devadiga',
-  'Trapti Chauhan',
-  'Syed Arafath',
-  'Javeed Syed',
-  'Ganghadhar Naggalla',
-];
-
-export const BUSINESS_TYPES = [
-  'Clinic',
-  'Clinics',
-  'Hospital',
-  'Diagnostics Laboratory',
-  'Diagnostic Centers',
-  'Other Customers',
-  'Corporate',
-];
-
-export const STATES = ['Jammu & Kashmir', 'Karnataka', 'Punjab', 'Haryana', 'Chandigarh', 'Telangana', 'Delhi'];
-
-export const SOURCES = ['Field visit', 'Referral', 'Phone enquiry', 'Camp', 'Website'];
 
 /** Days in stage after which a lead is [at risk, stalled]. */
 export const STAGE_LIMITS: Record<string, [number, number]> = {
@@ -69,8 +47,6 @@ export const VERIFY_CHECKLIST: [string, string][] = [
   ['sa', 'Signing authority document matches the person who will sign'],
   ['tm', 'Contract terms follow TDPL protocol'],
 ];
-
-export const VERIFIERS = ['Sample HQ Verifier 1', 'Sample HQ Verifier 2', 'Sample HQ Verifier 3'];
 
 /** Contract documents: [key, label, always required]. */
 export const CONTRACT_DOCS: [string, string, boolean][] = [
@@ -222,9 +198,12 @@ export function stageRules(lead: any): Rule[] {
       rules.push(['Customer has agreed to the L2L prices', lead.ca === 'L2L']);
     }
     if (lead.pp === 'quote') {
+      // `parked` is the lead's latest approved or accepted quote, worked out by the server.
+      const parked = lead.parked || '';
       rules.push(
-        ['A quote approved or accepted (price parked)', !!lead.qok],
-        ['Customer has agreed to the approved prices', !!lead.qok && lead.ca === 'Q'],
+        ['At least one quote prepared', (lead.quote_count || 0) > 0],
+        ['A quote approved or accepted (price parked)', !!parked],
+        ['Customer has agreed to the approved prices', !!parked && lead.ca === parked],
       );
     }
     return [...rules, ...FIELD_RULES.neg.map(([label, test]): Rule => [label, test(lead)])];
@@ -261,9 +240,18 @@ export function stageRules(lead: any): Rule[] {
   return (FIELD_RULES[lead.st] || []).map(([label, test]): Rule => [label, test(lead)]);
 }
 
-/** Every rule met. Accounts have no next stage; Client Approval moves by itself when the client signs. */
+/**
+ * Every rule met. Accounts have no next stage; Client Approval moves by itself when the client signs.
+ * A list row does not carry documents and checks, so it uses the answer the server worked out.
+ */
 export const readyToMove = (lead: any): boolean =>
-  lead.st !== 'acc' && lead.st !== 'dor' && lead.st !== 'cli' && stageRules(lead).every(rule => rule[1]);
+  typeof lead.ready === 'boolean' && lead.docs === undefined
+    ? lead.ready
+    : lead.st !== 'acc' &&
+      lead.st !== 'dor' &&
+      lead.st !== 'cli' &&
+      lead.st !== 'lost' &&
+      stageRules(lead).every(rule => rule[1]);
 
 export const nextStage = (stage: string): [string, string] | undefined =>
   ST[ST.findIndex(entry => entry[0] === stage) + 1];

@@ -1,7 +1,7 @@
 import React from 'react';
 import {Pressable, StyleSheet} from 'react-native';
-import {AppText, Button, Card} from '../../components/ui';
-import {bookFor, FM, idFor, sampleFill} from '../../services/partnering';
+import {AppText, Card} from '../../components/ui';
+import {bookFor, FM} from '../../services/partnering';
 import {colors, ms, vs} from '../../theme';
 import {clone, RequestForm} from './helpers';
 import {Note, StepTitle, SubHead} from './parts';
@@ -18,7 +18,8 @@ export default function StepIdentity({form}: {form: RequestForm}) {
     }
     const next = clone(request);
     const book = clone(bookFor(formatCode));
-    next.id = idFor(formatCode, next.seq);
+    // A saved request keeps its year and sequence; only the format part of the number changes.
+    next.id = next.seq ? String(next.id).replace(/\/[A-Z0-9]+\/(\d{4}\/\d+)$/, '/' + formatCode + '/$1') : '';
     next.f = formatCode;
     next.cx = book.cx;
     next.dep = book.dep;
@@ -69,21 +70,7 @@ export default function StepIdentity({form}: {form: RequestForm}) {
       {field('City', 'city', {t: 'text'})}
       {field('State', 'state', {t: 'text'})}
       {field('Locality / micro-market', 'loc', {t: 'text', ph: 'Arterial road, junction or host outlet'})}
-      {field('Raised by', 'by', {t: 'text'})}
       {field('Target go-live', 'golive', {t: 'text', h: 'YYYY-MM-DD'})}
-      {!readOnly && (
-        <>
-          <Button
-            small
-            variant="outline"
-            title="Fill with example data to preview the case"
-            onPress={() => change(sampleFill(clone(request)))}
-          />
-          <AppText sm muted style={styles.helper}>
-            Demo helper. Fills the blank catchment, scores and justification text.
-          </AppText>
-        </>
-      )}
     </>
   );
 }
@@ -91,5 +78,4 @@ export default function StepIdentity({form}: {form: RequestForm}) {
 const styles = StyleSheet.create({
   format: {padding: ms(12), borderWidth: 2},
   gates: {marginTop: vs(2)},
-  helper: {marginTop: vs(4)},
 });

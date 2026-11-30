@@ -1,41 +1,21 @@
-import React, {useMemo, useState} from 'react';
+import React, {useState} from 'react';
 import {Pressable, Share, StyleSheet, View} from 'react-native';
-import {
-  AppText,
-  Button,
-  Card,
-  ChoiceChips,
-  Grid,
-  Icon,
-  Kpi,
-  Pill,
-  SearchBar,
-  Sheet,
-} from '../../../components/ui';
-import {profitability} from '../../../data';
+import {AppText, Button, Card, Grid, Icon, Kpi, SearchBar, SelectField, Sheet, Skeleton, showSnack} from '../../../components/ui';
+import {useAccountPricesQuery, useLazyAccountPricesQuery} from '../../../features/accounts/accountFiguresApi';
+import type {PriceRow} from '../../../features/accounts/accountFiguresApi';
+import {useDebounced} from '../../../hooks/useDebounced';
 import {colors, ms, s, vs} from '../../../theme';
-import {
-  CardHeader,
-  Cell,
-  Chip,
-  ChipRow,
-  PRICE_BOOK_STARTS,
-  SectionProps,
-  paymentText,
-  rupees,
-} from './helpers';
+import {CardHeader, Cell, Chip, ChipRow, SectionProps, paymentText, rupees} from './helpers';
 
 /*
- * A DOS test row (`profitability.R`):
- *   [0] test no. · [1] name · [2] department code · [3] method · [4] sample type
- *   [5] current L2L price · [6] opening list price · [7] L2L revisions [date, from, to][]
- * A customer's special price for a test (`record.sp[testNo]`):
- *   {cur, d: approved on, q: quote, ev: [{d, from, to, real}]}
+ * The price book is the server's (features/accounts/accountFiguresApi.ts → GET /leads/{no}/prices):
+ * the DOS master with its L2L prices and revisions, and this customer's special prices taken from
+ * their approved Special Price Requests. Search, filters and paging are done on the server.
  */
 
 const PAGE_SIZE = 20;
-/** Start of the "last 12 months" window. */
-const REVISED_SINCE = '2025-11-23';
+/** The most rows a CSV carries. */
+const CSV_ROWS = 400;
 
 type PriceFilter = 'all' | 'sp' | 'l2' | 'rv';
 
@@ -46,11 +26,14 @@ const FILTERS: [PriceFilter, string][] = [
   ['rv', 'Revised in 12 months'],
 ];
 
+/** L2L price, or a dash when the DOS master has none. */
+const price = (value: number | null): string => (value == null ? '—' : rupees(value));
+
 /**
  * Search / filter / paging state of the price book. It is held by the record
  * (not this tab) so it survives switching tabs.
  */
-export function usePriceBook(lead: any, record: any | null) {
+export function usePriceBook() {
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<PriceFilter>('all');
   const [department, setDepartment] = useState('');
@@ -58,57 +41,6 @@ export function usePriceBook(lead: any, record: any | null) {
   const [page, setPage] = useState(0);
   const [openTest, setOpenTest] = useState('');
   const [filterSheet, setFilterSheet] = useState(false);
-  const specials: Record<string, any> = record ? record.sp : {};
-
-  const tests: any[] = useMemo(() => {
-    const query = search.toLowerCase();
-    return profitability.R.filter((row: any) => {
-      if (department && row[2] !== department) {
-        return false;
-      }
-      if (sampleType && row[4] !== sampleType) {
-        return false;
-      }
-      if (
-        query &&
-        !(
-          row[1].toLowerCase().includes(query) ||
-          row[0].toLowerCase().includes(query) ||
-          row[3].toLowerCase().includes(query)
-        )
-      ) {
-        return false;
-      }
-      const special = specials[row[0]];
-      if (filter === 'sp' && !special) {
-        return false;
-      }
-      if (filter === 'l2' && special) {
-        return false;
-      }
-      if (filter === 'rv') {
-        // Revised = an L2L revision in the window, or a special price that has
-        // moved more than once with a change in the window.
-        const revised =
-          row[7].some((rev: any) => rev[0] >= REVISED_SINCE) ||
-          (special &&
-            special.ev.length > 1 &&
-            special.ev.some((ev: any) => ev.d >= REVISED_SINCE));
-        if (!revised) {
-          return false;
-        }
-      }
-      return true;
-    })
-      .slice()
-      .sort(
-        (a: any, b: any) =>
-          (specials[b[0]] ? 1 : 0) - (specials[a[0]] ? 1 : 0),
-      );
-    // `specials` follows the lead, so the lead id stands in for it.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [search, filter, department, sampleType, lead.id]);
-
   return {
     search,
     setSearch,
@@ -124,8 +56,6 @@ export function usePriceBook(lead: any, record: any | null) {
     setOpenTest,
     filterSheet,
     setFilterSheet,
-    specials,
-    tests,
   };
 }
 
@@ -134,80 +64,75 @@ export type PriceBookState = ReturnType<typeof usePriceBook>;
 type Props = SectionProps & {book: PriceBookState};
 
 /** "Prices" tab: the DOS price book with this customer's special prices. */
-export function PricesSection({lead, record, book}: Props) {
-  const {specials, tests} = book;
-  const departmentName: Record<string, string> = Object.fromEntries(
-    profitability.D,
-  );
-  const specialCount = Object.keys(specials).length;
-  const revisedCount = profitability.R.filter((row: any) =>
-    row[7].some((rev: any) => rev[0] >= REVISED_SINCE),
-  ).length;
-  const quote = record && record.spq;
-  const pageCount = Math.max(1, Math.ceil(tests.length / PAGE_SIZE));
-  const page = Math.min(book.page, pageCount - 1);
-  const rows = tests.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
-  const sampleTypes = [
-    ...new Set<string>(profitability.R.map((row: any) => row[4])),
-  ].sort();
+export function PricesSection({lead, book}: Props) {
+  const search = useDebounced(book.search.trim(), 400);
+  const args = {leadNo: lead.id, search, show: book.filter, department: book.department || undefined, sample: book.sampleType || undefined};
+  const {data, isFetching, isError, refetch} = useAccountPricesQuery({...args, page: book.page + 1, per_page: PAGE_SIZE});
+  const [loadForCsv, {isFetching: exporting}] = useLazyAccountPricesQuery();
 
-  const shareCsv = () =>
-    Share.share({
-      message:
-        'Test no.,Test name,Method,Sample type,L2L price,Special price\n' +
-        tests
-          .slice(0, 400)
-          .map(row =>
-            [
-              row[0],
-              '"' + row[1] + '"',
-              row[3],
-              row[4],
-              row[5],
-              specials[row[0]] ? specials[row[0]].cur : '',
-            ].join(','),
-          )
-          .join('\n'),
-    }).catch(() => {});
+  const stats = data?.stats;
+  const rows = data?.rows || [];
+  const total = data?.meta.total || 0;
+  const pageCount = data?.meta.last_page || 1;
+  const page = Math.min(book.page, pageCount - 1);
+  const from = stats?.from || '';
+
+  /** The tests that match, up to 400, as a CSV in the share sheet. */
+  const shareCsv = async () => {
+    try {
+      const all = await loadForCsv({...args, page: 1, per_page: CSV_ROWS}, true).unwrap();
+      const cell = (text: string) => '"' + text.replace(/"/g, '""') + '"';
+      await Share.share({
+        message:
+          'Test no.,Test name,Method,Sample type,L2L price,Special price\n' +
+          all.rows.map(row => [row.c, cell(row.n), cell(row.m), cell(row.s), row.p ?? '', row.sp ? row.sp.cur : ''].join(',')).join('\n'),
+      });
+      if (all.meta.total > all.rows.length) {
+        showSnack(`The first ${all.rows.length} of ${all.meta.total} tests were shared. Narrow the filters for the rest.`);
+      }
+    } catch {
+      // The snackbar has said why, or the share sheet was closed.
+    }
+  };
 
   return (
     <>
       <Card>
-        <CardHeader
-          title="Price book"
-          subtitle="Every DOS test with what this customer pays and how each price has moved"
-        />
-        <View style={styles.pills}>
-          <Pill label="SAMPLE DOS MASTER" tone="warn" />
-          {quote && !!quote.demo && <Pill label="DEMO PRICES" tone="blue" />}
-        </View>
-        <Grid>
-          <Kpi
-            label="Tests in DOS"
-            value={profitability.R.length.toLocaleString('en-IN')}
-            tint={0}
-          />
-          <Kpi label="Special prices" value={String(specialCount)} tint={2} />
-          <Kpi
-            label="L2L revised, last 12 months"
-            value={String(revisedCount)}
-            tint={1}
-          />
-          <Kpi label="Average discount" value={quote ? quote.avg : '—'} tint={3} />
-        </Grid>
-        <View style={styles.wrapRow}>
-          <Cell
-            label="Pricing basis"
-            value={
-              lead.pp === 'same'
-                ? 'L2L Prices'
-                : quote
-                ? `Special · ${quote.id}${quote.v ? ' v' + quote.v : ''}`
-                : 'L2L (no special on file)'
-            }
-          />
-          <Cell label="Payment option" value={paymentText(lead)} />
-        </View>
+        <CardHeader title="Price book" subtitle="Every DOS test with what this customer pays and how each price has moved" />
+        {!stats ? (
+          isError ? (
+            <>
+              <AppText sm muted style={styles.gapBelow}>
+                The price book could not be loaded.
+              </AppText>
+              <Button small variant="outline" title="Try again" onPress={refetch} />
+            </>
+          ) : (
+            <Skeleton kind="tiles" count={4} />
+          )
+        ) : (
+          <>
+            <Grid>
+              <Kpi label="Tests in DOS" value={stats.tests.toLocaleString('en-IN')} tint={0} />
+              <Kpi label="Special prices" value={String(stats.specials)} tint={2} />
+              <Kpi label="L2L revised, last 12 months" value={String(stats.revised)} tint={1} />
+              <Kpi label="Average discount" value={stats.average_discount} tint={3} />
+            </Grid>
+            <View style={styles.wrapRow}>
+              <Cell
+                label="Pricing basis"
+                value={
+                  lead.pp === 'same'
+                    ? 'L2L Prices'
+                    : stats.parked
+                    ? `Special · ${stats.parked.id}${stats.parked.v ? ' v' + stats.parked.v : ''}`
+                    : 'L2L (no special on file)'
+                }
+              />
+              <Cell label="Payment option" value={paymentText(lead)} />
+            </View>
+          </>
+        )}
       </Card>
 
       <SearchBar
@@ -236,121 +161,50 @@ export function PricesSection({lead, record, book}: Props) {
           small
           variant="outline"
           icon="options"
-          title={
-            book.department || book.sampleType
-              ? 'Filters on'
-              : 'Department / sample'
-          }
+          title={book.department || book.sampleType ? 'Filters on' : 'Department / sample'}
           onPress={() => book.setFilterSheet(true)}
         />
-        <Button
-          small
-          variant="outline"
-          icon="download"
-          title="CSV"
-          onPress={shareCsv}
-        />
+        <Button small variant="outline" icon="download" title="CSV" loading={exporting} onPress={shareCsv} />
       </View>
 
-      {rows.length ? (
-        rows.map(row => {
-          const special = specials[row[0]];
-          const changes = row[7].length + (special ? special.ev.length : 0);
-          const open = book.openTest === row[0];
-          const discount = special
-            ? Math.round(100 * (1 - special.cur / row[5]))
-            : 0;
-          return (
-            <Card
-              key={row[0]}
-              onPress={() => book.setOpenTest(open ? '' : row[0])}
-              style={[styles.testCard, {borderLeftWidth: special ? 4 : 0}]}>
-              <View style={styles.testTop}>
-                <View style={styles.flex}>
-                  <AppText mono sm muted>
-                    {row[0]}
-                  </AppText>
-                  <AppText bold sm>
-                    {row[1]}
-                  </AppText>
-                  <AppText sm muted>
-                    {departmentName[row[2]]} · {row[3]} · {row[4]}
-                  </AppText>
-                </View>
-                <View style={styles.alignEnd}>
-                  <AppText sm muted>
-                    L2L {rupees(row[5])}
-                  </AppText>
-                  {special ? (
-                    <>
-                      <AppText bold color="#1F7A4F">
-                        {rupees(special.cur)}
-                      </AppText>
-                      <AppText sm bold color="#1F7A4F">
-                        {discount}% off
-                      </AppText>
-                    </>
-                  ) : (
-                    <AppText muted>—</AppText>
-                  )}
-                </View>
-              </View>
-              <View style={styles.testBottom}>
-                <AppText sm muted>
-                  {special
-                    ? 'Approved ' + special.d
-                    : (row[7].length
-                        ? row[7][row[7].length - 1][0]
-                        : PRICE_BOOK_STARTS[0]) + ' · L2L effective'}
-                </AppText>
-                <AppText sm bold color={colors.green}>
-                  {changes} change{changes === 1 ? '' : 's'} {open ? '▴' : '▾'}
-                </AppText>
-              </View>
-              {open && <PriceHistory row={row} special={special} />}
-            </Card>
-          );
-        })
+      {!data ? (
+        !isError && <Skeleton kind="cards" count={4} />
+      ) : rows.length ? (
+        rows.map(row => <TestCard key={row.c} row={row} from={from} open={book.openTest === row.c} onToggle={() => book.setOpenTest(book.openTest === row.c ? '' : row.c)} />)
       ) : (
         <Card>
           <AppText sm muted>
-            No tests match these filters.
+            {stats && !stats.tests ? 'The DOS master has no tests yet.' : 'No tests match these filters.'}
           </AppText>
         </Card>
       )}
 
-      <View style={styles.pager}>
-        <AppText sm muted>
-          {tests.length
-            ? page * PAGE_SIZE +
-              1 +
-              '–' +
-              Math.min(tests.length, page * PAGE_SIZE + PAGE_SIZE)
-            : 0}
-          {' of '}
-          {tests.length.toLocaleString('en-IN')} tests
-        </AppText>
-        <View style={styles.pagerButtons}>
-          <Pressable
-            disabled={!page}
-            onPress={() => book.setPage(page - 1)}
-            style={[styles.pagerButton, {opacity: page ? 1 : 0.3}]}>
-            <Icon name="chevron-back" size={22} />
-          </Pressable>
-          <AppText bold style={styles.selfCenter}>
-            {page + 1} / {pageCount}
+      {!!data && (
+        <View style={styles.pager}>
+          <AppText sm muted>
+            {`${total ? page * PAGE_SIZE + 1 + '–' + Math.min(total, page * PAGE_SIZE + PAGE_SIZE) : 0} of ${total.toLocaleString('en-IN')} tests`}
           </AppText>
-          <Pressable
-            disabled={page >= pageCount - 1}
-            onPress={() => book.setPage(page + 1)}
-            style={[
-              styles.pagerButton,
-              {opacity: page < pageCount - 1 ? 1 : 0.3},
-            ]}>
-            <Icon name="chevron-forward" size={22} />
-          </Pressable>
+          <View style={styles.pagerButtons}>
+            <Pressable
+              disabled={!page || isFetching}
+              onPress={() => book.setPage(page - 1)}
+              accessibilityLabel="Previous page"
+              style={[styles.pagerButton, !page && styles.faded]}>
+              <Icon name="chevron-back" size={22} />
+            </Pressable>
+            <AppText bold style={styles.selfCenter}>
+              {`${page + 1} / ${pageCount}`}
+            </AppText>
+            <Pressable
+              disabled={page >= pageCount - 1 || isFetching}
+              onPress={() => book.setPage(page + 1)}
+              accessibilityLabel="Next page"
+              style={[styles.pagerButton, page >= pageCount - 1 && styles.faded]}>
+              <Icon name="chevron-forward" size={22} />
+            </Pressable>
+          </View>
         </View>
-      </View>
+      )}
 
       <Sheet
         visible={book.filterSheet}
@@ -370,115 +224,127 @@ export function PricesSection({lead, record, book}: Props) {
             <Button title="Apply" onPress={() => book.setFilterSheet(false)} />
           </>
         }>
-        <ChoiceChips
+        <SelectField
           label="Department"
-          value={book.department ? departmentName[book.department] : ''}
-          onChange={name => {
-            const code = profitability.D.find((d: any) => d[1] === name)[0];
-            book.setDepartment(book.department === code ? '' : code);
+          value={book.department}
+          onChange={code => {
+            book.setDepartment(code);
             book.setPage(0);
           }}
-          options={profitability.D.map((d: any) => d[1])}
+          options={(data?.options.departments || []).map(department => ({label: department.name, value: department.code}))}
+          placeholder="All departments"
+          clearable
         />
-        <ChoiceChips
+        <SelectField
           label="Sample type"
           value={book.sampleType}
           onChange={type => {
-            book.setSampleType(book.sampleType === type ? '' : type);
+            book.setSampleType(type);
             book.setPage(0);
           }}
-          options={sampleTypes}
+          options={data?.options.samples || []}
+          placeholder="All sample types"
+          clearable
         />
       </Sheet>
     </>
   );
 }
 
-type PriceEvent = {
-  d: string;
-  k: 'open' | 'l2l' | 'sp';
-  from?: number;
-  to: number;
-  t: string;
-};
-
-/** Every price change for one test over the 5-year window, newest first. */
-function PriceHistory({row, special}: {row: any; special: any}) {
-  const events: PriceEvent[] = [
-    {
-      d: PRICE_BOOK_STARTS[0],
-      k: 'open',
-      to: row[6],
-      t: 'Opening list price (start of 5-year window)',
-    },
-  ];
-  row[7].forEach((rev: any) =>
-    events.push({
-      d: rev[0],
-      k: 'l2l',
-      from: rev[1],
-      to: rev[2],
-      t: 'L2L price list revision',
-    }),
+/** One test: what it costs on the L2L list, what this customer pays, and (when opened) its history. */
+function TestCard({row, from, open, onToggle}: {row: PriceRow; from: string; open: boolean; onToggle: () => void}) {
+  const special = row.sp;
+  const changes = row.rev.length + (special ? special.ev.length : 0);
+  const discount = special && row.p ? Math.round(100 * (1 - special.cur / row.p)) : null;
+  const lastRevision = row.rev.length ? row.rev[row.rev.length - 1].d : '';
+  return (
+    <Card onPress={onToggle} style={[styles.testCard, !!special && styles.testCardSpecial]}>
+      <View style={styles.testTop}>
+        <View style={styles.flex}>
+          <AppText mono sm muted>
+            {row.c}
+          </AppText>
+          <AppText bold sm>
+            {row.n}
+          </AppText>
+          <AppText sm muted>
+            {[row.dn, row.m, row.s].filter(Boolean).join(' · ')}
+          </AppText>
+        </View>
+        <View style={styles.alignEnd}>
+          <AppText sm muted>
+            {'L2L ' + price(row.p)}
+          </AppText>
+          {special ? (
+            <>
+              <AppText bold color="#1F7A4F">
+                {rupees(special.cur)}
+              </AppText>
+              {discount !== null && (
+                <AppText sm bold color="#1F7A4F">
+                  {discount + '% off'}
+                </AppText>
+              )}
+            </>
+          ) : (
+            <AppText muted>—</AppText>
+          )}
+        </View>
+      </View>
+      <View style={styles.testBottom}>
+        <AppText sm muted>
+          {special ? 'Approved ' + special.d : lastRevision ? lastRevision + ' · L2L effective' : 'L2L list price'}
+        </AppText>
+        <AppText sm bold color={colors.green}>
+          {`${changes} change${changes === 1 ? '' : 's'} ${open ? '▴' : '▾'}`}
+        </AppText>
+      </View>
+      {open && <PriceHistory row={row} from={from} />}
+    </Card>
   );
-  if (special) {
-    special.ev.forEach((ev: any) =>
-      events.push({
-        d: ev.d,
-        k: 'sp',
-        from: ev.from,
-        to: ev.to,
-        t: ev.real
-          ? 'Special price approved · ' + special.q
-          : 'Earlier special price (sample)',
-      }),
-    );
+}
+
+type HistoryEvent = {d: string; k: 'open' | 'l2l' | 'sp'; from?: number; to: number; t: string};
+
+/** Every price change on record for one test, newest first. */
+function PriceHistory({row, from}: {row: PriceRow; from: string}) {
+  const events: HistoryEvent[] = [];
+  if (row.open != null) {
+    // With no revision on record the list price has stood since before the window.
+    events.push({d: row.rev.length ? '' : from, k: 'open', to: row.open, t: row.rev.length ? 'L2L price before the first revision on record' : 'L2L list price'});
   }
-  events.sort((a, b) => a.d.localeCompare(b.d) || (a.k === 'open' ? -1 : 1));
-  const changes = events.length - 1;
+  row.rev.forEach(revision => events.push({d: revision.d, k: 'l2l', from: revision.from, to: revision.to, t: 'L2L price list revision'}));
+  if (row.sp) {
+    const quote = row.sp.q;
+    row.sp.ev.forEach(event => events.push({d: event.d, k: 'sp', from: event.from, to: event.to, t: 'Special price approved · ' + quote}));
+  }
+  events.sort((a, b) => (a.k === 'open' ? -1 : b.k === 'open' ? 1 : a.d.localeCompare(b.d)));
+  const changes = events.filter(event => event.k !== 'open').length;
 
   return (
     <View style={styles.history}>
       <AppText sm bold>
-        {changes} price change{changes === 1 ? '' : 's'} on record · last 5
-        years
+        {`${changes} price change${changes === 1 ? '' : 's'} on record`}
       </AppText>
       {events
         .slice()
         .reverse()
         .map((event, index) => {
-          const movePct = event.from
-            ? Math.round(1e3 * (event.to / event.from - 1)) / 10
-            : 0;
+          const movePct = event.from ? Math.round(1e3 * (event.to / event.from - 1)) / 10 : 0;
           return (
             <View key={index} style={styles.historyRow}>
-              <View
-                style={[
-                  styles.historyDot,
-                  {
-                    backgroundColor:
-                      event.k === 'sp'
-                        ? '#1F7A4F'
-                        : event.k === 'l2l'
-                        ? '#9AA59E'
-                        : colors.gold,
-                  },
-                ]}
-              />
+              <View style={[styles.historyDot, event.k === 'sp' ? styles.dotSpecial : event.k === 'l2l' ? styles.dotList : styles.dotOpen]} />
               <View style={styles.flex}>
                 <AppText sm bold>
-                  {event.k === 'open'
-                    ? rupees(event.to)
-                    : rupees(event.from as number) + ' → ' + rupees(event.to)}
-                  {event.from ? (
+                  {event.k === 'open' || !event.from ? rupees(event.to) : rupees(event.from) + ' → ' + rupees(event.to)}
+                  {event.from && movePct ? (
                     <AppText sm bold color={movePct > 0 ? colors.bad : colors.ok}>
-                      {'  '}
-                      {movePct > 0 ? '▲' : '▼'} {Math.abs(movePct)}%
+                      {`  ${movePct > 0 ? '▲' : '▼'} ${Math.abs(movePct)}%`}
                     </AppText>
                   ) : null}
                 </AppText>
                 <AppText sm muted>
-                  {event.d} · {event.t}
+                  {[event.d, event.t].filter(Boolean).join(' · ')}
                 </AppText>
               </View>
             </View>
@@ -493,46 +359,23 @@ function PriceHistory({row, special}: {row: any; special: any}) {
 
 const styles = StyleSheet.create({
   flex: {flex: 1},
+  gapBelow: {marginBottom: vs(8)},
   alignEnd: {alignItems: 'flex-end'},
   selfCenter: {alignSelf: 'center'},
   wrapRow: {flexDirection: 'row', flexWrap: 'wrap'},
-  pills: {
-    flexDirection: 'row',
-    gap: ms(6),
-    flexWrap: 'wrap',
-    marginBottom: vs(8),
-  },
   actions: {flexDirection: 'row', gap: ms(8), marginBottom: vs(10)},
-  testCard: {padding: ms(12), borderLeftColor: '#1F7A4F'},
-  testTop: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    gap: ms(8),
-  },
-  testBottom: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: vs(6),
-  },
-  pager: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: vs(12),
-  },
+  testCard: {padding: ms(12)},
+  testCardSpecial: {borderLeftWidth: 4, borderLeftColor: '#1F7A4F'},
+  testTop: {flexDirection: 'row', justifyContent: 'space-between', gap: ms(8)},
+  testBottom: {flexDirection: 'row', justifyContent: 'space-between', marginTop: vs(6)},
+  pager: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: vs(12)},
   pagerButtons: {flexDirection: 'row', gap: ms(8)},
   pagerButton: {padding: ms(6)},
-  history: {
-    backgroundColor: '#F7F5EE',
-    borderRadius: ms(12),
-    padding: ms(10),
-    marginTop: vs(8),
-  },
+  faded: {opacity: 0.3},
+  history: {backgroundColor: '#F7F5EE', borderRadius: ms(12), padding: ms(10), marginTop: vs(8)},
   historyRow: {flexDirection: 'row', gap: ms(8), paddingVertical: vs(5)},
-  historyDot: {
-    width: s(10),
-    height: s(10),
-    borderRadius: 99,
-    marginTop: vs(4),
-  },
+  historyDot: {width: s(10), height: s(10), borderRadius: 99, marginTop: vs(4)},
+  dotSpecial: {backgroundColor: '#1F7A4F'},
+  dotList: {backgroundColor: '#9AA59E'},
+  dotOpen: {backgroundColor: colors.gold},
 });

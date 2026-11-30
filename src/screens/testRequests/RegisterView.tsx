@@ -29,7 +29,8 @@ const STATUS_OPTIONS = [
 ].map(([key, label]) => ({ key, label }));
 
 type Props = {
-  requests: any[];
+  /** How many requests match on the server (more may be loaded than shown). */
+  total: number;
   liveCount: number;
   /** Requests that pass the status, search and sheet filters. */
   shown: any[];
@@ -43,7 +44,7 @@ type Props = {
 
 /** "Register": every request ever raised, with status, search and filters. */
 export function RegisterView({
-  requests,
+  total,
   liveCount,
   shown,
   filters,
@@ -55,9 +56,7 @@ export function RegisterView({
   return (
     <>
       <AppText sm muted style={styles.mb8}>
-        Every request ever raised — {liveCount} live,{' '}
-        {requests.length - liveCount} closed. Your desk shows what needs you;
-        this is the whole record.
+        {`Every request you can see — ${liveCount} live. Your desk shows what needs you; this is the full record.`}
       </AppText>
       <Segmented
         value={filters.f}
@@ -80,7 +79,7 @@ export function RegisterView({
           />
         </View>
         <AppText sm muted>
-          {shown.length} of {requests.length} requests
+          {`${shown.length} of ${total} requests`}
         </AppText>
       </View>
       {shown.length ? (

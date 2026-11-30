@@ -1,82 +1,123 @@
-import React, {useReducer, useRef, useState} from 'react';
-import {Pressable, StyleSheet, View} from 'react-native';
+import React, {useEffect, useReducer, useRef, useState} from 'react';
+import {StyleSheet, View} from 'react-native';
 import {useNavigation, useRoute} from '@react-navigation/native';
-import {AppText, Button, Card, Field, Pill, Screen, useToast} from '../../components/ui';
-import {BN, INR, NOW, ladOk, ready, settle, tiersFor, toRow, tot} from '../../services/pricing';
-import {useAppStore} from '../../store/AppStore';
-import {colors, fs, ms, vs} from '../../theme';
+import type {ApiError} from '../../api/types';
+import {AppText, Button, Card, Field, Pill, Screen, showSnack, Skeleton, useToast} from '../../components/ui';
+import {
+  useDeleteQuoteMutation,
+  useQuoteActionMutation,
+  useQuoteQuery,
+  useSaveQuoteDraftMutation,
+} from '../../features/quotes/quotesApi';
+import type {Quote, QuoteAction} from '../../features/quotes/quotesApi';
+import {BN, ladOk, ready, tot} from '../../services/pricing';
+import {colors, fs, ms, s, vs} from '../../theme';
 import {ApprovalChain} from './ApprovalChain';
 import {ConfirmDialog} from './ConfirmDialog';
-import {MiniButton, StepHeader} from './PricingControls';
+import {StepHeader} from './PricingControls';
 import {QuoteBasisCard} from './QuoteBasisCard';
 import {QuoteLinesCard} from './QuoteLinesCard';
-import {AccountStandingCard, NegotiationTrailCard, QuoteTotalsCard} from './QuoteSummaryCards';
+import {NegotiationTrailCard, QuoteTotalsCard} from './QuoteSummaryCards';
 import {ConfirmSpec, QuoteSession, STATUS_TONE, str} from './pricingHelpers';
-import {createQuoteSession, makeLineActions} from './quoteSession';
-
-const ROLES: ['sales' | 'appr', string][] = [
-  ['sales', 'Salesperson'],
-  ['appr', 'Approver'],
-];
+import {createQuoteSession, draftOf, makeLineActions} from './quoteSession';
 
 /**
- * Quote detail (route 'Quote'): build a draft, submit it, and negotiate it line
- * by line as salesperson or approver. Params: `{id}` for an existing request,
- * `{draft}` from the new-request sheet, or `{cust, code, lead, owner}`.
+ * Quote detail (route 'Quote', params `{id}`). Loads the quote from the server, then shows it
+ * to build a draft, submit it, and negotiate it line by line.
  */
 export function QuoteScreen() {
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
-  const {pricing, setPricing, pl} = useAppStore();
+  const id: string = route.params?.id;
+  const {data, error, isLoading, refetch} = useQuoteQuery(id, {skip: !id});
+
+  if (!data) {
+    const failure = error as ApiError | undefined;
+    return (
+      <Screen title="Price quote" subtitle={id} back onBack={() => navigation.goBack()} sample={false}>
+        {isLoading || !failure ? (
+          <Skeleton kind="detail" />
+        ) : (
+          <Card style={styles.failed}>
+            <AppText bold style={styles.failedText}>
+              {failure.message}
+            </AppText>
+            {failure.status !== 403 && failure.status !== 404 && (
+              <View style={styles.retry}>
+                <Button small variant="outline" icon="refresh" title="Try again" onPress={refetch} />
+              </View>
+            )}
+          </Card>
+        )}
+      </Screen>
+    );
+  }
+
+  return <QuoteView server={data} onRefresh={refetch} />;
+}
+
+function QuoteView({server, onRefresh}: {server: Quote; onRefresh: () => unknown}) {
+  const navigation = useNavigation<any>();
   const {toast} = useToast();
+  const [saveDraftCall, {isLoading: saving}] = useSaveQuoteDraftMutation();
+  const [actionCall, {isLoading: acting}] = useQuoteActionMutation();
+  const [deleteCall] = useDeleteQuoteMutation();
+  const busy = saving || acting;
   // The working quote is edited in place (as the pricing service does); this forces the re-render.
   const [, refresh] = useReducer((count: number) => count + 1, 0);
   const [confirmSpec, setConfirmSpec] = useState<ConfirmSpec | null>(null);
   const [lineError, setLineError] = useState('');
+  const [refreshing, setRefreshing] = useState(false);
+
+  // The working copy is rebuilt whenever the server sends a newer quote (after a save or a step).
   const sessionRef = useRef<QuoteSession | null>(null);
-  if (!sessionRef.current) {
-    sessionRef.current = createQuoteSession(route.params || {}, pricing, pl);
+  const builtFrom = useRef<Quote | null>(null);
+  if (!sessionRef.current || builtFrom.current !== server) {
+    sessionRef.current = createQuoteSession(server);
+    builtFrom.current = server;
   }
   const session = sessionRef.current;
   const quote = session.q;
 
   const totals = tot(quote);
-  /** Only the salesperson can edit, and only while the quote is a draft. */
-  const editable = session.role === 'sales' && quote.st === 'Draft';
+  /** Only the person who raised the quote can edit it, and only while it is a draft. */
+  const editable = !!server.can.edit;
   const onLadder = quote.basis === 'ladder';
   const checklist = ready(quote);
-  const canSubmit = checklist.every((item: any) => item[1]);
-  const submitted = quote.submitted;
-  const approverDeciding = session.role === 'appr' && quote.st === 'Pending';
+  const canSubmit = editable && checklist.every((item: any) => item[1]);
+  const submitted = quote.st !== 'Draft';
+  const approverDeciding = server.role === 'approver' && server.can.decide;
+  const [approverNote, setApproverNote] = useState(str(server.notes.a));
+  useEffect(() => setApproverNote(str(server.notes.a)), [server.notes.a]);
 
   const touch = () => {
     session.dirty = true;
     refresh();
   };
-  const addEvent = (who: string, text: string) => quote.trail.push([NOW.slice(0, 6), who, text]);
-  /** Writes the working quote back to the store's list (insert or replace). */
-  const save = () => {
-    const row = toRow(quote);
-    setPricing((rows: any[]) =>
-      rows.some(other => other.id === row.id)
-        ? rows.map(other => (other.id === row.id ? row : other))
-        : [row, ...rows],
-    );
-    session.isNew = false;
-    session.dirty = false;
+
+  /** Sends the draft's content. Resolves true when the server has saved it. */
+  const saveDraft = (): Promise<boolean> =>
+    saveDraftCall({id: quote.id, draft: draftOf(quote)})
+      .unwrap()
+      .then(() => true)
+      .catch(() => false); // the snackbar has shown why; what was typed stays on screen
+
+  /** One step on the quote. The server decides and answers with the quote as it now is. */
+  const act = (step: QuoteAction) => {
+    if (busy) {
+      return;
+    }
+    actionCall({id: quote.id, step})
+      .unwrap()
+      .then(result => showSnack(result.message))
+      .catch(() => {});
   };
-  const commit = (who: string, text: string) => {
-    addEvent(who, text);
-    settle(quote);
-    save();
-    refresh();
-  };
-  const actions = makeLineActions({session, toast, commit, confirm: setConfirmSpec, touch});
+  const actions = makeLineActions({session, toast, act, confirm: setConfirmSpec, touch});
 
   const basisDone =
     !!quote.basis && (quote.basis !== 'overall' || +quote.mv > 0) && (!onLadder || ladOk(quote));
   const steps: [string, string, boolean][] = [
-    ['Commitment basis', basisDone ? BN[quote.basis] : 'Choose one', basisDone],
+    ['Commitment basis', basisDone ? BN[quote.basis] || quote.basis : 'Choose one', basisDone],
     ['Tests & prices', totals.n ? totals.n + ' line' + (totals.n > 1 ? 's' : '') : 'Add at least one', totals.n > 0],
     ['Review & submit', submitted ? quote.st : 'Check and send', submitted],
   ];
@@ -94,8 +135,7 @@ export function QuoteScreen() {
             'Save draft & leave',
             'p',
             () => {
-              save();
-              navigation.goBack();
+              saveDraft().then(saved => saved && navigation.goBack());
             },
           ],
         ],
@@ -105,98 +145,84 @@ export function QuoteScreen() {
     }
   };
 
-  const saveDraft = () => {
-    addEvent('SALES', 'Draft saved');
-    save();
-    toast(quote.id + ' saved as a draft');
-    refresh();
+  const onSaveDraft = () => {
+    saveDraft().then(saved => saved && showSnack(quote.id + ' saved as a draft.'));
   };
 
   const submit = () => {
-    if (!canSubmit) {
+    if (!canSubmit || busy) {
       return;
     }
-    quote.items.forEach((line: any) => (line.st = 'Pending'));
-    quote.submitted = true;
-    quote.st = 'Pending';
-    const firstApprover = tiersFor(tot(quote).req)[0];
-    quote.note = 'with ' + firstApprover;
-    addEvent(
-      'SALES',
-      'Submitted ' +
-        quote.items.length +
-        ' line' +
-        (quote.items.length > 1 ? 's' : '') +
-        ' for approval, ' +
-        INR(Math.round(tot(quote).req)) +
-        ' / month',
-    );
-    save();
-    toast(quote.id + ' sent to ' + firstApprover + ' for a decision');
-    refresh();
+    // What is on screen is saved first, so the server checks and sends exactly that.
+    saveDraft().then(saved => saved && act({action: 'submit'}));
   };
 
-  const withdraw = () => {
-    quote.items.forEach((line: any) => (line.st = 'Draft'));
-    quote.st = 'Draft';
-    quote.submitted = false;
-    quote.note = '';
-    addEvent('SALES', 'Withdrawn to edit');
-    save();
-    refresh();
+  const removeDraft = () =>
+    setConfirmSpec({
+      t: 'Delete this draft?',
+      m: quote.id + ' has not been sent. It will be removed.',
+      b: [
+        ['Keep', 'o', () => {}],
+        [
+          'Delete',
+          'd',
+          () => {
+            deleteCall(quote.id)
+              .unwrap()
+              .then(result => {
+                showSnack(result.message);
+                navigation.goBack();
+              })
+              .catch(() => {});
+          },
+        ],
+      ],
+    });
+
+  const pullRefresh = () => {
+    setRefreshing(true);
+    Promise.resolve(onRefresh()).finally(() => setRefreshing(false));
   };
 
   return (
     <Screen
       title={quote.cust}
       subtitle={`${quote.id} · ${quote.code} · ${quote.sub} price request`}
-      subtitle2={quote.lead ? 'LEAD ' + quote.lead : undefined}
+      subtitle2={quote.lead ? quote.lead + (quote.v ? ' · version ' + quote.v : '') : undefined}
       back
       onBack={goBack}
-      sample>
+      sample={false}
+      // A draft with unsaved changes is not refreshed over; anything else can be pulled.
+      onRefresh={session.dirty ? undefined : pullRefresh}
+      refreshing={refreshing}>
       <View style={styles.statusRow}>
         <Pill label={quote.st} tone={STATUS_TONE[quote.st]} />
-        {!!quote.lead && (
-          <MiniButton
-            title={'← Lead ' + quote.lead}
-            onPress={() => {
-              if (session.dirty && editable) {
-                save();
-              }
-              if (pl.some((lead: any) => lead.id === quote.lead)) {
-                navigation.navigate('Lead', {id: quote.lead});
-              } else {
-                navigation.goBack();
-              }
-            }}
-          />
+        {!!quote.note && (
+          <AppText sm muted>
+            {quote.note}
+          </AppText>
         )}
       </View>
-      <View style={styles.viewAs}>
-        <AppText mono sm muted bold>
-          VIEW AS
+      {/* Who this person is on this quote: decided by the server from the sign-in. */}
+      <View style={styles.roleNote}>
+        <AppText sm bold color={colors.green}>
+          {server.role === 'approver'
+            ? 'You are deciding this quote' + (server.position ? ' as ' + server.position : '')
+            : server.role === 'raiser'
+            ? 'You raised this quote'
+            : 'You can read this quote'}
         </AppText>
-        <View style={styles.roleTrack}>
-          {ROLES.map(([role, label]) => (
-            <Pressable
-              key={role}
-              onPress={() => {
-                session.role = role;
-                quote.items.forEach((line: any) => (line.ui = null));
-                refresh();
-              }}
-              style={[styles.role, {backgroundColor: session.role === role ? colors.gold : 'transparent'}]}>
-              <AppText sm bold color={session.role === role ? colors.goldInk : colors.ink}>
-                {label}
-              </AppText>
-            </Pressable>
-          ))}
-        </View>
       </View>
       {editable && (
         <View style={styles.draftActions}>
-          <Button variant="outline" title="Save draft" onPress={saveDraft} />
-          <Button variant="gold" title="Submit for approval" disabled={!canSubmit} onPress={submit} />
+          <Button variant="outline" title={saving ? 'Saving…' : 'Save draft'} loading={saving} onPress={onSaveDraft} />
+          <Button
+            variant="gold"
+            title={acting ? 'Sending…' : 'Submit for approval'}
+            disabled={!canSubmit}
+            loading={acting}
+            onPress={submit}
+          />
         </View>
       )}
       {editable && !canSubmit && (
@@ -204,14 +230,19 @@ export function QuoteScreen() {
           Finish the checklist below to submit.
         </AppText>
       )}
-      {session.role === 'sales' && quote.st === 'Pending' && (
+      {server.can.withdraw && (
         <View style={styles.gap10}>
-          <Button variant="outline" title="Withdraw to edit" onPress={withdraw} />
+          <Button variant="outline" title="Withdraw to edit" loading={acting} onPress={() => act({action: 'withdraw'})} />
         </View>
       )}
-      {session.role === 'appr' && totals.pend > 0 && (
+      {approverDeciding && totals.pend > 0 && (
         <View style={styles.gap10}>
-          <Button variant="gold" title={`Approve all pending (${totals.pend})`} onPress={actions.approveAll} />
+          <Button
+            variant="gold"
+            title={`Approve all pending (${totals.pend})`}
+            loading={acting}
+            onPress={actions.approveAll}
+          />
         </View>
       )}
       <View style={styles.steps}>
@@ -241,7 +272,6 @@ export function QuoteScreen() {
         actions={actions}
         lineError={lineError}
         setLineError={setLineError}
-        toast={toast}
         refresh={refresh}
         touch={touch}
       />
@@ -257,14 +287,12 @@ export function QuoteScreen() {
           multiline
           readOnly={!editable}
           placeholder="Customer background, competition, overall rationale…"
+          hint={editable ? 'Saved with the draft.' : undefined}
         />
         <Field
           label="Approver · whole quote"
-          value={str(quote.notes.a)}
-          onChangeText={text => {
-            quote.notes.a = text;
-            touch();
-          }}
+          value={approverNote}
+          onChangeText={setApproverNote}
           multiline
           readOnly={!approverDeciding}
           placeholder={
@@ -273,11 +301,20 @@ export function QuoteScreen() {
               : 'Filled by the approver when deciding'
           }
         />
+        {approverDeciding && approverNote !== str(server.notes.a) && (
+          <View style={styles.noteSave}>
+            <Button small title="Save note" loading={acting} onPress={() => act({action: 'note', text: approverNote})} />
+          </View>
+        )}
       </Card>
       <QuoteTotalsCard quote={quote} editable={editable} />
       <ApprovalChain quote={quote} />
-      <AccountStandingCard quote={quote} />
       <NegotiationTrailCard session={session} refresh={refresh} />
+      {server.can.delete && (
+        <View style={styles.deleteRow}>
+          <Button variant="outline" icon="trash-outline" title="Delete this draft" onPress={removeDraft} />
+        </View>
+      )}
       <ConfirmDialog spec={confirmSpec} onClose={() => setConfirmSpec(null)} />
     </Screen>
   );
@@ -285,15 +322,14 @@ export function QuoteScreen() {
 
 const styles = StyleSheet.create({
   statusRow: {flexDirection: 'row', alignItems: 'center', gap: ms(8), marginBottom: vs(10), flexWrap: 'wrap'},
-  viewAs: {flexDirection: 'row', alignItems: 'center', gap: ms(8), marginBottom: vs(10)},
-  roleTrack: {
-    flex: 1,
-    flexDirection: 'row',
-    backgroundColor: '#E7E2D2',
-    borderRadius: ms(12),
-    padding: ms(3),
-  },
-  role: {flex: 1, height: vs(36), borderRadius: ms(10), alignItems: 'center', justifyContent: 'center'},
+  loading: {paddingVertical: vs(60)},
+  failed: {alignItems: 'center', padding: ms(24)},
+  failedText: {textAlign: 'center'},
+  // Button stretches with flex: 1, so it needs a row to size against.
+  retry: {flexDirection: 'row', width: s(170), marginTop: vs(12)},
+  roleNote: {marginBottom: vs(10)},
+  noteSave: {flexDirection: 'row', width: s(150)},
+  deleteRow: {flexDirection: 'row', marginTop: vs(4)},
   draftActions: {flexDirection: 'row', gap: ms(10), marginBottom: vs(6)},
   gap10: {marginBottom: vs(10)},
   steps: {flexDirection: 'row', gap: ms(6), marginBottom: vs(12)},
