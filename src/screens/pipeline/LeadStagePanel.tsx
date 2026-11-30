@@ -2,9 +2,9 @@ import React, {useState} from 'react';
 import {Pressable, StyleSheet, View} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import {isApiError} from '../../api/types';
-import {AppText, Button, Card, DateField, Field, Icon, Pill, SectionHeader, formatDate, showSnack} from '../../components/ui';
+import {AppText, Button, Card, DateField, Field, Icon, Pill, SectionHeader, SelectField, formatDate, showSnack} from '../../components/ui';
 import {selectUser} from '../../features/auth/authSlice';
-import {useLeadContractMutation} from '../../features/leads/leadsApi';
+import {useLeadContractMutation, useLeadOptionsQuery} from '../../features/leads/leadsApi';
 import {useAppSelector} from '../../store/hooks';
 import {colors, ms, s, vs} from '../../theme';
 import {LeadDocuments} from './LeadDocuments';
@@ -68,7 +68,7 @@ const VERIFY_ANSWERS: [number, string][] = [
 export function LeadStagePanel({lead, update, toast}: Props) {
   const navigation = useNavigation<any>();
   const me = useAppSelector(selectUser);
-  // The server decides these (management only; a checker is never the lead's owner).
+  // The server decides these (management only; the checker named is never the lead's owner).
   const canVerify = !!lead.can?.verify;
   const canTdplSign = !!lead.can?.tdpl_sign;
   const canSetup = !!lead.can?.setup;
@@ -86,6 +86,12 @@ export function LeadStagePanel({lead, update, toast}: Props) {
   const [creditLimit, setCreditLimit] = useState(String(lead.cl || 30000));
   const [firstSample, setFirstSample] = useState(lead.fs || '');
   const [firstSampleError, setFirstSampleError] = useState('');
+  // Contract check: the remark typed for each item marked as an issue, and who signs off.
+  const [remarks, setRemarks] = useState<Record<string, string>>({...(lead.vn || {})});
+  const {data: options} = useLeadOptionsQuery();
+  // Anyone but the person who prepared the contract can be the checker.
+  const checkers: string[] = (((options as any)?.checkers as string[]) || []).filter(name => name !== lead.o);
+  const [checker, setChecker] = useState(me?.name && me.name !== lead.o ? me.name : '');
 
   const rules = stageRules(lead);
   const ready = readyToMove(lead);
@@ -335,14 +341,21 @@ export function LeadStagePanel({lead, update, toast}: Props) {
                   );
                 })}
               </View>
+              {/* Every issue needs a remark: it tells sales what to fix. */}
+              {verified[key] === 2 && canVerify && !signedOff && (
+                <Field
+                  label={'Remark: ' + label}
+                  value={remarks[key] || ''}
+                  onChangeText={text => setRemarks({...remarks, [key]: text})}
+                  placeholder="What is wrong, and what should sales fix?"
+                />
+              )}
             </View>
           ))}
           {!canVerify && !signedOff && (
             <Card tint={1} style={styles.innerCard}>
               <AppText sm muted>
-                {me?.is_management
-                  ? 'You own this lead, so someone else at HQ has to check its contract.'
-                  : 'HQ is checking this contract. You will see the result here.'}
+                HQ is checking this contract. You will see the result here.
               </AppText>
             </Card>
           )}
@@ -359,7 +372,13 @@ export function LeadStagePanel({lead, update, toast}: Props) {
                 variant="outline"
                 title="Return to sales"
                 onPress={() => {
-                  update({st: 'con'}, 'Returned to sales: verification issues');
+                  const missing = VERIFY_CHECKLIST.some(([key]) => verified[key] === 2 && !(remarks[key] || '').trim());
+                  if (missing) {
+                    showSnack('Add a remark for each issue first.', 'error');
+                    return;
+                  }
+                  // The server writes the remarks into the activity log and clears the checks.
+                  update({st: 'con', vn: remarks});
                 }}
               />
             </Card>
@@ -379,10 +398,14 @@ export function LeadStagePanel({lead, update, toast}: Props) {
               <AppText bold style={styles.label}>
                 Checker sign-off
               </AppText>
-              {/* The signature is the signed-in person; the server records the name and the date. */}
-              <AppText sm muted style={styles.label}>
-                Signing as <AppText sm bold>{me?.name}</AppText>
-              </AppText>
+              {/* The checker is someone other than the person who prepared the contract. */}
+              <SelectField
+                label="Verified by"
+                value={checker}
+                options={checkers}
+                onChange={setChecker}
+                placeholder="Select the checker"
+              />
               <CheckRow
                 on={!!lead.vdc}
                 text="I have checked this contract and its uploads against protocol and confirm it is ready to send."
@@ -390,8 +413,8 @@ export function LeadStagePanel({lead, update, toast}: Props) {
               />
               <Button
                 title="Sign off"
-                disabled={!(verifiedCount === VERIFY_CHECKLIST.length && lead.vdc)}
-                onPress={() => update({vs: 1}, 'Verified and signed off by ' + (me?.name || ''))}
+                disabled={!(verifiedCount === VERIFY_CHECKLIST.length && lead.vdc && checker)}
+                onPress={() => update({vs: 1, vby: checker})}
               />
             </View>
           ) : null}

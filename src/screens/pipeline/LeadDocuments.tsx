@@ -3,12 +3,14 @@ import {ActivityIndicator, Alert, Linking, Pressable, StyleSheet, View} from 're
 import {AppText, Icon, showSnack} from '../../components/ui';
 import {
   useLeadDocumentLinkMutation,
+  useLeadOptionsQuery,
   useRemoveLeadDocumentMutation,
+  useUpdateLeadMutation,
   useUploadLeadDocumentMutation,
 } from '../../features/leads/leadsApi';
 import {pickDocument} from '../../services/filePicker';
 import {colors, ms, s, vs} from '../../theme';
-import {CONTRACT_DOCS, docRequired} from './pipelineHelpers';
+import {CONTRACT_DOCS, DOC_MAX_MB, docLabel, docRequired} from './pipelineHelpers';
 
 type Props = {
   lead: any;
@@ -28,6 +30,11 @@ export function LeadDocuments({lead, canChange}: Props) {
   const [upload] = useUploadLeadDocumentMutation();
   const [remove] = useRemoveLeadDocumentMutation();
   const [getLink] = useLeadDocumentLinkMutation();
+  const [updateLead] = useUpdateLeadMutation();
+  const {data: options} = useLeadOptionsQuery();
+  /** Largest file for each document, in MB (the server's figures). */
+  const maxMb: Record<string, number> = (options as any)?.doc_max_mb || DOC_MAX_MB;
+  const noGst = !!lead.nogst;
   /** The document being uploaded, removed or opened right now, so only its row shows a spinner. */
   const [busy, setBusy] = useState('');
 
@@ -39,6 +46,11 @@ export function LeadDocuments({lead, canChange}: Props) {
       .then(file => {
         if (!file) {
           return; // cancelled
+        }
+        // Each document has its own size limit; checked here so a large file is not sent for nothing.
+        if (file.size && maxMb[key] && file.size > maxMb[key] * 1024 * 1024) {
+          showSnack(`${label} can be up to ${maxMb[key]} MB. This file is larger.`, 'error');
+          return;
         }
         setBusy(key);
         return upload({id: lead.id, key, file})
@@ -84,16 +96,19 @@ export function LeadDocuments({lead, canChange}: Props) {
   return (
     <View>
       {CONTRACT_DOCS.map(doc => {
-        const [key, label] = doc;
+        const key = doc[0];
+        const label = docLabel(lead, doc);
         const required = docRequired(lead, doc);
         const file = lead.docs && lead.docs[key];
         const hasFile = !!(file && file.name);
         const working = busy === key;
+        // The client has no GST registration: nothing to attach, and the rule is met.
+        const waived = key === 'gst' && noGst && !file;
         return (
           <View key={key} style={styles.doc}>
             <Icon
-              name={file ? 'checkmark-circle' : required ? 'alert-circle' : 'ellipse-outline'}
-              color={file ? colors.ok : required ? colors.gold : colors.mute}
+              name={file || waived ? 'checkmark-circle' : required ? 'alert-circle' : 'ellipse-outline'}
+              color={file || waived ? colors.ok : required ? colors.gold : colors.mute}
               size={22}
             />
             <View style={styles.flex}>
@@ -103,9 +118,11 @@ export function LeadDocuments({lead, canChange}: Props) {
                   ? file.name + (file.size ? ' · ' + sizeText(file.size) : '')
                   : file
                   ? 'Ticked as collected · no file'
+                  : waived
+                  ? 'Client has no GST certificate'
                   : required
-                  ? 'Required'
-                  : 'Optional'}
+                  ? (key === 'gst' ? 'Certificate or “No GST” required' : 'Required') + ` · up to ${maxMb[key]} MB`
+                  : `Optional · up to ${maxMb[key]} MB`}
               </AppText>
               {(hasFile || canChange) && (
                 <View style={styles.actions}>
@@ -131,6 +148,26 @@ export function LeadDocuments({lead, canChange}: Props) {
                           </AppText>
                         </Pressable>
                       )}
+                      {canChange && key === 'gst' && (
+                        <Pressable
+                          onPress={() =>
+                            updateLead({
+                              id: lead.id,
+                              patch: {nogst: noGst ? 0 : 1},
+                              log: noGst ? 'GST certificate needed again' : 'Client has no GST certificate',
+                            })
+                              .unwrap()
+                              .catch(() => {})
+                          }
+                          hitSlop={8}
+                          accessibilityRole="button"
+                          accessibilityState={{selected: noGst}}
+                          accessibilityLabel="No GST Certificate">
+                          <AppText sm bold color={noGst ? colors.warn : colors.green}>
+                            {noGst ? '✓ No GST Certificate' : 'No GST Certificate'}
+                          </AppText>
+                        </Pressable>
+                      )}
                       {canChange && !!file && (
                         <Pressable
                           onPress={() => confirmRemove(key, label)}
@@ -152,7 +189,8 @@ export function LeadDocuments({lead, canChange}: Props) {
       })}
       {canChange && (
         <AppText sm muted style={styles.note}>
-          PDF, JPG or PNG, up to 10 MB each. Take a photo, pick one, or choose a PDF from your files.
+          PDF, JPG or PNG. Take a photo, pick one, or choose a PDF from your files. A client with no GST
+          registration: tap “No GST Certificate”.
         </AppText>
       )}
     </View>

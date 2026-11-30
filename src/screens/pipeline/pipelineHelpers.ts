@@ -48,6 +48,13 @@ export const VERIFY_CHECKLIST: [string, string][] = [
   ['tm', 'Contract terms follow TDPL protocol'],
 ];
 
+/** Largest file for each contract document, in MB, until the server's own figures arrive. */
+export const DOC_MAX_MB: Record<string, number> = {ce: 5, pan: 2, id: 2, gst: 5, chq: 2, oth: 10};
+
+/** A document's name on this lead: a company has a certificate of incorporation, not a clinical one. */
+export const docLabel = (lead: any, doc: [string, string, boolean]): string =>
+  doc[0] === 'ce' && lead && lead.t === 'Corporate' ? 'Certificate of Incorporation / Business Registration' : doc[1];
+
 /** Contract documents: [key, label, always required]. */
 export const CONTRACT_DOCS: [string, string, boolean][] = [
   ['ce', 'Clinical Establishment Certificate / Business Registration', true],
@@ -171,7 +178,9 @@ export const clientCodeValid = (lead: any): boolean =>
 export const docRequired = (lead: any, doc: [string, string, boolean]): boolean =>
   doc[2] || (doc[0] === 'chq' && lead.pay === 'CR');
 
-export const docAttached = (lead: any, key: string): boolean => !!(lead.docs && lead.docs[key]);
+/** On file, or (for the GST certificate) the client has none: "No GST Certificate" stands in for it. */
+export const docAttached = (lead: any, key: string): boolean =>
+  !!(lead.docs && lead.docs[key]) || (key === 'gst' && !!lead.nogst);
 
 const FIELD_RULES: Record<string, [string, (lead: any) => boolean][]> = {
   leads: [
@@ -181,10 +190,6 @@ const FIELD_RULES: Record<string, [string, (lead: any) => boolean][]> = {
   opp: [
     ['Win probability set', lead => lead.wp > 0],
     ['Estimated value set', lead => lead.val > 0],
-  ],
-  neg: [
-    ['Expected close date set', lead => !!lead.close],
-    ['Products / scope noted', lead => !!lead.scope],
   ],
 };
 
@@ -206,7 +211,7 @@ export function stageRules(lead: any): Rule[] {
         ['Customer has agreed to the approved prices', !!parked && lead.ca === parked],
       );
     }
-    return [...rules, ...FIELD_RULES.neg.map(([label, test]): Rule => [label, test(lead)])];
+    return rules;
   }
   if (lead.st === 'con') {
     const rules: Rule[] = [['Payment option chosen', !!lead.pay]];
@@ -215,10 +220,10 @@ export function stageRules(lead: any): Rule[] {
     }
     if (lead.pay) {
       CONTRACT_DOCS.filter(doc => docRequired(lead, doc)).forEach(doc =>
-        rules.push([doc[1], docAttached(lead, doc[0])]),
+        rules.push([docLabel(lead, doc), docAttached(lead, doc[0])]),
       );
+      rules.push(['Signing authority ticked', !!lead.sa]);
     }
-    rules.push(['Signing authority ticked', !!lead.sa]);
     return rules;
   }
   if (STAGE_CHECKS[lead.st]) {

@@ -76,9 +76,14 @@ test('contract verification: only the checker can answer, sign off and send to t
   // Not signed off yet: the admin signs off, the user is told HQ is checking.
   expect(await open('ver', ADMIN, {vc: CHECKS, vs: 0})).toContain('Sign off');
   const waiting = await open('ver', USER, {vc: {}, vs: 0});
-  // The signed-in test user is management but owns this lead, so they are told someone else must check it.
-  expect(waiting).toContain('someone else at HQ has to check its contract');
+  // A sales person is told HQ is checking, and gets no sign-off.
+  expect(waiting).toContain('HQ is checking this contract. You will see the result here.');
   expect(waiting).not.toContain('"Sign off"');
+  // The checker is picked in "Verified by", and each issue asks for a remark.
+  const checking = await open('ver', ADMIN, {vc: {...CHECKS, gp: 2}, vs: 0});
+  expect(checking).toContain('Verified by');
+  expect(checking).toContain('Remark: GST and PAN details match the certificates');
+  expect(checking).toContain('Return to sales');
 });
 
 test('client approval: the client signs from the emailed link; management can only send it again', async () => {
@@ -194,4 +199,31 @@ test('the stages before the contract check are the sales person’s own', async 
   const user = await open('opp', USER, {wp: 60, val: 150000});
   expect(user).toContain('Move to In Negotiation →');
   expect(user).not.toContain('Pending');
+});
+
+test('a lead in the pipeline can be moved one step back or marked lost, when the server allows it', async () => {
+  const mine = await open('con', {...admin('con'), move_back: true, mark_lost: true}, {previous_stage: 'neg'});
+  expect(mine).toContain('Move back to In Negotiation');
+  expect(mine).toContain('Mark lost');
+  // A client with no GST registration has an answer in the documents list.
+  expect(mine).toContain('No GST Certificate');
+  expect(mine).toContain('Certificate or “No GST” required · up to 5 MB');
+  expect(mine).toContain('Required · up to 2 MB');
+
+  // In the contract stages a sales person only reads the lead.
+  const theirs = await open('ver', USER, {vc: {}, vs: 0, previous_stage: 'con'});
+  expect(theirs).not.toContain('Move back to');
+  expect(theirs).not.toContain('Mark lost');
+});
+
+test('“No GST Certificate” stands in for the GST certificate, and a company’s first document is its incorporation', async () => {
+  const docs = {ce: {mark: 1}, pan: {mark: 1}, id: {mark: 1}};
+  const asked = await open('con', admin('con'), {sa: 'sd', docs, nogst: 0, t: 'Clinic'});
+  expect(asked).toContain('Certificate or “No GST” required');
+  expect(asked).not.toContain('Client has no GST certificate');
+  const waived = await open('con', admin('con'), {sa: 'sd', docs, nogst: 1, t: 'Corporate'});
+  expect(waived).toContain('Client has no GST certificate');
+  expect(waived).toContain('✓ No GST Certificate');
+  expect(waived).toContain('Certificate of Incorporation / Business Registration');
+  expect(waived).toContain('Move to Contract Verification →');
 });

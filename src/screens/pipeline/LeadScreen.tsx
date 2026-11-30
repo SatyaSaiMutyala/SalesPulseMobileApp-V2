@@ -32,6 +32,7 @@ import {GUTTER, colors, ms, s, vs} from '../../theme';
 import {INR} from '../../utils/format';
 import CustomerRecord from './CustomerRecord';
 import {LeadStagePanel} from './LeadStagePanel';
+import {LostSheet} from './LostSheet';
 import {
   ACCOUNT_STAGES,
   HEALTH_LABEL,
@@ -137,10 +138,13 @@ function LeadView({
   const [nextAction, setNextAction] = useState(lead.na || '');
   const [nextDate, setNextDate] = useState(lead.nd || '');
   const [nextDateError, setNextDateError] = useState('');
+  const [lostOpen, setLostOpen] = useState(false);
   const [profile, setProfile] = useState<any>({});
   const {data: options} = useLeadOptionsQuery();
 
   const isAccount = ACCOUNT_STAGES.includes(lead.st);
+  // The stage before this one, by name, for the "Move back" button.
+  const previous = ST.find(stage => stage[0] === lead.previous_stage) || null;
   const state = health(lead);
   const quietDays = daysSinceActivity(lead);
 
@@ -307,6 +311,35 @@ function LeadView({
 
         {!isAccount && <LeadStagePanel lead={lead} update={update} toast={toast} />}
 
+        {/* One step back to fix something, or out of the pipeline for good. The server decides who may. */}
+        {!isAccount && (lead.can?.move_back || lead.can?.mark_lost) && (
+          <View style={styles.leadActions}>
+            {lead.can?.mark_lost && (
+              <Button small variant="danger" title="Mark lost" onPress={() => setLostOpen(true)} />
+            )}
+            {lead.can?.move_back && !!previous && (
+              <Button
+                small
+                variant="outline"
+                icon="arrow-back"
+                title={'Move back to ' + previous[1]}
+                // The server dates the move and writes it in the activity log.
+                onPress={() => update({st: previous[0]})}
+              />
+            )}
+          </View>
+        )}
+        <LostSheet
+          visible={lostOpen}
+          name={lead.n}
+          reasons={((options as any)?.lost_reasons as string[]) || []}
+          onClose={() => setLostOpen(false)}
+          onConfirm={(reason, note) => {
+            update({st: 'lost', why: reason, lostNote: note}, 'Marked lost: ' + reason);
+            navigation.goBack();
+          }}
+        />
+
         {!isAccount && (
           <Card>
             <SectionHeader
@@ -463,6 +496,7 @@ function LeadView({
 }
 
 const styles = StyleSheet.create({
+  leadActions: {flexDirection: 'row', gap: ms(8), marginBottom: vs(12)},
   loading: {paddingVertical: vs(60)},
   failed: {alignItems: 'center', padding: ms(24)},
   failedText: {textAlign: 'center'},

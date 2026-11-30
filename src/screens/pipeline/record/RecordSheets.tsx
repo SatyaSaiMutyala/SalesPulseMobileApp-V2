@@ -9,7 +9,9 @@ import {
   Logo,
   Sheet,
 } from '../../../components/ui';
+import {useLeadOptionsQuery} from '../../../features/leads/leadsApi';
 import {geoLookup} from '../../../services/geo';
+import {LostSheet} from '../LostSheet';
 import {colors, ms, vs} from '../../../theme';
 import {
   CONTRACT_DOCS,
@@ -17,7 +19,6 @@ import {
   PAY_LABEL,
   SEGMENT_CODE,
   SectionProps,
-  TODAY,
   paymentText,
 } from './helpers';
 
@@ -77,6 +78,8 @@ export function RecordSheets({
   setLostOpen,
 }: Props) {
   const close = () => setEdit(null);
+  const {data: options} = useLeadOptionsQuery();
+  const lostReasons: string[] = ((options as any)?.lost_reasons as string[]) || [];
   const otherContacts: any[] = lead.cts || [];
   const biz = edit && edit.k === 'biz' ? edit : null;
   const con = edit && edit.k === 'con' ? edit : null;
@@ -399,33 +402,14 @@ export function RecordSheets({
         )}
       </Sheet>
 
-      <Sheet
+      <LostSheet
         visible={lostOpen}
+        name={lead.n}
+        reasons={lostReasons}
         onClose={() => setLostOpen(false)}
-        title="Mark as lost?"
-        footer={
-          <>
-            <Button
-              variant="outline"
-              title="Cancel"
-              onPress={() => setLostOpen(false)}
-            />
-            <Button
-              variant="danger"
-              title="Mark as lost"
-              onPress={() => {
-                update({lost: 1, st: 'dor', since: TODAY}, 'Marked as lost');
-                setLostOpen(false);
-                toast('Marked as lost');
-              }}
-            />
-          </>
-        }>
-        <AppText>
-          {lead.n} will leave the active accounts list. This is recorded in the
-          activity log.
-        </AppText>
-      </Sheet>
+        // The server moves it to Lost, dates it and answers with the message.
+        onConfirm={(reason, note) => update({st: 'lost', why: reason, lostNote: note}, 'Marked lost: ' + reason)}
+      />
     </>
   );
 }

@@ -71,7 +71,8 @@ const detail = (lead: any) => ({
   ready: !!lead.ready,
   rules: [],
   next_stage: STAGES[STAGES.indexOf(lead.st) + 1] || null,
-  can: lead.can || {verify: true, record_client_signature: true, tdpl_sign: true, setup: true, change_owner: true, is_owner: false},
+  previous_stage: STAGES[STAGES.indexOf(lead.st) - 1] || null,
+  can: lead.can || {verify: true, record_client_signature: true, tdpl_sign: true, setup: true, change_owner: true, is_owner: false, edit: true, move_back: lead.st !== 'acc' && lead.st !== 'leads', mark_lost: true},
 });
 
 /** The phone's own today, as the app works it out. */
@@ -485,7 +486,9 @@ export function installFakeServer(): FakeServer {
         owners: [USER.name, 'Gururaja P Devadiga'],
         sources: ['Field visit', 'Referral'],
         payment_options: [{code: 'CA', name: 'Cash'}, {code: 'PP', name: 'Prepaid'}, {code: 'CR', name: 'Postpaid'}],
-        lost_reasons: ['Other'],
+        lost_reasons: ['Price too high', 'Chose a competitor', 'Other'],
+        checkers: [USER.name, 'Trapti Chauhan', 'Anil Area'],
+        doc_max_mb: {ce: 5, pan: 2, id: 2, gst: 5, chq: 2, oth: 10},
         can_pick_owner: true,
         me: USER.name,
       });
