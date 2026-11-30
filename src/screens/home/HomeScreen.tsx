@@ -306,15 +306,20 @@ export function HomeScreen() {
   return (
     <Screen
       title={`Hello, ${(user?.name || '').split(' ')[0]}`}
-      subtitle={user?.designation || user?.designation_short || ''}
-      subtitle2={new Date()
-        .toLocaleDateString('en-GB', {
-          weekday: 'short',
-          day: 'numeric',
-          month: 'short',
-          year: 'numeric',
-        })
-        .replace(',', '')}
+      // One line under the name, like every other tab: the short designation, then today.
+      subtitle={[
+        user?.designation_short || user?.designation || '',
+        new Date()
+          .toLocaleDateString('en-GB', {
+            weekday: 'short',
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+          })
+          .replace(',', ''),
+      ]
+        .filter(Boolean)
+        .join(' · ')}
       onRefresh={refreshAll}
       refreshing={refreshing}
       right={

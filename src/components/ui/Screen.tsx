@@ -41,6 +41,11 @@ type Props = {
 
 const GRADIENT = [...colors.headerGradient];
 
+/** The tab screens' title band: a title and one line under it, the same on every tab. */
+const BAND_TITLE_LINE = fs(28);
+const BAND_SUBTITLE_LINE = fs(18);
+const BAND_HEIGHT = vs(14) + vs(16) + BAND_TITLE_LINE + BAND_SUBTITLE_LINE + vs(2);
+
 /**
  * The teal header background. It fills its parent and carries no padding of its own:
  * on iOS a gradient with padding is drawn inset by that padding, which made the header
@@ -166,16 +171,16 @@ export function Screen({
             <HeaderGradient />
           </View>
           <View style={styles.flex}>
-            <Text style={styles.title} numberOfLines={1}>
+            <Text style={[styles.title, styles.bandTitle]} numberOfLines={1}>
               {title}
             </Text>
             {!!subtitle && (
-              <Text style={styles.subtitle} numberOfLines={1}>
+              <Text style={[styles.subtitle, styles.bandSubtitle]} numberOfLines={1}>
                 {subtitle}
               </Text>
             )}
             {!!subtitle2 && (
-              <Text style={styles.subtitle} numberOfLines={1}>
+              <Text style={[styles.subtitle, styles.bandSubtitle]} numberOfLines={1}>
                 {subtitle2}
               </Text>
             )}
@@ -246,8 +251,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderBottomLeftRadius: ms(24),
     borderBottomRightRadius: ms(24),
+    // Every tab has the same band height: a title and one line under it. Each tab screen gives
+    // both, so no band looks empty; one that gave only a title would keep the height, centred.
+    minHeight: BAND_HEIGHT,
     ...shadow.card,
   },
+  // Fixed line heights, so the band's height can be worked out exactly.
+  bandTitle: {lineHeight: BAND_TITLE_LINE},
+  bandSubtitle: {lineHeight: BAND_SUBTITLE_LINE},
   title: {color: colors.white, fontSize: fs(20), fontFamily: fonts.bold},
   subtitle: {
     color: colors.headerSub,

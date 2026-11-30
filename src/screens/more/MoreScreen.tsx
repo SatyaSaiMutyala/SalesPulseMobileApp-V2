@@ -55,7 +55,7 @@ export function MoreScreen() {
       ];
 
   return (
-    <Screen title="More" sample={false}>
+    <Screen title="More" subtitle="Reports, proposals and your account" sample={false}>
       <Card style={styles.listCard}>
         <ListRow
           icon="person-circle"

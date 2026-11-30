@@ -4,7 +4,7 @@ import {HubList} from '../shared/HubList';
 
 export function PipelineHub() {
   return (
-    <Screen title="Pipeline & Accounts" sample={false}>
+    <Screen title="Pipeline & Accounts" subtitle="Leads, opportunities and accounts" sample={false}>
       <SectionHeader title="Customers" />
       <HubList
         items={[
