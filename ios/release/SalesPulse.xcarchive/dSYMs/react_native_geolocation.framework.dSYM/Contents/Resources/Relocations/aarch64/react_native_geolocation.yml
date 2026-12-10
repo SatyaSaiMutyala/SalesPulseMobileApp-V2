@@ -1,0 +1,73 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/venkatacherukuri/Library/Developer/Xcode/DerivedData/SalesPulse-gthmhujjxayieyacekjalqysxvjt/Build/Intermediates.noindex/ArchiveIntermediates/SalesPulse/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/react_native_geolocation.framework/react_native_geolocation'
+relocations:
+  - { offset: 0x33, size: 0x8, addend: 0x0, symName: _react_native_geolocationVersionString, symObjAddr: 0x0, symBinAddr: 0x72D0, symSize: 0x0 }
+  - { offset: 0x67, size: 0x8, addend: 0x0, symName: _react_native_geolocationVersionNumber, symObjAddr: 0x38, symBinAddr: 0x7308, symSize: 0x0 }
+  - { offset: 0xB0, size: 0x8, addend: 0x0, symName: '+[RCTConvert(RNCGeolocationAuthorizationLevel) RNCGeolocationAuthorizationLevel:]', symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0xB0 }
+  - { offset: 0xD9, size: 0x8, addend: 0x0, symName: '__ZZ81+[RCTConvert(RNCGeolocationAuthorizationLevel) RNCGeolocationAuthorizationLevel:]E7mapping', symObjAddr: 0x66130, symBinAddr: 0x10CA0, symSize: 0x0 }
+  - { offset: 0xEE, size: 0x8, addend: 0x0, symName: '__ZZ81+[RCTConvert(RNCGeolocationAuthorizationLevel) RNCGeolocationAuthorizationLevel:]E9onceToken', symObjAddr: 0x66138, symBinAddr: 0x10CA8, symSize: 0x0 }
+  - { offset: 0x1DF, size: 0x8, addend: 0x0, symName: '+[RNCGeolocation __rct_export__setConfiguration2440]', symObjAddr: 0xA94, symBinAddr: 0x4A94, symSize: 0xC }
+  - { offset: 0x208, size: 0x8, addend: 0x0, symName: '__ZZ52+[RNCGeolocation __rct_export__setConfiguration2440]E6config', symObjAddr: 0x54F8, symBinAddr: 0x10B68, symSize: 0x0 }
+  - { offset: 0x27E, size: 0x8, addend: 0x0, symName: '+[RNCGeolocation __rct_export__requestAuthorization2501]', symObjAddr: 0xAC0, symBinAddr: 0x4AC0, symSize: 0xC }
+  - { offset: 0x2A7, size: 0x8, addend: 0x0, symName: '__ZZ56+[RNCGeolocation __rct_export__requestAuthorization2501]E6config', symObjAddr: 0x5510, symBinAddr: 0x10B80, symSize: 0x0 }
+  - { offset: 0x2C3, size: 0x8, addend: 0x0, symName: '+[RNCGeolocation __rct_export__startObserving3092]', symObjAddr: 0xEA4, symBinAddr: 0x4EA4, symSize: 0xC }
+  - { offset: 0x2EE, size: 0x8, addend: 0x0, symName: '__ZZ50+[RNCGeolocation __rct_export__startObserving3092]E6config', symObjAddr: 0x5528, symBinAddr: 0x10B98, symSize: 0x0 }
+  - { offset: 0x30A, size: 0x8, addend: 0x0, symName: '+[RNCGeolocation __rct_export__stopObserving3293]', symObjAddr: 0x1088, symBinAddr: 0x5088, symSize: 0xC }
+  - { offset: 0x335, size: 0x8, addend: 0x0, symName: '__ZZ49+[RNCGeolocation __rct_export__stopObserving3293]E6config', symObjAddr: 0x5540, symBinAddr: 0x10BB0, symSize: 0x0 }
+  - { offset: 0x351, size: 0x8, addend: 0x0, symName: '+[RNCGeolocation __rct_export__getCurrentPosition3424]', symObjAddr: 0x10E0, symBinAddr: 0x50E0, symSize: 0xC }
+  - { offset: 0x37C, size: 0x8, addend: 0x0, symName: '__ZZ54+[RNCGeolocation __rct_export__getCurrentPosition3424]E6config', symObjAddr: 0x5558, symBinAddr: 0x10BC8, symSize: 0x0 }
+  - { offset: 0xFBDE, size: 0x8, addend: 0x0, symName: __ZNSt3__115allocate_sharedB8ne200100IN8facebook5react27NativeRNCGeolocationSpecJSIENS_9allocatorIS3_EEJRKNS2_15ObjCTurboModule10InitParamsEELi0EEENS_10shared_ptrIT_EERKT0_DpOT1_, symObjAddr: 0x2428, symBinAddr: 0x6428, symSize: 0x58 }
+  - { offset: 0x1305D, size: 0x8, addend: 0x0, symName: '+[RCTConvert(RNCGeolocationAuthorizationLevel) RNCGeolocationAuthorizationLevel:].cold.1', symObjAddr: 0x2514, symBinAddr: 0x6514, symSize: 0x14 }
+  - { offset: 0x13079, size: 0x8, addend: 0x0, symName: '+[RCTConvert(RNCGeolocationAuthorizationLevel) RNCGeolocationAuthorizationLevel:].cold.1', symObjAddr: 0x2514, symBinAddr: 0x6514, symSize: 0x14 }
+  - { offset: 0x1308B, size: 0x8, addend: 0x0, symName: '___81+[RCTConvert(RNCGeolocationAuthorizationLevel) RNCGeolocationAuthorizationLevel:]_block_invoke', symObjAddr: 0xB0, symBinAddr: 0x40B0, symSize: 0x18 }
+  - { offset: 0x130B1, size: 0x8, addend: 0x0, symName: '+[RCTConvert(RNCGeolocationOptions) RNCGeolocationConfiguration:]', symObjAddr: 0xC8, symBinAddr: 0x40C8, symSize: 0x114 }
+  - { offset: 0x13100, size: 0x8, addend: 0x0, symName: '+[RCTConvert(RNCGeolocationOptions) RNCGeolocationOptions:]', symObjAddr: 0x1DC, symBinAddr: 0x41DC, symSize: 0x264 }
+  - { offset: 0x13160, size: 0x8, addend: 0x0, symName: '-[RNCGeolocationRequest dealloc]', symObjAddr: 0x440, symBinAddr: 0x4440, symSize: 0x80 }
+  - { offset: 0x13192, size: 0x8, addend: 0x0, symName: '-[RNCGeolocationRequest successBlock]', symObjAddr: 0x4D0, symBinAddr: 0x44D0, symSize: 0x8 }
+  - { offset: 0x131C8, size: 0x8, addend: 0x0, symName: '-[RNCGeolocationRequest setSuccessBlock:]', symObjAddr: 0x4D8, symBinAddr: 0x44D8, symSize: 0x8 }
+  - { offset: 0x13207, size: 0x8, addend: 0x0, symName: '-[RNCGeolocationRequest errorBlock]', symObjAddr: 0x4E0, symBinAddr: 0x44E0, symSize: 0x8 }
+  - { offset: 0x1323D, size: 0x8, addend: 0x0, symName: '-[RNCGeolocationRequest setErrorBlock:]', symObjAddr: 0x4E8, symBinAddr: 0x44E8, symSize: 0x8 }
+  - { offset: 0x1327C, size: 0x8, addend: 0x0, symName: '-[RNCGeolocationRequest options]', symObjAddr: 0x4F0, symBinAddr: 0x44F0, symSize: 0x14 }
+  - { offset: 0x132B0, size: 0x8, addend: 0x0, symName: '-[RNCGeolocationRequest setOptions:]', symObjAddr: 0x504, symBinAddr: 0x4504, symSize: 0x14 }
+  - { offset: 0x132ED, size: 0x8, addend: 0x0, symName: '-[RNCGeolocationRequest timeoutTimer]', symObjAddr: 0x518, symBinAddr: 0x4518, symSize: 0x8 }
+  - { offset: 0x13323, size: 0x8, addend: 0x0, symName: '-[RNCGeolocationRequest setTimeoutTimer:]', symObjAddr: 0x520, symBinAddr: 0x4520, symSize: 0xC }
+  - { offset: 0x13363, size: 0x8, addend: 0x0, symName: '-[RNCGeolocationRequest .cxx_destruct]', symObjAddr: 0x52C, symBinAddr: 0x452C, symSize: 0x3C }
+  - { offset: 0x13394, size: 0x8, addend: 0x0, symName: '+[RNCGeolocation moduleName]', symObjAddr: 0x568, symBinAddr: 0x4568, symSize: 0xC }
+  - { offset: 0x133C5, size: 0x8, addend: 0x0, symName: '+[RNCGeolocation load]', symObjAddr: 0x574, symBinAddr: 0x4574, symSize: 0x4 }
+  - { offset: 0x133F8, size: 0x8, addend: 0x0, symName: '+[RNCGeolocation load]', symObjAddr: 0x574, symBinAddr: 0x4574, symSize: 0x4 }
+  - { offset: 0x13418, size: 0x8, addend: 0x0, symName: '-[RNCGeolocation dealloc]', symObjAddr: 0x578, symBinAddr: 0x4578, symSize: 0x84 }
+  - { offset: 0x1346B, size: 0x8, addend: 0x0, symName: '-[RNCGeolocation methodQueue]', symObjAddr: 0x5FC, symBinAddr: 0x45FC, symSize: 0xC }
+  - { offset: 0x1349F, size: 0x8, addend: 0x0, symName: '-[RNCGeolocation methodQueue]', symObjAddr: 0x5FC, symBinAddr: 0x45FC, symSize: 0xC }
+  - { offset: 0x134B0, size: 0x8, addend: 0x0, symName: '-[RNCGeolocation supportedEvents]', symObjAddr: 0x608, symBinAddr: 0x4608, symSize: 0xC }
+  - { offset: 0x134E1, size: 0x8, addend: 0x0, symName: '-[RNCGeolocation beginLocationUpdatesWithDesiredAccuracy:distanceFilter:useSignificantChanges:]', symObjAddr: 0x614, symBinAddr: 0x4614, symSize: 0x100 }
+  - { offset: 0x1353D, size: 0x8, addend: 0x0, symName: '-[RNCGeolocation startMonitoring]', symObjAddr: 0x714, symBinAddr: 0x4714, symSize: 0x28 }
+  - { offset: 0x1356F, size: 0x8, addend: 0x0, symName: '-[RNCGeolocation stopMonitoring]', symObjAddr: 0x73C, symBinAddr: 0x473C, symSize: 0x28 }
+  - { offset: 0x135A1, size: 0x8, addend: 0x0, symName: '-[RNCGeolocation timeout:]', symObjAddr: 0x764, symBinAddr: 0x4764, symSize: 0x1E0 }
+  - { offset: 0x13634, size: 0x8, addend: 0x0, symName: __ZL16RNCPositionError20RNCPositionErrorCodeP8NSString, symObjAddr: 0x944, symBinAddr: 0x4944, symSize: 0x150 }
+  - { offset: 0x13671, size: 0x8, addend: 0x0, symName: '-[RNCGeolocation setConfiguration:]', symObjAddr: 0xAA0, symBinAddr: 0x4AA0, symSize: 0x20 }
+  - { offset: 0x136B0, size: 0x8, addend: 0x0, symName: '-[RNCGeolocation requestAuthorization:error:]', symObjAddr: 0xACC, symBinAddr: 0x4ACC, symSize: 0x318 }
+  - { offset: 0x13720, size: 0x8, addend: 0x0, symName: '-[RNCGeolocation enableBackgroundLocationUpdates]', symObjAddr: 0xDE4, symBinAddr: 0x4DE4, symSize: 0xC0 }
+  - { offset: 0x13763, size: 0x8, addend: 0x0, symName: '-[RNCGeolocation startObserving:]', symObjAddr: 0xEB0, symBinAddr: 0x4EB0, symSize: 0x1D8 }
+  - { offset: 0x137BD, size: 0x8, addend: 0x0, symName: '-[RNCGeolocation stopObserving]', symObjAddr: 0x1094, symBinAddr: 0x5094, symSize: 0x4C }
+  - { offset: 0x137F0, size: 0x8, addend: 0x0, symName: '-[RNCGeolocation getCurrentPosition:position:error:]', symObjAddr: 0x10EC, symBinAddr: 0x50EC, symSize: 0x4E0 }
+  - { offset: 0x1393B, size: 0x8, addend: 0x0, symName: '___52-[RNCGeolocation getCurrentPosition:position:error:]_block_invoke', symObjAddr: 0x15CC, symBinAddr: 0x55CC, symSize: 0x4 }
+  - { offset: 0x13970, size: 0x8, addend: 0x0, symName: '-[RNCGeolocation locationManager:didUpdateLocations:]', symObjAddr: 0x15D0, symBinAddr: 0x55D0, symSize: 0x5EC }
+  - { offset: 0x13A0F, size: 0x8, addend: 0x0, symName: '-[RNCGeolocation locationManagerDidChangeAuthorization:]', symObjAddr: 0x1BBC, symBinAddr: 0x5BBC, symSize: 0x53C }
+  - { offset: 0x13B2B, size: 0x8, addend: 0x0, symName: '-[RNCGeolocation locationManager:didFailWithError:]', symObjAddr: 0x20F8, symBinAddr: 0x60F8, symSize: 0x28C }
+  - { offset: 0x13C94, size: 0x8, addend: 0x0, symName: '-[RNCGeolocation getTurboModule:]', symObjAddr: 0x2384, symBinAddr: 0x6384, symSize: 0x3C }
+  - { offset: 0x13D61, size: 0x8, addend: 0x0, symName: '-[RNCGeolocation .cxx_destruct]', symObjAddr: 0x23C0, symBinAddr: 0x63C0, symSize: 0x68 }
+  - { offset: 0x13FC9, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeRNCGeolocationSpecJSIENS_9allocatorIS3_EEEC2B8ne200100IJRKNS2_15ObjCTurboModule10InitParamsEES5_Li0EEES5_DpOT_, symObjAddr: 0x2480, symBinAddr: 0x6480, symSize: 0x4C }
+  - { offset: 0x1418D, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeRNCGeolocationSpecJSIENS_9allocatorIS3_EEED1Ev, symObjAddr: 0x24CC, symBinAddr: 0x64CC, symSize: 0x14 }
+  - { offset: 0x141B0, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeRNCGeolocationSpecJSIENS_9allocatorIS3_EEED1Ev, symObjAddr: 0x24CC, symBinAddr: 0x64CC, symSize: 0x14 }
+  - { offset: 0x141E6, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeRNCGeolocationSpecJSIENS_9allocatorIS3_EEED0Ev, symObjAddr: 0x24E0, symBinAddr: 0x64E0, symSize: 0x24 }
+  - { offset: 0x142B4, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeRNCGeolocationSpecJSIENS_9allocatorIS3_EEE16__on_zero_sharedEv, symObjAddr: 0x2504, symBinAddr: 0x6504, symSize: 0xC }
+  - { offset: 0x142DD, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeRNCGeolocationSpecJSIENS_9allocatorIS3_EEE16__on_zero_sharedEv, symObjAddr: 0x2504, symBinAddr: 0x6504, symSize: 0xC }
+  - { offset: 0x142FB, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeRNCGeolocationSpecJSIENS_9allocatorIS3_EEE16__on_zero_sharedEv, symObjAddr: 0x2504, symBinAddr: 0x6504, symSize: 0xC }
+  - { offset: 0x14319, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeRNCGeolocationSpecJSIENS_9allocatorIS3_EEE16__on_zero_sharedEv, symObjAddr: 0x2504, symBinAddr: 0x6504, symSize: 0xC }
+  - { offset: 0x14345, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeRNCGeolocationSpecJSIENS_9allocatorIS3_EEE21__on_zero_shared_weakEv, symObjAddr: 0x2510, symBinAddr: 0x6510, symSize: 0x4 }
+  - { offset: 0x14378, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeRNCGeolocationSpecJSIENS_9allocatorIS3_EEE21__on_zero_shared_weakEv, symObjAddr: 0x2510, symBinAddr: 0x6510, symSize: 0x4 }
+  - { offset: 0x1439A, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeRNCGeolocationSpecJSIENS_9allocatorIS3_EEE21__on_zero_shared_weakEv, symObjAddr: 0x2510, symBinAddr: 0x6510, symSize: 0x4 }
+  - { offset: 0x143BD, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeRNCGeolocationSpecJSIENS_9allocatorIS3_EEE21__on_zero_shared_weakEv, symObjAddr: 0x2510, symBinAddr: 0x6510, symSize: 0x4 }
+  - { offset: 0x143F2, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeRNCGeolocationSpecJSIENS_9allocatorIS3_EEE21__on_zero_shared_weakEv, symObjAddr: 0x2510, symBinAddr: 0x6510, symSize: 0x4 }
+...

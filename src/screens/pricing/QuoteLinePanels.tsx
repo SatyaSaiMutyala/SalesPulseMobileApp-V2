@@ -252,6 +252,11 @@ export function CounterBackPanel({quote, line, refresh, touch, onSend}: Common &
         </>
       )}
       <TermChips line={line} field="sterm" label="Validity term" fallback={line.cterm || line.term} touch={touch} />
+      {line.cm !== 'ladder' && (
+        <AppText sm muted style={styles.intro}>
+          Sending back the same price and terms accepts the counter.
+        </AppText>
+      )}
       <View style={styles.buttons}>
         <MiniButton
           title="Cancel"
@@ -288,6 +293,34 @@ export function RejectPanel({line, refresh, onReject}: {line: any; refresh: () =
           }}
         />
         <MiniButton kind="danger" title="Reject line" onPress={onReject} />
+      </View>
+    </View>
+  );
+}
+
+/** A repeat within 6 months is approved only with a reason (the website's 'rpt' box). */
+export function RepeatReasonPanel({line, refresh, onApprove}: {line: any; refresh: () => void; onApprove: () => void}) {
+  return (
+    <View style={styles.panel}>
+      <Field
+        label="Reason for approving a repeat within 6 months (required)"
+        value={str(line.rreason)}
+        onChangeText={text => {
+          line.rreason = text;
+          refresh();
+        }}
+        placeholder="e.g. Commitment exceeded for 3 months: 200 tests against 100 promised"
+        multiline
+      />
+      <View style={styles.buttons}>
+        <MiniButton
+          title="Cancel"
+          onPress={() => {
+            line.ui = null;
+            refresh();
+          }}
+        />
+        <MiniButton kind="primary" title="Approve with reason" onPress={onApprove} />
       </View>
     </View>
   );

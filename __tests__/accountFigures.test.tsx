@@ -47,7 +47,7 @@ const settle = (ms = 80) =>
   });
 
 type Tree = ReactTestRenderer.ReactTestRenderer;
-const LEAD = {id: 'LEAD-2357', n: 'SEV CLINIC', st: 'acc', pay: 'CR', cl: 100000};
+const LEAD = {id: 'LEAD-2357', n: 'SEV CLINIC', st: 'acc', pay: 'PP', cl: 100000};
 
 /** One tab on its own, holding the chosen financial year as the record does. */
 function Tab({Section}: {Section: any}) {

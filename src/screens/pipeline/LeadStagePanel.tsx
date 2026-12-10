@@ -8,9 +8,12 @@ import {useLeadContractMutation, useLeadOptionsQuery} from '../../features/leads
 import {useAppSelector} from '../../store/hooks';
 import {colors, ms, s, vs} from '../../theme';
 import {LeadDocuments} from './LeadDocuments';
+import {OpportunityRecordSheet} from './OpportunityRecordSheet';
 import {CheckRow, RuleRow} from './StageChecks';
 import {
   PAYMENT_OPTIONS,
+  isPostpaid,
+  payCode,
   SIGNING_AUTHORITIES,
   STAGE_CHECKS,
   TODAY,
@@ -92,6 +95,8 @@ export function LeadStagePanel({lead, update, toast}: Props) {
   // Anyone but the person who prepared the contract can be the checker.
   const checkers: string[] = (((options as any)?.checkers as string[]) || []).filter(name => name !== lead.o);
   const [checker, setChecker] = useState(me?.name && me.name !== lead.o ? me.name : '');
+  // My Opportunities: the opportunity record (as the website), open or not.
+  const [recordOpen, setRecordOpen] = useState(false);
 
   const rules = stageRules(lead);
   const ready = readyToMove(lead);
@@ -238,7 +243,7 @@ export function LeadStagePanel({lead, update, toast}: Props) {
           </AppText>
           <View style={styles.halfRow}>
             {Object.entries(PAYMENT_OPTIONS).map(([key, label]) => {
-              const on = lead.pay === key;
+              const on = payCode(lead.pay) === key;
               return (
                 <Pressable key={key} onPress={() => update({pay: key})} style={[styles.half, on && styles.optionOn]}>
                   <AppText bold color={on ? colors.white : colors.ink}>
@@ -248,7 +253,7 @@ export function LeadStagePanel({lead, update, toast}: Props) {
               );
             })}
           </View>
-          {lead.pay === 'CR' && (
+          {isPostpaid(lead.pay) && (
             <View style={styles.creditRow}>
               <View style={styles.flex}>
                 <Field
@@ -300,7 +305,7 @@ export function LeadStagePanel({lead, update, toast}: Props) {
             client for signature.
           </AppText>
           <View style={styles.wrapRow}>
-            <Pill label={'Payment: ' + (lead.pay ? PAYMENT_OPTIONS[lead.pay] : '—')} tone="neutral" />
+            <Pill label={'Payment: ' + (lead.pay ? PAYMENT_OPTIONS[payCode(lead.pay)] || lead.pay : '—')} tone="neutral" />
             <Pill
               label={'Signing: ' + (SIGNING_AUTHORITIES.find(entry => entry[0] === lead.sa) || [0, '—'])[1]}
               tone="neutral"
@@ -559,12 +564,50 @@ export function LeadStagePanel({lead, update, toast}: Props) {
       {['leads', 'opp', 'neg', 'con', 'set', 'smp'].includes(lead.st) && (
         <View style={styles.rules}>
           <AppText sm bold>
-            Rules to move
+            {lead.st === 'opp'
+              ? `Ready for next stage · ${rules.filter(rule => rule[1]).length} of ${rules.length} rules met`
+              : 'Rules to move'}
           </AppText>
+          {lead.st === 'opp' && (
+            <View style={styles.oppBar}>
+              <View
+                style={[styles.oppBarFill, {width: `${Math.round((rules.filter(rule => rule[1]).length / rules.length) * 100)}%`}]}
+              />
+            </View>
+          )}
           {rules.map(([label, ok], i) => (
             <RuleRow key={i} ok={ok} text={label} />
           ))}
         </View>
+      )}
+
+      {lead.st === 'opp' && lead.can?.edit !== false && (
+        <View style={styles.action}>
+          <Button
+            variant="outline"
+            icon="document-text"
+            title={rules.some(rule => rule[1]) ? 'Open opportunity record' : 'Add opportunity details'}
+            onPress={() => setRecordOpen(true)}
+          />
+        </View>
+      )}
+      {lead.st === 'opp' && (
+        <OpportunityRecordSheet
+          visible={recordOpen}
+          lead={lead}
+          onClose={() => setRecordOpen(false)}
+          onSave={(patch, move, met) => {
+            setRecordOpen(false);
+            // One save: the record, and the move when asked (the server checks the same nine rules).
+            update(
+              move && next ? {...patch, st: next[0]} : patch,
+              `Opportunity record updated · ${met} of ${rules.length} rules met`,
+            );
+            if (!move) {
+              toast('Opportunity saved');
+            }
+          }}
+        />
       )}
 
       {/* Stages a sales person moves themselves. Client Setup is finished by management. */}
@@ -613,6 +656,8 @@ export function LeadStagePanel({lead, update, toast}: Props) {
 }
 
 const styles = StyleSheet.create({
+  oppBar: {height: vs(8), borderRadius: ms(4), backgroundColor: colors.line, overflow: 'hidden', marginVertical: vs(6)},
+  oppBarFill: {height: '100%', backgroundColor: colors.green},
   demoBtn: {marginTop: vs(8)},
   flex: {flex: 1},
   center: {textAlign: 'center'},

@@ -5,9 +5,10 @@ import {Card, ConfirmDialog, ListRow, Screen, SectionHeader, showSnack} from '..
 import {useLogoutAllMutation} from '../../features/auth/authApi';
 import {selectUser, signedOut} from '../../features/auth/authSlice';
 import {signOut} from '../../features/auth/authThunks';
+import {PushSwitch} from '../../features/notifications/PushSwitch';
 import {useAppStore} from '../../store/AppStore';
 import {useAppDispatch, useAppSelector} from '../../store/hooks';
-import {colors} from '../../theme';
+import {colors, vs} from '../../theme';
 import {canMIS} from '../mis/MISScreen';
 import {HubItem, HubList} from '../shared/HubList';
 
@@ -70,6 +71,9 @@ export function MoreScreen() {
       <SectionHeader title="DOS" />
       <HubList items={[['DOS', 'Dos', 'flask', 'Tests, profiles and packages with prices']]} />
 
+      <SectionHeader title="Report Tracker" />
+      <HubList items={[['Report Tracker', 'ReportTracker', 'time', 'Clients’ reports: due, released, on hold, overdue']]} />
+
       <SectionHeader title="Proposals" />
       <HubList
         items={[
@@ -88,6 +92,10 @@ export function MoreScreen() {
           ['Notifications', 'Notifications', 'notifications'],
         ]}
       />
+      {/* Push on this phone: turn it back on after "Don't allow", or off. */}
+      <Card style={[styles.listCard, styles.pushCard]}>
+        <PushSwitch />
+      </Card>
 
       <SectionHeader title="Account" />
       <Card style={styles.listCard}>
@@ -135,4 +143,5 @@ export function MoreScreen() {
 
 const styles = StyleSheet.create({
   listCard: {padding: 0, overflow: 'hidden'},
+  pushCard: {marginTop: vs(10)},
 });

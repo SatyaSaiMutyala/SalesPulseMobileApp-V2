@@ -1,0 +1,335 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/venkatacherukuri/Library/Developer/Xcode/DerivedData/SalesPulse-gthmhujjxayieyacekjalqysxvjt/Build/Intermediates.noindex/ArchiveIntermediates/SalesPulse/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/react_native_document_picker.framework/react_native_document_picker'
+relocations:
+  - { offset: 0x6D1C6, size: 0x8, addend: 0x0, symName: _react_native_document_pickerVersionString, symObjAddr: 0x0, symBinAddr: 0x15260, symSize: 0x0 }
+  - { offset: 0x6D1FB, size: 0x8, addend: 0x0, symName: _react_native_document_pickerVersionNumber, symObjAddr: 0x40, symBinAddr: 0x152A0, symSize: 0x0 }
+  - { offset: 0x6D238, size: 0x8, addend: 0x0, symName: '+[RCTConvert(RNDocumentPicker) UIModalTransitionStyle:]', symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0xB0 }
+  - { offset: 0x6D246, size: 0x8, addend: 0x0, symName: '+[RCTConvert(RNDocumentPicker) UIModalTransitionStyle:]', symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0xB0 }
+  - { offset: 0x6D270, size: 0x8, addend: 0x0, symName: '__ZZ55+[RCTConvert(RNDocumentPicker) UIModalTransitionStyle:]E7mapping', symObjAddr: 0x28F8, symBinAddr: 0x21FE0, symSize: 0x0 }
+  - { offset: 0x6D286, size: 0x8, addend: 0x0, symName: '__ZZ55+[RCTConvert(RNDocumentPicker) UIModalTransitionStyle:]E9onceToken', symObjAddr: 0x2900, symBinAddr: 0x21FE8, symSize: 0x0 }
+  - { offset: 0x6D614, size: 0x8, addend: 0x0, symName: '+[RCTConvert(RNDocumentPicker) UIModalTransitionStyle:].cold.1', symObjAddr: 0xC8, symBinAddr: 0x14060, symSize: 0x14 }
+  - { offset: 0x6D630, size: 0x8, addend: 0x0, symName: '+[RCTConvert(RNDocumentPicker) UIModalTransitionStyle:].cold.1', symObjAddr: 0xC8, symBinAddr: 0x14060, symSize: 0x14 }
+  - { offset: 0x6D642, size: 0x8, addend: 0x0, symName: '___55+[RCTConvert(RNDocumentPicker) UIModalTransitionStyle:]_block_invoke', symObjAddr: 0xB0, symBinAddr: 0x40B0, symSize: 0x18 }
+  - { offset: 0x6D9CE, size: 0x8, addend: 0x0, symName: '-[RNDocumentPicker docPicker]', symObjAddr: 0x0, symBinAddr: 0x40C8, symSize: 0x44 }
+  - { offset: 0x6D9EF, size: 0x8, addend: 0x0, symName: '+[RNDocumentPicker __rct_export__470]', symObjAddr: 0x98, symBinAddr: 0x4160, symSize: 0xC }
+  - { offset: 0x6DA19, size: 0x8, addend: 0x0, symName: '__ZZ37+[RNDocumentPicker __rct_export__470]E6config', symObjAddr: 0xE20, symBinAddr: 0x214B8, symSize: 0x0 }
+  - { offset: 0x6DA88, size: 0x8, addend: 0x0, symName: '+[RNDocumentPicker __rct_export__541]', symObjAddr: 0x264, symBinAddr: 0x432C, symSize: 0xC }
+  - { offset: 0x6DAB2, size: 0x8, addend: 0x0, symName: '__ZZ37+[RNDocumentPicker __rct_export__541]E6config', symObjAddr: 0xE38, symBinAddr: 0x214D0, symSize: 0x0 }
+  - { offset: 0x6DAD1, size: 0x8, addend: 0x0, symName: '+[RNDocumentPicker __rct_export__682]', symObjAddr: 0x3F0, symBinAddr: 0x44B8, symSize: 0xC }
+  - { offset: 0x6DAFB, size: 0x8, addend: 0x0, symName: '__ZZ37+[RNDocumentPicker __rct_export__682]E6config', symObjAddr: 0xE50, symBinAddr: 0x214E8, symSize: 0x0 }
+  - { offset: 0x6DB1A, size: 0x8, addend: 0x0, symName: '+[RNDocumentPicker __rct_export__753]', symObjAddr: 0x4EC, symBinAddr: 0x45B4, symSize: 0xC }
+  - { offset: 0x6DB44, size: 0x8, addend: 0x0, symName: '__ZZ37+[RNDocumentPicker __rct_export__753]E6config', symObjAddr: 0xE68, symBinAddr: 0x21500, symSize: 0x0 }
+  - { offset: 0x6DB63, size: 0x8, addend: 0x0, symName: '+[RNDocumentPicker __rct_export__804]', symObjAddr: 0x588, symBinAddr: 0x4650, symSize: 0xC }
+  - { offset: 0x6DB8D, size: 0x8, addend: 0x0, symName: '__ZZ37+[RNDocumentPicker __rct_export__804]E6config', symObjAddr: 0xE80, symBinAddr: 0x21518, symSize: 0x0 }
+  - { offset: 0x6DBAC, size: 0x8, addend: 0x0, symName: '+[RNDocumentPicker __rct_export__865]', symObjAddr: 0x6D0, symBinAddr: 0x4798, symSize: 0xC }
+  - { offset: 0x6DBD6, size: 0x8, addend: 0x0, symName: '__ZZ37+[RNDocumentPicker __rct_export__865]E6config', symObjAddr: 0xE98, symBinAddr: 0x21530, symSize: 0x0 }
+  - { offset: 0x6DBF5, size: 0x8, addend: 0x0, symName: '+[RNDocumentPicker __rct_export__916]', symObjAddr: 0x7B0, symBinAddr: 0x4878, symSize: 0xC }
+  - { offset: 0x6DC1F, size: 0x8, addend: 0x0, symName: '__ZZ37+[RNDocumentPicker __rct_export__916]E6config', symObjAddr: 0xEB0, symBinAddr: 0x21548, symSize: 0x0 }
+  - { offset: 0x7E560, size: 0x8, addend: 0x0, symName: __ZNSt3__115allocate_sharedB8ne200100IN8facebook5react27NativeDocumentPickerSpecJSIENS_9allocatorIS3_EEJRKNS2_15ObjCTurboModule10InitParamsEELi0EEENS_10shared_ptrIT_EERKT0_DpOT1_, symObjAddr: 0x8B0, symBinAddr: 0x4978, symSize: 0x58 }
+  - { offset: 0x80F90, size: 0x8, addend: 0x0, symName: '-[RNDocumentPicker docPicker]', symObjAddr: 0x0, symBinAddr: 0x40C8, symSize: 0x44 }
+  - { offset: 0x80FC7, size: 0x8, addend: 0x0, symName: '-[RNDocumentPicker docSaver]', symObjAddr: 0x44, symBinAddr: 0x410C, symSize: 0x44 }
+  - { offset: 0x80FFE, size: 0x8, addend: 0x0, symName: '+[RNDocumentPicker moduleName]', symObjAddr: 0x88, symBinAddr: 0x4150, symSize: 0xC }
+  - { offset: 0x81031, size: 0x8, addend: 0x0, symName: '+[RNDocumentPicker load]', symObjAddr: 0x94, symBinAddr: 0x415C, symSize: 0x4 }
+  - { offset: 0x81065, size: 0x8, addend: 0x0, symName: '+[RNDocumentPicker load]', symObjAddr: 0x94, symBinAddr: 0x415C, symSize: 0x4 }
+  - { offset: 0x81087, size: 0x8, addend: 0x0, symName: '-[RNDocumentPicker pick:resolve:reject:]', symObjAddr: 0xA4, symBinAddr: 0x416C, symSize: 0xE8 }
+  - { offset: 0x81128, size: 0x8, addend: 0x0, symName: '___40-[RNDocumentPicker pick:resolve:reject:]_block_invoke', symObjAddr: 0x18C, symBinAddr: 0x4254, symSize: 0x54 }
+  - { offset: 0x81197, size: 0x8, addend: 0x0, symName: ___copy_helper_block_ea8_32s40s48b56b, symObjAddr: 0x1E0, symBinAddr: 0x42A8, symSize: 0x4C }
+  - { offset: 0x811C0, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_ea8_32s40s48s56s, symObjAddr: 0x22C, symBinAddr: 0x42F4, symSize: 0x38 }
+  - { offset: 0x811DF, size: 0x8, addend: 0x0, symName: '-[RNDocumentPicker pickDirectory:resolve:reject:]', symObjAddr: 0x270, symBinAddr: 0x4338, symSize: 0x110 }
+  - { offset: 0x81252, size: 0x8, addend: 0x0, symName: '___49-[RNDocumentPicker pickDirectory:resolve:reject:]_block_invoke', symObjAddr: 0x380, symBinAddr: 0x4448, symSize: 0x58 }
+  - { offset: 0x812D0, size: 0x8, addend: 0x0, symName: ___copy_helper_block_ea8_32b, symObjAddr: 0x3D8, symBinAddr: 0x44A0, symSize: 0x10 }
+  - { offset: 0x812F9, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_ea8_32s, symObjAddr: 0x3E8, symBinAddr: 0x44B0, symSize: 0x8 }
+  - { offset: 0x81318, size: 0x8, addend: 0x0, symName: '-[RNDocumentPicker keepLocalCopy:resolve:reject:]', symObjAddr: 0x3FC, symBinAddr: 0x44C4, symSize: 0xF0 }
+  - { offset: 0x81393, size: 0x8, addend: 0x0, symName: '-[RNDocumentPicker isKnownType:value:]', symObjAddr: 0x4F8, symBinAddr: 0x45C0, symSize: 0x90 }
+  - { offset: 0x813F6, size: 0x8, addend: 0x0, symName: '-[RNDocumentPicker writeDocuments:resolve:reject:]', symObjAddr: 0x594, symBinAddr: 0x465C, symSize: 0xE8 }
+  - { offset: 0x8146F, size: 0x8, addend: 0x0, symName: '___50-[RNDocumentPicker writeDocuments:resolve:reject:]_block_invoke', symObjAddr: 0x67C, symBinAddr: 0x4744, symSize: 0x54 }
+  - { offset: 0x814DE, size: 0x8, addend: 0x0, symName: '-[RNDocumentPicker releaseSecureAccess:resolve:reject:]', symObjAddr: 0x6DC, symBinAddr: 0x47A4, symSize: 0xD4 }
+  - { offset: 0x81558, size: 0x8, addend: 0x0, symName: '-[RNDocumentPicker releaseLongTermAccess:resolve:reject:]', symObjAddr: 0x7BC, symBinAddr: 0x4884, symSize: 0x84 }
+  - { offset: 0x815CA, size: 0x8, addend: 0x0, symName: '-[RNDocumentPicker saveDocument:resolve:reject:]', symObjAddr: 0x840, symBinAddr: 0x4908, symSize: 0x4 }
+  - { offset: 0x816E4, size: 0x8, addend: 0x0, symName: '-[RNDocumentPicker getTurboModule:]', symObjAddr: 0x844, symBinAddr: 0x490C, symSize: 0x3C }
+  - { offset: 0x817B7, size: 0x8, addend: 0x0, symName: '-[RNDocumentPicker .cxx_destruct]', symObjAddr: 0x880, symBinAddr: 0x4948, symSize: 0x30 }
+  - { offset: 0x81A3B, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeDocumentPickerSpecJSIENS_9allocatorIS3_EEEC2B8ne200100IJRKNS2_15ObjCTurboModule10InitParamsEES5_Li0EEES5_DpOT_, symObjAddr: 0x908, symBinAddr: 0x49D0, symSize: 0x4C }
+  - { offset: 0x81C11, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeDocumentPickerSpecJSIENS_9allocatorIS3_EEED1Ev, symObjAddr: 0x954, symBinAddr: 0x4A1C, symSize: 0x14 }
+  - { offset: 0x81C35, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeDocumentPickerSpecJSIENS_9allocatorIS3_EEED1Ev, symObjAddr: 0x954, symBinAddr: 0x4A1C, symSize: 0x14 }
+  - { offset: 0x81C6C, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeDocumentPickerSpecJSIENS_9allocatorIS3_EEED0Ev, symObjAddr: 0x968, symBinAddr: 0x4A30, symSize: 0x24 }
+  - { offset: 0x81D42, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeDocumentPickerSpecJSIENS_9allocatorIS3_EEE16__on_zero_sharedEv, symObjAddr: 0x98C, symBinAddr: 0x4A54, symSize: 0xC }
+  - { offset: 0x81D6C, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeDocumentPickerSpecJSIENS_9allocatorIS3_EEE16__on_zero_sharedEv, symObjAddr: 0x98C, symBinAddr: 0x4A54, symSize: 0xC }
+  - { offset: 0x81D8B, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeDocumentPickerSpecJSIENS_9allocatorIS3_EEE16__on_zero_sharedEv, symObjAddr: 0x98C, symBinAddr: 0x4A54, symSize: 0xC }
+  - { offset: 0x81DAA, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeDocumentPickerSpecJSIENS_9allocatorIS3_EEE16__on_zero_sharedEv, symObjAddr: 0x98C, symBinAddr: 0x4A54, symSize: 0xC }
+  - { offset: 0x81DD6, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeDocumentPickerSpecJSIENS_9allocatorIS3_EEE21__on_zero_shared_weakEv, symObjAddr: 0x998, symBinAddr: 0x4A60, symSize: 0x4 }
+  - { offset: 0x81E0A, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeDocumentPickerSpecJSIENS_9allocatorIS3_EEE21__on_zero_shared_weakEv, symObjAddr: 0x998, symBinAddr: 0x4A60, symSize: 0x4 }
+  - { offset: 0x81E2E, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeDocumentPickerSpecJSIENS_9allocatorIS3_EEE21__on_zero_shared_weakEv, symObjAddr: 0x998, symBinAddr: 0x4A60, symSize: 0x4 }
+  - { offset: 0x81E53, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeDocumentPickerSpecJSIENS_9allocatorIS3_EEE21__on_zero_shared_weakEv, symObjAddr: 0x998, symBinAddr: 0x4A60, symSize: 0x4 }
+  - { offset: 0x81E8B, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react27NativeDocumentPickerSpecJSIENS_9allocatorIS3_EEE21__on_zero_shared_weakEv, symObjAddr: 0x998, symBinAddr: 0x4A60, symSize: 0x4 }
+  - { offset: 0x843A2, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC10openedUrlsShy10Foundation3URLVGvpfi', symObjAddr: 0xC, symBinAddr: 0x4A70, symSize: 0xC }
+  - { offset: 0x84A0E, size: 0x8, addend: 0x0, symName: '_$sIegh_IeyBh_TR', symObjAddr: 0x110C, symBinAddr: 0x5B70, symSize: 0x2C }
+  - { offset: 0x84A26, size: 0x8, addend: 0x0, symName: '_$s10Foundation3URLVIegn_So5NSURLCIyBy_TR', symObjAddr: 0x1330, symBinAddr: 0x5D94, symSize: 0x94 }
+  - { offset: 0x84B30, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerCfE', symObjAddr: 0x1A64, symBinAddr: 0x64C8, symSize: 0x3C }
+  - { offset: 0x84B5D, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerCfETo', symObjAddr: 0x1AD4, symBinAddr: 0x6538, symSize: 0x48 }
+  - { offset: 0x84B8C, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker23DocumentMetadataBuilderC12bookmarkData33_B5B609FAECAB3098CD2CA097704ACAE5LL10Foundation0I0VSgvpfi', symObjAddr: 0x1B1C, symBinAddr: 0x6580, symSize: 0xC }
+  - { offset: 0x84BA4, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker23DocumentMetadataBuilderC13metadataError33_B5B609FAECAB3098CD2CA097704ACAE5LLs0I0_pSgvpfi', symObjAddr: 0x1B28, symBinAddr: 0x658C, symSize: 0x8 }
+  - { offset: 0x84BF5, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerBaseC14promiseWrapperAA07PromiseH0Cvpfi', symObjAddr: 0x1B38, symBinAddr: 0x6594, symSize: 0x4C }
+  - { offset: 0x84C4F, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker13PickerOptionsV15transitionStyleSo017UIModalTransitionH0VSgvpfi', symObjAddr: 0x1B84, symBinAddr: 0x65E0, symSize: 0xC }
+  - { offset: 0x84D0E, size: 0x8, addend: 0x0, symName: '_$ss12_ArrayBufferV19_getElementSlowPathyyXlSiF28react_native_document_picker23DocumentMetadataBuilderC_Tg5', symObjAddr: 0x1F94, symBinAddr: 0x69CC, symSize: 0x19C }
+  - { offset: 0x84DB9, size: 0x8, addend: 0x0, symName: '_$sSh8_VariantV6insertySb8inserted_x17memberAfterInserttxnF10Foundation3URLV_Tg5', symObjAddr: 0x2130, symBinAddr: 0x6B68, symSize: 0x220 }
+  - { offset: 0x84E2D, size: 0x8, addend: 0x0, symName: '_$ss10_NativeSetV9insertNew_2at8isUniqueyxn_s10_HashTableV6BucketVSbtF10Foundation3URLV_Tg5', symObjAddr: 0x2350, symBinAddr: 0x6D88, symSize: 0x208 }
+  - { offset: 0x84EAE, size: 0x8, addend: 0x0, symName: '_$ss10_NativeSetV4copyyyF10Foundation3URLV_Tg5', symObjAddr: 0x2558, symBinAddr: 0x6F90, symSize: 0x1D0 }
+  - { offset: 0x84F39, size: 0x8, addend: 0x0, symName: '_$ss10_NativeSetV13copyAndResize8capacityySi_tF10Foundation3URLV_Tg5', symObjAddr: 0x2728, symBinAddr: 0x7160, symSize: 0x29C }
+  - { offset: 0x84FE6, size: 0x8, addend: 0x0, symName: '_$ss10_NativeSetV6resize8capacityySi_tF10Foundation3URLV_Tg5', symObjAddr: 0x29C4, symBinAddr: 0x73FC, symSize: 0x2D4 }
+  - { offset: 0x850A5, size: 0x8, addend: 0x0, symName: '_$sSh8_VariantV6removeyxSgxF10Foundation3URLV_Tg5', symObjAddr: 0x2C98, symBinAddr: 0x76D0, symSize: 0x20C }
+  - { offset: 0x85125, size: 0x8, addend: 0x0, symName: '_$ss10_NativeSetV7_delete2atys10_HashTableV6BucketV_tF10Foundation3URLV_Tg5', symObjAddr: 0x2EA4, symBinAddr: 0x78DC, symSize: 0x258 }
+  - { offset: 0x851FD, size: 0x8, addend: 0x0, symName: '_$ss10_NativeSetV12intersectionyAByxGADF10Foundation3URLV_Tg5', symObjAddr: 0x30FC, symBinAddr: 0x7B34, symSize: 0x1A8 }
+  - { offset: 0x8534C, size: 0x8, addend: 0x0, symName: '_$ss10_NativeSetV12intersectionyAByxGADFADs13_UnsafeBitsetVXEfU_10Foundation3URLV_Tg5', symObjAddr: 0x32A4, symBinAddr: 0x7CDC, symSize: 0x568 }
+  - { offset: 0x853D2, size: 0x8, addend: 0x0, symName: '_$ss10_NativeSetV13extractSubset5using5countAByxGs13_UnsafeBitsetV_SitF10Foundation3URLV_Tg5', symObjAddr: 0x380C, symBinAddr: 0x8244, symSize: 0x2A4 }
+  - { offset: 0x85475, size: 0x8, addend: 0x0, symName: ___swift_instantiateConcreteTypeFromMangledNameV2, symObjAddr: 0x3D34, symBinAddr: 0x876C, symSize: 0x50 }
+  - { offset: 0x854EC, size: 0x8, addend: 0x0, symName: '_$sSh21_nonEmptyArrayLiteralShyxGSayxG_tcfCSo16NSURLResourceKeya_Tt0g5Tf4g_n', symObjAddr: 0x3D84, symBinAddr: 0x87BC, symSize: 0x1F4 }
+  - { offset: 0x85756, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerCMa', symObjAddr: 0x4324, symBinAddr: 0x8D5C, symSize: 0x38 }
+  - { offset: 0x8576A, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerCMU', symObjAddr: 0x435C, symBinAddr: 0x8D94, symSize: 0x8 }
+  - { offset: 0x8577E, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerCMr', symObjAddr: 0x4364, symBinAddr: 0x8D9C, symSize: 0x78 }
+  - { offset: 0x85792, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker13PickerOptionsVSgMa', symObjAddr: 0x43DC, symBinAddr: 0x8E14, symSize: 0x54 }
+  - { offset: 0x857A6, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker13PickerOptionsVWOc', symObjAddr: 0x4458, symBinAddr: 0x8E90, symSize: 0x44 }
+  - { offset: 0x857BA, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker13PickerOptionsVSgWOd', symObjAddr: 0x449C, symBinAddr: 0x8ED4, symSize: 0x50 }
+  - { offset: 0x857CE, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker13PickerOptionsVWOh', symObjAddr: 0x44EC, symBinAddr: 0x8F24, symSize: 0x3C }
+  - { offset: 0x857E2, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC18KeepLocalCopyErrorOAEs0J0AAWl', symObjAddr: 0x4528, symBinAddr: 0x8F60, symSize: 0x40 }
+  - { offset: 0x857F6, size: 0x8, addend: 0x0, symName: '_$sSo17OS_dispatch_queueCMa', symObjAddr: 0x4568, symBinAddr: 0x8FA0, symSize: 0x44 }
+  - { offset: 0x8580A, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC21getOpenedDocumentInfo33_91582DF087075E163F8104143CEDE256LL3url21requestLongTermAccessAA0I15MetadataBuilderC10Foundation3URLV_SbtKFyyYbScMYccfU_TA', symObjAddr: 0x463C, symBinAddr: 0x9074, symSize: 0x30 }
+  - { offset: 0x8581E, size: 0x8, addend: 0x0, symName: _block_copy_helper, symObjAddr: 0x466C, symBinAddr: 0x90A4, symSize: 0x10 }
+  - { offset: 0x85832, size: 0x8, addend: 0x0, symName: _block_destroy_helper, symObjAddr: 0x467C, symBinAddr: 0x90B4, symSize: 0x8 }
+  - { offset: 0x85846, size: 0x8, addend: 0x0, symName: '_$sSay8Dispatch0A13WorkItemFlagsVGSayxGSTsWl', symObjAddr: 0x46C4, symBinAddr: 0x90FC, symSize: 0x50 }
+  - { offset: 0x8585A, size: 0x8, addend: 0x0, symName: ___swift_instantiateConcreteTypeFromMangledNameAbstractV2, symObjAddr: 0x4714, symBinAddr: 0x914C, symSize: 0x54 }
+  - { offset: 0x8586E, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC21getOpenedDocumentInfo33_91582DF087075E163F8104143CEDE256LL3url21requestLongTermAccessAA0I15MetadataBuilderC10Foundation3URLV_SbtKFyALXEfU0_TA', symObjAddr: 0x478C, symBinAddr: 0x91C4, symSize: 0x10 }
+  - { offset: 0x8588D, size: 0x8, addend: 0x0, symName: '_$s10Foundation3URLVIgn_ACIegn_TRTA', symObjAddr: 0x47AC, symBinAddr: 0x91E4, symSize: 0x20 }
+  - { offset: 0x858B6, size: 0x8, addend: 0x0, symName: '_$s10Foundation4DataV15_RepresentationOWOy', symObjAddr: 0x47CC, symBinAddr: 0x9204, symSize: 0x40 }
+  - { offset: 0x858CA, size: 0x8, addend: 0x0, symName: '_$s10Foundation4DataVSgWOe', symObjAddr: 0x480C, symBinAddr: 0x9244, symSize: 0x14 }
+  - { offset: 0x858DE, size: 0x8, addend: 0x0, symName: '_$s10Foundation4DataV15_RepresentationOWOe', symObjAddr: 0x4820, symBinAddr: 0x9258, symSize: 0x40 }
+  - { offset: 0x858F2, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker13PickerOptionsVSgWOc', symObjAddr: 0x48B8, symBinAddr: 0x92F0, symSize: 0x50 }
+  - { offset: 0x85906, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker13PickerOptionsVSgWOb', symObjAddr: 0x4A1C, symBinAddr: 0x9454, symSize: 0x50 }
+  - { offset: 0x8591A, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC0cF0_18didPickDocumentsAtySo010UIDocumentF14ViewControllerC_Say10Foundation3URLVGtFyyYacfU_TA', symObjAddr: 0x4A6C, symBinAddr: 0x94A4, symSize: 0xBC }
+  - { offset: 0x8592E, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC0cF0_18didPickDocumentsAtySo010UIDocumentF14ViewControllerC_Say10Foundation3URLVGtFyyYacfU_TATQ0_', symObjAddr: 0x4B28, symBinAddr: 0x9560, symSize: 0x40 }
+  - { offset: 0x85942, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker15ResolveCallbackVWOc', symObjAddr: 0x4B68, symBinAddr: 0x95A0, symSize: 0x3C }
+  - { offset: 0x85956, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14RejectCallbackVWOc', symObjAddr: 0x4BA4, symBinAddr: 0x95DC, symSize: 0x3C }
+  - { offset: 0x8596A, size: 0x8, addend: 0x0, symName: '_$sSSWOc', symObjAddr: 0x4BE0, symBinAddr: 0x9618, symSize: 0x3C }
+  - { offset: 0x8597E, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker15ResolveCallbackVWOh', symObjAddr: 0x4C1C, symBinAddr: 0x9654, symSize: 0x34 }
+  - { offset: 0x85992, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14RejectCallbackVWOh', symObjAddr: 0x4C50, symBinAddr: 0x9688, symSize: 0x34 }
+  - { offset: 0x859A6, size: 0x8, addend: 0x0, symName: '_$sSSWOh', symObjAddr: 0x4C84, symBinAddr: 0x96BC, symSize: 0x34 }
+  - { offset: 0x859BA, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC33createDocumentMetadataWithOptions33_91582DF087075E163F8104143CEDE256LL3for7optionsSayAA0hI7BuilderCGSay10Foundation3URLVG_AA0fK0VSgtFAISgAMXEfU_TA', symObjAddr: 0x4CB8, symBinAddr: 0x96F0, symSize: 0x18 }
+  - { offset: 0x859CE, size: 0x8, addend: 0x0, symName: ___swift_memcpy0_1, symObjAddr: 0x4D10, symBinAddr: 0x9748, symSize: 0x4 }
+  - { offset: 0x859E2, size: 0x8, addend: 0x0, symName: ___swift_noop_void_return, symObjAddr: 0x4D14, symBinAddr: 0x974C, symSize: 0x4 }
+  - { offset: 0x859F6, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC18KeepLocalCopyErrorOwet', symObjAddr: 0x4D18, symBinAddr: 0x9750, symSize: 0x50 }
+  - { offset: 0x85A0A, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC18KeepLocalCopyErrorOwst', symObjAddr: 0x4D68, symBinAddr: 0x97A0, symSize: 0x7C }
+  - { offset: 0x85A1E, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC18KeepLocalCopyErrorOwug', symObjAddr: 0x4DE4, symBinAddr: 0x981C, symSize: 0x8 }
+  - { offset: 0x85A32, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC18KeepLocalCopyErrorOwup', symObjAddr: 0x4DEC, symBinAddr: 0x9824, symSize: 0x4 }
+  - { offset: 0x85A46, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC18KeepLocalCopyErrorOMa', symObjAddr: 0x4DF4, symBinAddr: 0x9828, symSize: 0x10 }
+  - { offset: 0x85A5A, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC18KeepLocalCopyErrorOSHAASQWb', symObjAddr: 0x4E04, symBinAddr: 0x9838, symSize: 0x4 }
+  - { offset: 0x85A6E, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC18KeepLocalCopyErrorOAESQAAWl', symObjAddr: 0x4E08, symBinAddr: 0x983C, symSize: 0x40 }
+  - { offset: 0x85A82, size: 0x8, addend: 0x0, symName: '_$sSo16NSURLResourceKeyas20_SwiftNewtypeWrapperSCSYWb', symObjAddr: 0x4E48, symBinAddr: 0x987C, symSize: 0x2C }
+  - { offset: 0x85A96, size: 0x8, addend: 0x0, symName: '_$sSo16NSURLResourceKeyas20_SwiftNewtypeWrapperSCs35_HasCustomAnyHashableRepresentationPWb', symObjAddr: 0x4E74, symBinAddr: 0x98A8, symSize: 0x2C }
+  - { offset: 0x85AAA, size: 0x8, addend: 0x0, symName: '_$sSo16NSURLResourceKeyaSHSCSQWb', symObjAddr: 0x4EA0, symBinAddr: 0x98D4, symSize: 0x2C }
+  - { offset: 0x85BA2, size: 0x8, addend: 0x0, symName: '_$sSTsE10compactMapySayqd__Gqd__Sg7ElementQzKXEKlFSay10Foundation3URLVG_28react_native_document_picker23DocumentMetadataBuilderCTg5', symObjAddr: 0x35C, symBinAddr: 0x4DC0, symSize: 0x194 }
+  - { offset: 0x85E57, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC18KeepLocalCopyErrorOSHAASH13_rawHashValue4seedS2i_tFTW', symObjAddr: 0x930, symBinAddr: 0x5394, symSize: 0x3C }
+  - { offset: 0x85EDE, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC18KeepLocalCopyErrorOs0J0AAsAFP7_domainSSvgTW', symObjAddr: 0x96C, symBinAddr: 0x53D0, symSize: 0x4 }
+  - { offset: 0x85EFA, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC18KeepLocalCopyErrorOs0J0AAsAFP5_codeSivgTW', symObjAddr: 0x970, symBinAddr: 0x53D4, symSize: 0x4 }
+  - { offset: 0x85F16, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC18KeepLocalCopyErrorOs0J0AAsAFP9_userInfoyXlSgvgTW', symObjAddr: 0x974, symBinAddr: 0x53D8, symSize: 0x4 }
+  - { offset: 0x85F32, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC18KeepLocalCopyErrorOs0J0AAsAFP19_getEmbeddedNSErroryXlSgyFTW', symObjAddr: 0x978, symBinAddr: 0x53DC, symSize: 0x4 }
+  - { offset: 0x86011, size: 0x8, addend: 0x0, symName: '_$sSo16NSURLResourceKeyas21_ObjectiveCBridgeableSCsACP09_bridgeToC1C01_C5CTypeQzyFTW', symObjAddr: 0x1C00, symBinAddr: 0x6638, symSize: 0x8 }
+  - { offset: 0x8608D, size: 0x8, addend: 0x0, symName: '_$sSo16NSURLResourceKeyas21_ObjectiveCBridgeableSCsACP016_forceBridgeFromC1C_6resulty01_C5CTypeQz_xSgztFZTW', symObjAddr: 0x1C08, symBinAddr: 0x6640, symSize: 0x74 }
+  - { offset: 0x8613B, size: 0x8, addend: 0x0, symName: '_$sSo16NSURLResourceKeyas21_ObjectiveCBridgeableSCsACP024_conditionallyBridgeFromC1C_6resultSb01_C5CTypeQz_xSgztFZTW', symObjAddr: 0x1C7C, symBinAddr: 0x66B4, symSize: 0x7C }
+  - { offset: 0x861DA, size: 0x8, addend: 0x0, symName: '_$sSo16NSURLResourceKeyas21_ObjectiveCBridgeableSCsACP026_unconditionallyBridgeFromC1Cyx01_C5CTypeQzSgFZTW', symObjAddr: 0x1CF8, symBinAddr: 0x6730, symSize: 0x40 }
+  - { offset: 0x8621A, size: 0x8, addend: 0x0, symName: '_$sSo16NSURLResourceKeyaSHSCSH9hashValueSivgTW', symObjAddr: 0x1D38, symBinAddr: 0x6770, symSize: 0x38 }
+  - { offset: 0x86298, size: 0x8, addend: 0x0, symName: '_$sSo16NSURLResourceKeyaSHSCSH4hash4intoys6HasherVz_tFTW', symObjAddr: 0x1D70, symBinAddr: 0x67A8, symSize: 0x40 }
+  - { offset: 0x86316, size: 0x8, addend: 0x0, symName: '_$sSo16NSURLResourceKeyaSHSCSH13_rawHashValue4seedS2i_tFTW', symObjAddr: 0x1DB0, symBinAddr: 0x67E8, symSize: 0x70 }
+  - { offset: 0x8638C, size: 0x8, addend: 0x0, symName: '_$sSo16NSURLResourceKeyaSQSCSQ2eeoiySbx_xtFZTW', symObjAddr: 0x1E20, symBinAddr: 0x6858, symSize: 0x84 }
+  - { offset: 0x8642E, size: 0x8, addend: 0x0, symName: '_$sSo16NSURLResourceKeyas35_HasCustomAnyHashableRepresentationSCsACP03_todeF0s0eF0VSgyFTW', symObjAddr: 0x1F10, symBinAddr: 0x6948, symSize: 0x84 }
+  - { offset: 0x864AA, size: 0x8, addend: 0x0, symName: '_$sShyShyxGqd__nc7ElementQyd__RszSTRd__lufC10Foundation3URLV_SayAFGTt0g5Tf4g_n', symObjAddr: 0x41FC, symBinAddr: 0x8C34, symSize: 0x128 }
+  - { offset: 0x867A8, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC014createDocumentF04fromSo010UIDocumentF14ViewControllerCSo12NSDictionaryC_tF', symObjAddr: 0x18, symBinAddr: 0x4A7C, symSize: 0x124 }
+  - { offset: 0x8681C, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC0cF0_18didPickDocumentsAtySo010UIDocumentF14ViewControllerC_Say10Foundation3URLVGtF', symObjAddr: 0x13C, symBinAddr: 0x4BA0, symSize: 0x8 }
+  - { offset: 0x86830, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC0cF0_18didPickDocumentsAtySo010UIDocumentF14ViewControllerC_Say10Foundation3URLVGtFyyYacfU_', symObjAddr: 0x144, symBinAddr: 0x4BA8, symSize: 0x1C }
+  - { offset: 0x868AB, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC0cF0_18didPickDocumentsAtySo010UIDocumentF14ViewControllerC_Say10Foundation3URLVGtFyyYacfU_TY0_', symObjAddr: 0x160, symBinAddr: 0x4BC4, symSize: 0x1FC }
+  - { offset: 0x86C3C, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC0cF0_18didPickDocumentsAtySo010UIDocumentF14ViewControllerC_Say10Foundation3URLVGtFTo', symObjAddr: 0x4F0, symBinAddr: 0x4F54, symSize: 0x108 }
+  - { offset: 0x86D57, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC33createDocumentMetadataWithOptions33_91582DF087075E163F8104143CEDE256LL3for7optionsSayAA0hI7BuilderCGSay10Foundation3URLVG_AA0fK0VSgtFAISgAMXEfU_', symObjAddr: 0x5F8, symBinAddr: 0x505C, symSize: 0x2CC }
+  - { offset: 0x86EE3, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC18KeepLocalCopyErrorOSQAASQ2eeoiySbx_xtFZTW', symObjAddr: 0x8C4, symBinAddr: 0x5328, symSize: 0x8 }
+  - { offset: 0x86F1E, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC18KeepLocalCopyErrorOSHAASH9hashValueSivgTW', symObjAddr: 0x8CC, symBinAddr: 0x5330, symSize: 0x40 }
+  - { offset: 0x86FE4, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC18KeepLocalCopyErrorOSHAASH4hash4intoys6HasherVz_tFTW', symObjAddr: 0x90C, symBinAddr: 0x5370, symSize: 0x24 }
+  - { offset: 0x87093, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC21getOpenedDocumentInfo33_91582DF087075E163F8104143CEDE256LL3url21requestLongTermAccessAA0I15MetadataBuilderC10Foundation3URLV_SbtKF', symObjAddr: 0x97C, symBinAddr: 0x53E0, symSize: 0x57C }
+  - { offset: 0x871D7, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC21getOpenedDocumentInfo33_91582DF087075E163F8104143CEDE256LL3url21requestLongTermAccessAA0I15MetadataBuilderC10Foundation3URLV_SbtKFyyYbScMYccfU_', symObjAddr: 0xEF8, symBinAddr: 0x595C, symSize: 0x214 }
+  - { offset: 0x87239, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC21getOpenedDocumentInfo33_91582DF087075E163F8104143CEDE256LL3url21requestLongTermAccessAA0I15MetadataBuilderC10Foundation3URLV_SbtKFyALXEfU0_', symObjAddr: 0x1138, symBinAddr: 0x5B9C, symSize: 0x1F8 }
+  - { offset: 0x873FE, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC23stopAccessingOpenedUrlsyySaySSGF', symObjAddr: 0x13C4, symBinAddr: 0x5E28, symSize: 0x414 }
+  - { offset: 0x8774C, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC23stopAccessingOpenedUrlsyySaySSGFTo', symObjAddr: 0x17D8, symBinAddr: 0x623C, symSize: 0xE4 }
+  - { offset: 0x8777C, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerCACycfC', symObjAddr: 0x18BC, symBinAddr: 0x6320, symSize: 0x20 }
+  - { offset: 0x87790, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerCACycfc', symObjAddr: 0x18DC, symBinAddr: 0x6340, symSize: 0x7C }
+  - { offset: 0x877C3, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerCACycfcTo', symObjAddr: 0x1958, symBinAddr: 0x63BC, symSize: 0x10C }
+  - { offset: 0x8780B, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerCfD', symObjAddr: 0x1AA0, symBinAddr: 0x6504, symSize: 0x34 }
+  - { offset: 0x8788C, size: 0x8, addend: 0x0, symName: '_$sSo16NSURLResourceKeyaSYSCSY8rawValuexSg03RawD0Qz_tcfCTW', symObjAddr: 0x1EA4, symBinAddr: 0x68DC, symSize: 0x44 }
+  - { offset: 0x878B6, size: 0x8, addend: 0x0, symName: '_$sSo16NSURLResourceKeyaSYSCSY8rawValue03RawD0QzvgTW', symObjAddr: 0x1EE8, symBinAddr: 0x6920, symSize: 0x28 }
+  - { offset: 0x87910, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC0cF0_18didPickDocumentsAtySo010UIDocumentF14ViewControllerC_Say10Foundation3URLVGtFTf4dnn_n', symObjAddr: 0x3AB0, symBinAddr: 0x84E8, symSize: 0x284 }
+  - { offset: 0x879E2, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker9DocPickerC18getAnyModeMetadata33_91582DF087075E163F8104143CEDE256LL3urlAA08DocumentJ7BuilderC10Foundation3URLV_tKFTf4nd_n', symObjAddr: 0x3F78, symBinAddr: 0x89B0, symSize: 0x284 }
+  - { offset: 0x87C0F, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker8DocSaverC20createDocumentPicker4fromSo010UIDocumentI14ViewControllerCSo12NSDictionaryC_tF', symObjAddr: 0x0, symBinAddr: 0x990C, symSize: 0x78 }
+  - { offset: 0x87E67, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker8DocSaverCMa', symObjAddr: 0x824, symBinAddr: 0xA110, symSize: 0x20 }
+  - { offset: 0x87E7B, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker12SaverOptionsVWOh', symObjAddr: 0x844, symBinAddr: 0xA130, symSize: 0x3C }
+  - { offset: 0x87E8F, size: 0x8, addend: 0x0, symName: '_$sS2cMScAsWl', symObjAddr: 0x880, symBinAddr: 0xA16C, symSize: 0x44 }
+  - { offset: 0x87EA3, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker8DocSaverC0C6Picker_18didPickDocumentsAtySo010UIDocumentG14ViewControllerC_Say10Foundation3URLVGtFyyYacfU_TA', symObjAddr: 0x958, symBinAddr: 0xA1F4, symSize: 0x78 }
+  - { offset: 0x87EB7, size: 0x8, addend: 0x0, symName: '_$sS2SSysWl', symObjAddr: 0xB60, symBinAddr: 0xA26C, symSize: 0x40 }
+  - { offset: 0x87F14, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker8DocSaverC20createDocumentPicker4fromSo010UIDocumentI14ViewControllerCSo12NSDictionaryC_tF', symObjAddr: 0x0, symBinAddr: 0x990C, symSize: 0x78 }
+  - { offset: 0x88027, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker8DocSaverC0C6Picker_18didPickDocumentsAtySo010UIDocumentG14ViewControllerC_Say10Foundation3URLVGtF', symObjAddr: 0x78, symBinAddr: 0x9984, symSize: 0x8 }
+  - { offset: 0x88079, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker8DocSaverC0C6Picker_18didPickDocumentsAtySo010UIDocumentG14ViewControllerC_Say10Foundation3URLVGtFyyYacfU_', symObjAddr: 0x80, symBinAddr: 0x998C, symSize: 0xA0 }
+  - { offset: 0x880F9, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker8DocSaverC0C6Picker_18didPickDocumentsAtySo010UIDocumentG14ViewControllerC_Say10Foundation3URLVGtFyyYacfU_TY0_', symObjAddr: 0x120, symBinAddr: 0x9A2C, symSize: 0x35C }
+  - { offset: 0x884F6, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker8DocSaverC0C6Picker_18didPickDocumentsAtySo010UIDocumentG14ViewControllerC_Say10Foundation3URLVGtFTo', symObjAddr: 0x47C, symBinAddr: 0x9D88, symSize: 0xE4 }
+  - { offset: 0x8853B, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker8DocSaverCACycfc', symObjAddr: 0x580, symBinAddr: 0x9E6C, symSize: 0x30 }
+  - { offset: 0x88573, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker8DocSaverCACycfcTo', symObjAddr: 0x5B0, symBinAddr: 0x9E9C, symSize: 0xAC }
+  - { offset: 0x885BB, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker8DocSaverCfD', symObjAddr: 0x65C, symBinAddr: 0x9F48, symSize: 0x30 }
+  - { offset: 0x885DE, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker8DocSaverC0C6Picker_18didPickDocumentsAtySo010UIDocumentG14ViewControllerC_Say10Foundation3URLVGtFTf4dnn_n', symObjAddr: 0x68C, symBinAddr: 0x9F78, symSize: 0x198 }
+  - { offset: 0x8879C, size: 0x8, addend: 0x0, symName: '_$sSD17dictionaryLiteralSDyxq_Gx_q_td_tcfCSS_ypSgTt0g5Tf4g_n', symObjAddr: 0x1494, symBinAddr: 0xB69C, symSize: 0x12C }
+  - { offset: 0x888B5, size: 0x8, addend: 0x0, symName: '_$sSD17dictionaryLiteralSDyxq_Gx_q_td_tcfCSS_ypTt0g5Tf4g_n', symObjAddr: 0x1690, symBinAddr: 0xB818, symSize: 0x12C }
+  - { offset: 0x889CE, size: 0x8, addend: 0x0, symName: '_$sSD17dictionaryLiteralSDyxq_Gx_q_td_tcfCSS_SSSgTt0g5Tf4g_n', symObjAddr: 0x1814, symBinAddr: 0xB99C, symSize: 0x110 }
+  - { offset: 0x88C17, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker23DocumentMetadataBuilderCMU', symObjAddr: 0xC7C, symBinAddr: 0xAE84, symSize: 0x8 }
+  - { offset: 0x88C2B, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker23DocumentMetadataBuilderCMa', symObjAddr: 0xC84, symBinAddr: 0xAE8C, symSize: 0x38 }
+  - { offset: 0x88C3F, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker23DocumentMetadataBuilderCMr', symObjAddr: 0xCBC, symBinAddr: 0xAEC4, symSize: 0x9C }
+  - { offset: 0x88C53, size: 0x8, addend: 0x0, symName: '_$s10Foundation17URLResourceValuesVSgMa', symObjAddr: 0xD58, symBinAddr: 0xAF60, symSize: 0x54 }
+  - { offset: 0x88C72, size: 0x8, addend: 0x0, symName: '_$ss22__RawDictionaryStorageC4findys10_HashTableV6BucketV6bucket_Sb5foundtxSHRzlFSS_Tg5', symObjAddr: 0xDAC, symBinAddr: 0xAFB4, symSize: 0x64 }
+  - { offset: 0x88CEC, size: 0x8, addend: 0x0, symName: '_$ss17_NativeDictionaryV8setValue_6forKey8isUniqueyq_n_xSbtFSS_ypSgTg5', symObjAddr: 0xE10, symBinAddr: 0xB018, symSize: 0x15C }
+  - { offset: 0x88DCD, size: 0x8, addend: 0x0, symName: '_$ss22__RawDictionaryStorageC4find_9hashValues10_HashTableV6BucketV6bucket_Sb5foundtx_SitSHRzlFSS_Tg5', symObjAddr: 0xF6C, symBinAddr: 0xB174, symSize: 0xB4 }
+  - { offset: 0x88E2F, size: 0x8, addend: 0x0, symName: '_$ss17_NativeDictionaryV4copyyyFSS_ypSgTg5', symObjAddr: 0x1020, symBinAddr: 0xB228, symSize: 0x1B0 }
+  - { offset: 0x88F00, size: 0x8, addend: 0x0, symName: '_$ss17_NativeDictionaryV20_copyOrMoveAndResize8capacity12moveElementsySi_SbtFSS_ypSgTg5', symObjAddr: 0x11D0, symBinAddr: 0xB3D8, symSize: 0x2C4 }
+  - { offset: 0x8903D, size: 0x8, addend: 0x0, symName: '_$sypSgWOd', symObjAddr: 0x1640, symBinAddr: 0xB7C8, symSize: 0x50 }
+  - { offset: 0x890BF, size: 0x8, addend: 0x0, symName: '_$sypWOb', symObjAddr: 0x1804, symBinAddr: 0xB98C, symSize: 0x10 }
+  - { offset: 0x8915E, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker23DocumentMetadataBuilderC5buildSDySSypSgGyF', symObjAddr: 0x0, symBinAddr: 0xA2AC, symSize: 0xAA4 }
+  - { offset: 0x8947C, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker23DocumentMetadataBuilderCfd', symObjAddr: 0xAA4, symBinAddr: 0xAD50, symSize: 0x94 }
+  - { offset: 0x894B4, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker23DocumentMetadataBuilderCfD', symObjAddr: 0xBDC, symBinAddr: 0xADE4, symSize: 0xA0 }
+  - { offset: 0x89608, size: 0x8, addend: 0x0, symName: '_$sScTss5NeverORs_rlE8detached4name8priority9operationScTyxABGSSSg_ScPSgxyYaYAcntFZyt_Tt2g5', symObjAddr: 0x0, symBinAddr: 0xBAAC, symSize: 0x24C }
+  - { offset: 0x89769, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14FileOperationsC32keepLocalCopyAtUniqueDestination4from17destinationPreset7resolveySaySDyS2SGG_SSyypSgctFZyyYacfU_TA', symObjAddr: 0x4D0, symBinAddr: 0xBF2C, symSize: 0xA0 }
+  - { offset: 0x899E2, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14FileOperationsCMa', symObjAddr: 0x1704, symBinAddr: 0xD100, symSize: 0x20 }
+  - { offset: 0x899F6, size: 0x8, addend: 0x0, symName: '_$syXlSgIeyBy_ypSgIegn_TRTA', symObjAddr: 0x17B4, symBinAddr: 0xD1B0, symSize: 0x8 }
+  - { offset: 0x89A0A, size: 0x8, addend: 0x0, symName: '_$sScPSgWOc', symObjAddr: 0x17BC, symBinAddr: 0xD1B8, symSize: 0x50 }
+  - { offset: 0x89A1E, size: 0x8, addend: 0x0, symName: '_$sxIeAgHr_xs5Error_pIegHrzo_s8SendableRzs5NeverORs_r0_lTRyt_Tg5', symObjAddr: 0x180C, symBinAddr: 0xD208, symSize: 0x64 }
+  - { offset: 0x89A3D, size: 0x8, addend: 0x0, symName: '_$sxIeAgHr_xs5Error_pIegHrzo_s8SendableRzs5NeverORs_r0_lTRyt_Tg5TQ0_', symObjAddr: 0x1870, symBinAddr: 0xD26C, symSize: 0x44 }
+  - { offset: 0x89A5C, size: 0x8, addend: 0x0, symName: '_$sxIeAgHr_xs5Error_pIegHrzo_s8SendableRzs5NeverORs_r0_lTRyt_Tg5TA', symObjAddr: 0x18B4, symBinAddr: 0xD2B0, symSize: 0x70 }
+  - { offset: 0x89A70, size: 0x8, addend: 0x0, symName: '_$sxIeAgHr_xs5Error_pIegHrzo_s8SendableRzs5NeverORs_r0_lTRyt_Tg5TA.12', symObjAddr: 0x1948, symBinAddr: 0xD344, symSize: 0x70 }
+  - { offset: 0x89A84, size: 0x8, addend: 0x0, symName: '_$ss15ContiguousArrayV16_createNewBuffer14bufferIsUnique15minimumCapacity13growForAppendySb_SiSbtFSDyS2SSgG_Tg5', symObjAddr: 0x19F8, symBinAddr: 0xD3B4, symSize: 0x1C }
+  - { offset: 0x89AE9, size: 0x8, addend: 0x0, symName: '_$ss22_ContiguousArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtFSDyS2SSgG_Tg5', symObjAddr: 0x1A14, symBinAddr: 0xD3D0, symSize: 0x130 }
+  - { offset: 0x89BD5, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14FileOperationsC9moveFiles33_A064DD10755D569AEFB7027782701103LL4from17destinationPresetSaySDyS2SSgGGSaySDyS2SGG_SStFZAiKXEfU0_TA', symObjAddr: 0x1B44, symBinAddr: 0xD500, symSize: 0x5C }
+  - { offset: 0x89C13, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker17LocalCopyResponseOWOh', symObjAddr: 0x1BA0, symBinAddr: 0xD55C, symSize: 0x34 }
+  - { offset: 0x89D6E, size: 0x8, addend: 0x0, symName: '_$sSlsE3mapySayqd__Gqd__7ElementQzqd_0_YKXEqd_0_YKs5ErrorRd_0_r0_lFSaySDyS2SGG_SDyS2SSgGs5NeverOTg5', symObjAddr: 0xEE0, symBinAddr: 0xC8FC, symSize: 0x124 }
+  - { offset: 0x89FA4, size: 0x8, addend: 0x0, symName: '_$sScTss5NeverORs_rlE8detached4name8priority9operationScTyxABGSSSg_ScPSgxyYaYAcntFZyt_Tt2g5', symObjAddr: 0x0, symBinAddr: 0xBAAC, symSize: 0x24C }
+  - { offset: 0x89FF2, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14FileOperationsC32keepLocalCopyAtUniqueDestination4from17destinationPreset7resolveySaySDyS2SGG_SSyypSgctFZ', symObjAddr: 0x24C, symBinAddr: 0xBCF8, symSize: 0x148 }
+  - { offset: 0x8A05D, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14FileOperationsC32keepLocalCopyAtUniqueDestination4from17destinationPreset7resolveySaySDyS2SGG_SSyypSgctFZyyYacfU_', symObjAddr: 0x3E4, symBinAddr: 0xBE40, symSize: 0x28 }
+  - { offset: 0x8A0A7, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14FileOperationsC32keepLocalCopyAtUniqueDestination4from17destinationPreset7resolveySaySDyS2SGG_SSyypSgctFZyyYacfU_TY0_', symObjAddr: 0x40C, symBinAddr: 0xBE68, symSize: 0x88 }
+  - { offset: 0x8A12A, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14FileOperationsC9moveFiles33_A064DD10755D569AEFB7027782701103LL4from17destinationPresetSaySDyS2SSgGGSaySDyS2SGG_SStFZ', symObjAddr: 0x5B0, symBinAddr: 0xBFCC, symSize: 0x730 }
+  - { offset: 0x8A68E, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14FileOperationsC32keepLocalCopyAtUniqueDestination4from17destinationPreset7resolveySaySDyS2SGG_SSyypSgctFZTo', symObjAddr: 0xCE0, symBinAddr: 0xC6FC, symSize: 0xD4 }
+  - { offset: 0x8A6C4, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14FileOperationsC015getDirectoryForE11Destination33_A064DD10755D569AEFB7027782701103LLy10Foundation3URLVSSFZ', symObjAddr: 0xDB4, symBinAddr: 0xC7D0, symSize: 0x12C }
+  - { offset: 0x8A828, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14FileOperationsC010moveSingleE033_A064DD10755D569AEFB7027782701103LL10dictionary14destinationDirAA17LocalCopyResponseOSDyS2SG_10Foundation3URLVtFZ', symObjAddr: 0x1004, symBinAddr: 0xCA20, symSize: 0x340 }
+  - { offset: 0x8A98B, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14FileOperationsC17moveToDestination33_A064DD10755D569AEFB7027782701103LL4from13usingFilename14destinationDir10Foundation3URLVAK_SSAKtKFZ', symObjAddr: 0x1344, symBinAddr: 0xCD60, symSize: 0x370 }
+  - { offset: 0x8AADC, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14FileOperationsCACycfc', symObjAddr: 0x16D4, symBinAddr: 0xD0D0, symSize: 0x30 }
+  - { offset: 0x8AB14, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14FileOperationsCACycfcTo', symObjAddr: 0x1724, symBinAddr: 0xD120, symSize: 0x3C }
+  - { offset: 0x8AB49, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14FileOperationsCfD', symObjAddr: 0x1760, symBinAddr: 0xD15C, symSize: 0x30 }
+  - { offset: 0x8ADF7, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker15IsKnownTypeImplCMa', symObjAddr: 0x768, symBinAddr: 0xDCE0, symSize: 0x20 }
+  - { offset: 0x8AE0B, size: 0x8, addend: 0x0, symName: '_$sSo6NSNullCMa', symObjAddr: 0x844, symBinAddr: 0xDD6C, symSize: 0x44 }
+  - { offset: 0x8AE8E, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker15IsKnownTypeImplC05checkG0_5valueSDySSypGSS_SStFZ', symObjAddr: 0x0, symBinAddr: 0xD598, symSize: 0x4 }
+  - { offset: 0x8AF4F, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker15IsKnownTypeImplC03getG6Result_5valueSDySSypGSS_SStFZ', symObjAddr: 0x4, symBinAddr: 0xD59C, symSize: 0x464 }
+  - { offset: 0x8B210, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker15IsKnownTypeImplC05checkG0_5valueSDySSypGSS_SStFZTo', symObjAddr: 0x468, symBinAddr: 0xDA00, symSize: 0xB8 }
+  - { offset: 0x8B289, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker15IsKnownTypeImplC12createUTType4kind5value07UniformG11Identifiers0J0VSgSS_SStFZ', symObjAddr: 0x520, symBinAddr: 0xDAB8, symSize: 0x1F8 }
+  - { offset: 0x8B372, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker15IsKnownTypeImplCACycfc', symObjAddr: 0x738, symBinAddr: 0xDCB0, symSize: 0x30 }
+  - { offset: 0x8B3AA, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker15IsKnownTypeImplCACycfcTo', symObjAddr: 0x788, symBinAddr: 0xDD00, symSize: 0x3C }
+  - { offset: 0x8B3DF, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker15IsKnownTypeImplCfD', symObjAddr: 0x7C4, symBinAddr: 0xDD3C, symSize: 0x30 }
+  - { offset: 0x8B4C6, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker17LocalCopyResponseO24dictionaryRepresentationSDyS2SSgGvg', symObjAddr: 0x0, symBinAddr: 0xDDB0, symSize: 0x17C }
+  - { offset: 0x8B587, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker17LocalCopyResponseOwCP', symObjAddr: 0x1CC, symBinAddr: 0xDF2C, symSize: 0x2C }
+  - { offset: 0x8B59B, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker17LocalCopyResponseOWOy', symObjAddr: 0x1F8, symBinAddr: 0xDF58, symSize: 0x28 }
+  - { offset: 0x8B5AF, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker17LocalCopyResponseOwxx', symObjAddr: 0x220, symBinAddr: 0xDF80, symSize: 0x14 }
+  - { offset: 0x8B5C3, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker17LocalCopyResponseOWOe', symObjAddr: 0x234, symBinAddr: 0xDF94, symSize: 0x2C }
+  - { offset: 0x8B5D7, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker17LocalCopyResponseOwcp', symObjAddr: 0x260, symBinAddr: 0xDFC0, symSize: 0x60 }
+  - { offset: 0x8B5EB, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker17LocalCopyResponseOwca', symObjAddr: 0x2C0, symBinAddr: 0xE020, symSize: 0x70 }
+  - { offset: 0x8B5FF, size: 0x8, addend: 0x0, symName: ___swift_memcpy33_8, symObjAddr: 0x330, symBinAddr: 0xE090, symSize: 0x14 }
+  - { offset: 0x8B613, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker17LocalCopyResponseOwta', symObjAddr: 0x344, symBinAddr: 0xE0A4, symSize: 0x48 }
+  - { offset: 0x8B627, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker17LocalCopyResponseOwet', symObjAddr: 0x38C, symBinAddr: 0xE0EC, symSize: 0x48 }
+  - { offset: 0x8B63B, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker17LocalCopyResponseOwst', symObjAddr: 0x3D4, symBinAddr: 0xE134, symSize: 0x48 }
+  - { offset: 0x8B64F, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker17LocalCopyResponseOwug', symObjAddr: 0x41C, symBinAddr: 0xE17C, symSize: 0x8 }
+  - { offset: 0x8B663, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker17LocalCopyResponseOwui', symObjAddr: 0x428, symBinAddr: 0xE184, symSize: 0xC }
+  - { offset: 0x8B677, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker17LocalCopyResponseOMa', symObjAddr: 0x434, symBinAddr: 0xE190, symSize: 0x10 }
+  - { offset: 0x8B6A8, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker17LocalCopyResponseO24dictionaryRepresentationSDyS2SSgGvg', symObjAddr: 0x0, symBinAddr: 0xDDB0, symSize: 0x17C }
+  - { offset: 0x8BAE0, size: 0x8, addend: 0x0, symName: '_$syXlSgIeyBy_ypSgIegn_TR', symObjAddr: 0x3F0, symBinAddr: 0xE590, symSize: 0xE0 }
+  - { offset: 0x8BAF8, size: 0x8, addend: 0x0, symName: '_$sSo8NSStringCSgACSo7NSErrorCSgIeyByyy_SSSgAGs5Error_pSgIegggg_TR', symObjAddr: 0x648, symBinAddr: 0xE7E8, symSize: 0xA0 }
+  - { offset: 0x8BB10, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerBaseCfETo', symObjAddr: 0xAD4, symBinAddr: 0xEC54, symSize: 0x10 }
+  - { offset: 0x8BB3F, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerBaseCMa', symObjAddr: 0xB4C, symBinAddr: 0xEC64, symSize: 0x20 }
+  - { offset: 0x8BB53, size: 0x8, addend: 0x0, symName: '_$sSo8NSStringCSgACSo7NSErrorCSgIeyByyy_SSSgAGs5Error_pSgIegggg_TRTA', symObjAddr: 0xBDC, symBinAddr: 0xECA8, symSize: 0x8 }
+  - { offset: 0x8BB67, size: 0x8, addend: 0x0, symName: '_$sypSgWOc', symObjAddr: 0xBE4, symBinAddr: 0xECB0, symSize: 0x50 }
+  - { offset: 0x8BB7B, size: 0x8, addend: 0x0, symName: ___swift_project_boxed_opaque_existential_0, symObjAddr: 0xC84, symBinAddr: 0xED00, symSize: 0x24 }
+  - { offset: 0x8BB8F, size: 0x8, addend: 0x0, symName: ___swift_destroy_boxed_opaque_existential_0, symObjAddr: 0xCA8, symBinAddr: 0xED24, symSize: 0x20 }
+  - { offset: 0x8BC61, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerBaseC7present11optionsDict7resolve6rejectySo12NSDictionaryC_yypSgcySSSg_AKs5Error_pSgtctF', symObjAddr: 0x0, symBinAddr: 0xE1A0, symSize: 0xF4 }
+  - { offset: 0x8BD72, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerBaseC15presentInternalyySo12NSDictionaryCF', symObjAddr: 0xF4, symBinAddr: 0xE294, symSize: 0x1FC }
+  - { offset: 0x8BF71, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerBaseC7present11optionsDict7resolve6rejectySo12NSDictionaryC_yypSgcySSSg_AKs5Error_pSgtctFTo', symObjAddr: 0x4D0, symBinAddr: 0xE670, symSize: 0x178 }
+  - { offset: 0x8C018, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerBaseC014createDocumentE04fromSo010UIDocumentE14ViewControllerCSo12NSDictionaryC_tF', symObjAddr: 0x6E8, symBinAddr: 0xE888, symSize: 0x58 }
+  - { offset: 0x8C052, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerBaseC0cE0_18didPickDocumentsAtySo010UIDocumentE14ViewControllerC_Say10Foundation3URLVGtF', symObjAddr: 0x740, symBinAddr: 0xE8E0, symSize: 0x58 }
+  - { offset: 0x8C0D0, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerBaseC0cE0_18didPickDocumentsAtySo010UIDocumentE14ViewControllerC_Say10Foundation3URLVGtFTo', symObjAddr: 0x798, symBinAddr: 0xE938, symSize: 0xB4 }
+  - { offset: 0x8C144, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerBaseCACycfc', symObjAddr: 0x930, symBinAddr: 0xEAB0, symSize: 0x80 }
+  - { offset: 0x8C1B8, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerBaseCACycfcTo', symObjAddr: 0x9B0, symBinAddr: 0xEB30, symSize: 0xF4 }
+  - { offset: 0x8C241, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerBaseCfD', symObjAddr: 0xAA4, symBinAddr: 0xEC24, symSize: 0x30 }
+  - { offset: 0x8C3D7, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerModeOSQAASQ2eeoiySbx_xtFZTW', symObjAddr: 0xE90, symBinAddr: 0xFB8C, symSize: 0x98 }
+  - { offset: 0x8C4C6, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerModeOSHAASH9hashValueSivgTW', symObjAddr: 0xF28, symBinAddr: 0xFC24, symSize: 0x74 }
+  - { offset: 0x8C57A, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerModeOSHAASH4hash4intoys6HasherVz_tFTW', symObjAddr: 0xF9C, symBinAddr: 0xFC98, symSize: 0x50 }
+  - { offset: 0x8C5EC, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerModeOSHAASH13_rawHashValue4seedS2i_tFTW', symObjAddr: 0xFEC, symBinAddr: 0xFCE8, symSize: 0x70 }
+  - { offset: 0x8C8EB, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker13PickerOptionsVMa', symObjAddr: 0xE2C, symBinAddr: 0xFB28, symSize: 0x38 }
+  - { offset: 0x8C915, size: 0x8, addend: 0x0, symName: '_$ss29getContiguousArrayStorageType3fors01_bcD0CyxGmxm_tlF28react_native_document_picker23DocumentMetadataBuilderC_Ttg5', symObjAddr: 0x1108, symBinAddr: 0xFE04, symSize: 0x5C }
+  - { offset: 0x8C9A5, size: 0x8, addend: 0x0, symName: '_$ss12_ArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtF22UniformTypeIdentifiers6UTTypeV_Tg5', symObjAddr: 0x1164, symBinAddr: 0xFE60, symSize: 0x17C }
+  - { offset: 0x8CABF, size: 0x8, addend: 0x0, symName: '_$s10Foundation3URLVSgWOc', symObjAddr: 0x1320, symBinAddr: 0xFFDC, symSize: 0x50 }
+  - { offset: 0x8CAD3, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerModeOSHAASQWb', symObjAddr: 0x1370, symBinAddr: 0x1002C, symSize: 0x4 }
+  - { offset: 0x8CAE7, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerModeOACSQAAWl', symObjAddr: 0x1374, symBinAddr: 0x10030, symSize: 0x40 }
+  - { offset: 0x8CAFB, size: 0x8, addend: 0x0, symName: ___swift_memcpy1_1, symObjAddr: 0x13B4, symBinAddr: 0x10070, symSize: 0xC }
+  - { offset: 0x8CB0F, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerModeOwet', symObjAddr: 0x13C4, symBinAddr: 0x1007C, symSize: 0x90 }
+  - { offset: 0x8CB23, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerModeOwst', symObjAddr: 0x1454, symBinAddr: 0x1010C, symSize: 0xB0 }
+  - { offset: 0x8CB37, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerModeOwug', symObjAddr: 0x1504, symBinAddr: 0x101BC, symSize: 0x8 }
+  - { offset: 0x8CB4B, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerModeOwui', symObjAddr: 0x1510, symBinAddr: 0x101C4, symSize: 0xC }
+  - { offset: 0x8CB5F, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerModeOMa', symObjAddr: 0x151C, symBinAddr: 0x101D0, symSize: 0x10 }
+  - { offset: 0x8CB73, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker13PickerOptionsVwCP', symObjAddr: 0x152C, symBinAddr: 0x101E0, symSize: 0x140 }
+  - { offset: 0x8CB87, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker13PickerOptionsVwxx', symObjAddr: 0x166C, symBinAddr: 0x10320, symSize: 0x78 }
+  - { offset: 0x8CB9B, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker13PickerOptionsVwcp', symObjAddr: 0x16E4, symBinAddr: 0x10398, symSize: 0x118 }
+  - { offset: 0x8CBAF, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker13PickerOptionsVwca', symObjAddr: 0x17FC, symBinAddr: 0x104B0, symSize: 0x168 }
+  - { offset: 0x8CBC3, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker13PickerOptionsVwtk', symObjAddr: 0x1964, symBinAddr: 0x10618, symSize: 0x108 }
+  - { offset: 0x8CBD7, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker13PickerOptionsVwta', symObjAddr: 0x1A6C, symBinAddr: 0x10720, symSize: 0x15C }
+  - { offset: 0x8CBEB, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker13PickerOptionsVwet', symObjAddr: 0x1BC8, symBinAddr: 0x1087C, symSize: 0xC }
+  - { offset: 0x8CBFF, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker13PickerOptionsVwst', symObjAddr: 0x1C60, symBinAddr: 0x10914, symSize: 0xC }
+  - { offset: 0x8CC13, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker13PickerOptionsVMr', symObjAddr: 0x1CEC, symBinAddr: 0x109A0, symSize: 0x94 }
+  - { offset: 0x8CC27, size: 0x8, addend: 0x0, symName: '_$s10Foundation3URLVSgMa', symObjAddr: 0x1D80, symBinAddr: 0x10A34, symSize: 0x54 }
+  - { offset: 0x8CC9E, size: 0x8, addend: 0x0, symName: '_$ss12_ArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtF28react_native_document_picker23DocumentMetadataBuilderC_Tg5', symObjAddr: 0x1DD4, symBinAddr: 0x10A88, symSize: 0x128 }
+  - { offset: 0x8CE24, size: 0x8, addend: 0x0, symName: '_$ss12_ArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtFSDySSypSgG_Tg5', symObjAddr: 0x1EFC, symBinAddr: 0x10BB0, symSize: 0x130 }
+  - { offset: 0x8CF89, size: 0x8, addend: 0x0, symName: '_$ss12_ArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtF10Foundation3URLV_Tg5', symObjAddr: 0x202C, symBinAddr: 0x10CE0, symSize: 0x17C }
+  - { offset: 0x8D0AE, size: 0x8, addend: 0x0, symName: '_$ss22_ContiguousArrayBufferV19_uninitializedCount15minimumCapacityAByxGSi_SitcfC28react_native_document_picker23DocumentMetadataBuilderC_Tt1g5', symObjAddr: 0x21A8, symBinAddr: 0x10E5C, symSize: 0x80 }
+  - { offset: 0x8D131, size: 0x8, addend: 0x0, symName: '_$ss12_ArrayBufferV13_copyContents8subRange12initializingSpyxGSnySiG_AFtF28react_native_document_picker23DocumentMetadataBuilderC_Tg5', symObjAddr: 0x2228, symBinAddr: 0x10EDC, symSize: 0xF8 }
+  - { offset: 0x8D287, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker13PickerOptionsV10dictionaryACSo12NSDictionaryC_tcfC', symObjAddr: 0x0, symBinAddr: 0xED4C, symSize: 0xB7C }
+  - { offset: 0x8D767, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker13PickerOptionsV014createDocumentE0So010UIDocumentE14ViewControllerCyF', symObjAddr: 0xB7C, symBinAddr: 0xF8C8, symSize: 0x1F4 }
+  - { offset: 0x8D87B, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerModeO8rawValueACSgSS_tcfC', symObjAddr: 0xD70, symBinAddr: 0xFABC, symSize: 0x6C }
+  - { offset: 0x8D8BB, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerModeO8rawValueSSvg', symObjAddr: 0xE64, symBinAddr: 0xFB60, symSize: 0x2C }
+  - { offset: 0x8D8FE, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerModeOSYAASY8rawValuexSg03RawH0Qz_tcfCTW', symObjAddr: 0x105C, symBinAddr: 0xFD58, symSize: 0x78 }
+  - { offset: 0x8D94B, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker10PickerModeOSYAASY8rawValue03RawH0QzvgTW', symObjAddr: 0x10D4, symBinAddr: 0xFDD0, symSize: 0x34 }
+  - { offset: 0x8DCB2, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14PromiseWrapperCMa', symObjAddr: 0x314, symBinAddr: 0x112E8, symSize: 0x20 }
+  - { offset: 0x8DCC6, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker16PromiseCallbacksVwxx', symObjAddr: 0x360, symBinAddr: 0x11308, symSize: 0x30 }
+  - { offset: 0x8DCDA, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker16PromiseCallbacksVwcp', symObjAddr: 0x390, symBinAddr: 0x11338, symSize: 0x60 }
+  - { offset: 0x8DCEE, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker16PromiseCallbacksVwca', symObjAddr: 0x3F0, symBinAddr: 0x11398, symSize: 0x7C }
+  - { offset: 0x8DD02, size: 0x8, addend: 0x0, symName: ___swift_memcpy48_8, symObjAddr: 0x46C, symBinAddr: 0x11414, symSize: 0x14 }
+  - { offset: 0x8DD16, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker16PromiseCallbacksVwta', symObjAddr: 0x480, symBinAddr: 0x11428, symSize: 0x54 }
+  - { offset: 0x8DD2A, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker16PromiseCallbacksVwet', symObjAddr: 0x4D4, symBinAddr: 0x1147C, symSize: 0x48 }
+  - { offset: 0x8DD3E, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker16PromiseCallbacksVwst', symObjAddr: 0x51C, symBinAddr: 0x114C4, symSize: 0x4C }
+  - { offset: 0x8DD52, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker16PromiseCallbacksVMa', symObjAddr: 0x568, symBinAddr: 0x11510, symSize: 0x10 }
+  - { offset: 0x8DD66, size: 0x8, addend: 0x0, symName: ___swift_memcpy16_8, symObjAddr: 0x5B0, symBinAddr: 0x11558, symSize: 0xC }
+  - { offset: 0x8DD7A, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14RejectCallbackVMa', symObjAddr: 0x5F4, symBinAddr: 0x1159C, symSize: 0x10 }
+  - { offset: 0x8DD8E, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker15ResolveCallbackVMa', symObjAddr: 0x6C0, symBinAddr: 0x11668, symSize: 0x10 }
+  - { offset: 0x8DDA2, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker16PromiseCallbacksVSgWOe', symObjAddr: 0x6D0, symBinAddr: 0x11678, symSize: 0x3C }
+  - { offset: 0x8DDF8, size: 0x8, addend: 0x0, symName: '_$sSS_yptWOh', symObjAddr: 0xB7C, symBinAddr: 0x11AD4, symSize: 0x48 }
+  - { offset: 0x8DF30, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14PromiseWrapperC13takeCallbacks6callerAA0eH0VSgSS_tF', symObjAddr: 0x0, symBinAddr: 0x10FD4, symSize: 0x110 }
+  - { offset: 0x8E060, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14PromiseWrapperC06trySetE17RejectingIncoming_8rejecter12fromCallSiteSbyypSgc_ySSSg_AHs5Error_pSgtcSStF', symObjAddr: 0x110, symBinAddr: 0x110E4, symSize: 0xD8 }
+  - { offset: 0x8E1C9, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14PromiseWrapperC30rejectAsUserCancelledOperationyyF', symObjAddr: 0x1E8, symBinAddr: 0x111BC, symSize: 0xF0 }
+  - { offset: 0x8E2A0, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14PromiseWrapperCfD', symObjAddr: 0x2D8, symBinAddr: 0x112AC, symSize: 0x3C }
+  - { offset: 0x8E2ED, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker16PromiseCallbacksV6reject_8withCode0H5ErrorySS_SSSo7NSErrorCSgtFTf4nnnx_n', symObjAddr: 0x70C, symBinAddr: 0x116B4, symSize: 0x13C }
+  - { offset: 0x8E4BB, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker14PromiseWrapperC09rejectNewE25BecauseOldOneIsInProgress33_D140B2059955C6301313547034445CC5LL_18requestedOperationyAA0E9CallbacksV_SStFTf4xnn_n', symObjAddr: 0x870, symBinAddr: 0x11818, symSize: 0x2BC }
+  - { offset: 0x8EA06, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker12SaverOptionsVMa', symObjAddr: 0x968, symBinAddr: 0x1244C, symSize: 0x38 }
+  - { offset: 0x8EA1A, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker12SaverOptionsVwCP', symObjAddr: 0xBD0, symBinAddr: 0x12624, symSize: 0x12C }
+  - { offset: 0x8EA2E, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker12SaverOptionsVwxx', symObjAddr: 0xCFC, symBinAddr: 0x12750, symSize: 0x74 }
+  - { offset: 0x8EA42, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker12SaverOptionsVwcp', symObjAddr: 0xD70, symBinAddr: 0x127C4, symSize: 0x100 }
+  - { offset: 0x8EA56, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker12SaverOptionsVwca', symObjAddr: 0xE70, symBinAddr: 0x128C4, symSize: 0x15C }
+  - { offset: 0x8EA6A, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker12SaverOptionsVwtk', symObjAddr: 0xFCC, symBinAddr: 0x12A20, symSize: 0xFC }
+  - { offset: 0x8EA7E, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker12SaverOptionsVwta', symObjAddr: 0x10C8, symBinAddr: 0x12B1C, symSize: 0x150 }
+  - { offset: 0x8EA92, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker12SaverOptionsVwet', symObjAddr: 0x1218, symBinAddr: 0x12C6C, symSize: 0xC }
+  - { offset: 0x8EAA6, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker12SaverOptionsVwst', symObjAddr: 0x12B0, symBinAddr: 0x12D04, symSize: 0xC }
+  - { offset: 0x8EABA, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker12SaverOptionsVMr', symObjAddr: 0x1344, symBinAddr: 0x12D98, symSize: 0x8C }
+  - { offset: 0x8EB1F, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker12SaverOptionsV10dictionaryACSo12NSDictionaryC_tcfC', symObjAddr: 0x0, symBinAddr: 0x11B34, symSize: 0x918 }
+  - { offset: 0x8EF09, size: 0x8, addend: 0x0, symName: '_$s28react_native_document_picker12SaverOptionsV20createDocumentPickerSo010UIDocumentI14ViewControllerCyF', symObjAddr: 0x9E0, symBinAddr: 0x12484, symSize: 0x1A0 }
+...

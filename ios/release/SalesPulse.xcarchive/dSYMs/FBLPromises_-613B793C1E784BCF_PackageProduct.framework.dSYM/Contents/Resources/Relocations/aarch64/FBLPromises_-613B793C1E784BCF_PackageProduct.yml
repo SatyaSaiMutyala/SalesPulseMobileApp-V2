@@ -1,0 +1,393 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/venkatacherukuri/Library/Developer/Xcode/DerivedData/SalesPulse-gthmhujjxayieyacekjalqysxvjt/Build/Intermediates.noindex/ArchiveIntermediates/SalesPulse/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/FBLPromises_-613B793C1E784BCF_PackageProduct.framework/FBLPromises_-613B793C1E784BCF_PackageProduct'
+relocations:
+  - { offset: 0x341D8, size: 0x8, addend: 0x0, symName: _Promises_FBLPromises_SWIFTPM_MODULE_BUNDLE, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x2C4 }
+  - { offset: 0x341E6, size: 0x8, addend: 0x0, symName: _Promises_FBLPromises_SWIFTPM_MODULE_BUNDLE, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x2C4 }
+  - { offset: 0x342A2, size: 0x8, addend: 0x0, symName: '+[FBLPromise(AllAdditions) all:]', symObjAddr: 0x0, symBinAddr: 0x42C4, symSize: 0x74 }
+  - { offset: 0x342B0, size: 0x8, addend: 0x0, symName: '+[FBLPromise(AllAdditions) all:]', symObjAddr: 0x0, symBinAddr: 0x42C4, symSize: 0x74 }
+  - { offset: 0x342F7, size: 0x8, addend: 0x0, symName: '+[FBLPromise(AllAdditions) onQueue:all:]', symObjAddr: 0x74, symBinAddr: 0x4338, symSize: 0x14C }
+  - { offset: 0x3439C, size: 0x8, addend: 0x0, symName: '+[FBLPromise(AllAdditions) onQueue:all:].cold.1', symObjAddr: 0x6EC, symBinAddr: 0xBAA4, symSize: 0x6C }
+  - { offset: 0x343B4, size: 0x8, addend: 0x0, symName: '+[FBLPromise(AllAdditions) onQueue:all:].cold.2', symObjAddr: 0x758, symBinAddr: 0xBB10, symSize: 0x6C }
+  - { offset: 0x343CC, size: 0x8, addend: 0x0, symName: '___40+[FBLPromise(AllAdditions) onQueue:all:]_block_invoke', symObjAddr: 0x1C0, symBinAddr: 0x4484, symSize: 0x27C }
+  - { offset: 0x344B3, size: 0x8, addend: 0x0, symName: '___40+[FBLPromise(AllAdditions) onQueue:all:]_block_invoke_2', symObjAddr: 0x43C, symBinAddr: 0x4700, symSize: 0x148 }
+  - { offset: 0x3457D, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40b, symObjAddr: 0x584, symBinAddr: 0x4848, symSize: 0x34 }
+  - { offset: 0x345A6, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s, symObjAddr: 0x5B8, symBinAddr: 0x487C, symSize: 0x28 }
+  - { offset: 0x345C5, size: 0x8, addend: 0x0, symName: '___40+[FBLPromise(AllAdditions) onQueue:all:]_block_invoke.9', symObjAddr: 0x5E0, symBinAddr: 0x48A4, symSize: 0xC }
+  - { offset: 0x34623, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32b, symObjAddr: 0x5EC, symBinAddr: 0x48B0, symSize: 0x10 }
+  - { offset: 0x3464C, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s, symObjAddr: 0x5FC, symBinAddr: 0x48C0, symSize: 0x8 }
+  - { offset: 0x3466B, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s, symObjAddr: 0x604, symBinAddr: 0x48C8, symSize: 0x28 }
+  - { offset: 0x34694, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_AllAdditions) all]', symObjAddr: 0x62C, symBinAddr: 0x48F0, symSize: 0x50 }
+  - { offset: 0x346CB, size: 0x8, addend: 0x0, symName: '___41+[FBLPromise(DotSyntax_AllAdditions) all]_block_invoke', symObjAddr: 0x67C, symBinAddr: 0x4940, symSize: 0xC }
+  - { offset: 0x3471E, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_AllAdditions) allOn]', symObjAddr: 0x688, symBinAddr: 0x494C, symSize: 0x50 }
+  - { offset: 0x34755, size: 0x8, addend: 0x0, symName: '___43+[FBLPromise(DotSyntax_AllAdditions) allOn]_block_invoke', symObjAddr: 0x6D8, symBinAddr: 0x499C, symSize: 0x10 }
+  - { offset: 0x347B8, size: 0x8, addend: 0x0, symName: _FBLIncludeAllCategory, symObjAddr: 0x6E8, symBinAddr: 0x49AC, symSize: 0x4 }
+  - { offset: 0x347CE, size: 0x8, addend: 0x0, symName: _OUTLINED_FUNCTION_0, symObjAddr: 0x7C4, symBinAddr: 0x49B0, symSize: 0x10 }
+  - { offset: 0x34C8A, size: 0x8, addend: 0x0, symName: '-[FBLPromise(AlwaysAdditions) always:]', symObjAddr: 0x0, symBinAddr: 0x49C0, symSize: 0x7C }
+  - { offset: 0x34C98, size: 0x8, addend: 0x0, symName: '-[FBLPromise(AlwaysAdditions) always:]', symObjAddr: 0x0, symBinAddr: 0x49C0, symSize: 0x7C }
+  - { offset: 0x34CDF, size: 0x8, addend: 0x0, symName: '-[FBLPromise(AlwaysAdditions) onQueue:always:]', symObjAddr: 0x7C, symBinAddr: 0x4A3C, symSize: 0x120 }
+  - { offset: 0x34D74, size: 0x8, addend: 0x0, symName: '-[FBLPromise(AlwaysAdditions) onQueue:always:].cold.1', symObjAddr: 0x2EC, symBinAddr: 0xBB7C, symSize: 0x6C }
+  - { offset: 0x34D8C, size: 0x8, addend: 0x0, symName: '-[FBLPromise(AlwaysAdditions) onQueue:always:].cold.2', symObjAddr: 0x358, symBinAddr: 0xBBE8, symSize: 0x6C }
+  - { offset: 0x34DA4, size: 0x8, addend: 0x0, symName: '___46-[FBLPromise(AlwaysAdditions) onQueue:always:]_block_invoke', symObjAddr: 0x19C, symBinAddr: 0x4B5C, symSize: 0x38 }
+  - { offset: 0x34DFF, size: 0x8, addend: 0x0, symName: '___46-[FBLPromise(AlwaysAdditions) onQueue:always:]_block_invoke.9', symObjAddr: 0x1EC, symBinAddr: 0x4B94, symSize: 0x38 }
+  - { offset: 0x34E5A, size: 0x8, addend: 0x0, symName: '-[FBLPromise(DotSyntax_AlwaysAdditions) always]', symObjAddr: 0x224, symBinAddr: 0x4BCC, symSize: 0x50 }
+  - { offset: 0x34E91, size: 0x8, addend: 0x0, symName: '___47-[FBLPromise(DotSyntax_AlwaysAdditions) always]_block_invoke', symObjAddr: 0x274, symBinAddr: 0x4C1C, symSize: 0xC }
+  - { offset: 0x34EE4, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s, symObjAddr: 0x280, symBinAddr: 0x4C28, symSize: 0x8 }
+  - { offset: 0x34F0B, size: 0x8, addend: 0x0, symName: '-[FBLPromise(DotSyntax_AlwaysAdditions) alwaysOn]', symObjAddr: 0x288, symBinAddr: 0x4C30, symSize: 0x50 }
+  - { offset: 0x34F42, size: 0x8, addend: 0x0, symName: '___49-[FBLPromise(DotSyntax_AlwaysAdditions) alwaysOn]_block_invoke', symObjAddr: 0x2D8, symBinAddr: 0x4C80, symSize: 0x10 }
+  - { offset: 0x34FA5, size: 0x8, addend: 0x0, symName: _FBLIncludeAlwaysCategory, symObjAddr: 0x2E8, symBinAddr: 0x4C90, symSize: 0x4 }
+  - { offset: 0x35344, size: 0x8, addend: 0x0, symName: '+[FBLPromise(AnyAdditions) any:]', symObjAddr: 0x0, symBinAddr: 0x4C94, symSize: 0x7C }
+  - { offset: 0x35360, size: 0x8, addend: 0x0, symName: '+[FBLPromise(AnyAdditions) any:]', symObjAddr: 0x0, symBinAddr: 0x4C94, symSize: 0x7C }
+  - { offset: 0x353A7, size: 0x8, addend: 0x0, symName: '+[FBLPromise(AnyAdditions) onQueue:any:]', symObjAddr: 0x7C, symBinAddr: 0x4D10, symSize: 0x14C }
+  - { offset: 0x3544C, size: 0x8, addend: 0x0, symName: '+[FBLPromise(AnyAdditions) onQueue:any:].cold.1', symObjAddr: 0xA54, symBinAddr: 0xBC54, symSize: 0x6C }
+  - { offset: 0x35464, size: 0x8, addend: 0x0, symName: '+[FBLPromise(AnyAdditions) onQueue:any:].cold.2', symObjAddr: 0xAC0, symBinAddr: 0xBCC0, symSize: 0x6C }
+  - { offset: 0x3547C, size: 0x8, addend: 0x0, symName: '___40+[FBLPromise(AnyAdditions) onQueue:any:]_block_invoke', symObjAddr: 0x1C8, symBinAddr: 0x4E5C, symSize: 0x278 }
+  - { offset: 0x35558, size: 0x8, addend: 0x0, symName: '___40+[FBLPromise(AnyAdditions) onQueue:any:]_block_invoke_2', symObjAddr: 0x440, symBinAddr: 0x50D4, symSize: 0x120 }
+  - { offset: 0x355F7, size: 0x8, addend: 0x0, symName: _FBLPromiseCombineValuesAndErrors, symObjAddr: 0x560, symBinAddr: 0x51F4, symSize: 0x1BC }
+  - { offset: 0x35657, size: 0x8, addend: 0x0, symName: _FBLPromiseCombineValuesAndErrors.cold.1, symObjAddr: 0xB2C, symBinAddr: 0xBD2C, symSize: 0x28 }
+  - { offset: 0x3566F, size: 0x8, addend: 0x0, symName: '___40+[FBLPromise(AnyAdditions) onQueue:any:]_block_invoke.9', symObjAddr: 0x778, symBinAddr: 0x53B0, symSize: 0x180 }
+  - { offset: 0x3574D, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40b48b, symObjAddr: 0x8F8, symBinAddr: 0x5530, symSize: 0x44 }
+  - { offset: 0x35776, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s, symObjAddr: 0x93C, symBinAddr: 0x5574, symSize: 0x30 }
+  - { offset: 0x35795, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_AnyAdditions) any]', symObjAddr: 0x994, symBinAddr: 0x55A4, symSize: 0x50 }
+  - { offset: 0x357CC, size: 0x8, addend: 0x0, symName: '___41+[FBLPromise(DotSyntax_AnyAdditions) any]_block_invoke', symObjAddr: 0x9E4, symBinAddr: 0x55F4, symSize: 0xC }
+  - { offset: 0x3581F, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_AnyAdditions) anyOn]', symObjAddr: 0x9F0, symBinAddr: 0x5600, symSize: 0x50 }
+  - { offset: 0x35856, size: 0x8, addend: 0x0, symName: '___43+[FBLPromise(DotSyntax_AnyAdditions) anyOn]_block_invoke', symObjAddr: 0xA40, symBinAddr: 0x5650, symSize: 0x10 }
+  - { offset: 0x358B9, size: 0x8, addend: 0x0, symName: _FBLIncludeAnyCategory, symObjAddr: 0xA50, symBinAddr: 0x5660, symSize: 0x4 }
+  - { offset: 0x35D99, size: 0x8, addend: 0x0, symName: '+[FBLPromise(AsyncAdditions) async:]', symObjAddr: 0x0, symBinAddr: 0x5664, symSize: 0x74 }
+  - { offset: 0x35DC9, size: 0x8, addend: 0x0, symName: '+[FBLPromise(AsyncAdditions) async:]', symObjAddr: 0x0, symBinAddr: 0x5664, symSize: 0x74 }
+  - { offset: 0x35E10, size: 0x8, addend: 0x0, symName: '+[FBLPromise(AsyncAdditions) onQueue:async:]', symObjAddr: 0x74, symBinAddr: 0x56D8, symSize: 0x150 }
+  - { offset: 0x35F06, size: 0x8, addend: 0x0, symName: '+[FBLPromise(AsyncAdditions) onQueue:async:].cold.1', symObjAddr: 0x544, symBinAddr: 0xBD54, symSize: 0x6C }
+  - { offset: 0x35F1E, size: 0x8, addend: 0x0, symName: '+[FBLPromise(AsyncAdditions) onQueue:async:].cold.2', symObjAddr: 0x5B0, symBinAddr: 0xBDC0, symSize: 0x6C }
+  - { offset: 0x35F36, size: 0x8, addend: 0x0, symName: '___44+[FBLPromise(AsyncAdditions) onQueue:async:]_block_invoke', symObjAddr: 0x1C4, symBinAddr: 0x5828, symSize: 0xD0 }
+  - { offset: 0x35FB3, size: 0x8, addend: 0x0, symName: '___44+[FBLPromise(AsyncAdditions) onQueue:async:]_block_invoke_2', symObjAddr: 0x294, symBinAddr: 0x58F8, symSize: 0x100 }
+  - { offset: 0x3600E, size: 0x8, addend: 0x0, symName: '___44+[FBLPromise(AsyncAdditions) onQueue:async:]_block_invoke_3', symObjAddr: 0x394, symBinAddr: 0x59F8, symSize: 0xC }
+  - { offset: 0x36059, size: 0x8, addend: 0x0, symName: '___44+[FBLPromise(AsyncAdditions) onQueue:async:]_block_invoke.9', symObjAddr: 0x3B0, symBinAddr: 0x5A04, symSize: 0xC }
+  - { offset: 0x360A4, size: 0x8, addend: 0x0, symName: '___44+[FBLPromise(AsyncAdditions) onQueue:async:]_block_invoke.11', symObjAddr: 0x40C, symBinAddr: 0x5A10, symSize: 0xC }
+  - { offset: 0x360EF, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48b, symObjAddr: 0x418, symBinAddr: 0x5A1C, symSize: 0x3C }
+  - { offset: 0x36118, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_AsyncAdditions) async]', symObjAddr: 0x484, symBinAddr: 0x5A58, symSize: 0x50 }
+  - { offset: 0x3614F, size: 0x8, addend: 0x0, symName: '___45+[FBLPromise(DotSyntax_AsyncAdditions) async]_block_invoke', symObjAddr: 0x4D4, symBinAddr: 0x5AA8, symSize: 0xC }
+  - { offset: 0x361A2, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_AsyncAdditions) asyncOn]', symObjAddr: 0x4E0, symBinAddr: 0x5AB4, symSize: 0x50 }
+  - { offset: 0x361D9, size: 0x8, addend: 0x0, symName: '___47+[FBLPromise(DotSyntax_AsyncAdditions) asyncOn]_block_invoke', symObjAddr: 0x530, symBinAddr: 0x5B04, symSize: 0x10 }
+  - { offset: 0x3623C, size: 0x8, addend: 0x0, symName: _FBLIncludeAsyncCategory, symObjAddr: 0x540, symBinAddr: 0x5B14, symSize: 0x4 }
+  - { offset: 0x367C3, size: 0x8, addend: 0x0, symName: _FBLPromiseAwait, symObjAddr: 0x0, symBinAddr: 0x5B18, symSize: 0x1D4 }
+  - { offset: 0x367E4, size: 0x8, addend: 0x0, symName: _FBLPromiseAwait, symObjAddr: 0x0, symBinAddr: 0x5B18, symSize: 0x1D4 }
+  - { offset: 0x3680A, size: 0x8, addend: 0x0, symName: _FBLPromiseAwait.onceToken, symObjAddr: 0x2DB8, symBinAddr: 0x16798, symSize: 0x0 }
+  - { offset: 0x36820, size: 0x8, addend: 0x0, symName: _FBLPromiseAwait.queue, symObjAddr: 0x2DC0, symBinAddr: 0x167A0, symSize: 0x0 }
+  - { offset: 0x3694C, size: 0x8, addend: 0x0, symName: _FBLPromiseAwait.cold.2, symObjAddr: 0x340, symBinAddr: 0xBE40, symSize: 0x28 }
+  - { offset: 0x36964, size: 0x8, addend: 0x0, symName: _FBLPromiseAwait.cold.1, symObjAddr: 0x32C, symBinAddr: 0xBE2C, symSize: 0x14 }
+  - { offset: 0x36980, size: 0x8, addend: 0x0, symName: _FBLPromiseAwait.cold.1, symObjAddr: 0x32C, symBinAddr: 0xBE2C, symSize: 0x14 }
+  - { offset: 0x36992, size: 0x8, addend: 0x0, symName: ___FBLPromiseAwait_block_invoke, symObjAddr: 0x1D4, symBinAddr: 0x5CEC, symSize: 0x34 }
+  - { offset: 0x369E4, size: 0x8, addend: 0x0, symName: ___Block_byref_object_copy_, symObjAddr: 0x208, symBinAddr: 0x5D20, symSize: 0x10 }
+  - { offset: 0x36A09, size: 0x8, addend: 0x0, symName: ___Block_byref_object_dispose_, symObjAddr: 0x218, symBinAddr: 0x5D30, symSize: 0x8 }
+  - { offset: 0x36A28, size: 0x8, addend: 0x0, symName: ___FBLPromiseAwait_block_invoke.4, symObjAddr: 0x220, symBinAddr: 0x5D38, symSize: 0x54 }
+  - { offset: 0x36AA7, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40r, symObjAddr: 0x274, symBinAddr: 0x5D8C, symSize: 0x34 }
+  - { offset: 0x36AD0, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40r, symObjAddr: 0x2A8, symBinAddr: 0x5DC0, symSize: 0x2C }
+  - { offset: 0x36AEF, size: 0x8, addend: 0x0, symName: ___FBLPromiseAwait_block_invoke.6, symObjAddr: 0x2D4, symBinAddr: 0x5DEC, symSize: 0x54 }
+  - { offset: 0x36B5C, size: 0x8, addend: 0x0, symName: _FBLIncludeAwaitCategory, symObjAddr: 0x328, symBinAddr: 0x5E40, symSize: 0x4 }
+  - { offset: 0x36E42, size: 0x8, addend: 0x0, symName: '-[FBLPromise(CatchAdditions) catch:]', symObjAddr: 0x0, symBinAddr: 0x5E44, symSize: 0x7C }
+  - { offset: 0x36E50, size: 0x8, addend: 0x0, symName: '-[FBLPromise(CatchAdditions) catch:]', symObjAddr: 0x0, symBinAddr: 0x5E44, symSize: 0x7C }
+  - { offset: 0x36E97, size: 0x8, addend: 0x0, symName: '-[FBLPromise(CatchAdditions) onQueue:catch:]', symObjAddr: 0x7C, symBinAddr: 0x5EC0, symSize: 0xEC }
+  - { offset: 0x36F2C, size: 0x8, addend: 0x0, symName: '-[FBLPromise(CatchAdditions) onQueue:catch:].cold.1', symObjAddr: 0x284, symBinAddr: 0xBE68, symSize: 0x6C }
+  - { offset: 0x36F44, size: 0x8, addend: 0x0, symName: '-[FBLPromise(CatchAdditions) onQueue:catch:].cold.2', symObjAddr: 0x2F0, symBinAddr: 0xBED4, symSize: 0x6C }
+  - { offset: 0x36F5C, size: 0x8, addend: 0x0, symName: '___44-[FBLPromise(CatchAdditions) onQueue:catch:]_block_invoke', symObjAddr: 0x168, symBinAddr: 0x5FAC, symSize: 0x3C }
+  - { offset: 0x36FBF, size: 0x8, addend: 0x0, symName: '-[FBLPromise(DotSyntax_CatchAdditions) catch]', symObjAddr: 0x1BC, symBinAddr: 0x5FE8, symSize: 0x50 }
+  - { offset: 0x36FF6, size: 0x8, addend: 0x0, symName: '___45-[FBLPromise(DotSyntax_CatchAdditions) catch]_block_invoke', symObjAddr: 0x20C, symBinAddr: 0x6038, symSize: 0xC }
+  - { offset: 0x37049, size: 0x8, addend: 0x0, symName: '-[FBLPromise(DotSyntax_CatchAdditions) catchOn]', symObjAddr: 0x220, symBinAddr: 0x6044, symSize: 0x50 }
+  - { offset: 0x37080, size: 0x8, addend: 0x0, symName: '___47-[FBLPromise(DotSyntax_CatchAdditions) catchOn]_block_invoke', symObjAddr: 0x270, symBinAddr: 0x6094, symSize: 0x10 }
+  - { offset: 0x370E3, size: 0x8, addend: 0x0, symName: _FBLIncludeCatchCategory, symObjAddr: 0x280, symBinAddr: 0x60A4, symSize: 0x4 }
+  - { offset: 0x3741C, size: 0x8, addend: 0x0, symName: '-[FBLPromise(DelayAdditions) delay:]', symObjAddr: 0x0, symBinAddr: 0x60A8, symSize: 0x68 }
+  - { offset: 0x37431, size: 0x8, addend: 0x0, symName: '-[FBLPromise(DelayAdditions) delay:]', symObjAddr: 0x0, symBinAddr: 0x60A8, symSize: 0x68 }
+  - { offset: 0x37478, size: 0x8, addend: 0x0, symName: '-[FBLPromise(DelayAdditions) onQueue:delay:]', symObjAddr: 0x68, symBinAddr: 0x6110, symSize: 0x128 }
+  - { offset: 0x37500, size: 0x8, addend: 0x0, symName: '-[FBLPromise(DelayAdditions) onQueue:delay:].cold.1', symObjAddr: 0x384, symBinAddr: 0xBF40, symSize: 0x78 }
+  - { offset: 0x37518, size: 0x8, addend: 0x0, symName: '___44-[FBLPromise(DelayAdditions) onQueue:delay:]_block_invoke', symObjAddr: 0x190, symBinAddr: 0x6238, symSize: 0xC4 }
+  - { offset: 0x37608, size: 0x8, addend: 0x0, symName: '___44-[FBLPromise(DelayAdditions) onQueue:delay:]_block_invoke_2', symObjAddr: 0x254, symBinAddr: 0x62FC, symSize: 0xC }
+  - { offset: 0x37653, size: 0x8, addend: 0x0, symName: '___44-[FBLPromise(DelayAdditions) onQueue:delay:]_block_invoke.8', symObjAddr: 0x2B0, symBinAddr: 0x6308, symSize: 0xC }
+  - { offset: 0x3769E, size: 0x8, addend: 0x0, symName: '-[FBLPromise(DotSyntax_DelayAdditions) delay]', symObjAddr: 0x2CC, symBinAddr: 0x6314, symSize: 0x50 }
+  - { offset: 0x376D5, size: 0x8, addend: 0x0, symName: '___45-[FBLPromise(DotSyntax_DelayAdditions) delay]_block_invoke', symObjAddr: 0x31C, symBinAddr: 0x6364, symSize: 0x8 }
+  - { offset: 0x37727, size: 0x8, addend: 0x0, symName: '-[FBLPromise(DotSyntax_DelayAdditions) delayOn]', symObjAddr: 0x324, symBinAddr: 0x636C, symSize: 0x50 }
+  - { offset: 0x3775E, size: 0x8, addend: 0x0, symName: '___47-[FBLPromise(DotSyntax_DelayAdditions) delayOn]_block_invoke', symObjAddr: 0x374, symBinAddr: 0x63BC, symSize: 0xC }
+  - { offset: 0x377C0, size: 0x8, addend: 0x0, symName: _FBLIncludeDelayCategory, symObjAddr: 0x380, symBinAddr: 0x63C8, symSize: 0x4 }
+  - { offset: 0x37B88, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DoAdditions) do:]', symObjAddr: 0x0, symBinAddr: 0x63CC, symSize: 0x74 }
+  - { offset: 0x37BB8, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DoAdditions) do:]', symObjAddr: 0x0, symBinAddr: 0x63CC, symSize: 0x74 }
+  - { offset: 0x37BFF, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DoAdditions) onQueue:do:]', symObjAddr: 0x74, symBinAddr: 0x6440, symSize: 0x150 }
+  - { offset: 0x37CF5, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DoAdditions) onQueue:do:].cold.1', symObjAddr: 0x3C0, symBinAddr: 0xBFB8, symSize: 0x6C }
+  - { offset: 0x37D0D, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DoAdditions) onQueue:do:].cold.2', symObjAddr: 0x42C, symBinAddr: 0xC024, symSize: 0x6C }
+  - { offset: 0x37D25, size: 0x8, addend: 0x0, symName: '___38+[FBLPromise(DoAdditions) onQueue:do:]_block_invoke', symObjAddr: 0x1C4, symBinAddr: 0x6590, symSize: 0x104 }
+  - { offset: 0x37DAB, size: 0x8, addend: 0x0, symName: '___38+[FBLPromise(DoAdditions) onQueue:do:]_block_invoke_2', symObjAddr: 0x2C8, symBinAddr: 0x6694, symSize: 0xC }
+  - { offset: 0x37DF6, size: 0x8, addend: 0x0, symName: '___38+[FBLPromise(DoAdditions) onQueue:do:]_block_invoke.9', symObjAddr: 0x2E4, symBinAddr: 0x66A0, symSize: 0xC }
+  - { offset: 0x37E41, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_DoAdditions) doOn]', symObjAddr: 0x35C, symBinAddr: 0x66AC, symSize: 0x50 }
+  - { offset: 0x37E78, size: 0x8, addend: 0x0, symName: '___41+[FBLPromise(DotSyntax_DoAdditions) doOn]_block_invoke', symObjAddr: 0x3AC, symBinAddr: 0x66FC, symSize: 0x10 }
+  - { offset: 0x37EDB, size: 0x8, addend: 0x0, symName: _FBLIncludeDoCategory, symObjAddr: 0x3BC, symBinAddr: 0x670C, symSize: 0x4 }
+  - { offset: 0x3824B, size: 0x8, addend: 0x0, symName: '+[FBLPromise(RaceAdditions) race:]', symObjAddr: 0x0, symBinAddr: 0x6710, symSize: 0x74 }
+  - { offset: 0x38259, size: 0x8, addend: 0x0, symName: '+[FBLPromise(RaceAdditions) race:]', symObjAddr: 0x0, symBinAddr: 0x6710, symSize: 0x74 }
+  - { offset: 0x382A0, size: 0x8, addend: 0x0, symName: '+[FBLPromise(RaceAdditions) onQueue:race:]', symObjAddr: 0x74, symBinAddr: 0x6784, symSize: 0x11C }
+  - { offset: 0x38345, size: 0x8, addend: 0x0, symName: '+[FBLPromise(RaceAdditions) onQueue:race:].cold.1', symObjAddr: 0x488, symBinAddr: 0xC090, symSize: 0x78 }
+  - { offset: 0x3835D, size: 0x8, addend: 0x0, symName: '+[FBLPromise(RaceAdditions) onQueue:race:].cold.2', symObjAddr: 0x500, symBinAddr: 0xC108, symSize: 0x64 }
+  - { offset: 0x38375, size: 0x8, addend: 0x0, symName: '___42+[FBLPromise(RaceAdditions) onQueue:race:]_block_invoke', symObjAddr: 0x190, symBinAddr: 0x68A0, symSize: 0x1E8 }
+  - { offset: 0x38445, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_RaceAdditions) race]', symObjAddr: 0x3C8, symBinAddr: 0x6A88, symSize: 0x50 }
+  - { offset: 0x3847C, size: 0x8, addend: 0x0, symName: '___43+[FBLPromise(DotSyntax_RaceAdditions) race]_block_invoke', symObjAddr: 0x418, symBinAddr: 0x6AD8, symSize: 0xC }
+  - { offset: 0x384CF, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_RaceAdditions) raceOn]', symObjAddr: 0x424, symBinAddr: 0x6AE4, symSize: 0x50 }
+  - { offset: 0x38506, size: 0x8, addend: 0x0, symName: '___45+[FBLPromise(DotSyntax_RaceAdditions) raceOn]_block_invoke', symObjAddr: 0x474, symBinAddr: 0x6B34, symSize: 0x10 }
+  - { offset: 0x38569, size: 0x8, addend: 0x0, symName: _FBLIncludeRaceCategory, symObjAddr: 0x484, symBinAddr: 0x6B44, symSize: 0x4 }
+  - { offset: 0x38960, size: 0x8, addend: 0x0, symName: '-[FBLPromise(RecoverAdditions) recover:]', symObjAddr: 0x0, symBinAddr: 0x6B48, symSize: 0x7C }
+  - { offset: 0x3896E, size: 0x8, addend: 0x0, symName: '-[FBLPromise(RecoverAdditions) recover:]', symObjAddr: 0x0, symBinAddr: 0x6B48, symSize: 0x7C }
+  - { offset: 0x389B5, size: 0x8, addend: 0x0, symName: '-[FBLPromise(RecoverAdditions) onQueue:recover:]', symObjAddr: 0x7C, symBinAddr: 0x6BC4, symSize: 0xEC }
+  - { offset: 0x38A4A, size: 0x8, addend: 0x0, symName: '-[FBLPromise(RecoverAdditions) onQueue:recover:].cold.1', symObjAddr: 0x254, symBinAddr: 0xC16C, symSize: 0x6C }
+  - { offset: 0x38A62, size: 0x8, addend: 0x0, symName: '-[FBLPromise(RecoverAdditions) onQueue:recover:].cold.2', symObjAddr: 0x2C0, symBinAddr: 0xC1D8, symSize: 0x6C }
+  - { offset: 0x38A7A, size: 0x8, addend: 0x0, symName: '___48-[FBLPromise(RecoverAdditions) onQueue:recover:]_block_invoke', symObjAddr: 0x168, symBinAddr: 0x6CB0, symSize: 0xC }
+  - { offset: 0x38ADC, size: 0x8, addend: 0x0, symName: '-[FBLPromise(DotSyntax_RecoverAdditions) recover]', symObjAddr: 0x18C, symBinAddr: 0x6CBC, symSize: 0x50 }
+  - { offset: 0x38B13, size: 0x8, addend: 0x0, symName: '___49-[FBLPromise(DotSyntax_RecoverAdditions) recover]_block_invoke', symObjAddr: 0x1DC, symBinAddr: 0x6D0C, symSize: 0xC }
+  - { offset: 0x38B66, size: 0x8, addend: 0x0, symName: '-[FBLPromise(DotSyntax_RecoverAdditions) recoverOn]', symObjAddr: 0x1F0, symBinAddr: 0x6D18, symSize: 0x50 }
+  - { offset: 0x38B9D, size: 0x8, addend: 0x0, symName: '___51-[FBLPromise(DotSyntax_RecoverAdditions) recoverOn]_block_invoke', symObjAddr: 0x240, symBinAddr: 0x6D68, symSize: 0x10 }
+  - { offset: 0x38C00, size: 0x8, addend: 0x0, symName: _FBLIncludeRecoverCategory, symObjAddr: 0x250, symBinAddr: 0x6D78, symSize: 0x4 }
+  - { offset: 0x38F2D, size: 0x8, addend: 0x0, symName: '-[FBLPromise(ReduceAdditions) reduce:combine:]', symObjAddr: 0x0, symBinAddr: 0x6D7C, symSize: 0x98 }
+  - { offset: 0x38F3B, size: 0x8, addend: 0x0, symName: '-[FBLPromise(ReduceAdditions) reduce:combine:]', symObjAddr: 0x0, symBinAddr: 0x6D7C, symSize: 0x98 }
+  - { offset: 0x38F92, size: 0x8, addend: 0x0, symName: '-[FBLPromise(ReduceAdditions) onQueue:reduce:combine:]', symObjAddr: 0x98, symBinAddr: 0x6E14, symSize: 0x20C }
+  - { offset: 0x39083, size: 0x8, addend: 0x0, symName: '-[FBLPromise(ReduceAdditions) onQueue:reduce:combine:].cold.1', symObjAddr: 0x3E8, symBinAddr: 0xC244, symSize: 0x6C }
+  - { offset: 0x3909B, size: 0x8, addend: 0x0, symName: '-[FBLPromise(ReduceAdditions) onQueue:reduce:combine:].cold.2', symObjAddr: 0x454, symBinAddr: 0xC2B0, symSize: 0x6C }
+  - { offset: 0x390B3, size: 0x8, addend: 0x0, symName: '-[FBLPromise(ReduceAdditions) onQueue:reduce:combine:].cold.3', symObjAddr: 0x4C0, symBinAddr: 0xC31C, symSize: 0x6C }
+  - { offset: 0x390CB, size: 0x8, addend: 0x0, symName: '___54-[FBLPromise(ReduceAdditions) onQueue:reduce:combine:]_block_invoke', symObjAddr: 0x2A4, symBinAddr: 0x7020, symSize: 0x10 }
+  - { offset: 0x3913D, size: 0x8, addend: 0x0, symName: '-[FBLPromise(DotSyntax_ReduceAdditions) reduce]', symObjAddr: 0x310, symBinAddr: 0x7030, symSize: 0x50 }
+  - { offset: 0x39174, size: 0x8, addend: 0x0, symName: '___47-[FBLPromise(DotSyntax_ReduceAdditions) reduce]_block_invoke', symObjAddr: 0x360, symBinAddr: 0x7080, symSize: 0x10 }
+  - { offset: 0x391D7, size: 0x8, addend: 0x0, symName: '-[FBLPromise(DotSyntax_ReduceAdditions) reduceOn]', symObjAddr: 0x380, symBinAddr: 0x7090, symSize: 0x50 }
+  - { offset: 0x3920E, size: 0x8, addend: 0x0, symName: '___49-[FBLPromise(DotSyntax_ReduceAdditions) reduceOn]_block_invoke', symObjAddr: 0x3D0, symBinAddr: 0x70E0, symSize: 0x14 }
+  - { offset: 0x39281, size: 0x8, addend: 0x0, symName: _FBLIncludeReduceCategory, symObjAddr: 0x3E4, symBinAddr: 0x70F4, symSize: 0x4 }
+  - { offset: 0x395EA, size: 0x8, addend: 0x0, symName: '+[FBLPromise(RetryAdditions) retry:]', symObjAddr: 0x0, symBinAddr: 0x70F8, symSize: 0x7C }
+  - { offset: 0x39604, size: 0x8, addend: 0x0, symName: _FBLPromiseRetryDefaultAttemptsCount, symObjAddr: 0x918, symBinAddr: 0xF3D8, symSize: 0x0 }
+  - { offset: 0x39626, size: 0x8, addend: 0x0, symName: _FBLPromiseRetryDefaultDelayInterval, symObjAddr: 0x920, symBinAddr: 0xF3E0, symSize: 0x0 }
+  - { offset: 0x39665, size: 0x8, addend: 0x0, symName: '+[FBLPromise(RetryAdditions) retry:]', symObjAddr: 0x0, symBinAddr: 0x70F8, symSize: 0x7C }
+  - { offset: 0x396AC, size: 0x8, addend: 0x0, symName: '+[FBLPromise(RetryAdditions) onQueue:retry:]', symObjAddr: 0x7C, symBinAddr: 0x7174, symSize: 0xC }
+  - { offset: 0x396FF, size: 0x8, addend: 0x0, symName: '+[FBLPromise(RetryAdditions) attempts:retry:]', symObjAddr: 0x88, symBinAddr: 0x7180, symSize: 0x84 }
+  - { offset: 0x39756, size: 0x8, addend: 0x0, symName: '+[FBLPromise(RetryAdditions) onQueue:attempts:retry:]', symObjAddr: 0x10C, symBinAddr: 0x7204, symSize: 0x10 }
+  - { offset: 0x397B7, size: 0x8, addend: 0x0, symName: '+[FBLPromise(RetryAdditions) attempts:delay:condition:retry:]', symObjAddr: 0x11C, symBinAddr: 0x7214, symSize: 0xB8 }
+  - { offset: 0x3982E, size: 0x8, addend: 0x0, symName: '+[FBLPromise(RetryAdditions) onQueue:attempts:delay:condition:retry:]', symObjAddr: 0x1D4, symBinAddr: 0x72CC, symSize: 0xD8 }
+  - { offset: 0x3992E, size: 0x8, addend: 0x0, symName: _FBLPromiseRetryAttempt, symObjAddr: 0x2AC, symBinAddr: 0x73A4, symSize: 0x1A4 }
+  - { offset: 0x399F4, size: 0x8, addend: 0x0, symName: '+[FBLPromise(RetryAdditions) onQueue:attempts:delay:condition:retry:].cold.1', symObjAddr: 0x7F8, symBinAddr: 0xC388, symSize: 0x6C }
+  - { offset: 0x39A0C, size: 0x8, addend: 0x0, symName: '+[FBLPromise(RetryAdditions) onQueue:attempts:delay:condition:retry:].cold.2', symObjAddr: 0x864, symBinAddr: 0xC3F4, symSize: 0x6C }
+  - { offset: 0x39A24, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_RetryAdditions) retry]', symObjAddr: 0x450, symBinAddr: 0x7548, symSize: 0x50 }
+  - { offset: 0x39A5B, size: 0x8, addend: 0x0, symName: '___45+[FBLPromise(DotSyntax_RetryAdditions) retry]_block_invoke', symObjAddr: 0x4A0, symBinAddr: 0x7598, symSize: 0xC }
+  - { offset: 0x39AAE, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_RetryAdditions) retryOn]', symObjAddr: 0x4AC, symBinAddr: 0x75A4, symSize: 0x50 }
+  - { offset: 0x39AE5, size: 0x8, addend: 0x0, symName: '___47+[FBLPromise(DotSyntax_RetryAdditions) retryOn]_block_invoke', symObjAddr: 0x4FC, symBinAddr: 0x75F4, symSize: 0x10 }
+  - { offset: 0x39B48, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_RetryAdditions) retryAgain]', symObjAddr: 0x50C, symBinAddr: 0x7604, symSize: 0x50 }
+  - { offset: 0x39B7F, size: 0x8, addend: 0x0, symName: '___50+[FBLPromise(DotSyntax_RetryAdditions) retryAgain]_block_invoke', symObjAddr: 0x55C, symBinAddr: 0x7654, symSize: 0x14 }
+  - { offset: 0x39C01, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_RetryAdditions) retryAgainOn]', symObjAddr: 0x570, symBinAddr: 0x7668, symSize: 0x50 }
+  - { offset: 0x39C38, size: 0x8, addend: 0x0, symName: '___52+[FBLPromise(DotSyntax_RetryAdditions) retryAgainOn]_block_invoke', symObjAddr: 0x5C0, symBinAddr: 0x76B8, symSize: 0x18 }
+  - { offset: 0x39CCA, size: 0x8, addend: 0x0, symName: _FBLIncludeRetryCategory, symObjAddr: 0x5D8, symBinAddr: 0x76D0, symSize: 0x4 }
+  - { offset: 0x39CE0, size: 0x8, addend: 0x0, symName: ___FBLPromiseRetryAttempt_block_invoke, symObjAddr: 0x5DC, symBinAddr: 0x76D4, symSize: 0x17C }
+  - { offset: 0x39E14, size: 0x8, addend: 0x0, symName: ___FBLPromiseRetryAttempt_block_invoke_2, symObjAddr: 0x758, symBinAddr: 0x7850, symSize: 0x1C }
+  - { offset: 0x39EAD, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48b56b, symObjAddr: 0x774, symBinAddr: 0x786C, symSize: 0x4C }
+  - { offset: 0x39ED6, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s56s, symObjAddr: 0x7C0, symBinAddr: 0x78B8, symSize: 0x38 }
+  - { offset: 0x3A571, size: 0x8, addend: 0x0, symName: _FBLWaitForPromisesWithTimeout, symObjAddr: 0x0, symBinAddr: 0x78F0, symSize: 0x120 }
+  - { offset: 0x3A57F, size: 0x8, addend: 0x0, symName: _FBLWaitForPromisesWithTimeout, symObjAddr: 0x0, symBinAddr: 0x78F0, symSize: 0x120 }
+  - { offset: 0x3A679, size: 0x8, addend: 0x0, symName: '+[FBLPromise(TestingAdditions) dispatchGroup]', symObjAddr: 0x120, symBinAddr: 0x7A10, symSize: 0x30 }
+  - { offset: 0x3A6A3, size: 0x8, addend: 0x0, symName: _dispatchGroup.gDispatchGroup, symObjAddr: 0x23A0, symBinAddr: 0x167A8, symSize: 0x0 }
+  - { offset: 0x3A6B9, size: 0x8, addend: 0x0, symName: _dispatchGroup.onceToken, symObjAddr: 0x23A8, symBinAddr: 0x167B0, symSize: 0x0 }
+  - { offset: 0x3A76B, size: 0x8, addend: 0x0, symName: '+[FBLPromise(TestingAdditions) dispatchGroup].cold.1', symObjAddr: 0x178, symBinAddr: 0xC460, symSize: 0x14 }
+  - { offset: 0x3A787, size: 0x8, addend: 0x0, symName: '+[FBLPromise(TestingAdditions) dispatchGroup].cold.1', symObjAddr: 0x178, symBinAddr: 0xC460, symSize: 0x14 }
+  - { offset: 0x3A799, size: 0x8, addend: 0x0, symName: '___45+[FBLPromise(TestingAdditions) dispatchGroup]_block_invoke', symObjAddr: 0x150, symBinAddr: 0x7A40, symSize: 0x24 }
+  - { offset: 0x3A7DA, size: 0x8, addend: 0x0, symName: _FBLIncludeTestingCategory, symObjAddr: 0x174, symBinAddr: 0x7A64, symSize: 0x4 }
+  - { offset: 0x3A8D4, size: 0x8, addend: 0x0, symName: '-[FBLPromise(ThenAdditions) then:]', symObjAddr: 0x0, symBinAddr: 0x7A68, symSize: 0x7C }
+  - { offset: 0x3A8E2, size: 0x8, addend: 0x0, symName: '-[FBLPromise(ThenAdditions) then:]', symObjAddr: 0x0, symBinAddr: 0x7A68, symSize: 0x7C }
+  - { offset: 0x3A929, size: 0x8, addend: 0x0, symName: '-[FBLPromise(ThenAdditions) onQueue:then:]', symObjAddr: 0x7C, symBinAddr: 0x7AE4, symSize: 0xA0 }
+  - { offset: 0x3A9BE, size: 0x8, addend: 0x0, symName: '-[FBLPromise(ThenAdditions) onQueue:then:].cold.1', symObjAddr: 0x1EC, symBinAddr: 0xC474, symSize: 0x6C }
+  - { offset: 0x3A9D6, size: 0x8, addend: 0x0, symName: '-[FBLPromise(ThenAdditions) onQueue:then:].cold.2', symObjAddr: 0x258, symBinAddr: 0xC4E0, symSize: 0x6C }
+  - { offset: 0x3A9EE, size: 0x8, addend: 0x0, symName: '-[FBLPromise(DotSyntax_ThenAdditions) then]', symObjAddr: 0x11C, symBinAddr: 0x7B84, symSize: 0x50 }
+  - { offset: 0x3AA25, size: 0x8, addend: 0x0, symName: '___43-[FBLPromise(DotSyntax_ThenAdditions) then]_block_invoke', symObjAddr: 0x16C, symBinAddr: 0x7BD4, symSize: 0xC }
+  - { offset: 0x3AA78, size: 0x8, addend: 0x0, symName: '-[FBLPromise(DotSyntax_ThenAdditions) thenOn]', symObjAddr: 0x188, symBinAddr: 0x7BE0, symSize: 0x50 }
+  - { offset: 0x3AAAF, size: 0x8, addend: 0x0, symName: '___45-[FBLPromise(DotSyntax_ThenAdditions) thenOn]_block_invoke', symObjAddr: 0x1D8, symBinAddr: 0x7C30, symSize: 0x10 }
+  - { offset: 0x3AB12, size: 0x8, addend: 0x0, symName: _FBLIncludeThenCategory, symObjAddr: 0x1E8, symBinAddr: 0x7C40, symSize: 0x4 }
+  - { offset: 0x3ADE9, size: 0x8, addend: 0x0, symName: '-[FBLPromise(TimeoutAdditions) timeout:]', symObjAddr: 0x0, symBinAddr: 0x7C44, symSize: 0x68 }
+  - { offset: 0x3AE05, size: 0x8, addend: 0x0, symName: '-[FBLPromise(TimeoutAdditions) timeout:]', symObjAddr: 0x0, symBinAddr: 0x7C44, symSize: 0x68 }
+  - { offset: 0x3AE4C, size: 0x8, addend: 0x0, symName: '-[FBLPromise(TimeoutAdditions) onQueue:timeout:]', symObjAddr: 0x68, symBinAddr: 0x7CAC, symSize: 0x180 }
+  - { offset: 0x3AF69, size: 0x8, addend: 0x0, symName: '-[FBLPromise(TimeoutAdditions) onQueue:timeout:].cold.1', symObjAddr: 0x340, symBinAddr: 0xC54C, symSize: 0x78 }
+  - { offset: 0x3AF81, size: 0x8, addend: 0x0, symName: '___48-[FBLPromise(TimeoutAdditions) onQueue:timeout:]_block_invoke', symObjAddr: 0x1E8, symBinAddr: 0x7E2C, symSize: 0xC }
+  - { offset: 0x3AFCC, size: 0x8, addend: 0x0, symName: '___48-[FBLPromise(TimeoutAdditions) onQueue:timeout:]_block_invoke.7', symObjAddr: 0x204, symBinAddr: 0x7E38, symSize: 0xC }
+  - { offset: 0x3B017, size: 0x8, addend: 0x0, symName: '___48-[FBLPromise(TimeoutAdditions) onQueue:timeout:]_block_invoke.9', symObjAddr: 0x210, symBinAddr: 0x7E44, symSize: 0x64 }
+  - { offset: 0x3B071, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32w, symObjAddr: 0x274, symBinAddr: 0x7EA8, symSize: 0xC }
+  - { offset: 0x3B09A, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32w, symObjAddr: 0x280, symBinAddr: 0x7EB4, symSize: 0x8 }
+  - { offset: 0x3B0B9, size: 0x8, addend: 0x0, symName: '-[FBLPromise(DotSyntax_TimeoutAdditions) timeout]', symObjAddr: 0x288, symBinAddr: 0x7EBC, symSize: 0x50 }
+  - { offset: 0x3B0F0, size: 0x8, addend: 0x0, symName: '___49-[FBLPromise(DotSyntax_TimeoutAdditions) timeout]_block_invoke', symObjAddr: 0x2D8, symBinAddr: 0x7F0C, symSize: 0x8 }
+  - { offset: 0x3B142, size: 0x8, addend: 0x0, symName: '-[FBLPromise(DotSyntax_TimeoutAdditions) timeoutOn]', symObjAddr: 0x2E0, symBinAddr: 0x7F14, symSize: 0x50 }
+  - { offset: 0x3B179, size: 0x8, addend: 0x0, symName: '___51-[FBLPromise(DotSyntax_TimeoutAdditions) timeoutOn]_block_invoke', symObjAddr: 0x330, symBinAddr: 0x7F64, symSize: 0xC }
+  - { offset: 0x3B1DB, size: 0x8, addend: 0x0, symName: _FBLIncludeTimeoutCategory, symObjAddr: 0x33C, symBinAddr: 0x7F70, symSize: 0x4 }
+  - { offset: 0x3B57A, size: 0x8, addend: 0x0, symName: '-[FBLPromise(ValidateAdditions) validate:]', symObjAddr: 0x0, symBinAddr: 0x7F74, symSize: 0x7C }
+  - { offset: 0x3B58F, size: 0x8, addend: 0x0, symName: '-[FBLPromise(ValidateAdditions) validate:]', symObjAddr: 0x0, symBinAddr: 0x7F74, symSize: 0x7C }
+  - { offset: 0x3B5D6, size: 0x8, addend: 0x0, symName: '-[FBLPromise(ValidateAdditions) onQueue:validate:]', symObjAddr: 0x7C, symBinAddr: 0x7FF0, symSize: 0x100 }
+  - { offset: 0x3B67B, size: 0x8, addend: 0x0, symName: '-[FBLPromise(ValidateAdditions) onQueue:validate:].cold.1', symObjAddr: 0x2D8, symBinAddr: 0xC5C4, symSize: 0x6C }
+  - { offset: 0x3B693, size: 0x8, addend: 0x0, symName: '-[FBLPromise(ValidateAdditions) onQueue:validate:].cold.2', symObjAddr: 0x344, symBinAddr: 0xC630, symSize: 0x6C }
+  - { offset: 0x3B6AB, size: 0x8, addend: 0x0, symName: '___50-[FBLPromise(ValidateAdditions) onQueue:validate:]_block_invoke', symObjAddr: 0x17C, symBinAddr: 0x80F0, symSize: 0x7C }
+  - { offset: 0x3B70E, size: 0x8, addend: 0x0, symName: '-[FBLPromise(DotSyntax_ValidateAdditions) validate]', symObjAddr: 0x210, symBinAddr: 0x816C, symSize: 0x50 }
+  - { offset: 0x3B745, size: 0x8, addend: 0x0, symName: '___51-[FBLPromise(DotSyntax_ValidateAdditions) validate]_block_invoke', symObjAddr: 0x260, symBinAddr: 0x81BC, symSize: 0xC }
+  - { offset: 0x3B798, size: 0x8, addend: 0x0, symName: '-[FBLPromise(DotSyntax_ValidateAdditions) validateOn]', symObjAddr: 0x274, symBinAddr: 0x81C8, symSize: 0x50 }
+  - { offset: 0x3B7CF, size: 0x8, addend: 0x0, symName: '___53-[FBLPromise(DotSyntax_ValidateAdditions) validateOn]_block_invoke', symObjAddr: 0x2C4, symBinAddr: 0x8218, symSize: 0x10 }
+  - { offset: 0x3B832, size: 0x8, addend: 0x0, symName: _FBLIncludeValidateCategory, symObjAddr: 0x2D4, symBinAddr: 0x8228, symSize: 0x4 }
+  - { offset: 0x3BBDD, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) wrapCompletion:]', symObjAddr: 0x0, symBinAddr: 0x822C, symSize: 0x74 }
+  - { offset: 0x3BBEB, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) wrapCompletion:]', symObjAddr: 0x0, symBinAddr: 0x822C, symSize: 0x74 }
+  - { offset: 0x3BC32, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapCompletion:]', symObjAddr: 0x74, symBinAddr: 0x82A0, symSize: 0xE8 }
+  - { offset: 0x3BCC7, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapCompletion:].cold.1', symObjAddr: 0x25A4, symBinAddr: 0xC69C, symSize: 0x64 }
+  - { offset: 0x3BCDF, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapCompletion:].cold.2', symObjAddr: 0x2608, symBinAddr: 0xC700, symSize: 0x64 }
+  - { offset: 0x3BCF7, size: 0x8, addend: 0x0, symName: '___52+[FBLPromise(WrapAdditions) onQueue:wrapCompletion:]_block_invoke', symObjAddr: 0x15C, symBinAddr: 0x8388, symSize: 0x90 }
+  - { offset: 0x3BD69, size: 0x8, addend: 0x0, symName: '___52+[FBLPromise(WrapAdditions) onQueue:wrapCompletion:]_block_invoke_2', symObjAddr: 0x1EC, symBinAddr: 0x8418, symSize: 0x10 }
+  - { offset: 0x3BDB7, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) wrapObjectCompletion:]', symObjAddr: 0x214, symBinAddr: 0x8428, symSize: 0x74 }
+  - { offset: 0x3BDFE, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapObjectCompletion:]', symObjAddr: 0x288, symBinAddr: 0x849C, symSize: 0xE8 }
+  - { offset: 0x3BE93, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapObjectCompletion:].cold.1', symObjAddr: 0x266C, symBinAddr: 0xC764, symSize: 0x64 }
+  - { offset: 0x3BEAB, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapObjectCompletion:].cold.2', symObjAddr: 0x26D0, symBinAddr: 0xC7C8, symSize: 0x64 }
+  - { offset: 0x3BEC3, size: 0x8, addend: 0x0, symName: '___58+[FBLPromise(WrapAdditions) onQueue:wrapObjectCompletion:]_block_invoke', symObjAddr: 0x370, symBinAddr: 0x8584, symSize: 0x90 }
+  - { offset: 0x3BF35, size: 0x8, addend: 0x0, symName: '___58+[FBLPromise(WrapAdditions) onQueue:wrapObjectCompletion:]_block_invoke_2', symObjAddr: 0x400, symBinAddr: 0x8614, symSize: 0xC }
+  - { offset: 0x3BF93, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) wrapErrorCompletion:]', symObjAddr: 0x40C, symBinAddr: 0x8620, symSize: 0x74 }
+  - { offset: 0x3BFDA, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapErrorCompletion:]', symObjAddr: 0x480, symBinAddr: 0x8694, symSize: 0xE8 }
+  - { offset: 0x3C06F, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapErrorCompletion:].cold.1', symObjAddr: 0x2734, symBinAddr: 0xC82C, symSize: 0x64 }
+  - { offset: 0x3C087, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapErrorCompletion:].cold.2', symObjAddr: 0x2798, symBinAddr: 0xC890, symSize: 0x64 }
+  - { offset: 0x3C09F, size: 0x8, addend: 0x0, symName: '___57+[FBLPromise(WrapAdditions) onQueue:wrapErrorCompletion:]_block_invoke', symObjAddr: 0x568, symBinAddr: 0x877C, symSize: 0xC4 }
+  - { offset: 0x3C115, size: 0x8, addend: 0x0, symName: '___57+[FBLPromise(WrapAdditions) onQueue:wrapErrorCompletion:]_block_invoke_2', symObjAddr: 0x62C, symBinAddr: 0x8840, symSize: 0x1C }
+  - { offset: 0x3C186, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32b40b, symObjAddr: 0x648, symBinAddr: 0x885C, symSize: 0x3C }
+  - { offset: 0x3C1AF, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) wrapObjectOrErrorCompletion:]', symObjAddr: 0x6AC, symBinAddr: 0x8898, symSize: 0x74 }
+  - { offset: 0x3C1F6, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapObjectOrErrorCompletion:]', symObjAddr: 0x720, symBinAddr: 0x890C, symSize: 0xE8 }
+  - { offset: 0x3C28B, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapObjectOrErrorCompletion:].cold.1', symObjAddr: 0x27FC, symBinAddr: 0xC8F4, symSize: 0x64 }
+  - { offset: 0x3C2A3, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapObjectOrErrorCompletion:].cold.2', symObjAddr: 0x2860, symBinAddr: 0xC958, symSize: 0x64 }
+  - { offset: 0x3C2BB, size: 0x8, addend: 0x0, symName: '___65+[FBLPromise(WrapAdditions) onQueue:wrapObjectOrErrorCompletion:]_block_invoke', symObjAddr: 0x808, symBinAddr: 0x89F4, symSize: 0xC4 }
+  - { offset: 0x3C331, size: 0x8, addend: 0x0, symName: '___65+[FBLPromise(WrapAdditions) onQueue:wrapObjectOrErrorCompletion:]_block_invoke_2', symObjAddr: 0x8CC, symBinAddr: 0x8AB8, symSize: 0x20 }
+  - { offset: 0x3C3B4, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) wrapErrorOrObjectCompletion:]', symObjAddr: 0x8EC, symBinAddr: 0x8AD8, symSize: 0x74 }
+  - { offset: 0x3C3FB, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapErrorOrObjectCompletion:]', symObjAddr: 0x960, symBinAddr: 0x8B4C, symSize: 0xE8 }
+  - { offset: 0x3C490, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapErrorOrObjectCompletion:].cold.1', symObjAddr: 0x28C4, symBinAddr: 0xC9BC, symSize: 0x64 }
+  - { offset: 0x3C4A8, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapErrorOrObjectCompletion:].cold.2', symObjAddr: 0x2928, symBinAddr: 0xCA20, symSize: 0x64 }
+  - { offset: 0x3C4C0, size: 0x8, addend: 0x0, symName: '___65+[FBLPromise(WrapAdditions) onQueue:wrapErrorOrObjectCompletion:]_block_invoke', symObjAddr: 0xA48, symBinAddr: 0x8C34, symSize: 0xC4 }
+  - { offset: 0x3C536, size: 0x8, addend: 0x0, symName: '___65+[FBLPromise(WrapAdditions) onQueue:wrapErrorOrObjectCompletion:]_block_invoke_2', symObjAddr: 0xB0C, symBinAddr: 0x8CF8, symSize: 0x20 }
+  - { offset: 0x3C5B9, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) wrap2ObjectsOrErrorCompletion:]', symObjAddr: 0xB2C, symBinAddr: 0x8D18, symSize: 0x74 }
+  - { offset: 0x3C600, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrap2ObjectsOrErrorCompletion:]', symObjAddr: 0xBA0, symBinAddr: 0x8D8C, symSize: 0xE8 }
+  - { offset: 0x3C695, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrap2ObjectsOrErrorCompletion:].cold.1', symObjAddr: 0x298C, symBinAddr: 0xCA84, symSize: 0x64 }
+  - { offset: 0x3C6AD, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrap2ObjectsOrErrorCompletion:].cold.2', symObjAddr: 0x29F0, symBinAddr: 0xCAE8, symSize: 0x64 }
+  - { offset: 0x3C6C5, size: 0x8, addend: 0x0, symName: '___67+[FBLPromise(WrapAdditions) onQueue:wrap2ObjectsOrErrorCompletion:]_block_invoke', symObjAddr: 0xC88, symBinAddr: 0x8E74, symSize: 0xC4 }
+  - { offset: 0x3C73B, size: 0x8, addend: 0x0, symName: '___67+[FBLPromise(WrapAdditions) onQueue:wrap2ObjectsOrErrorCompletion:]_block_invoke_2', symObjAddr: 0xD4C, symBinAddr: 0x8F38, symSize: 0x168 }
+  - { offset: 0x3C7E5, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) wrapBoolCompletion:]', symObjAddr: 0xEB4, symBinAddr: 0x90A0, symSize: 0x74 }
+  - { offset: 0x3C82C, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapBoolCompletion:]', symObjAddr: 0xF28, symBinAddr: 0x9114, symSize: 0xE8 }
+  - { offset: 0x3C8C1, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapBoolCompletion:].cold.1', symObjAddr: 0x2A54, symBinAddr: 0xCB4C, symSize: 0x64 }
+  - { offset: 0x3C8D9, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapBoolCompletion:].cold.2', symObjAddr: 0x2AB8, symBinAddr: 0xCBB0, symSize: 0x64 }
+  - { offset: 0x3C8F1, size: 0x8, addend: 0x0, symName: '___56+[FBLPromise(WrapAdditions) onQueue:wrapBoolCompletion:]_block_invoke', symObjAddr: 0x1010, symBinAddr: 0x91FC, symSize: 0x90 }
+  - { offset: 0x3C963, size: 0x8, addend: 0x0, symName: '___56+[FBLPromise(WrapAdditions) onQueue:wrapBoolCompletion:]_block_invoke_2', symObjAddr: 0x10A0, symBinAddr: 0x928C, symSize: 0x4C }
+  - { offset: 0x3C9C9, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) wrapBoolOrErrorCompletion:]', symObjAddr: 0x10EC, symBinAddr: 0x92D8, symSize: 0x74 }
+  - { offset: 0x3CA10, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapBoolOrErrorCompletion:]', symObjAddr: 0x1160, symBinAddr: 0x934C, symSize: 0xE8 }
+  - { offset: 0x3CAA5, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapBoolOrErrorCompletion:].cold.1', symObjAddr: 0x2B1C, symBinAddr: 0xCC14, symSize: 0x64 }
+  - { offset: 0x3CABD, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapBoolOrErrorCompletion:].cold.2', symObjAddr: 0x2B80, symBinAddr: 0xCC78, symSize: 0x64 }
+  - { offset: 0x3CAD5, size: 0x8, addend: 0x0, symName: '___63+[FBLPromise(WrapAdditions) onQueue:wrapBoolOrErrorCompletion:]_block_invoke', symObjAddr: 0x1248, symBinAddr: 0x9434, symSize: 0xC4 }
+  - { offset: 0x3CB4B, size: 0x8, addend: 0x0, symName: '___63+[FBLPromise(WrapAdditions) onQueue:wrapBoolOrErrorCompletion:]_block_invoke_2', symObjAddr: 0x130C, symBinAddr: 0x94F8, symSize: 0x60 }
+  - { offset: 0x3CBDD, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) wrapIntegerCompletion:]', symObjAddr: 0x136C, symBinAddr: 0x9558, symSize: 0x74 }
+  - { offset: 0x3CC24, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapIntegerCompletion:]', symObjAddr: 0x13E0, symBinAddr: 0x95CC, symSize: 0xE8 }
+  - { offset: 0x3CCB9, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapIntegerCompletion:].cold.1', symObjAddr: 0x2BE4, symBinAddr: 0xCCDC, symSize: 0x64 }
+  - { offset: 0x3CCD1, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapIntegerCompletion:].cold.2', symObjAddr: 0x2C48, symBinAddr: 0xCD40, symSize: 0x64 }
+  - { offset: 0x3CCE9, size: 0x8, addend: 0x0, symName: '___59+[FBLPromise(WrapAdditions) onQueue:wrapIntegerCompletion:]_block_invoke', symObjAddr: 0x14C8, symBinAddr: 0x96B4, symSize: 0x90 }
+  - { offset: 0x3CD5B, size: 0x8, addend: 0x0, symName: '___59+[FBLPromise(WrapAdditions) onQueue:wrapIntegerCompletion:]_block_invoke_2', symObjAddr: 0x1558, symBinAddr: 0x9744, symSize: 0x4C }
+  - { offset: 0x3CDC1, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) wrapIntegerOrErrorCompletion:]', symObjAddr: 0x15A4, symBinAddr: 0x9790, symSize: 0x74 }
+  - { offset: 0x3CE08, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapIntegerOrErrorCompletion:]', symObjAddr: 0x1618, symBinAddr: 0x9804, symSize: 0xE8 }
+  - { offset: 0x3CE9D, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapIntegerOrErrorCompletion:].cold.1', symObjAddr: 0x2CAC, symBinAddr: 0xCDA4, symSize: 0x64 }
+  - { offset: 0x3CEB5, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapIntegerOrErrorCompletion:].cold.2', symObjAddr: 0x2D10, symBinAddr: 0xCE08, symSize: 0x64 }
+  - { offset: 0x3CECD, size: 0x8, addend: 0x0, symName: '___66+[FBLPromise(WrapAdditions) onQueue:wrapIntegerOrErrorCompletion:]_block_invoke', symObjAddr: 0x1700, symBinAddr: 0x98EC, symSize: 0xC4 }
+  - { offset: 0x3CF43, size: 0x8, addend: 0x0, symName: '___66+[FBLPromise(WrapAdditions) onQueue:wrapIntegerOrErrorCompletion:]_block_invoke_2', symObjAddr: 0x17C4, symBinAddr: 0x99B0, symSize: 0x60 }
+  - { offset: 0x3CFD5, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) wrapDoubleCompletion:]', symObjAddr: 0x1824, symBinAddr: 0x9A10, symSize: 0x74 }
+  - { offset: 0x3D01C, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapDoubleCompletion:]', symObjAddr: 0x1898, symBinAddr: 0x9A84, symSize: 0xE8 }
+  - { offset: 0x3D0B1, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapDoubleCompletion:].cold.1', symObjAddr: 0x2D74, symBinAddr: 0xCE6C, symSize: 0x64 }
+  - { offset: 0x3D0C9, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapDoubleCompletion:].cold.2', symObjAddr: 0x2DD8, symBinAddr: 0xCED0, symSize: 0x64 }
+  - { offset: 0x3D0E1, size: 0x8, addend: 0x0, symName: '___58+[FBLPromise(WrapAdditions) onQueue:wrapDoubleCompletion:]_block_invoke', symObjAddr: 0x1980, symBinAddr: 0x9B6C, symSize: 0x90 }
+  - { offset: 0x3D153, size: 0x8, addend: 0x0, symName: '___58+[FBLPromise(WrapAdditions) onQueue:wrapDoubleCompletion:]_block_invoke_2', symObjAddr: 0x1A10, symBinAddr: 0x9BFC, symSize: 0x48 }
+  - { offset: 0x3D1B9, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) wrapDoubleOrErrorCompletion:]', symObjAddr: 0x1A58, symBinAddr: 0x9C44, symSize: 0x74 }
+  - { offset: 0x3D200, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapDoubleOrErrorCompletion:]', symObjAddr: 0x1ACC, symBinAddr: 0x9CB8, symSize: 0xE8 }
+  - { offset: 0x3D295, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapDoubleOrErrorCompletion:].cold.1', symObjAddr: 0x2E3C, symBinAddr: 0xCF34, symSize: 0x64 }
+  - { offset: 0x3D2AD, size: 0x8, addend: 0x0, symName: '+[FBLPromise(WrapAdditions) onQueue:wrapDoubleOrErrorCompletion:].cold.2', symObjAddr: 0x2EA0, symBinAddr: 0xCF98, symSize: 0x64 }
+  - { offset: 0x3D2C5, size: 0x8, addend: 0x0, symName: '___65+[FBLPromise(WrapAdditions) onQueue:wrapDoubleOrErrorCompletion:]_block_invoke', symObjAddr: 0x1BB4, symBinAddr: 0x9DA0, symSize: 0xC4 }
+  - { offset: 0x3D33B, size: 0x8, addend: 0x0, symName: '___65+[FBLPromise(WrapAdditions) onQueue:wrapDoubleOrErrorCompletion:]_block_invoke_2', symObjAddr: 0x1C78, symBinAddr: 0x9E64, symSize: 0x58 }
+  - { offset: 0x3D3CD, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrapCompletion]', symObjAddr: 0x1CD0, symBinAddr: 0x9EBC, symSize: 0x50 }
+  - { offset: 0x3D405, size: 0x8, addend: 0x0, symName: '___53+[FBLPromise(DotSyntax_WrapAdditions) wrapCompletion]_block_invoke', symObjAddr: 0x1D20, symBinAddr: 0x9F0C, symSize: 0xC }
+  - { offset: 0x3D45C, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrapCompletionOn]', symObjAddr: 0x1D2C, symBinAddr: 0x9F18, symSize: 0x50 }
+  - { offset: 0x3D494, size: 0x8, addend: 0x0, symName: '___55+[FBLPromise(DotSyntax_WrapAdditions) wrapCompletionOn]_block_invoke', symObjAddr: 0x1D7C, symBinAddr: 0x9F68, symSize: 0x10 }
+  - { offset: 0x3D4FC, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrapObjectCompletion]', symObjAddr: 0x1D8C, symBinAddr: 0x9F78, symSize: 0x50 }
+  - { offset: 0x3D534, size: 0x8, addend: 0x0, symName: '___59+[FBLPromise(DotSyntax_WrapAdditions) wrapObjectCompletion]_block_invoke', symObjAddr: 0x1DDC, symBinAddr: 0x9FC8, symSize: 0xC }
+  - { offset: 0x3D58B, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrapObjectCompletionOn]', symObjAddr: 0x1DE8, symBinAddr: 0x9FD4, symSize: 0x50 }
+  - { offset: 0x3D5C3, size: 0x8, addend: 0x0, symName: '___61+[FBLPromise(DotSyntax_WrapAdditions) wrapObjectCompletionOn]_block_invoke', symObjAddr: 0x1E38, symBinAddr: 0xA024, symSize: 0x10 }
+  - { offset: 0x3D62B, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrapErrorCompletion]', symObjAddr: 0x1E48, symBinAddr: 0xA034, symSize: 0x50 }
+  - { offset: 0x3D663, size: 0x8, addend: 0x0, symName: '___58+[FBLPromise(DotSyntax_WrapAdditions) wrapErrorCompletion]_block_invoke', symObjAddr: 0x1E98, symBinAddr: 0xA084, symSize: 0xC }
+  - { offset: 0x3D6BA, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrapErrorCompletionOn]', symObjAddr: 0x1EA4, symBinAddr: 0xA090, symSize: 0x50 }
+  - { offset: 0x3D6F2, size: 0x8, addend: 0x0, symName: '___60+[FBLPromise(DotSyntax_WrapAdditions) wrapErrorCompletionOn]_block_invoke', symObjAddr: 0x1EF4, symBinAddr: 0xA0E0, symSize: 0x10 }
+  - { offset: 0x3D75A, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrapObjectOrErrorCompletion]', symObjAddr: 0x1F04, symBinAddr: 0xA0F0, symSize: 0x50 }
+  - { offset: 0x3D792, size: 0x8, addend: 0x0, symName: '___66+[FBLPromise(DotSyntax_WrapAdditions) wrapObjectOrErrorCompletion]_block_invoke', symObjAddr: 0x1F54, symBinAddr: 0xA140, symSize: 0xC }
+  - { offset: 0x3D7E9, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrapObjectOrErrorCompletionOn]', symObjAddr: 0x1F60, symBinAddr: 0xA14C, symSize: 0x50 }
+  - { offset: 0x3D821, size: 0x8, addend: 0x0, symName: '___68+[FBLPromise(DotSyntax_WrapAdditions) wrapObjectOrErrorCompletionOn]_block_invoke', symObjAddr: 0x1FB0, symBinAddr: 0xA19C, symSize: 0x10 }
+  - { offset: 0x3D889, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrapErrorOrObjectCompletion]', symObjAddr: 0x1FC0, symBinAddr: 0xA1AC, symSize: 0x50 }
+  - { offset: 0x3D8C1, size: 0x8, addend: 0x0, symName: '___66+[FBLPromise(DotSyntax_WrapAdditions) wrapErrorOrObjectCompletion]_block_invoke', symObjAddr: 0x2010, symBinAddr: 0xA1FC, symSize: 0xC }
+  - { offset: 0x3D918, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrapErrorOrObjectCompletionOn]', symObjAddr: 0x201C, symBinAddr: 0xA208, symSize: 0x50 }
+  - { offset: 0x3D950, size: 0x8, addend: 0x0, symName: '___68+[FBLPromise(DotSyntax_WrapAdditions) wrapErrorOrObjectCompletionOn]_block_invoke', symObjAddr: 0x206C, symBinAddr: 0xA258, symSize: 0x10 }
+  - { offset: 0x3D9B8, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrap2ObjectsOrErrorCompletion]', symObjAddr: 0x207C, symBinAddr: 0xA268, symSize: 0x50 }
+  - { offset: 0x3D9F0, size: 0x8, addend: 0x0, symName: '___68+[FBLPromise(DotSyntax_WrapAdditions) wrap2ObjectsOrErrorCompletion]_block_invoke', symObjAddr: 0x20CC, symBinAddr: 0xA2B8, symSize: 0xC }
+  - { offset: 0x3DA47, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrap2ObjectsOrErrorCompletionOn]', symObjAddr: 0x20D8, symBinAddr: 0xA2C4, symSize: 0x50 }
+  - { offset: 0x3DA7F, size: 0x8, addend: 0x0, symName: '___70+[FBLPromise(DotSyntax_WrapAdditions) wrap2ObjectsOrErrorCompletionOn]_block_invoke', symObjAddr: 0x2128, symBinAddr: 0xA314, symSize: 0x10 }
+  - { offset: 0x3DAE7, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrapBoolCompletion]', symObjAddr: 0x2138, symBinAddr: 0xA324, symSize: 0x50 }
+  - { offset: 0x3DB1F, size: 0x8, addend: 0x0, symName: '___57+[FBLPromise(DotSyntax_WrapAdditions) wrapBoolCompletion]_block_invoke', symObjAddr: 0x2188, symBinAddr: 0xA374, symSize: 0xC }
+  - { offset: 0x3DB76, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrapBoolCompletionOn]', symObjAddr: 0x2194, symBinAddr: 0xA380, symSize: 0x50 }
+  - { offset: 0x3DBAE, size: 0x8, addend: 0x0, symName: '___59+[FBLPromise(DotSyntax_WrapAdditions) wrapBoolCompletionOn]_block_invoke', symObjAddr: 0x21E4, symBinAddr: 0xA3D0, symSize: 0x10 }
+  - { offset: 0x3DC16, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrapBoolOrErrorCompletion]', symObjAddr: 0x21F4, symBinAddr: 0xA3E0, symSize: 0x50 }
+  - { offset: 0x3DC4E, size: 0x8, addend: 0x0, symName: '___64+[FBLPromise(DotSyntax_WrapAdditions) wrapBoolOrErrorCompletion]_block_invoke', symObjAddr: 0x2244, symBinAddr: 0xA430, symSize: 0xC }
+  - { offset: 0x3DCA5, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrapBoolOrErrorCompletionOn]', symObjAddr: 0x2250, symBinAddr: 0xA43C, symSize: 0x50 }
+  - { offset: 0x3DCDD, size: 0x8, addend: 0x0, symName: '___66+[FBLPromise(DotSyntax_WrapAdditions) wrapBoolOrErrorCompletionOn]_block_invoke', symObjAddr: 0x22A0, symBinAddr: 0xA48C, symSize: 0x10 }
+  - { offset: 0x3DD45, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrapIntegerCompletion]', symObjAddr: 0x22B0, symBinAddr: 0xA49C, symSize: 0x50 }
+  - { offset: 0x3DD7D, size: 0x8, addend: 0x0, symName: '___60+[FBLPromise(DotSyntax_WrapAdditions) wrapIntegerCompletion]_block_invoke', symObjAddr: 0x2300, symBinAddr: 0xA4EC, symSize: 0xC }
+  - { offset: 0x3DDD4, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrapIntegerCompletionOn]', symObjAddr: 0x230C, symBinAddr: 0xA4F8, symSize: 0x50 }
+  - { offset: 0x3DE0C, size: 0x8, addend: 0x0, symName: '___62+[FBLPromise(DotSyntax_WrapAdditions) wrapIntegerCompletionOn]_block_invoke', symObjAddr: 0x235C, symBinAddr: 0xA548, symSize: 0x10 }
+  - { offset: 0x3DE74, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrapIntegerOrErrorCompletion]', symObjAddr: 0x236C, symBinAddr: 0xA558, symSize: 0x50 }
+  - { offset: 0x3DEAC, size: 0x8, addend: 0x0, symName: '___67+[FBLPromise(DotSyntax_WrapAdditions) wrapIntegerOrErrorCompletion]_block_invoke', symObjAddr: 0x23BC, symBinAddr: 0xA5A8, symSize: 0xC }
+  - { offset: 0x3DF03, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrapIntegerOrErrorCompletionOn]', symObjAddr: 0x23C8, symBinAddr: 0xA5B4, symSize: 0x50 }
+  - { offset: 0x3DF3B, size: 0x8, addend: 0x0, symName: '___69+[FBLPromise(DotSyntax_WrapAdditions) wrapIntegerOrErrorCompletionOn]_block_invoke', symObjAddr: 0x2418, symBinAddr: 0xA604, symSize: 0x10 }
+  - { offset: 0x3DFA3, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrapDoubleCompletion]', symObjAddr: 0x2428, symBinAddr: 0xA614, symSize: 0x50 }
+  - { offset: 0x3DFDB, size: 0x8, addend: 0x0, symName: '___59+[FBLPromise(DotSyntax_WrapAdditions) wrapDoubleCompletion]_block_invoke', symObjAddr: 0x2478, symBinAddr: 0xA664, symSize: 0xC }
+  - { offset: 0x3E032, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrapDoubleCompletionOn]', symObjAddr: 0x2484, symBinAddr: 0xA670, symSize: 0x50 }
+  - { offset: 0x3E06A, size: 0x8, addend: 0x0, symName: '___61+[FBLPromise(DotSyntax_WrapAdditions) wrapDoubleCompletionOn]_block_invoke', symObjAddr: 0x24D4, symBinAddr: 0xA6C0, symSize: 0x10 }
+  - { offset: 0x3E0D2, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrapDoubleOrErrorCompletion]', symObjAddr: 0x24E4, symBinAddr: 0xA6D0, symSize: 0x50 }
+  - { offset: 0x3E10A, size: 0x8, addend: 0x0, symName: '___66+[FBLPromise(DotSyntax_WrapAdditions) wrapDoubleOrErrorCompletion]_block_invoke', symObjAddr: 0x2534, symBinAddr: 0xA720, symSize: 0xC }
+  - { offset: 0x3E161, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntax_WrapAdditions) wrapDoubleOrErrorCompletionOn]', symObjAddr: 0x2540, symBinAddr: 0xA72C, symSize: 0x50 }
+  - { offset: 0x3E199, size: 0x8, addend: 0x0, symName: '___68+[FBLPromise(DotSyntax_WrapAdditions) wrapDoubleOrErrorCompletionOn]_block_invoke', symObjAddr: 0x2590, symBinAddr: 0xA77C, symSize: 0x10 }
+  - { offset: 0x3E201, size: 0x8, addend: 0x0, symName: _FBLIncludeWrapCategory, symObjAddr: 0x25A0, symBinAddr: 0xA78C, symSize: 0x4 }
+  - { offset: 0x3E218, size: 0x8, addend: 0x0, symName: _OUTLINED_FUNCTION_1, symObjAddr: 0x2F14, symBinAddr: 0xA790, symSize: 0xC }
+  - { offset: 0x3E230, size: 0x8, addend: 0x0, symName: _OUTLINED_FUNCTION_2, symObjAddr: 0x2F20, symBinAddr: 0xA79C, symSize: 0xC }
+  - { offset: 0x40580, size: 0x8, addend: 0x0, symName: '+[FBLPromise initialize]', symObjAddr: 0x0, symBinAddr: 0xA7A8, symSize: 0x4C }
+  - { offset: 0x4059A, size: 0x8, addend: 0x0, symName: _gFBLPromiseDefaultDispatchQueue, symObjAddr: 0x93C8, symBinAddr: 0x167B8, symSize: 0x0 }
+  - { offset: 0x40672, size: 0x8, addend: 0x0, symName: '+[FBLPromise initialize]', symObjAddr: 0x0, symBinAddr: 0xA7A8, symSize: 0x4C }
+  - { offset: 0x406A5, size: 0x8, addend: 0x0, symName: '+[FBLPromise defaultDispatchQueue]', symObjAddr: 0x4C, symBinAddr: 0xA7F4, symSize: 0x48 }
+  - { offset: 0x406DC, size: 0x8, addend: 0x0, symName: '+[FBLPromise setDefaultDispatchQueue:]', symObjAddr: 0x94, symBinAddr: 0xA83C, symSize: 0x74 }
+  - { offset: 0x40740, size: 0x8, addend: 0x0, symName: '+[FBLPromise setDefaultDispatchQueue:].cold.1', symObjAddr: 0x1440, symBinAddr: 0xCFFC, symSize: 0x64 }
+  - { offset: 0x40758, size: 0x8, addend: 0x0, symName: '+[FBLPromise pendingPromise]', symObjAddr: 0x108, symBinAddr: 0xA8B0, symSize: 0x18 }
+  - { offset: 0x4078F, size: 0x8, addend: 0x0, symName: '+[FBLPromise resolvedWith:]', symObjAddr: 0x120, symBinAddr: 0xA8C8, symSize: 0x48 }
+  - { offset: 0x407D6, size: 0x8, addend: 0x0, symName: '-[FBLPromise fulfill:]', symObjAddr: 0x168, symBinAddr: 0xA910, symSize: 0x1E8 }
+  - { offset: 0x40861, size: 0x8, addend: 0x0, symName: '-[FBLPromise reject:]', symObjAddr: 0x350, symBinAddr: 0xAAF8, symSize: 0x210 }
+  - { offset: 0x408FE, size: 0x8, addend: 0x0, symName: '-[FBLPromise reject:].cold.1', symObjAddr: 0x14A4, symBinAddr: 0xD060, symSize: 0x5C }
+  - { offset: 0x40916, size: 0x8, addend: 0x0, symName: '-[FBLPromise description]', symObjAddr: 0x560, symBinAddr: 0xAD08, symSize: 0x11C }
+  - { offset: 0x4098A, size: 0x8, addend: 0x0, symName: '-[FBLPromise initPending]', symObjAddr: 0x67C, symBinAddr: 0xAE24, symSize: 0x6C }
+  - { offset: 0x409DE, size: 0x8, addend: 0x0, symName: '-[FBLPromise initWithResolution:]', symObjAddr: 0x6E8, symBinAddr: 0xAE90, symSize: 0xAC }
+  - { offset: 0x40A25, size: 0x8, addend: 0x0, symName: '-[FBLPromise dealloc]', symObjAddr: 0x794, symBinAddr: 0xAF3C, symSize: 0x6C }
+  - { offset: 0x40A66, size: 0x8, addend: 0x0, symName: '-[FBLPromise isPending]', symObjAddr: 0x800, symBinAddr: 0xAFA8, symSize: 0x44 }
+  - { offset: 0x40A9D, size: 0x8, addend: 0x0, symName: '-[FBLPromise isFulfilled]', symObjAddr: 0x844, symBinAddr: 0xAFEC, symSize: 0x44 }
+  - { offset: 0x40AD4, size: 0x8, addend: 0x0, symName: '-[FBLPromise isRejected]', symObjAddr: 0x888, symBinAddr: 0xB030, symSize: 0x44 }
+  - { offset: 0x40B0B, size: 0x8, addend: 0x0, symName: '-[FBLPromise value]', symObjAddr: 0x8CC, symBinAddr: 0xB074, symSize: 0x44 }
+  - { offset: 0x40B42, size: 0x8, addend: 0x0, symName: '-[FBLPromise error]', symObjAddr: 0x910, symBinAddr: 0xB0B8, symSize: 0x44 }
+  - { offset: 0x40B79, size: 0x8, addend: 0x0, symName: '-[FBLPromise addPendingObject:]', symObjAddr: 0x954, symBinAddr: 0xB0FC, symSize: 0xBC }
+  - { offset: 0x40BDD, size: 0x8, addend: 0x0, symName: '-[FBLPromise addPendingObject:].cold.1', symObjAddr: 0x1500, symBinAddr: 0xD0BC, symSize: 0x64 }
+  - { offset: 0x40BF5, size: 0x8, addend: 0x0, symName: '-[FBLPromise observeOnQueue:fulfill:reject:]', symObjAddr: 0xA10, symBinAddr: 0xB1B8, symSize: 0x298 }
+  - { offset: 0x40CFD, size: 0x8, addend: 0x0, symName: '-[FBLPromise observeOnQueue:fulfill:reject:].cold.1', symObjAddr: 0x1564, symBinAddr: 0xD120, symSize: 0x64 }
+  - { offset: 0x40D15, size: 0x8, addend: 0x0, symName: '-[FBLPromise observeOnQueue:fulfill:reject:].cold.2', symObjAddr: 0x15C8, symBinAddr: 0xD184, symSize: 0x64 }
+  - { offset: 0x40D2D, size: 0x8, addend: 0x0, symName: '-[FBLPromise observeOnQueue:fulfill:reject:].cold.3', symObjAddr: 0x162C, symBinAddr: 0xD1E8, symSize: 0x64 }
+  - { offset: 0x40D45, size: 0x8, addend: 0x0, symName: '___44-[FBLPromise observeOnQueue:fulfill:reject:]_block_invoke', symObjAddr: 0xCA8, symBinAddr: 0xB450, symSize: 0xE0 }
+  - { offset: 0x40DE4, size: 0x8, addend: 0x0, symName: '___44-[FBLPromise observeOnQueue:fulfill:reject:]_block_invoke_2', symObjAddr: 0xD88, symBinAddr: 0xB530, symSize: 0x38 }
+  - { offset: 0x40E5B, size: 0x8, addend: 0x0, symName: '___44-[FBLPromise observeOnQueue:fulfill:reject:]_block_invoke.28', symObjAddr: 0xE34, symBinAddr: 0xB568, symSize: 0x14 }
+  - { offset: 0x40EB6, size: 0x8, addend: 0x0, symName: '___44-[FBLPromise observeOnQueue:fulfill:reject:]_block_invoke.29', symObjAddr: 0xEA4, symBinAddr: 0xB57C, symSize: 0x14 }
+  - { offset: 0x40F11, size: 0x8, addend: 0x0, symName: '-[FBLPromise chainOnQueue:chainedFulfill:chainedReject:]', symObjAddr: 0xEB8, symBinAddr: 0xB590, symSize: 0x1C4 }
+  - { offset: 0x40FBB, size: 0x8, addend: 0x0, symName: '-[FBLPromise chainOnQueue:chainedFulfill:chainedReject:].cold.1', symObjAddr: 0x1690, symBinAddr: 0xD24C, symSize: 0x64 }
+  - { offset: 0x40FD3, size: 0x8, addend: 0x0, symName: '___56-[FBLPromise chainOnQueue:chainedFulfill:chainedReject:]_block_invoke', symObjAddr: 0x107C, symBinAddr: 0xB754, symSize: 0x100 }
+  - { offset: 0x41032, size: 0x8, addend: 0x0, symName: '___56-[FBLPromise chainOnQueue:chainedFulfill:chainedReject:]_block_invoke_2', symObjAddr: 0x117C, symBinAddr: 0xB854, symSize: 0xC }
+  - { offset: 0x41081, size: 0x8, addend: 0x0, symName: '___56-[FBLPromise chainOnQueue:chainedFulfill:chainedReject:]_block_invoke.31', symObjAddr: 0x1198, symBinAddr: 0xB860, symSize: 0xC }
+  - { offset: 0x410D0, size: 0x8, addend: 0x0, symName: '___56-[FBLPromise chainOnQueue:chainedFulfill:chainedReject:]_block_invoke.33', symObjAddr: 0x11CC, symBinAddr: 0xB86C, symSize: 0x70 }
+  - { offset: 0x41157, size: 0x8, addend: 0x0, symName: '___56-[FBLPromise chainOnQueue:chainedFulfill:chainedReject:]_block_invoke.34', symObjAddr: 0x1278, symBinAddr: 0xB8DC, symSize: 0x78 }
+  - { offset: 0x411FE, size: 0x8, addend: 0x0, symName: '+[FBLPromise noop]', symObjAddr: 0x12F0, symBinAddr: 0xB954, symSize: 0x54 }
+  - { offset: 0x413C3, size: 0x8, addend: 0x0, symName: '-[FBLPromise .cxx_destruct]', symObjAddr: 0x1344, symBinAddr: 0xB9A8, symSize: 0x48 }
+  - { offset: 0x413F6, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntaxAdditions) pending]', symObjAddr: 0x138C, symBinAddr: 0xB9F0, symSize: 0x50 }
+  - { offset: 0x4142E, size: 0x8, addend: 0x0, symName: '___41+[FBLPromise(DotSyntaxAdditions) pending]_block_invoke', symObjAddr: 0x13DC, symBinAddr: 0xBA40, symSize: 0x8 }
+  - { offset: 0x41474, size: 0x8, addend: 0x0, symName: '+[FBLPromise(DotSyntaxAdditions) resolved]', symObjAddr: 0x13E4, symBinAddr: 0xBA48, symSize: 0x50 }
+  - { offset: 0x414AC, size: 0x8, addend: 0x0, symName: '___42+[FBLPromise(DotSyntaxAdditions) resolved]_block_invoke', symObjAddr: 0x1434, symBinAddr: 0xBA98, symSize: 0xC }
+  - { offset: 0x41D6A, size: 0x8, addend: 0x0, symName: _FBLPromiseErrorDomain, symObjAddr: 0x40, symBinAddr: 0x14F68, symSize: 0x0 }
+...

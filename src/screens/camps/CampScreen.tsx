@@ -275,7 +275,7 @@ export function CampScreen() {
   }
 
   return (
-    <Screen
+    <Screen ownScroller
       title={camp.title}
       subtitle={`${camp.id} · ${TYN[camp.type]}`}
       back
@@ -283,7 +283,7 @@ export function CampScreen() {
       sample={false}
       onBack={() => navigation.goBack()}
       scroll={false}>
-      <ScrollView bounces={false} overScrollMode="never" contentContainerStyle={styles.content}>
+      <ScrollView automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" bounces={false} overScrollMode="never" contentContainerStyle={styles.content}>
         <AppText sm muted style={styles.summary}>
           {`${camp.org} · ${dateRange(camp)} · ${camp.area}, ${camp.state}`}
         </AppText>

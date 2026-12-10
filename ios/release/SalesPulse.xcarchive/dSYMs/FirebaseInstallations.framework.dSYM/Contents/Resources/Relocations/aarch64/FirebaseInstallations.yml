@@ -1,0 +1,390 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/venkatacherukuri/Library/Developer/Xcode/DerivedData/SalesPulse-gthmhujjxayieyacekjalqysxvjt/Build/Intermediates.noindex/ArchiveIntermediates/SalesPulse/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/FirebaseInstallations.framework/FirebaseInstallations'
+relocations:
+  - { offset: 0x8C006, size: 0x8, addend: 0x0, symName: _Firebase_FirebaseInstallations_SWIFTPM_MODULE_BUNDLE, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x2C4 }
+  - { offset: 0x8C014, size: 0x8, addend: 0x0, symName: _Firebase_FirebaseInstallations_SWIFTPM_MODULE_BUNDLE, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x2C4 }
+  - { offset: 0x8C0D0, size: 0x8, addend: 0x0, symName: _FIRInstallationsItemSetErrorToPointer, symObjAddr: 0x0, symBinAddr: 0x42C4, symSize: 0x28 }
+  - { offset: 0x8C0EA, size: 0x8, addend: 0x0, symName: _kFirebaseInstallationsErrorDomain, symObjAddr: 0x9C0, symBinAddr: 0x18210, symSize: 0x0 }
+  - { offset: 0x8C163, size: 0x8, addend: 0x0, symName: _FIRInstallationsItemSetErrorToPointer, symObjAddr: 0x0, symBinAddr: 0x42C4, symSize: 0x28 }
+  - { offset: 0x8C198, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsErrorUtil keyedArchiverErrorWithException:]', symObjAddr: 0x28, symBinAddr: 0x42EC, symSize: 0xF0 }
+  - { offset: 0x8C1EF, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsErrorUtil keyedArchiverErrorWithError:]', symObjAddr: 0x118, symBinAddr: 0x43DC, symSize: 0x88 }
+  - { offset: 0x8C246, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsErrorUtil keychainErrorWithFunction:status:]', symObjAddr: 0x1A0, symBinAddr: 0x4464, symSize: 0x78 }
+  - { offset: 0x8C2AD, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsErrorUtil installationItemNotFoundForAppID:appName:]', symObjAddr: 0x218, symBinAddr: 0x44DC, symSize: 0x74 }
+  - { offset: 0x8C314, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsErrorUtil corruptedIIDTokenData]', symObjAddr: 0x28C, symBinAddr: 0x4550, symSize: 0x14 }
+  - { offset: 0x8C359, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsErrorUtil APIErrorWithHTTPResponse:data:]', symObjAddr: 0x2A0, symBinAddr: 0x4564, symSize: 0x70 }
+  - { offset: 0x8C3AC, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsErrorUtil isAPIError:withHTTPCode:]', symObjAddr: 0x310, symBinAddr: 0x45D4, symSize: 0x88 }
+  - { offset: 0x8C3FF, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsErrorUtil JSONSerializationError:]', symObjAddr: 0x398, symBinAddr: 0x465C, symSize: 0x68 }
+  - { offset: 0x8C452, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsErrorUtil FIDRegistrationErrorWithResponseMissingField:]', symObjAddr: 0x400, symBinAddr: 0x46C4, symSize: 0x74 }
+  - { offset: 0x8C4A9, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsErrorUtil networkErrorWithError:]', symObjAddr: 0x474, symBinAddr: 0x4738, symSize: 0x14 }
+  - { offset: 0x8C4EE, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsErrorUtil backoffIntervalWaitError]', symObjAddr: 0x488, symBinAddr: 0x474C, symSize: 0x14 }
+  - { offset: 0x8C523, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsErrorUtil publicDomainErrorWithError:]', symObjAddr: 0x49C, symBinAddr: 0x4760, symSize: 0x94 }
+  - { offset: 0x8C56A, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsErrorUtil installationsErrorWithCode:failureReason:underlyingError:]', symObjAddr: 0x530, symBinAddr: 0x47F4, symSize: 0x144 }
+  - { offset: 0x8C5DD, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsErrorUtil rejectedPromiseWithError:]', symObjAddr: 0x674, symBinAddr: 0x4938, symSize: 0x54 }
+  - { offset: 0x8C6C2, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsHTTPError initWithHTTPResponse:data:]', symObjAddr: 0x0, symBinAddr: 0x498C, symSize: 0x114 }
+  - { offset: 0x8C74B, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsHTTPError initWithHTTPResponse:data:]', symObjAddr: 0x0, symBinAddr: 0x498C, symSize: 0x114 }
+  - { offset: 0x8C7B2, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsHTTPError errorCodeWithHTTPCode:]', symObjAddr: 0x114, symBinAddr: 0x4AA0, symSize: 0x8 }
+  - { offset: 0x8C7F1, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsHTTPError userInfoWithHTTPResponse:data:]', symObjAddr: 0x11C, symBinAddr: 0x4AA8, symSize: 0x140 }
+  - { offset: 0x8C864, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsHTTPError copyWithZone:]', symObjAddr: 0x25C, symBinAddr: 0x4BE8, symSize: 0x84 }
+  - { offset: 0x8C8A7, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsHTTPError initWithCoder:]', symObjAddr: 0x2E0, symBinAddr: 0x4C6C, symSize: 0xD8 }
+  - { offset: 0x8C90E, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsHTTPError encodeWithCoder:]', symObjAddr: 0x3B8, symBinAddr: 0x4D44, symSize: 0x94 }
+  - { offset: 0x8C951, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsHTTPError supportsSecureCoding]', symObjAddr: 0x44C, symBinAddr: 0x4DD8, symSize: 0x8 }
+  - { offset: 0x8C984, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsHTTPError HTTPResponse]', symObjAddr: 0x454, symBinAddr: 0x4DE0, symSize: 0x10 }
+  - { offset: 0x8C9BB, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsHTTPError data]', symObjAddr: 0x464, symBinAddr: 0x4DF0, symSize: 0x10 }
+  - { offset: 0x8C9F2, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsHTTPError .cxx_destruct]', symObjAddr: 0x474, symBinAddr: 0x4E00, symSize: 0x40 }
+  - { offset: 0x8CAD6, size: 0x8, addend: 0x0, symName: '+[FIRInstallations load]', symObjAddr: 0x0, symBinAddr: 0x4E40, symSize: 0x18 }
+  - { offset: 0x8CBE7, size: 0x8, addend: 0x0, symName: '+[FIRInstallations load]', symObjAddr: 0x0, symBinAddr: 0x4E40, symSize: 0x18 }
+  - { offset: 0x8CC1A, size: 0x8, addend: 0x0, symName: '+[FIRInstallations componentsToRegister]', symObjAddr: 0x18, symBinAddr: 0x4E58, symSize: 0xA8 }
+  - { offset: 0x8CC6D, size: 0x8, addend: 0x0, symName: '___40+[FIRInstallations componentsToRegister]_block_invoke', symObjAddr: 0xC0, symBinAddr: 0x4F00, symSize: 0x80 }
+  - { offset: 0x8CCD7, size: 0x8, addend: 0x0, symName: '-[FIRInstallations initWithApp:]', symObjAddr: 0x140, symBinAddr: 0x4F80, symSize: 0xBC }
+  - { offset: 0x8CD2E, size: 0x8, addend: 0x0, symName: '-[FIRInstallations initWithAppOptions:appName:installationsIDController:prefetchAuthToken:]', symObjAddr: 0x1FC, symBinAddr: 0x503C, symSize: 0x114 }
+  - { offset: 0x8CDA5, size: 0x8, addend: 0x0, symName: '___91-[FIRInstallations initWithAppOptions:appName:installationsIDController:prefetchAuthToken:]_block_invoke', symObjAddr: 0x310, symBinAddr: 0x5150, symSize: 0x4 }
+  - { offset: 0x8CDE4, size: 0x8, addend: 0x0, symName: '+[FIRInstallations validateAppOptions:appName:]', symObjAddr: 0x314, symBinAddr: 0x5154, symSize: 0x1F0 }
+  - { offset: 0x8CE47, size: 0x8, addend: 0x0, symName: '+[FIRInstallations validateAPIKey:]', symObjAddr: 0x504, symBinAddr: 0x5344, symSize: 0x204 }
+  - { offset: 0x8CEB6, size: 0x8, addend: 0x0, symName: '+[FIRInstallations installations]', symObjAddr: 0x708, symBinAddr: 0x5548, symSize: 0x7C }
+  - { offset: 0x8CEFD, size: 0x8, addend: 0x0, symName: '+[FIRInstallations installationsWithApp:]', symObjAddr: 0x784, symBinAddr: 0x55C4, symSize: 0x6C }
+  - { offset: 0x8CF50, size: 0x8, addend: 0x0, symName: '-[FIRInstallations installationIDWithCompletion:]', symObjAddr: 0x7F0, symBinAddr: 0x5630, symSize: 0x170 }
+  - { offset: 0x8CFC9, size: 0x8, addend: 0x0, symName: '___49-[FIRInstallations installationIDWithCompletion:]_block_invoke', symObjAddr: 0x960, symBinAddr: 0x57A0, symSize: 0x50 }
+  - { offset: 0x8D039, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32b, symObjAddr: 0x9B0, symBinAddr: 0x57F0, symSize: 0x10 }
+  - { offset: 0x8D062, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s, symObjAddr: 0x9C0, symBinAddr: 0x5800, symSize: 0x8 }
+  - { offset: 0x8D081, size: 0x8, addend: 0x0, symName: '___49-[FIRInstallations installationIDWithCompletion:]_block_invoke.44', symObjAddr: 0x9C8, symBinAddr: 0x5808, symSize: 0x50 }
+  - { offset: 0x8D0ED, size: 0x8, addend: 0x0, symName: '-[FIRInstallations authTokenWithCompletion:]', symObjAddr: 0xA18, symBinAddr: 0x5858, symSize: 0xC }
+  - { offset: 0x8D12E, size: 0x8, addend: 0x0, symName: '-[FIRInstallations authTokenForcingRefresh:completion:]', symObjAddr: 0xA24, symBinAddr: 0x5864, symSize: 0x1BC }
+  - { offset: 0x8D1C3, size: 0x8, addend: 0x0, symName: '___55-[FIRInstallations authTokenForcingRefresh:completion:]_block_invoke', symObjAddr: 0xBE0, symBinAddr: 0x5A20, symSize: 0xD4 }
+  - { offset: 0x8D21D, size: 0x8, addend: 0x0, symName: '___55-[FIRInstallations authTokenForcingRefresh:completion:]_block_invoke_2', symObjAddr: 0xCB4, symBinAddr: 0x5AF4, symSize: 0x24 }
+  - { offset: 0x8D287, size: 0x8, addend: 0x0, symName: '___55-[FIRInstallations authTokenForcingRefresh:completion:]_block_invoke.51', symObjAddr: 0xCD8, symBinAddr: 0x5B18, symSize: 0x50 }
+  - { offset: 0x8D2F3, size: 0x8, addend: 0x0, symName: '-[FIRInstallations deleteWithCompletion:]', symObjAddr: 0xD28, symBinAddr: 0x5B68, symSize: 0x170 }
+  - { offset: 0x8D36C, size: 0x8, addend: 0x0, symName: '___41-[FIRInstallations deleteWithCompletion:]_block_invoke', symObjAddr: 0xE98, symBinAddr: 0x5CD8, symSize: 0x24 }
+  - { offset: 0x8D3CA, size: 0x8, addend: 0x0, symName: '___41-[FIRInstallations deleteWithCompletion:]_block_invoke.53', symObjAddr: 0xEBC, symBinAddr: 0x5CFC, symSize: 0x4C }
+  - { offset: 0x8D430, size: 0x8, addend: 0x0, symName: '+[FIRInstallations assertCompatibleIIDVersion]', symObjAddr: 0xF08, symBinAddr: 0x5D48, symSize: 0x3C }
+  - { offset: 0x8D463, size: 0x8, addend: 0x0, symName: '+[FIRInstallations isIIDVersionCompatible]', symObjAddr: 0xF44, symBinAddr: 0x5D84, symSize: 0x50 }
+  - { offset: 0x8D513, size: 0x8, addend: 0x0, symName: '+[FIRInstallations noop]', symObjAddr: 0xF94, symBinAddr: 0x5DD4, symSize: 0x4 }
+  - { offset: 0x8D546, size: 0x8, addend: 0x0, symName: '+[FIRInstallations noop]', symObjAddr: 0xF94, symBinAddr: 0x5DD4, symSize: 0x4 }
+  - { offset: 0x8D55A, size: 0x8, addend: 0x0, symName: '-[FIRInstallations appOptions]', symObjAddr: 0xF98, symBinAddr: 0x5DD8, symSize: 0x8 }
+  - { offset: 0x8D591, size: 0x8, addend: 0x0, symName: '-[FIRInstallations appName]', symObjAddr: 0xFA0, symBinAddr: 0x5DE0, symSize: 0x8 }
+  - { offset: 0x8D5C8, size: 0x8, addend: 0x0, symName: '-[FIRInstallations installationsIDController]', symObjAddr: 0xFA8, symBinAddr: 0x5DE8, symSize: 0x8 }
+  - { offset: 0x8D5FF, size: 0x8, addend: 0x0, symName: '-[FIRInstallations .cxx_destruct]', symObjAddr: 0xFB0, symBinAddr: 0x5DF0, symSize: 0x3C }
+  - { offset: 0x8DD85, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAuthTokenResult initWithToken:expirationDate:]', symObjAddr: 0x0, symBinAddr: 0x5E2C, symSize: 0xA4 }
+  - { offset: 0x8DDE2, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAuthTokenResult initWithToken:expirationDate:]', symObjAddr: 0x0, symBinAddr: 0x5E2C, symSize: 0xA4 }
+  - { offset: 0x8DE39, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAuthTokenResult authToken]', symObjAddr: 0xA4, symBinAddr: 0x5ED0, symSize: 0x8 }
+  - { offset: 0x8DE70, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAuthTokenResult expirationDate]', symObjAddr: 0xAC, symBinAddr: 0x5ED8, symSize: 0x8 }
+  - { offset: 0x8DEA7, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAuthTokenResult .cxx_destruct]', symObjAddr: 0xB4, symBinAddr: 0x5EE0, symSize: 0x30 }
+  - { offset: 0x8DF57, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsItem initWithAppID:firebaseAppName:]', symObjAddr: 0x0, symBinAddr: 0x5F10, symSize: 0xB0 }
+  - { offset: 0x8E0D6, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsItem initWithAppID:firebaseAppName:]', symObjAddr: 0x0, symBinAddr: 0x5F10, symSize: 0xB0 }
+  - { offset: 0x8E12D, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsItem copyWithZone:]', symObjAddr: 0xB0, symBinAddr: 0x5FC0, symSize: 0x178 }
+  - { offset: 0x8E180, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsItem updateWithStoredItem:]', symObjAddr: 0x228, symBinAddr: 0x6138, symSize: 0xE4 }
+  - { offset: 0x8E1C3, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsItem storedItem]', symObjAddr: 0x30C, symBinAddr: 0x621C, symSize: 0xEC }
+  - { offset: 0x8E20A, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsItem identifier]', symObjAddr: 0x3F8, symBinAddr: 0x6308, symSize: 0x84 }
+  - { offset: 0x8E241, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsItem isValid:]', symObjAddr: 0x47C, symBinAddr: 0x638C, symSize: 0x270 }
+  - { offset: 0x8E2C3, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsItem identifierWithAppID:appName:]', symObjAddr: 0x6EC, symBinAddr: 0x65FC, symSize: 0xC }
+  - { offset: 0x8E316, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsItem generateFID]', symObjAddr: 0x6F8, symBinAddr: 0x6608, symSize: 0x12C }
+  - { offset: 0x8E3C8, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsItem base64URLEncodedStringWithData:]', symObjAddr: 0x824, symBinAddr: 0x6734, symSize: 0x88 }
+  - { offset: 0x8E41B, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsItem appID]', symObjAddr: 0x8AC, symBinAddr: 0x67BC, symSize: 0x8 }
+  - { offset: 0x8E452, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsItem firebaseAppName]', symObjAddr: 0x8B4, symBinAddr: 0x67C4, symSize: 0x8 }
+  - { offset: 0x8E489, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsItem firebaseInstallationID]', symObjAddr: 0x8BC, symBinAddr: 0x67CC, symSize: 0x8 }
+  - { offset: 0x8E4C0, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsItem setFirebaseInstallationID:]', symObjAddr: 0x8C4, symBinAddr: 0x67D4, symSize: 0x8 }
+  - { offset: 0x8E4FF, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsItem refreshToken]', symObjAddr: 0x8CC, symBinAddr: 0x67DC, symSize: 0x8 }
+  - { offset: 0x8E536, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsItem setRefreshToken:]', symObjAddr: 0x8D4, symBinAddr: 0x67E4, symSize: 0x8 }
+  - { offset: 0x8E575, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsItem authToken]', symObjAddr: 0x8DC, symBinAddr: 0x67EC, symSize: 0x8 }
+  - { offset: 0x8E5AC, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsItem setAuthToken:]', symObjAddr: 0x8E4, symBinAddr: 0x67F4, symSize: 0xC }
+  - { offset: 0x8E5ED, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsItem registrationStatus]', symObjAddr: 0x8F0, symBinAddr: 0x6800, symSize: 0x8 }
+  - { offset: 0x8E624, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsItem setRegistrationStatus:]', symObjAddr: 0x8F8, symBinAddr: 0x6808, symSize: 0x8 }
+  - { offset: 0x8E661, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsItem IIDDefaultToken]', symObjAddr: 0x900, symBinAddr: 0x6810, symSize: 0x8 }
+  - { offset: 0x8E698, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsItem setIIDDefaultToken:]', symObjAddr: 0x908, symBinAddr: 0x6818, symSize: 0xC }
+  - { offset: 0x8E6D9, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsItem .cxx_destruct]', symObjAddr: 0x914, symBinAddr: 0x6824, symSize: 0x60 }
+  - { offset: 0x8E847, size: 0x8, addend: 0x0, symName: _kFIRLoggerInstallations, symObjAddr: 0x380, symBinAddr: 0x18398, symSize: 0x0 }
+  - { offset: 0x8E872, size: 0x8, addend: 0x0, symName: _kFIRInstallationsMessageCodeSendAPIRequest, symObjAddr: 0x388, symBinAddr: 0x183A0, symSize: 0x0 }
+  - { offset: 0x8E888, size: 0x8, addend: 0x0, symName: _kFIRInstallationsMessageCodeAPIRequestNetworkError, symObjAddr: 0x390, symBinAddr: 0x183A8, symSize: 0x0 }
+  - { offset: 0x8E89E, size: 0x8, addend: 0x0, symName: _kFIRInstallationsMessageCodeAPIRequestResponse, symObjAddr: 0x398, symBinAddr: 0x183B0, symSize: 0x0 }
+  - { offset: 0x8E8B4, size: 0x8, addend: 0x0, symName: _kFIRInstallationsMessageCodeUnexpectedAPIRequestResponse, symObjAddr: 0x3A0, symBinAddr: 0x183B8, symSize: 0x0 }
+  - { offset: 0x8E8CA, size: 0x8, addend: 0x0, symName: _kFIRInstallationsMessageCodeParsingAPIResponse, symObjAddr: 0x3A8, symBinAddr: 0x183C0, symSize: 0x0 }
+  - { offset: 0x8E8E0, size: 0x8, addend: 0x0, symName: _kFIRInstallationsMessageCodeAPIResponseParsingInstallationFailed, symObjAddr: 0x3B0, symBinAddr: 0x183C8, symSize: 0x0 }
+  - { offset: 0x8E8F6, size: 0x8, addend: 0x0, symName: _kFIRInstallationsMessageCodeAPIResponseParsingInstallationSucceed, symObjAddr: 0x3B8, symBinAddr: 0x183D0, symSize: 0x0 }
+  - { offset: 0x8E90C, size: 0x8, addend: 0x0, symName: _kFIRInstallationsMessageCodeAPIResponseParsingAuthTokenFailed, symObjAddr: 0x3C0, symBinAddr: 0x183D8, symSize: 0x0 }
+  - { offset: 0x8E922, size: 0x8, addend: 0x0, symName: _kFIRInstallationsMessageCodeAPIResponseParsingAuthTokenSucceed, symObjAddr: 0x3C8, symBinAddr: 0x183E0, symSize: 0x0 }
+  - { offset: 0x8E938, size: 0x8, addend: 0x0, symName: _kFIRInstallationsMessageCodeNewGetInstallationOperationCreated, symObjAddr: 0x3D0, symBinAddr: 0x183E8, symSize: 0x0 }
+  - { offset: 0x8E94E, size: 0x8, addend: 0x0, symName: _kFIRInstallationsMessageCodeNewGetAuthTokenOperationCreated, symObjAddr: 0x3D8, symBinAddr: 0x183F0, symSize: 0x0 }
+  - { offset: 0x8E964, size: 0x8, addend: 0x0, symName: _kFIRInstallationsMessageCodeNewDeleteInstallationOperationCreated, symObjAddr: 0x3E0, symBinAddr: 0x183F8, symSize: 0x0 }
+  - { offset: 0x8E97A, size: 0x8, addend: 0x0, symName: _kFIRInstallationsMessageCodeInvalidFirebaseConfiguration, symObjAddr: 0x3E8, symBinAddr: 0x18400, symSize: 0x0 }
+  - { offset: 0x8E990, size: 0x8, addend: 0x0, symName: _kFIRInstallationsMessageCodeCorruptedStoredInstallation, symObjAddr: 0x3F0, symBinAddr: 0x18408, symSize: 0x0 }
+  - { offset: 0x8E9A6, size: 0x8, addend: 0x0, symName: _kFIRInstallationsMessageCodeInstallationCoderVersionMismatch, symObjAddr: 0x3F8, symBinAddr: 0x18410, symSize: 0x0 }
+  - { offset: 0x8E9BC, size: 0x8, addend: 0x0, symName: _kFIRInstallationsMessageCodeAuthTokenCoderVersionMismatch, symObjAddr: 0x400, symBinAddr: 0x18418, symSize: 0x0 }
+  - { offset: 0x8E9D2, size: 0x8, addend: 0x0, symName: _kFIRInstallationsMessageCodeIIDCheckinCoderVersionMismatch, symObjAddr: 0x408, symBinAddr: 0x18420, symSize: 0x0 }
+  - { offset: 0x8E9E8, size: 0x8, addend: 0x0, symName: _kFIRInstallationsMessageCodeIIDCheckinFailedToDecode, symObjAddr: 0x410, symBinAddr: 0x18428, symSize: 0x0 }
+  - { offset: 0x8E9FE, size: 0x8, addend: 0x0, symName: _kFIRInstallationsMessageCodeInvalidFirebaseAppOptions, symObjAddr: 0x418, symBinAddr: 0x18430, symSize: 0x0 }
+  - { offset: 0x8EA4B, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDStore existingIID]', symObjAddr: 0x0, symBinAddr: 0x6884, symSize: 0xE0 }
+  - { offset: 0x8EAAB, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDStore existingIID]', symObjAddr: 0x0, symBinAddr: 0x6884, symSize: 0xE0 }
+  - { offset: 0x8EB2F, size: 0x8, addend: 0x0, symName: '___39-[FIRInstallationsIIDStore existingIID]_block_invoke', symObjAddr: 0xE0, symBinAddr: 0x6964, symSize: 0x68 }
+  - { offset: 0x8EB91, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s, symObjAddr: 0x148, symBinAddr: 0x69CC, symSize: 0x8 }
+  - { offset: 0x8EBB8, size: 0x8, addend: 0x0, symName: '___39-[FIRInstallationsIIDStore existingIID]_block_invoke.6', symObjAddr: 0x158, symBinAddr: 0x69D4, symSize: 0x20 }
+  - { offset: 0x8EBF3, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDStore deleteExistingIID]', symObjAddr: 0x178, symBinAddr: 0x69F4, symSize: 0xA4 }
+  - { offset: 0x8EC45, size: 0x8, addend: 0x0, symName: '___45-[FIRInstallationsIIDStore deleteExistingIID]_block_invoke', symObjAddr: 0x21C, symBinAddr: 0x6A98, symSize: 0xBC }
+  - { offset: 0x8ECA7, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDStore IIDWithPublicKeyData:]', symObjAddr: 0x2D8, symBinAddr: 0x6B54, symSize: 0xD4 }
+  - { offset: 0x8ED3E, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDStore sha1WithData:]', symObjAddr: 0x3AC, symBinAddr: 0x6C28, symSize: 0xAC }
+  - { offset: 0x8EDEC, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDStore base64URLEncodedStringWithData:]', symObjAddr: 0x458, symBinAddr: 0x6CD4, symSize: 0xB4 }
+  - { offset: 0x8EE3F, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDStore IIDPublicKeyData]', symObjAddr: 0x50C, symBinAddr: 0x6D88, symSize: 0xA4 }
+  - { offset: 0x8EF08, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDStore deleteIID:]', symObjAddr: 0x5B0, symBinAddr: 0x6E2C, symSize: 0x50 }
+  - { offset: 0x8EF4F, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDStore deleteKeychainKeyWithTagPrefix:error:]', symObjAddr: 0x600, symBinAddr: 0x6E7C, symSize: 0xD0 }
+  - { offset: 0x8F026, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDStore keyPairQueryWithTag:returnData:]', symObjAddr: 0x6D0, symBinAddr: 0x6F4C, symSize: 0xF0 }
+  - { offset: 0x8F099, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDStore keychainKeyTagWithPrefix:]', symObjAddr: 0x7C0, symBinAddr: 0x703C, symSize: 0xB0 }
+  - { offset: 0x8F0EC, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDStore mainbundleIdentifier]', symObjAddr: 0x870, symBinAddr: 0x70EC, symSize: 0x74 }
+  - { offset: 0x8F12F, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDStore deleteIIDFlagFromPlist:]', symObjAddr: 0x8E4, symBinAddr: 0x7160, symSize: 0xE0 }
+  - { offset: 0x8F196, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDStore hasPlistIIDFlag]', symObjAddr: 0x9C4, symBinAddr: 0x7240, symSize: 0xB4 }
+  - { offset: 0x8F1ED, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDStore plistPath]', symObjAddr: 0xA78, symBinAddr: 0x72F4, symSize: 0xF0 }
+  - { offset: 0x8F2A7, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDStore supportedDirectory]', symObjAddr: 0xB68, symBinAddr: 0x73E4, symSize: 0x8 }
+  - { offset: 0x8F4F4, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsIIDTokenInfo supportsSecureCoding]', symObjAddr: 0x0, symBinAddr: 0x73EC, symSize: 0x8 }
+  - { offset: 0x8F586, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsIIDTokenInfo supportsSecureCoding]', symObjAddr: 0x0, symBinAddr: 0x73EC, symSize: 0x8 }
+  - { offset: 0x8F5B9, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDTokenInfo encodeWithCoder:]', symObjAddr: 0x8, symBinAddr: 0x73F4, symSize: 0x4 }
+  - { offset: 0x8F5F4, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDTokenInfo initWithCoder:]', symObjAddr: 0xC, symBinAddr: 0x73F8, symSize: 0x98 }
+  - { offset: 0x8F63B, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDTokenInfo token]', symObjAddr: 0xA4, symBinAddr: 0x7490, symSize: 0x8 }
+  - { offset: 0x8F672, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDTokenInfo setToken:]', symObjAddr: 0xAC, symBinAddr: 0x7498, symSize: 0x8 }
+  - { offset: 0x8F6B1, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDTokenInfo .cxx_destruct]', symObjAddr: 0xB4, symBinAddr: 0x74A0, symSize: 0xC }
+  - { offset: 0x8F6E4, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDTokenStore initWithGCMSenderID:]', symObjAddr: 0xC0, symBinAddr: 0x74AC, symSize: 0x78 }
+  - { offset: 0x8F72B, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDTokenStore existingIIDDefaultToken]', symObjAddr: 0x138, symBinAddr: 0x7524, symSize: 0xF4 }
+  - { offset: 0x8F7A3, size: 0x8, addend: 0x0, symName: '___56-[FIRInstallationsIIDTokenStore existingIIDDefaultToken]_block_invoke', symObjAddr: 0x22C, symBinAddr: 0x7618, symSize: 0x8 }
+  - { offset: 0x8F7E6, size: 0x8, addend: 0x0, symName: '___56-[FIRInstallationsIIDTokenStore existingIIDDefaultToken]_block_invoke.26', symObjAddr: 0x244, symBinAddr: 0x7620, symSize: 0xC }
+  - { offset: 0x8F839, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDTokenStore IIDCheckinWithData:]', symObjAddr: 0x250, symBinAddr: 0x762C, symSize: 0x1A4 }
+  - { offset: 0x8F8D3, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDTokenStore IIDDefaultTokenData]', symObjAddr: 0x3F4, symBinAddr: 0x77D0, symSize: 0xFC }
+  - { offset: 0x8F969, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDTokenStore IIDDefaultTokenDataKeychainQuery]', symObjAddr: 0x4F0, symBinAddr: 0x78CC, symSize: 0x17C }
+  - { offset: 0x8F9D0, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDTokenStore IIDAppIdentifier]', symObjAddr: 0x66C, symBinAddr: 0x7A48, symSize: 0x74 }
+  - { offset: 0x8FA03, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDTokenStore serviceKeyForAuthorizedEntity:scope:]', symObjAddr: 0x6E0, symBinAddr: 0x7ABC, symSize: 0x30 }
+  - { offset: 0x8FA56, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDTokenStore GCMSenderID]', symObjAddr: 0x710, symBinAddr: 0x7AEC, symSize: 0x8 }
+  - { offset: 0x8FA8D, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIIDTokenStore .cxx_destruct]', symObjAddr: 0x718, symBinAddr: 0x7AF4, symSize: 0xC }
+  - { offset: 0x8FC84, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsURLSessionResponse initWithResponse:data:]', symObjAddr: 0x0, symBinAddr: 0x7B00, symSize: 0xC4 }
+  - { offset: 0x8FC9E, size: 0x8, addend: 0x0, symName: _kFIRInstallationsAPIBaseURL, symObjAddr: 0x2968, symBinAddr: 0x184D8, symSize: 0x0 }
+  - { offset: 0x8FCBE, size: 0x8, addend: 0x0, symName: _kFIRInstallationsAPIKey, symObjAddr: 0x2970, symBinAddr: 0x184E0, symSize: 0x0 }
+  - { offset: 0x8FCD4, size: 0x8, addend: 0x0, symName: _kFIRInstallationsBundleId, symObjAddr: 0x2978, symBinAddr: 0x184E8, symSize: 0x0 }
+  - { offset: 0x8FCEA, size: 0x8, addend: 0x0, symName: _kFIRInstallationsIIDMigrationAuthHeader, symObjAddr: 0x2980, symBinAddr: 0x184F0, symSize: 0x0 }
+  - { offset: 0x8FD00, size: 0x8, addend: 0x0, symName: _kFIRInstallationsHeartbeatKey, symObjAddr: 0x2988, symBinAddr: 0x184F8, symSize: 0x0 }
+  - { offset: 0x8FE28, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsURLSessionResponse initWithResponse:data:]', symObjAddr: 0x0, symBinAddr: 0x7B00, symSize: 0xC4 }
+  - { offset: 0x8FE7F, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsURLSessionResponse HTTPResponse]', symObjAddr: 0xC4, symBinAddr: 0x7BC4, symSize: 0x8 }
+  - { offset: 0x8FEB6, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsURLSessionResponse setHTTPResponse:]', symObjAddr: 0xCC, symBinAddr: 0x7BCC, symSize: 0xC }
+  - { offset: 0x8FEF7, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsURLSessionResponse data]', symObjAddr: 0xD8, symBinAddr: 0x7BD8, symSize: 0x8 }
+  - { offset: 0x8FF2E, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsURLSessionResponse setData:]', symObjAddr: 0xE0, symBinAddr: 0x7BE0, symSize: 0xC }
+  - { offset: 0x8FF6F, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsURLSessionResponse .cxx_destruct]', symObjAddr: 0xEC, symBinAddr: 0x7BEC, symSize: 0x30 }
+  - { offset: 0x8FFA2, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService initWithAPIKey:projectID:heartbeatLogger:]', symObjAddr: 0x11C, symBinAddr: 0x7C1C, symSize: 0xDC }
+  - { offset: 0x90019, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService initWithURLSession:APIKey:projectID:heartbeatLogger:]', symObjAddr: 0x1F8, symBinAddr: 0x7CF8, symSize: 0x10C }
+  - { offset: 0x90090, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService registerInstallation:]', symObjAddr: 0x304, symBinAddr: 0x7E04, symSize: 0x1AC }
+  - { offset: 0x9011B, size: 0x8, addend: 0x0, symName: '___51-[FIRInstallationsAPIService registerInstallation:]_block_invoke', symObjAddr: 0x4B0, symBinAddr: 0x7FB0, symSize: 0xC }
+  - { offset: 0x9016E, size: 0x8, addend: 0x0, symName: '___51-[FIRInstallationsAPIService registerInstallation:]_block_invoke.30', symObjAddr: 0x4CC, symBinAddr: 0x7FBC, symSize: 0xC }
+  - { offset: 0x901C1, size: 0x8, addend: 0x0, symName: '___51-[FIRInstallationsAPIService registerInstallation:]_block_invoke.32', symObjAddr: 0x4D8, symBinAddr: 0x7FC8, symSize: 0x10 }
+  - { offset: 0x90224, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s, symObjAddr: 0x4E8, symBinAddr: 0x7FD8, symSize: 0x28 }
+  - { offset: 0x9024D, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s, symObjAddr: 0x510, symBinAddr: 0x8000, symSize: 0x28 }
+  - { offset: 0x9026C, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService refreshAuthTokenForInstallation:]', symObjAddr: 0x538, symBinAddr: 0x8028, symSize: 0x1A4 }
+  - { offset: 0x902F7, size: 0x8, addend: 0x0, symName: '___62-[FIRInstallationsAPIService refreshAuthTokenForInstallation:]_block_invoke', symObjAddr: 0x6DC, symBinAddr: 0x81CC, symSize: 0xC }
+  - { offset: 0x9034A, size: 0x8, addend: 0x0, symName: '___62-[FIRInstallationsAPIService refreshAuthTokenForInstallation:]_block_invoke_2', symObjAddr: 0x6E8, symBinAddr: 0x81D8, symSize: 0xC }
+  - { offset: 0x9039D, size: 0x8, addend: 0x0, symName: '___62-[FIRInstallationsAPIService refreshAuthTokenForInstallation:]_block_invoke.35', symObjAddr: 0x6F4, symBinAddr: 0x81E4, symSize: 0x48 }
+  - { offset: 0x9040B, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService deleteInstallation:]', symObjAddr: 0x73C, symBinAddr: 0x822C, symSize: 0x144 }
+  - { offset: 0x90481, size: 0x8, addend: 0x0, symName: '___49-[FIRInstallationsAPIService deleteInstallation:]_block_invoke', symObjAddr: 0x880, symBinAddr: 0x8370, symSize: 0xC }
+  - { offset: 0x904D4, size: 0x8, addend: 0x0, symName: '___49-[FIRInstallationsAPIService deleteInstallation:]_block_invoke_2', symObjAddr: 0x88C, symBinAddr: 0x837C, symSize: 0x8 }
+  - { offset: 0x9051F, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService registerRequestWithInstallation:]', symObjAddr: 0x894, symBinAddr: 0x8384, symSize: 0x26C }
+  - { offset: 0x905A6, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService registeredInstallationWithInstallation:serverResponse:]', symObjAddr: 0xB00, symBinAddr: 0x85F0, symSize: 0xD0 }
+  - { offset: 0x905F9, size: 0x8, addend: 0x0, symName: '___84-[FIRInstallationsAPIService registeredInstallationWithInstallation:serverResponse:]_block_invoke', symObjAddr: 0xBD0, symBinAddr: 0x86C0, symSize: 0x16C }
+  - { offset: 0x906D9, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService authTokenRequestWithInstallation:]', symObjAddr: 0xD3C, symBinAddr: 0x882C, symSize: 0x1EC }
+  - { offset: 0x90750, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService authTokenWithServerResponse:]', symObjAddr: 0xF28, symBinAddr: 0x8A18, symSize: 0x94 }
+  - { offset: 0x90793, size: 0x8, addend: 0x0, symName: '___58-[FIRInstallationsAPIService authTokenWithServerResponse:]_block_invoke', symObjAddr: 0xFBC, symBinAddr: 0x8AAC, symSize: 0x174 }
+  - { offset: 0x9084A, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService deleteInstallationRequestWithInstallation:]', symObjAddr: 0x1130, symBinAddr: 0x8C20, symSize: 0x12C }
+  - { offset: 0x908B1, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService requestWithURL:HTTPMethod:bodyDict:refreshToken:]', symObjAddr: 0x125C, symBinAddr: 0x8D4C, symSize: 0x8 }
+  - { offset: 0x9091E, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService requestWithURL:HTTPMethod:bodyDict:refreshToken:additionalHeaders:]', symObjAddr: 0x1264, symBinAddr: 0x8D54, symSize: 0x194 }
+  - { offset: 0x909E5, size: 0x8, addend: 0x0, symName: '___96-[FIRInstallationsAPIService requestWithURL:HTTPMethod:bodyDict:refreshToken:additionalHeaders:]_block_invoke', symObjAddr: 0x13F8, symBinAddr: 0x8EE8, symSize: 0x244 }
+  - { offset: 0x90AD5, size: 0x8, addend: 0x0, symName: ___Block_byref_object_copy_, symObjAddr: 0x163C, symBinAddr: 0x912C, symSize: 0x10 }
+  - { offset: 0x90AFA, size: 0x8, addend: 0x0, symName: ___Block_byref_object_dispose_, symObjAddr: 0x164C, symBinAddr: 0x913C, symSize: 0x8 }
+  - { offset: 0x90B19, size: 0x8, addend: 0x0, symName: '___96-[FIRInstallationsAPIService requestWithURL:HTTPMethod:bodyDict:refreshToken:additionalHeaders:]_block_invoke.84', symObjAddr: 0x1654, symBinAddr: 0x9144, symSize: 0x14 }
+  - { offset: 0x90B84, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32r, symObjAddr: 0x1668, symBinAddr: 0x9158, symSize: 0x10 }
+  - { offset: 0x90BAD, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32r, symObjAddr: 0x1678, symBinAddr: 0x9168, symSize: 0xC }
+  - { offset: 0x90BCC, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48s56s64s72s, symObjAddr: 0x1684, symBinAddr: 0x9174, symSize: 0x48 }
+  - { offset: 0x90BF5, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s56s64s72s, symObjAddr: 0x16CC, symBinAddr: 0x91BC, symSize: 0x48 }
+  - { offset: 0x90C14, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService URLRequestPromise:]', symObjAddr: 0x1714, symBinAddr: 0x9204, symSize: 0xE4 }
+  - { offset: 0x90C5D, size: 0x8, addend: 0x0, symName: '___48-[FIRInstallationsAPIService URLRequestPromise:]_block_invoke', symObjAddr: 0x17F8, symBinAddr: 0x92E8, symSize: 0x1C0 }
+  - { offset: 0x90CEF, size: 0x8, addend: 0x0, symName: '___48-[FIRInstallationsAPIService URLRequestPromise:]_block_invoke_2', symObjAddr: 0x19B8, symBinAddr: 0x94A8, symSize: 0x148 }
+  - { offset: 0x90DE4, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40b48b, symObjAddr: 0x1B00, symBinAddr: 0x95F0, symSize: 0x44 }
+  - { offset: 0x90E0D, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s, symObjAddr: 0x1B44, symBinAddr: 0x9634, symSize: 0x30 }
+  - { offset: 0x90E2C, size: 0x8, addend: 0x0, symName: '___48-[FIRInstallationsAPIService URLRequestPromise:]_block_invoke.95', symObjAddr: 0x1B74, symBinAddr: 0x9664, symSize: 0xC }
+  - { offset: 0x90E83, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService validateHTTPResponseStatusCode:]', symObjAddr: 0x1B80, symBinAddr: 0x9670, symSize: 0xC4 }
+  - { offset: 0x90ED9, size: 0x8, addend: 0x0, symName: '___61-[FIRInstallationsAPIService validateHTTPResponseStatusCode:]_block_invoke', symObjAddr: 0x1C44, symBinAddr: 0x9734, symSize: 0x148 }
+  - { offset: 0x90F49, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService sendURLRequest:]', symObjAddr: 0x1D8C, symBinAddr: 0x987C, symSize: 0xA8 }
+  - { offset: 0x90F92, size: 0x8, addend: 0x0, symName: '___45-[FIRInstallationsAPIService sendURLRequest:]_block_invoke', symObjAddr: 0x1E34, symBinAddr: 0x9924, symSize: 0x10 }
+  - { offset: 0x90FDB, size: 0x8, addend: 0x0, symName: '___45-[FIRInstallationsAPIService sendURLRequest:]_block_invoke_2', symObjAddr: 0x1E44, symBinAddr: 0x9934, symSize: 0xC }
+  - { offset: 0x91032, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService SDKVersion]', symObjAddr: 0x1E50, symBinAddr: 0x9940, symSize: 0x64 }
+  - { offset: 0x91080, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService validateInstallation:]', symObjAddr: 0x1EB4, symBinAddr: 0x99A4, symSize: 0x9C }
+  - { offset: 0x910E7, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService setJSONHTTPBody:forRequest:]', symObjAddr: 0x1F50, symBinAddr: 0x9A40, symSize: 0xA8 }
+  - { offset: 0x9115B, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService URLSession]', symObjAddr: 0x1FF8, symBinAddr: 0x9AE8, symSize: 0x8 }
+  - { offset: 0x91192, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService APIKey]', symObjAddr: 0x2000, symBinAddr: 0x9AF0, symSize: 0x8 }
+  - { offset: 0x911C9, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService projectID]', symObjAddr: 0x2008, symBinAddr: 0x9AF8, symSize: 0x8 }
+  - { offset: 0x91200, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService heartbeatLogger]', symObjAddr: 0x2010, symBinAddr: 0x9B00, symSize: 0xC }
+  - { offset: 0x91237, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsAPIService .cxx_destruct]', symObjAddr: 0x201C, symBinAddr: 0x9B0C, symSize: 0x48 }
+  - { offset: 0x91C87, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsItem(RegisterInstallationAPI) registeredInstallationWithJSONData:date:error:]', symObjAddr: 0x0, symBinAddr: 0x9B54, symSize: 0x268 }
+  - { offset: 0x91CD6, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsItem(RegisterInstallationAPI) registeredInstallationWithJSONData:date:error:]', symObjAddr: 0x0, symBinAddr: 0x9B54, symSize: 0x268 }
+  - { offset: 0x91DE6, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsItem(RegisterInstallationAPI) authTokenWithGenerateTokenAPIJSONData:date:error:]', symObjAddr: 0x268, symBinAddr: 0x9DBC, symSize: 0x94 }
+  - { offset: 0x91E5D, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsItem(RegisterInstallationAPI) authTokenWithJSONDict:date:error:]', symObjAddr: 0x2FC, symBinAddr: 0x9E50, symSize: 0x198 }
+  - { offset: 0x91F50, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsItem(RegisterInstallationAPI) dictionaryFromJSONData:error:]', symObjAddr: 0x494, symBinAddr: 0x9FE8, symSize: 0xCC }
+  - { offset: 0x91FD9, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsItem(RegisterInstallationAPI) validStringOrNilForKey:fromDict:]', symObjAddr: 0x560, symBinAddr: 0xA0B4, symSize: 0x74 }
+  - { offset: 0x9203C, size: 0x8, addend: 0x0, symName: _FIRInclude_FIRInstallationsItem_RegisterInstallationAPI_Category, symObjAddr: 0x5D4, symBinAddr: 0xA128, symSize: 0x4 }
+  - { offset: 0x9219A, size: 0x8, addend: 0x0, symName: _FIRRealCurrentDateProvider, symObjAddr: 0x0, symBinAddr: 0xA12C, symSize: 0xC }
+  - { offset: 0x921A8, size: 0x8, addend: 0x0, symName: _FIRRealCurrentDateProvider, symObjAddr: 0x0, symBinAddr: 0xA12C, symSize: 0xC }
+  - { offset: 0x921C2, size: 0x8, addend: 0x0, symName: ___FIRRealCurrentDateProvider_block_invoke, symObjAddr: 0xC, symBinAddr: 0xA138, symSize: 0xC }
+  - { offset: 0x92312, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsBackoffEventData initWithEvent:lastEventDate:eventCount:]', symObjAddr: 0x0, symBinAddr: 0xA144, symSize: 0xA8 }
+  - { offset: 0x92356, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsBackoffEventData recoverableErrorBackoffTimeForAttemptNumber:]', symObjAddr: 0xD0, symBinAddr: 0xA214, symSize: 0x48 }
+  - { offset: 0x92570, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsBackoffEventData initWithEvent:lastEventDate:eventCount:]', symObjAddr: 0x0, symBinAddr: 0xA144, symSize: 0xA8 }
+  - { offset: 0x925D7, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsBackoffEventData backoffTimeIntervalWithEvent:eventCount:]', symObjAddr: 0xA8, symBinAddr: 0xA1EC, symSize: 0x28 }
+  - { offset: 0x9262A, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsBackoffEventData randomMilliseconds]', symObjAddr: 0x118, symBinAddr: 0xA25C, symSize: 0x3C }
+  - { offset: 0x926AA, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsBackoffEventData eventType]', symObjAddr: 0x154, symBinAddr: 0xA298, symSize: 0x8 }
+  - { offset: 0x926E1, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsBackoffEventData lastEventDate]', symObjAddr: 0x15C, symBinAddr: 0xA2A0, symSize: 0x8 }
+  - { offset: 0x92718, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsBackoffEventData eventCount]', symObjAddr: 0x164, symBinAddr: 0xA2A8, symSize: 0x8 }
+  - { offset: 0x9274F, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsBackoffEventData backoffTimeInterval]', symObjAddr: 0x16C, symBinAddr: 0xA2B0, symSize: 0x8 }
+  - { offset: 0x92784, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsBackoffEventData .cxx_destruct]', symObjAddr: 0x174, symBinAddr: 0xA2B8, symSize: 0xC }
+  - { offset: 0x927B7, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsBackoffController init]', symObjAddr: 0x180, symBinAddr: 0xA2C4, symSize: 0x48 }
+  - { offset: 0x92808, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsBackoffController initWithCurrentDateProvider:]', symObjAddr: 0x1C8, symBinAddr: 0xA30C, symSize: 0x78 }
+  - { offset: 0x9284F, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsBackoffController isNextRequestAllowed]', symObjAddr: 0x240, symBinAddr: 0xA384, symSize: 0x130 }
+  - { offset: 0x928A9, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsBackoffController registerEvent:]', symObjAddr: 0x370, symBinAddr: 0xA4B4, symSize: 0x198 }
+  - { offset: 0x92904, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsBackoffController currentDateProvider]', symObjAddr: 0x508, symBinAddr: 0xA64C, symSize: 0x8 }
+  - { offset: 0x9293B, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsBackoffController lastEventData]', symObjAddr: 0x510, symBinAddr: 0xA654, symSize: 0x8 }
+  - { offset: 0x92972, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsBackoffController setLastEventData:]', symObjAddr: 0x518, symBinAddr: 0xA65C, symSize: 0xC }
+  - { offset: 0x929B3, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsBackoffController .cxx_destruct]', symObjAddr: 0x524, symBinAddr: 0xA668, symSize: 0x30 }
+  - { offset: 0x92A7D, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController initWithApp:]', symObjAddr: 0x0, symBinAddr: 0xA698, symSize: 0x2F0 }
+  - { offset: 0x92A97, size: 0x8, addend: 0x0, symName: _FIRInstallationIDDidChangeNotification, symObjAddr: 0x2C30, symBinAddr: 0x187C0, symSize: 0x0 }
+  - { offset: 0x92AB7, size: 0x8, addend: 0x0, symName: _kFIRInstallationIDDidChangeNotificationAppNameKey, symObjAddr: 0x2C38, symBinAddr: 0x187C8, symSize: 0x0 }
+  - { offset: 0x92AD2, size: 0x8, addend: 0x0, symName: _kFIRInstallationsTokenExpirationThreshold, symObjAddr: 0x2EF0, symBinAddr: 0x15C80, symSize: 0x0 }
+  - { offset: 0x92CF9, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController initWithApp:]', symObjAddr: 0x0, symBinAddr: 0xA698, symSize: 0x2F0 }
+  - { offset: 0x92DB0, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController initWithGoogleAppID:appName:installationsStore:APIService:IIDStore:IIDTokenStore:backoffController:]', symObjAddr: 0x2F0, symBinAddr: 0xA988, symSize: 0x350 }
+  - { offset: 0x92E6D, size: 0x8, addend: 0x0, symName: '___131-[FIRInstallationsIDController initWithGoogleAppID:appName:installationsStore:APIService:IIDStore:IIDTokenStore:backoffController:]_block_invoke', symObjAddr: 0x640, symBinAddr: 0xACD8, symSize: 0x40 }
+  - { offset: 0x92ECB, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32w, symObjAddr: 0x680, symBinAddr: 0xAD18, symSize: 0xC }
+  - { offset: 0x92EF4, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32w, symObjAddr: 0x68C, symBinAddr: 0xAD24, symSize: 0x8 }
+  - { offset: 0x92F13, size: 0x8, addend: 0x0, symName: '___131-[FIRInstallationsIDController initWithGoogleAppID:appName:installationsStore:APIService:IIDStore:IIDTokenStore:backoffController:]_block_invoke.11', symObjAddr: 0x694, symBinAddr: 0xAD2C, symSize: 0x44 }
+  - { offset: 0x92F71, size: 0x8, addend: 0x0, symName: '___131-[FIRInstallationsIDController initWithGoogleAppID:appName:installationsStore:APIService:IIDStore:IIDTokenStore:backoffController:]_block_invoke_2', symObjAddr: 0x6D8, symBinAddr: 0xAD70, symSize: 0x44 }
+  - { offset: 0x92FCF, size: 0x8, addend: 0x0, symName: '___131-[FIRInstallationsIDController initWithGoogleAppID:appName:installationsStore:APIService:IIDStore:IIDTokenStore:backoffController:]_block_invoke_3', symObjAddr: 0x71C, symBinAddr: 0xADB4, symSize: 0x40 }
+  - { offset: 0x9302D, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController getInstallationItem]', symObjAddr: 0x75C, symBinAddr: 0xADF4, symSize: 0x44 }
+  - { offset: 0x93064, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController createGetInstallationItemPromise]', symObjAddr: 0x7A0, symBinAddr: 0xAE38, symSize: 0x15C }
+  - { offset: 0x93109, size: 0x8, addend: 0x0, symName: '___64-[FIRInstallationsIDController createGetInstallationItemPromise]_block_invoke', symObjAddr: 0x8FC, symBinAddr: 0xAF94, symSize: 0x8 }
+  - { offset: 0x93158, size: 0x8, addend: 0x0, symName: '___64-[FIRInstallationsIDController createGetInstallationItemPromise]_block_invoke.15', symObjAddr: 0x914, symBinAddr: 0xAF9C, symSize: 0x28 }
+  - { offset: 0x931A7, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController getStoredInstallation]', symObjAddr: 0x93C, symBinAddr: 0xAFC4, symSize: 0xD8 }
+  - { offset: 0x931EA, size: 0x8, addend: 0x0, symName: '___53-[FIRInstallationsIDController getStoredInstallation]_block_invoke', symObjAddr: 0xA14, symBinAddr: 0xB09C, symSize: 0xAC }
+  - { offset: 0x9328A, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController createAndSaveFID]', symObjAddr: 0xAC0, symBinAddr: 0xB148, symSize: 0x110 }
+  - { offset: 0x932E9, size: 0x8, addend: 0x0, symName: '___48-[FIRInstallationsIDController createAndSaveFID]_block_invoke', symObjAddr: 0xBD0, symBinAddr: 0xB258, symSize: 0xC }
+  - { offset: 0x9333C, size: 0x8, addend: 0x0, symName: '___48-[FIRInstallationsIDController createAndSaveFID]_block_invoke.21', symObjAddr: 0xBDC, symBinAddr: 0xB264, symSize: 0x34 }
+  - { offset: 0x9338F, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController saveInstallation:]', symObjAddr: 0xC10, symBinAddr: 0xB298, symSize: 0xFC }
+  - { offset: 0x933F1, size: 0x8, addend: 0x0, symName: '___49-[FIRInstallationsIDController saveInstallation:]_block_invoke', symObjAddr: 0xD0C, symBinAddr: 0xB394, symSize: 0x8 }
+  - { offset: 0x9343C, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController migrateOrGenerateInstallation]', symObjAddr: 0xD14, symBinAddr: 0xB39C, symSize: 0x224 }
+  - { offset: 0x93492, size: 0x8, addend: 0x0, symName: '___61-[FIRInstallationsIDController migrateOrGenerateInstallation]_block_invoke', symObjAddr: 0xF38, symBinAddr: 0xB5C0, symSize: 0x94 }
+  - { offset: 0x93514, size: 0x8, addend: 0x0, symName: '___61-[FIRInstallationsIDController migrateOrGenerateInstallation]_block_invoke.28', symObjAddr: 0xFCC, symBinAddr: 0xB654, symSize: 0x5C }
+  - { offset: 0x93563, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController createInstallationWithFID:IIDDefaultToken:]', symObjAddr: 0x1028, symBinAddr: 0xB6B0, symSize: 0xE0 }
+  - { offset: 0x935CA, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController registerInstallationIfNeeded:]', symObjAddr: 0x1108, symBinAddr: 0xB790, symSize: 0x250 }
+  - { offset: 0x93655, size: 0x8, addend: 0x0, symName: '___61-[FIRInstallationsIDController registerInstallationIfNeeded:]_block_invoke', symObjAddr: 0x1358, symBinAddr: 0xB9E0, symSize: 0xF0 }
+  - { offset: 0x936DE, size: 0x8, addend: 0x0, symName: '___61-[FIRInstallationsIDController registerInstallationIfNeeded:]_block_invoke.33', symObjAddr: 0x1448, symBinAddr: 0xBAD0, symSize: 0x68 }
+  - { offset: 0x93735, size: 0x8, addend: 0x0, symName: '___61-[FIRInstallationsIDController registerInstallationIfNeeded:]_block_invoke_2', symObjAddr: 0x14B0, symBinAddr: 0xBB38, symSize: 0x8C }
+  - { offset: 0x9379B, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController doesRegistrationErrorRequireConfigChange:]', symObjAddr: 0x158C, symBinAddr: 0xBBC4, symSize: 0x94 }
+  - { offset: 0x937ED, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController getAuthTokenForcingRefresh:]', symObjAddr: 0x1620, symBinAddr: 0xBC58, symSize: 0xA0 }
+  - { offset: 0x93836, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController installationWithValidAuthTokenForcingRefresh:]', symObjAddr: 0x16C0, symBinAddr: 0xBCF8, symSize: 0x1E8 }
+  - { offset: 0x938D5, size: 0x8, addend: 0x0, symName: '___77-[FIRInstallationsIDController installationWithValidAuthTokenForcingRefresh:]_block_invoke', symObjAddr: 0x18A8, symBinAddr: 0xBEE0, symSize: 0xC }
+  - { offset: 0x9392C, size: 0x8, addend: 0x0, symName: '___77-[FIRInstallationsIDController installationWithValidAuthTokenForcingRefresh:]_block_invoke_2', symObjAddr: 0x18B4, symBinAddr: 0xBEEC, symSize: 0xE8 }
+  - { offset: 0x939B0, size: 0x8, addend: 0x0, symName: '___77-[FIRInstallationsIDController installationWithValidAuthTokenForcingRefresh:]_block_invoke.39', symObjAddr: 0x199C, symBinAddr: 0xBFD4, symSize: 0xC }
+  - { offset: 0x93A07, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController refreshAuthTokenForInstallation:]', symObjAddr: 0x19A8, symBinAddr: 0xBFE0, symSize: 0x16C }
+  - { offset: 0x93A50, size: 0x8, addend: 0x0, symName: '___64-[FIRInstallationsIDController refreshAuthTokenForInstallation:]_block_invoke', symObjAddr: 0x1B14, symBinAddr: 0xC14C, symSize: 0x68 }
+  - { offset: 0x93AA7, size: 0x8, addend: 0x0, symName: '___64-[FIRInstallationsIDController refreshAuthTokenForInstallation:]_block_invoke_2', symObjAddr: 0x1B7C, symBinAddr: 0xC1B4, symSize: 0x3C }
+  - { offset: 0x93AFE, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController regenerateFIDOnRefreshTokenErrorIfNeeded:]', symObjAddr: 0x1BB8, symBinAddr: 0xC1F0, symSize: 0x1AC }
+  - { offset: 0x93B7C, size: 0x8, addend: 0x0, symName: '___73-[FIRInstallationsIDController regenerateFIDOnRefreshTokenErrorIfNeeded:]_block_invoke', symObjAddr: 0x1D64, symBinAddr: 0xC39C, symSize: 0xC }
+  - { offset: 0x93BD3, size: 0x8, addend: 0x0, symName: '___73-[FIRInstallationsIDController regenerateFIDOnRefreshTokenErrorIfNeeded:]_block_invoke_2', symObjAddr: 0x1D70, symBinAddr: 0xC3A8, symSize: 0xC }
+  - { offset: 0x93C26, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController deleteInstallation]', symObjAddr: 0x1D7C, symBinAddr: 0xC3B4, symSize: 0x44 }
+  - { offset: 0x93C5E, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController createDeleteInstallationPromise]', symObjAddr: 0x1DC0, symBinAddr: 0xC3F8, symSize: 0x194 }
+  - { offset: 0x93CEC, size: 0x8, addend: 0x0, symName: '___63-[FIRInstallationsIDController createDeleteInstallationPromise]_block_invoke', symObjAddr: 0x1F54, symBinAddr: 0xC58C, symSize: 0xC }
+  - { offset: 0x93D43, size: 0x8, addend: 0x0, symName: '___63-[FIRInstallationsIDController createDeleteInstallationPromise]_block_invoke_2', symObjAddr: 0x1F60, symBinAddr: 0xC598, symSize: 0xC }
+  - { offset: 0x93D9A, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController deleteInstallationLocally:]', symObjAddr: 0x1F6C, symBinAddr: 0xC5A4, symSize: 0x194 }
+  - { offset: 0x93E0B, size: 0x8, addend: 0x0, symName: '___58-[FIRInstallationsIDController deleteInstallationLocally:]_block_invoke', symObjAddr: 0x2100, symBinAddr: 0xC738, symSize: 0x8 }
+  - { offset: 0x93E5E, size: 0x8, addend: 0x0, symName: '___58-[FIRInstallationsIDController deleteInstallationLocally:]_block_invoke.42', symObjAddr: 0x2108, symBinAddr: 0xC740, symSize: 0x34 }
+  - { offset: 0x93EB5, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController sendDeleteInstallationRequestIfNeeded:]', symObjAddr: 0x213C, symBinAddr: 0xC774, symSize: 0x124 }
+  - { offset: 0x93F19, size: 0x8, addend: 0x0, symName: '___70-[FIRInstallationsIDController sendDeleteInstallationRequestIfNeeded:]_block_invoke', symObjAddr: 0x2260, symBinAddr: 0xC898, symSize: 0x64 }
+  - { offset: 0x93F6C, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController deleteExistingIIDIfNeeded]', symObjAddr: 0x22C4, symBinAddr: 0xC8FC, symSize: 0x8C }
+  - { offset: 0x93FA4, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController mostRecentInstallationOperation]', symObjAddr: 0x2350, symBinAddr: 0xC988, symSize: 0xE8 }
+  - { offset: 0x93FDC, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController updateBackoffWithSuccess:APIError:]', symObjAddr: 0x2438, symBinAddr: 0xCA70, symSize: 0xF0 }
+  - { offset: 0x94057, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController postFIDDidChangeNotification]', symObjAddr: 0x2528, symBinAddr: 0xCB60, symSize: 0xE4 }
+  - { offset: 0x9408B, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController isDefaultApp]', symObjAddr: 0x260C, symBinAddr: 0xCC44, symSize: 0x48 }
+  - { offset: 0x940C3, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsIDController keychainServiceWithAppID:]', symObjAddr: 0x2654, symBinAddr: 0xCC8C, symSize: 0xC }
+  - { offset: 0x94104, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController appID]', symObjAddr: 0x2660, symBinAddr: 0xCC98, symSize: 0x8 }
+  - { offset: 0x9413B, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController appName]', symObjAddr: 0x2668, symBinAddr: 0xCCA0, symSize: 0x8 }
+  - { offset: 0x94172, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController installationsStore]', symObjAddr: 0x2670, symBinAddr: 0xCCA8, symSize: 0x8 }
+  - { offset: 0x941A9, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController IIDStore]', symObjAddr: 0x2678, symBinAddr: 0xCCB0, symSize: 0x8 }
+  - { offset: 0x941E0, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController IIDTokenStore]', symObjAddr: 0x2680, symBinAddr: 0xCCB8, symSize: 0x8 }
+  - { offset: 0x94217, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController APIService]', symObjAddr: 0x2688, symBinAddr: 0xCCC0, symSize: 0x8 }
+  - { offset: 0x9424E, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController backoffController]', symObjAddr: 0x2690, symBinAddr: 0xCCC8, symSize: 0x8 }
+  - { offset: 0x94285, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController getInstallationPromiseCache]', symObjAddr: 0x2698, symBinAddr: 0xCCD0, symSize: 0x8 }
+  - { offset: 0x942BC, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController authTokenPromiseCache]', symObjAddr: 0x26A0, symBinAddr: 0xCCD8, symSize: 0x8 }
+  - { offset: 0x942F3, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController authTokenForcingRefreshPromiseCache]', symObjAddr: 0x26A8, symBinAddr: 0xCCE0, symSize: 0x8 }
+  - { offset: 0x9432A, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController deleteInstallationPromiseCache]', symObjAddr: 0x26B0, symBinAddr: 0xCCE8, symSize: 0x8 }
+  - { offset: 0x94361, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsIDController .cxx_destruct]', symObjAddr: 0x26B8, symBinAddr: 0xCCF0, symSize: 0x9C }
+  - { offset: 0x95116, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsSingleOperationPromiseCache initWithNewOperationHandler:]', symObjAddr: 0x0, symBinAddr: 0xCD8C, symSize: 0x9C }
+  - { offset: 0x951E2, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsSingleOperationPromiseCache initWithNewOperationHandler:]', symObjAddr: 0x0, symBinAddr: 0xCD8C, symSize: 0x9C }
+  - { offset: 0x95229, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsSingleOperationPromiseCache getExistingPendingOrCreateNewPromise]', symObjAddr: 0x9C, symBinAddr: 0xCE28, symSize: 0x1B0 }
+  - { offset: 0x95294, size: 0x8, addend: 0x0, symName: '___83-[FIRInstallationsSingleOperationPromiseCache getExistingPendingOrCreateNewPromise]_block_invoke', symObjAddr: 0x24C, symBinAddr: 0xCFD8, symSize: 0x7C }
+  - { offset: 0x952E7, size: 0x8, addend: 0x0, symName: '___83-[FIRInstallationsSingleOperationPromiseCache getExistingPendingOrCreateNewPromise]_block_invoke.2', symObjAddr: 0x2D8, symBinAddr: 0xD054, symSize: 0x74 }
+  - { offset: 0x95336, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsSingleOperationPromiseCache getExistingPendingPromise]', symObjAddr: 0x34C, symBinAddr: 0xD0C8, symSize: 0x60 }
+  - { offset: 0x9536D, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsSingleOperationPromiseCache newOperationHandler]', symObjAddr: 0x3AC, symBinAddr: 0xD128, symSize: 0x8 }
+  - { offset: 0x953A4, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsSingleOperationPromiseCache pendingPromise]', symObjAddr: 0x3B4, symBinAddr: 0xD130, symSize: 0x8 }
+  - { offset: 0x953DB, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsSingleOperationPromiseCache setPendingPromise:]', symObjAddr: 0x3BC, symBinAddr: 0xD138, symSize: 0xC }
+  - { offset: 0x9541C, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsSingleOperationPromiseCache .cxx_destruct]', symObjAddr: 0x3C8, symBinAddr: 0xD144, symSize: 0x30 }
+  - { offset: 0x955F2, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStore initWithSecureStorage:accessGroup:]', symObjAddr: 0x0, symBinAddr: 0xD174, symSize: 0x11C }
+  - { offset: 0x9560C, size: 0x8, addend: 0x0, symName: _kFIRInstallationsStoreUserDefaultsID, symObjAddr: 0xDF0, symBinAddr: 0x18A80, symSize: 0x0 }
+  - { offset: 0x956DA, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStore initWithSecureStorage:accessGroup:]', symObjAddr: 0x0, symBinAddr: 0xD174, symSize: 0x11C }
+  - { offset: 0x95787, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStore installationForAppID:appName:]', symObjAddr: 0x11C, symBinAddr: 0xD290, symSize: 0x1BC }
+  - { offset: 0x95824, size: 0x8, addend: 0x0, symName: '___54-[FIRInstallationsStore installationForAppID:appName:]_block_invoke', symObjAddr: 0x2D8, symBinAddr: 0xD44C, symSize: 0x88 }
+  - { offset: 0x95883, size: 0x8, addend: 0x0, symName: '___54-[FIRInstallationsStore installationForAppID:appName:]_block_invoke_2', symObjAddr: 0x360, symBinAddr: 0xD4D4, symSize: 0xA4 }
+  - { offset: 0x958E2, size: 0x8, addend: 0x0, symName: '___54-[FIRInstallationsStore installationForAppID:appName:]_block_invoke.7', symObjAddr: 0x454, symBinAddr: 0xD578, symSize: 0x78 }
+  - { offset: 0x95960, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStore saveInstallation:]', symObjAddr: 0x4CC, symBinAddr: 0xD5F0, symSize: 0x174 }
+  - { offset: 0x959E2, size: 0x8, addend: 0x0, symName: '___42-[FIRInstallationsStore saveInstallation:]_block_invoke', symObjAddr: 0x640, symBinAddr: 0xD764, symSize: 0x94 }
+  - { offset: 0x95A51, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48s, symObjAddr: 0x6D4, symBinAddr: 0xD7F8, symSize: 0x30 }
+  - { offset: 0x95A7A, size: 0x8, addend: 0x0, symName: '___42-[FIRInstallationsStore saveInstallation:]_block_invoke.10', symObjAddr: 0x734, symBinAddr: 0xD828, symSize: 0x10 }
+  - { offset: 0x95AD9, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStore removeInstallationForAppID:appName:]', symObjAddr: 0x744, symBinAddr: 0xD838, symSize: 0x130 }
+  - { offset: 0x95B5B, size: 0x8, addend: 0x0, symName: '___60-[FIRInstallationsStore removeInstallationForAppID:appName:]_block_invoke', symObjAddr: 0x874, symBinAddr: 0xD968, symSize: 0x84 }
+  - { offset: 0x95BBA, size: 0x8, addend: 0x0, symName: '___60-[FIRInstallationsStore removeInstallationForAppID:appName:]_block_invoke.12', symObjAddr: 0x8F8, symBinAddr: 0xD9EC, symSize: 0x10 }
+  - { offset: 0x95C19, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStore installationExistsForAppID:appName:]', symObjAddr: 0x908, symBinAddr: 0xD9FC, symSize: 0x13C }
+  - { offset: 0x95C80, size: 0x8, addend: 0x0, symName: '___60-[FIRInstallationsStore installationExistsForAppID:appName:]_block_invoke', symObjAddr: 0xA44, symBinAddr: 0xDB38, symSize: 0x98 }
+  - { offset: 0x95CF3, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48s56s, symObjAddr: 0xADC, symBinAddr: 0xDBD0, symSize: 0x38 }
+  - { offset: 0x95D1C, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s56s, symObjAddr: 0xB14, symBinAddr: 0xDC08, symSize: 0x38 }
+  - { offset: 0x95D3B, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStore setInstallationExists:forItemWithIdentifier:]', symObjAddr: 0xB4C, symBinAddr: 0xDC40, symSize: 0xD8 }
+  - { offset: 0x95D8E, size: 0x8, addend: 0x0, symName: '___69-[FIRInstallationsStore setInstallationExists:forItemWithIdentifier:]_block_invoke', symObjAddr: 0xC24, symBinAddr: 0xDD18, symSize: 0x6C }
+  - { offset: 0x95DF1, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStore secureStorage]', symObjAddr: 0xC90, symBinAddr: 0xDD84, symSize: 0x8 }
+  - { offset: 0x95E28, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStore accessGroup]', symObjAddr: 0xC98, symBinAddr: 0xDD8C, symSize: 0x8 }
+  - { offset: 0x95E5F, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStore queue]', symObjAddr: 0xCA0, symBinAddr: 0xDD94, symSize: 0x8 }
+  - { offset: 0x95E96, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStore userDefaults]', symObjAddr: 0xCA8, symBinAddr: 0xDD9C, symSize: 0x8 }
+  - { offset: 0x95ECD, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStore .cxx_destruct]', symObjAddr: 0xCB0, symBinAddr: 0xDDA4, symSize: 0x48 }
+  - { offset: 0x96503, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredAuthToken storageVersion]', symObjAddr: 0x0, symBinAddr: 0xDDEC, symSize: 0x8 }
+  - { offset: 0x9651D, size: 0x8, addend: 0x0, symName: _kFIRInstallationsStoredAuthTokenStatusKey, symObjAddr: 0x488, symBinAddr: 0x18BD8, symSize: 0x0 }
+  - { offset: 0x9653D, size: 0x8, addend: 0x0, symName: _kFIRInstallationsStoredAuthTokenTokenKey, symObjAddr: 0x490, symBinAddr: 0x18BE0, symSize: 0x0 }
+  - { offset: 0x96553, size: 0x8, addend: 0x0, symName: _kFIRInstallationsStoredAuthTokenExpirationDateKey, symObjAddr: 0x498, symBinAddr: 0x18BE8, symSize: 0x0 }
+  - { offset: 0x96569, size: 0x8, addend: 0x0, symName: _kFIRInstallationsStoredAuthTokenStorageVersionKey, symObjAddr: 0x4A0, symBinAddr: 0x18BF0, symSize: 0x0 }
+  - { offset: 0x9657F, size: 0x8, addend: 0x0, symName: _kFIRInstallationsStoredAuthTokenStorageVersion, symObjAddr: 0x4A8, symBinAddr: 0x15C88, symSize: 0x0 }
+  - { offset: 0x9662B, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredAuthToken storageVersion]', symObjAddr: 0x0, symBinAddr: 0xDDEC, symSize: 0x8 }
+  - { offset: 0x9665E, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredAuthToken copyWithZone:]', symObjAddr: 0x8, symBinAddr: 0xDDF4, symSize: 0xAC }
+  - { offset: 0x966B1, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredAuthToken encodeWithCoder:]', symObjAddr: 0xB4, symBinAddr: 0xDEA0, symSize: 0xCC }
+  - { offset: 0x966F4, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredAuthToken initWithCoder:]', symObjAddr: 0x180, symBinAddr: 0xDF6C, symSize: 0x13C }
+  - { offset: 0x96782, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsStoredAuthToken supportsSecureCoding]', symObjAddr: 0x2BC, symBinAddr: 0xE0A8, symSize: 0x8 }
+  - { offset: 0x967B5, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredAuthToken status]', symObjAddr: 0x2C4, symBinAddr: 0xE0B0, symSize: 0x8 }
+  - { offset: 0x967EC, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredAuthToken setStatus:]', symObjAddr: 0x2CC, symBinAddr: 0xE0B8, symSize: 0x8 }
+  - { offset: 0x96829, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredAuthToken token]', symObjAddr: 0x2D4, symBinAddr: 0xE0C0, symSize: 0xC }
+  - { offset: 0x96860, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredAuthToken setToken:]', symObjAddr: 0x2E0, symBinAddr: 0xE0CC, symSize: 0x8 }
+  - { offset: 0x9689F, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredAuthToken expirationDate]', symObjAddr: 0x2E8, symBinAddr: 0xE0D4, symSize: 0xC }
+  - { offset: 0x968D6, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredAuthToken setExpirationDate:]', symObjAddr: 0x2F4, symBinAddr: 0xE0E0, symSize: 0x8 }
+  - { offset: 0x96915, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredAuthToken .cxx_destruct]', symObjAddr: 0x2FC, symBinAddr: 0xE0E8, symSize: 0x30 }
+  - { offset: 0x969F9, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredItem storageVersion]', symObjAddr: 0x0, symBinAddr: 0xE118, symSize: 0x8 }
+  - { offset: 0x96A13, size: 0x8, addend: 0x0, symName: _kFIRInstallationsStoredItemFirebaseInstallationIDKey, symObjAddr: 0x568, symBinAddr: 0x18BF8, symSize: 0x0 }
+  - { offset: 0x96A33, size: 0x8, addend: 0x0, symName: _kFIRInstallationsStoredItemRefreshTokenKey, symObjAddr: 0x570, symBinAddr: 0x18C00, symSize: 0x0 }
+  - { offset: 0x96A49, size: 0x8, addend: 0x0, symName: _kFIRInstallationsStoredItemAuthTokenKey, symObjAddr: 0x578, symBinAddr: 0x18C08, symSize: 0x0 }
+  - { offset: 0x96A5F, size: 0x8, addend: 0x0, symName: _kFIRInstallationsStoredItemRegistrationStatusKey, symObjAddr: 0x580, symBinAddr: 0x18C10, symSize: 0x0 }
+  - { offset: 0x96A75, size: 0x8, addend: 0x0, symName: _kFIRInstallationsStoredItemIIDDefaultTokenKey, symObjAddr: 0x588, symBinAddr: 0x18C18, symSize: 0x0 }
+  - { offset: 0x96A8B, size: 0x8, addend: 0x0, symName: _kFIRInstallationsStoredItemStorageVersionKey, symObjAddr: 0x590, symBinAddr: 0x18C20, symSize: 0x0 }
+  - { offset: 0x96AA1, size: 0x8, addend: 0x0, symName: _kFIRInstallationsStoredItemStorageVersion, symObjAddr: 0x598, symBinAddr: 0x15C90, symSize: 0x0 }
+  - { offset: 0x96BF5, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredItem storageVersion]', symObjAddr: 0x0, symBinAddr: 0xE118, symSize: 0x8 }
+  - { offset: 0x96C28, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredItem encodeWithCoder:]', symObjAddr: 0x8, symBinAddr: 0xE120, symSize: 0x12C }
+  - { offset: 0x96C6B, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredItem initWithCoder:]', symObjAddr: 0x134, symBinAddr: 0xE24C, symSize: 0x1C4 }
+  - { offset: 0x96CF9, size: 0x8, addend: 0x0, symName: '+[FIRInstallationsStoredItem supportsSecureCoding]', symObjAddr: 0x2F8, symBinAddr: 0xE410, symSize: 0x8 }
+  - { offset: 0x96D2C, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredItem firebaseInstallationID]', symObjAddr: 0x300, symBinAddr: 0xE418, symSize: 0x8 }
+  - { offset: 0x96D63, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredItem setFirebaseInstallationID:]', symObjAddr: 0x308, symBinAddr: 0xE420, symSize: 0x8 }
+  - { offset: 0x96DA2, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredItem refreshToken]', symObjAddr: 0x310, symBinAddr: 0xE428, symSize: 0x8 }
+  - { offset: 0x96DD9, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredItem setRefreshToken:]', symObjAddr: 0x318, symBinAddr: 0xE430, symSize: 0x8 }
+  - { offset: 0x96E18, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredItem authToken]', symObjAddr: 0x320, symBinAddr: 0xE438, symSize: 0x8 }
+  - { offset: 0x96E4F, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredItem setAuthToken:]', symObjAddr: 0x328, symBinAddr: 0xE440, symSize: 0xC }
+  - { offset: 0x96E90, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredItem registrationStatus]', symObjAddr: 0x334, symBinAddr: 0xE44C, symSize: 0x8 }
+  - { offset: 0x96EC7, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredItem setRegistrationStatus:]', symObjAddr: 0x33C, symBinAddr: 0xE454, symSize: 0x8 }
+  - { offset: 0x96F04, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredItem IIDDefaultToken]', symObjAddr: 0x344, symBinAddr: 0xE45C, symSize: 0x8 }
+  - { offset: 0x96F3B, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredItem setIIDDefaultToken:]', symObjAddr: 0x34C, symBinAddr: 0xE464, symSize: 0xC }
+  - { offset: 0x96F7C, size: 0x8, addend: 0x0, symName: '-[FIRInstallationsStoredItem .cxx_destruct]', symObjAddr: 0x358, symBinAddr: 0xE470, symSize: 0x48 }
+...

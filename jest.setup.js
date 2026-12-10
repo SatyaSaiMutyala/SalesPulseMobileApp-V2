@@ -18,16 +18,19 @@ jest.mock('react-native-safe-area-context', () =>
 
 /* Secure storage: an in-memory stand-in for the Keychain / Keystore. */
 jest.mock('react-native-keychain', () => {
-  let stored = null;
+  // One value per `service`, as on the phone (the session, and the notifications choice).
+  const stored = new Map();
+  // No service named: the session (the tests read it that way).
+  const key = options => (options && options.service) || 'com.trustlab.salespulse365.session';
   return {
     ACCESSIBLE: {AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY: 'AfterFirstUnlockThisDeviceOnly'},
-    setGenericPassword: jest.fn(async (username, password) => {
-      stored = {username, password};
+    setGenericPassword: jest.fn(async (username, password, options) => {
+      stored.set(key(options), {username, password});
       return true;
     }),
-    getGenericPassword: jest.fn(async () => stored || false),
-    resetGenericPassword: jest.fn(async () => {
-      stored = null;
+    getGenericPassword: jest.fn(async options => stored.get(key(options)) || false),
+    resetGenericPassword: jest.fn(async options => {
+      stored.delete(key(options));
       return true;
     }),
   };

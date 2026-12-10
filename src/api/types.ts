@@ -29,7 +29,7 @@ export type FieldErrors = Record<string, string[]>;
 export type ApiError = {
   /** HTTP status, or 0 when the server could not be reached. */
   status: number;
-  /** Fixed word to act on: 'validation_failed', 'unauthenticated', 'offline', 'timeout', ... */
+  /** Fixed word to act on: 'validation_failed', 'unauthenticated', 'offline', 'server_unreachable', 'server_down', 'timeout', ... */
   code: string;
   message: string;
   errors?: FieldErrors;

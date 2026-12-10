@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import {Modal, StyleSheet, View} from 'react-native';
+import {KeyboardAvoider} from '../../components/ui/KeyboardAvoider';
 import {AppText, Button, Field} from '../../components/ui';
 import {colors, ms, s, vs} from '../../theme';
 import {digitsOnly} from './campHelpers';
@@ -27,7 +28,7 @@ export function CampPromptModal({prompt, onClose}: {prompt: CampPrompt; onClose:
 
   return (
     <Modal visible transparent animationType="fade" onRequestClose={onClose}>
-      <View style={styles.backdrop}>
+      <KeyboardAvoider style={styles.backdrop}>
         <View style={styles.box}>
           <AppText lg>{prompt.title}</AppText>
           {!!prompt.subtitle && (
@@ -72,7 +73,7 @@ export function CampPromptModal({prompt, onClose}: {prompt: CampPrompt; onClose:
             />
           </View>
         </View>
-      </View>
+      </KeyboardAvoider>
     </Modal>
   );
 }

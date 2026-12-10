@@ -11,7 +11,8 @@ import {
 } from '../../features/notifications/notificationsApi';
 import type {AppNotification} from '../../features/notifications/notificationsApi';
 import {usePagedList} from '../../hooks/usePagedList';
-import {openScreen} from '../../navigation/navigationRef';
+import {openNotification} from '../../navigation/openNotification';
+import {useAppDispatch} from '../../store/hooks';
 import {GUTTER, colors, fonts, fs, ms, s, vs} from '../../theme';
 
 /** What each kind of notification looks like. Where it leads comes from the server (`route`). */
@@ -21,6 +22,7 @@ const KINDS: Record<string, {icon: string; label: string; bubble: string; tone: 
   test: {icon: 'beaker', label: 'Test request', bubble: colors.okBg, tone: colors.ok},
   partner: {icon: 'hand-left', label: 'Partnering request', bubble: '#FBEFE2', tone: '#A4571A'},
   proposal: {icon: 'document-text', label: 'Proposal', bubble: colors.goldSoft, tone: '#8A5A00'},
+  credit: {icon: 'card', label: 'Credit limit', bubble: colors.blueBg, tone: colors.blue},
   dcr: {icon: 'document-text', label: 'Daily call report', bubble: colors.okBg, tone: colors.ok},
   bcast: {icon: 'megaphone', label: 'Broadcast', bubble: colors.goldSoft, tone: '#8A5A00'},
 };
@@ -101,6 +103,7 @@ function NotificationRow({notif, selecting, selected, onPress, onLongPress, onDe
  * several at once with "Select" (long-press a row to start), which also offers "Select all".
  */
 export function NotificationsScreen() {
+  const dispatch = useAppDispatch();
   const navigation = useNavigation<any>();
   const list = usePagedList<AppNotification>(useNotificationsInfiniteQuery as any, {per_page: 30});
   const [markRead] = useMarkNotificationReadMutation();
@@ -143,7 +146,10 @@ export function NotificationsScreen() {
     if (!notif.read) {
       markRead(notif.id);
     }
-    if (notif.route && !openScreen(notif.route)) {
+    // The record it is about: the quote, the camp, the request, the chat (navigation/openNotification).
+    if (notif.route) {
+      openNotification({route: notif.route, ref: notif.ref}, dispatch);
+    } else {
       showSnack('This notification has nothing to open.');
     }
   };

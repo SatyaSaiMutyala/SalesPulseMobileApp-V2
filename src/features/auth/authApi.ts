@@ -1,6 +1,6 @@
 import {baseApi} from '../../api/baseApi';
 import type {ApiSuccess} from '../../api/types';
-import {sessionStarted, userRefreshed} from './authSlice';
+import {passwordChanged, sessionStarted, userRefreshed} from './authSlice';
 import type {AuthUser, ChangePasswordRequest, LoginRequest, LoginResult} from './types';
 
 /** Sign-in endpoints. Server side: routes/mobile.php → Mobile\AuthController. */
@@ -62,6 +62,19 @@ export const authApi = baseApi.injectEndpoints({
 
     changePassword: build.mutation<ApiSuccess<null>, ChangePasswordRequest>({
       query: body => ({url: '/auth/change-password', method: 'POST', body}),
+      async onQueryStarted(_arg, {dispatch, getState, queryFulfilled}) {
+        try {
+          await queryFulfilled;
+          const forced = !!(getState() as unknown as {auth: {user: AuthUser | null}}).auth.user?.must_change_password;
+          dispatch(passwordChanged());
+          if (forced) {
+            // A forced change is done: drop what was refused while it was pending, then the app opens fresh.
+            dispatch(baseApi.util.resetApiState());
+          }
+        } catch {
+          // The snackbar has already said why.
+        }
+      },
     }),
   }),
 });

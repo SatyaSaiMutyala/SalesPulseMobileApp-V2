@@ -67,6 +67,11 @@ export const notificationsApi = baseApi.injectEndpoints({
       query: body => ({url: '/devices', method: 'POST', body}),
       extraOptions: {silent: true},
     }),
+
+    /** Tells the server to stop pushing to this phone (More → Notifications on this phone: off). */
+    forgetDevice: build.mutation<ApiSuccess<null>, {token: string}>({
+      query: body => ({url: '/devices', method: 'DELETE', body}),
+    }),
   }),
 });
 
@@ -78,4 +83,5 @@ export const {
   useDeleteNotificationMutation,
   useDeleteNotificationsMutation,
   useRegisterDeviceMutation,
+  useForgetDeviceMutation,
 } = notificationsApi;

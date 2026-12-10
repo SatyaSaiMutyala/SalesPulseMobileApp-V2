@@ -1,0 +1,66 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/venkatacherukuri/Library/Developer/Xcode/DerivedData/SalesPulse-gthmhujjxayieyacekjalqysxvjt/Build/Intermediates.noindex/ArchiveIntermediates/SalesPulse/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/BVLinearGradient.framework/BVLinearGradient'
+relocations:
+  - { offset: 0x6C417, size: 0x8, addend: 0x0, symName: _BVLinearGradientVersionString, symObjAddr: 0x0, symBinAddr: 0x59F0, symSize: 0x0 }
+  - { offset: 0x6C44C, size: 0x8, addend: 0x0, symName: _BVLinearGradientVersionNumber, symObjAddr: 0x30, symBinAddr: 0x5A20, symSize: 0x0 }
+  - { offset: 0x6C489, size: 0x8, addend: 0x0, symName: '+[BVLinearGradient layerClass]', symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0xC }
+  - { offset: 0x6C516, size: 0x8, addend: 0x0, symName: '+[BVLinearGradient layerClass]', symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0xC }
+  - { offset: 0x6C549, size: 0x8, addend: 0x0, symName: '-[BVLinearGradient gradientLayer]', symObjAddr: 0xC, symBinAddr: 0x400C, symSize: 0x4 }
+  - { offset: 0x6C57E, size: 0x8, addend: 0x0, symName: '-[BVLinearGradient colors]', symObjAddr: 0x10, symBinAddr: 0x4010, symSize: 0x44 }
+  - { offset: 0x6C5B5, size: 0x8, addend: 0x0, symName: '-[BVLinearGradient setColors:]', symObjAddr: 0x54, symBinAddr: 0x4054, symSize: 0x1BC }
+  - { offset: 0x6C627, size: 0x8, addend: 0x0, symName: '-[BVLinearGradient startPoint]', symObjAddr: 0x210, symBinAddr: 0x4210, symSize: 0x4C }
+  - { offset: 0x6C65E, size: 0x8, addend: 0x0, symName: '-[BVLinearGradient setStartPoint:]', symObjAddr: 0x25C, symBinAddr: 0x425C, symSize: 0x48 }
+  - { offset: 0x6C69D, size: 0x8, addend: 0x0, symName: '-[BVLinearGradient endPoint]', symObjAddr: 0x2A4, symBinAddr: 0x42A4, symSize: 0x4C }
+  - { offset: 0x6C6D4, size: 0x8, addend: 0x0, symName: '-[BVLinearGradient setEndPoint:]', symObjAddr: 0x2F0, symBinAddr: 0x42F0, symSize: 0x48 }
+  - { offset: 0x6C713, size: 0x8, addend: 0x0, symName: '-[BVLinearGradient locations]', symObjAddr: 0x338, symBinAddr: 0x4338, symSize: 0x44 }
+  - { offset: 0x6C74A, size: 0x8, addend: 0x0, symName: '-[BVLinearGradient setLocations:]', symObjAddr: 0x37C, symBinAddr: 0x437C, symSize: 0x50 }
+  - { offset: 0x6C78D, size: 0x8, addend: 0x0, symName: '-[BVLinearGradient useAngle]', symObjAddr: 0x3CC, symBinAddr: 0x43CC, symSize: 0x3C }
+  - { offset: 0x6C7C4, size: 0x8, addend: 0x0, symName: '-[BVLinearGradient setUseAngle:]', symObjAddr: 0x408, symBinAddr: 0x4408, symSize: 0x38 }
+  - { offset: 0x6C807, size: 0x8, addend: 0x0, symName: '-[BVLinearGradient angleCenter]', symObjAddr: 0x440, symBinAddr: 0x4440, symSize: 0x4C }
+  - { offset: 0x6C83E, size: 0x8, addend: 0x0, symName: '-[BVLinearGradient setAngleCenter:]', symObjAddr: 0x48C, symBinAddr: 0x448C, symSize: 0x48 }
+  - { offset: 0x6C87D, size: 0x8, addend: 0x0, symName: '-[BVLinearGradient angle]', symObjAddr: 0x4D4, symBinAddr: 0x44D4, symSize: 0x44 }
+  - { offset: 0x6C8B4, size: 0x8, addend: 0x0, symName: '-[BVLinearGradient setAngle:]', symObjAddr: 0x518, symBinAddr: 0x4518, symSize: 0x40 }
+  - { offset: 0x6C9F5, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientLayer init]', symObjAddr: 0x0, symBinAddr: 0x4558, symSize: 0xAC }
+  - { offset: 0x6CB0B, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientLayer init]', symObjAddr: 0x0, symBinAddr: 0x4558, symSize: 0xAC }
+  - { offset: 0x6CB42, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientLayer setColors:]', symObjAddr: 0xAC, symBinAddr: 0x4604, symSize: 0x34 }
+  - { offset: 0x6CB85, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientLayer setLocations:]', symObjAddr: 0xE0, symBinAddr: 0x4638, symSize: 0x34 }
+  - { offset: 0x6CBC8, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientLayer setStartPoint:]', symObjAddr: 0x114, symBinAddr: 0x466C, symSize: 0x14 }
+  - { offset: 0x6CC09, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientLayer setEndPoint:]', symObjAddr: 0x128, symBinAddr: 0x4680, symSize: 0x14 }
+  - { offset: 0x6CC4A, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientLayer display]', symObjAddr: 0x13C, symBinAddr: 0x4694, symSize: 0x210 }
+  - { offset: 0x6CD0B, size: 0x8, addend: 0x0, symName: '___32-[BVLinearGradientLayer display]_block_invoke', symObjAddr: 0x34C, symBinAddr: 0x48A4, symSize: 0x2C }
+  - { offset: 0x6CD5A, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s, symObjAddr: 0x378, symBinAddr: 0x48D0, symSize: 0x8 }
+  - { offset: 0x6CD81, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s, symObjAddr: 0x380, symBinAddr: 0x48D8, symSize: 0x8 }
+  - { offset: 0x6CDA0, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientLayer setUseAngle:]', symObjAddr: 0x388, symBinAddr: 0x48E0, symSize: 0x10 }
+  - { offset: 0x6CDDD, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientLayer setAngleCenter:]', symObjAddr: 0x398, symBinAddr: 0x48F0, symSize: 0x14 }
+  - { offset: 0x6CE1E, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientLayer setAngle:]', symObjAddr: 0x3AC, symBinAddr: 0x4904, symSize: 0x10 }
+  - { offset: 0x6CE5E, size: 0x8, addend: 0x0, symName: '+[BVLinearGradientLayer getStartCornerToIntersectFromAngle:AndSize:]', symObjAddr: 0x3BC, symBinAddr: 0x4914, symSize: 0x64 }
+  - { offset: 0x6CED1, size: 0x8, addend: 0x0, symName: '+[BVLinearGradientLayer getHorizontalOrVerticalStartPointFromAngle:AndSize:]', symObjAddr: 0x420, symBinAddr: 0x4978, symSize: 0x70 }
+  - { offset: 0x6CF44, size: 0x8, addend: 0x0, symName: '+[BVLinearGradientLayer getGradientStartPointFromAngle:AndSize:]', symObjAddr: 0x490, symBinAddr: 0x49E8, symSize: 0xF8 }
+  - { offset: 0x6CFF3, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientLayer drawInContext:]', symObjAddr: 0x588, symBinAddr: 0x4AE0, symSize: 0x428 }
+  - { offset: 0x6D2A2, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientLayer colors]', symObjAddr: 0x9B0, symBinAddr: 0x4F08, symSize: 0x10 }
+  - { offset: 0x6D2D9, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientLayer locations]', symObjAddr: 0x9C0, symBinAddr: 0x4F18, symSize: 0x10 }
+  - { offset: 0x6D310, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientLayer startPoint]', symObjAddr: 0x9D0, symBinAddr: 0x4F28, symSize: 0x14 }
+  - { offset: 0x6D345, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientLayer endPoint]', symObjAddr: 0x9E4, symBinAddr: 0x4F3C, symSize: 0x14 }
+  - { offset: 0x6D37A, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientLayer useAngle]', symObjAddr: 0x9F8, symBinAddr: 0x4F50, symSize: 0x10 }
+  - { offset: 0x6D3B1, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientLayer angleCenter]', symObjAddr: 0xA08, symBinAddr: 0x4F60, symSize: 0x14 }
+  - { offset: 0x6D3E6, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientLayer angle]', symObjAddr: 0xA1C, symBinAddr: 0x4F74, symSize: 0x10 }
+  - { offset: 0x6D41B, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientLayer .cxx_destruct]', symObjAddr: 0xA2C, symBinAddr: 0x4F84, symSize: 0x40 }
+  - { offset: 0x6D5B0, size: 0x8, addend: 0x0, symName: '+[BVLinearGradientManager moduleName]', symObjAddr: 0x0, symBinAddr: 0x4FC4, symSize: 0xC }
+  - { offset: 0x6D5E1, size: 0x8, addend: 0x0, symName: '+[BVLinearGradientManager moduleName]', symObjAddr: 0x0, symBinAddr: 0x4FC4, symSize: 0xC }
+  - { offset: 0x6D614, size: 0x8, addend: 0x0, symName: '+[BVLinearGradientManager load]', symObjAddr: 0xC, symBinAddr: 0x4FD0, symSize: 0x4 }
+  - { offset: 0x6D648, size: 0x8, addend: 0x0, symName: '+[BVLinearGradientManager load]', symObjAddr: 0xC, symBinAddr: 0x4FD0, symSize: 0x4 }
+  - { offset: 0x6D67D, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientManager view]', symObjAddr: 0x10, symBinAddr: 0x4FD4, symSize: 0x1C }
+  - { offset: 0x6D6BE, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientManager methodQueue]', symObjAddr: 0x2C, symBinAddr: 0x4FF0, symSize: 0xC }
+  - { offset: 0x6D6F4, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientManager methodQueue]', symObjAddr: 0x2C, symBinAddr: 0x4FF0, symSize: 0xC }
+  - { offset: 0x6D706, size: 0x8, addend: 0x0, symName: '+[BVLinearGradientManager propConfig_colors]', symObjAddr: 0x38, symBinAddr: 0x4FFC, symSize: 0xC }
+  - { offset: 0x6D739, size: 0x8, addend: 0x0, symName: '+[BVLinearGradientManager propConfig_startPoint]', symObjAddr: 0x44, symBinAddr: 0x5008, symSize: 0xC }
+  - { offset: 0x6D76C, size: 0x8, addend: 0x0, symName: '+[BVLinearGradientManager propConfig_endPoint]', symObjAddr: 0x50, symBinAddr: 0x5014, symSize: 0xC }
+  - { offset: 0x6D79F, size: 0x8, addend: 0x0, symName: '+[BVLinearGradientManager propConfig_locations]', symObjAddr: 0x5C, symBinAddr: 0x5020, symSize: 0xC }
+  - { offset: 0x6D7D2, size: 0x8, addend: 0x0, symName: '+[BVLinearGradientManager propConfig_useAngle]', symObjAddr: 0x68, symBinAddr: 0x502C, symSize: 0xC }
+  - { offset: 0x6D805, size: 0x8, addend: 0x0, symName: '+[BVLinearGradientManager propConfig_angleCenter]', symObjAddr: 0x74, symBinAddr: 0x5038, symSize: 0xC }
+  - { offset: 0x6D838, size: 0x8, addend: 0x0, symName: '+[BVLinearGradientManager propConfig_angle]', symObjAddr: 0x80, symBinAddr: 0x5044, symSize: 0xC }
+  - { offset: 0x6D86B, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientManager bridge]', symObjAddr: 0x8C, symBinAddr: 0x5050, symSize: 0x20 }
+  - { offset: 0x6D8A2, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientManager setBridge:]', symObjAddr: 0xAC, symBinAddr: 0x5070, symSize: 0x14 }
+  - { offset: 0x6D8E3, size: 0x8, addend: 0x0, symName: '-[BVLinearGradientManager .cxx_destruct]', symObjAddr: 0xC0, symBinAddr: 0x5084, symSize: 0x10 }
+...

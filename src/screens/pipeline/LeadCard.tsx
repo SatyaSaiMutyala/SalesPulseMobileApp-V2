@@ -1,6 +1,7 @@
 import React from 'react';
 import {StyleSheet, View} from 'react-native';
 import {AppText, Card, Pill} from '../../components/ui';
+import {OppReadyTag} from './OpportunityRecordSheet';
 import {ms, vs} from '../../theme';
 import {
   HEALTH_LABEL,
@@ -44,6 +45,10 @@ export function LeadCard({lead, onPress}: {lead: any; onPress: () => void}) {
             </AppText>
           ) : null}
         </AppText>
+        {/* My Opportunities: how many of the opportunity record's rules are met, as the website's list. */}
+        {lead.st === 'opp' && !!lead.opp_rules && !readyToMove(lead) && (
+          <OppReadyTag met={lead.opp_ready || 0} total={lead.opp_rules} />
+        )}
         {readyToMove(lead) && <Pill label="Ready to move" tone="ok" />}
       </View>
       {nextActionOverdue(lead) && (

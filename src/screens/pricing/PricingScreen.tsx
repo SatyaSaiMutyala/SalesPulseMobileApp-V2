@@ -99,7 +99,7 @@ export function PricingScreen() {
         <Kpi
           label="Awaiting decision"
           value={String(countOf('Pending'))}
-          sub="with management"
+          sub="with the approvers"
           tint={1}
           onPress={() => setStatus('Pending')}
         />

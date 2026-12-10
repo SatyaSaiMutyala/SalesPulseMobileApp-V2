@@ -1,0 +1,168 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/venkatacherukuri/Library/Developer/Xcode/DerivedData/SalesPulse-gthmhujjxayieyacekjalqysxvjt/Build/Intermediates.noindex/ArchiveIntermediates/SalesPulse/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/GULNetwork_C3A8488093964DC_PackageProduct.framework/GULNetwork_C3A8488093964DC_PackageProduct'
+relocations:
+  - { offset: 0x43925, size: 0x8, addend: 0x0, symName: _GoogleUtilities_GoogleUtilities_Network_SWIFTPM_MODULE_BUNDLE, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x2C4 }
+  - { offset: 0x43933, size: 0x8, addend: 0x0, symName: _GoogleUtilities_GoogleUtilities_Network_SWIFTPM_MODULE_BUNDLE, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x2C4 }
+  - { offset: 0x439EF, size: 0x8, addend: 0x0, symName: '-[GULMutableDictionary init]', symObjAddr: 0x0, symBinAddr: 0x42C4, symSize: 0x88 }
+  - { offset: 0x43B4B, size: 0x8, addend: 0x0, symName: '-[GULMutableDictionary init]', symObjAddr: 0x0, symBinAddr: 0x42C4, symSize: 0x88 }
+  - { offset: 0x43BB9, size: 0x8, addend: 0x0, symName: '-[GULMutableDictionary description]', symObjAddr: 0x88, symBinAddr: 0x434C, symSize: 0xB4 }
+  - { offset: 0x43C42, size: 0x8, addend: 0x0, symName: ___Block_byref_object_copy_, symObjAddr: 0x13C, symBinAddr: 0x4400, symSize: 0x10 }
+  - { offset: 0x43C67, size: 0x8, addend: 0x0, symName: ___Block_byref_object_dispose_, symObjAddr: 0x14C, symBinAddr: 0x4410, symSize: 0x8 }
+  - { offset: 0x43C86, size: 0x8, addend: 0x0, symName: '___35-[GULMutableDictionary description]_block_invoke', symObjAddr: 0x154, symBinAddr: 0x4418, symSize: 0x44 }
+  - { offset: 0x43CD5, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40r, symObjAddr: 0x198, symBinAddr: 0x445C, symSize: 0x34 }
+  - { offset: 0x43CFE, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40r, symObjAddr: 0x1CC, symBinAddr: 0x4490, symSize: 0x2C }
+  - { offset: 0x43D1D, size: 0x8, addend: 0x0, symName: '-[GULMutableDictionary objectForKey:]', symObjAddr: 0x1F8, symBinAddr: 0x44BC, symSize: 0xF8 }
+  - { offset: 0x43D96, size: 0x8, addend: 0x0, symName: '___37-[GULMutableDictionary objectForKey:]_block_invoke', symObjAddr: 0x2F0, symBinAddr: 0x45B4, symSize: 0x44 }
+  - { offset: 0x43DF5, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48r, symObjAddr: 0x334, symBinAddr: 0x45F8, symSize: 0x3C }
+  - { offset: 0x43E1E, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48r, symObjAddr: 0x370, symBinAddr: 0x4634, symSize: 0x34 }
+  - { offset: 0x43E3D, size: 0x8, addend: 0x0, symName: '-[GULMutableDictionary setObject:forKey:]', symObjAddr: 0x3A4, symBinAddr: 0x4668, symSize: 0x12C }
+  - { offset: 0x43EF4, size: 0x8, addend: 0x0, symName: _GULMutableDictionaryCopyKey, symObjAddr: 0x59C, symBinAddr: 0x4860, symSize: 0x44 }
+  - { offset: 0x43F68, size: 0x8, addend: 0x0, symName: _GULMutableDictionaryLogIgnoredWrite, symObjAddr: 0x4D0, symBinAddr: 0x4794, symSize: 0xCC }
+  - { offset: 0x44044, size: 0x8, addend: 0x0, symName: '___41-[GULMutableDictionary setObject:forKey:]_block_invoke', symObjAddr: 0x5E0, symBinAddr: 0x48A4, symSize: 0x14 }
+  - { offset: 0x440A3, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48s, symObjAddr: 0x5F4, symBinAddr: 0x48B8, symSize: 0x30 }
+  - { offset: 0x440CC, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s, symObjAddr: 0x624, symBinAddr: 0x48E8, symSize: 0x30 }
+  - { offset: 0x440EB, size: 0x8, addend: 0x0, symName: '-[GULMutableDictionary removeObjectForKey:]', symObjAddr: 0x654, symBinAddr: 0x4918, symSize: 0xB8 }
+  - { offset: 0x44165, size: 0x8, addend: 0x0, symName: '___43-[GULMutableDictionary removeObjectForKey:]_block_invoke', symObjAddr: 0x70C, symBinAddr: 0x49D0, symSize: 0xC }
+  - { offset: 0x441B4, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s, symObjAddr: 0x718, symBinAddr: 0x49DC, symSize: 0x28 }
+  - { offset: 0x441DD, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s, symObjAddr: 0x740, symBinAddr: 0x4A04, symSize: 0x28 }
+  - { offset: 0x441FC, size: 0x8, addend: 0x0, symName: '-[GULMutableDictionary removeAllObjects]', symObjAddr: 0x768, symBinAddr: 0x4A2C, symSize: 0x58 }
+  - { offset: 0x44245, size: 0x8, addend: 0x0, symName: '___40-[GULMutableDictionary removeAllObjects]_block_invoke', symObjAddr: 0x7C0, symBinAddr: 0x4A84, symSize: 0xC }
+  - { offset: 0x44284, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s, symObjAddr: 0x7CC, symBinAddr: 0x4A90, symSize: 0x8 }
+  - { offset: 0x442AB, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s, symObjAddr: 0x7D4, symBinAddr: 0x4A98, symSize: 0x8 }
+  - { offset: 0x442CA, size: 0x8, addend: 0x0, symName: '-[GULMutableDictionary count]', symObjAddr: 0x7DC, symBinAddr: 0x4AA0, symSize: 0x8C }
+  - { offset: 0x4432B, size: 0x8, addend: 0x0, symName: '___29-[GULMutableDictionary count]_block_invoke', symObjAddr: 0x868, symBinAddr: 0x4B2C, symSize: 0x34 }
+  - { offset: 0x4437A, size: 0x8, addend: 0x0, symName: '-[GULMutableDictionary objectForKeyedSubscript:]', symObjAddr: 0x89C, symBinAddr: 0x4B60, symSize: 0xF8 }
+  - { offset: 0x443F3, size: 0x8, addend: 0x0, symName: '___48-[GULMutableDictionary objectForKeyedSubscript:]_block_invoke', symObjAddr: 0x994, symBinAddr: 0x4C58, symSize: 0x44 }
+  - { offset: 0x44452, size: 0x8, addend: 0x0, symName: '-[GULMutableDictionary setObject:forKeyedSubscript:]', symObjAddr: 0x9D8, symBinAddr: 0x4C9C, symSize: 0xF4 }
+  - { offset: 0x44509, size: 0x8, addend: 0x0, symName: '___52-[GULMutableDictionary setObject:forKeyedSubscript:]_block_invoke', symObjAddr: 0xACC, symBinAddr: 0x4D90, symSize: 0x10 }
+  - { offset: 0x44568, size: 0x8, addend: 0x0, symName: '-[GULMutableDictionary dictionary]', symObjAddr: 0xADC, symBinAddr: 0x4DA0, symSize: 0xB4 }
+  - { offset: 0x445C9, size: 0x8, addend: 0x0, symName: '___34-[GULMutableDictionary dictionary]_block_invoke', symObjAddr: 0xB90, symBinAddr: 0x4E54, symSize: 0x3C }
+  - { offset: 0x44618, size: 0x8, addend: 0x0, symName: '-[GULMutableDictionary .cxx_destruct]', symObjAddr: 0xBCC, symBinAddr: 0x4E90, symSize: 0x30 }
+  - { offset: 0x44BE0, size: 0x8, addend: 0x0, symName: '-[GULNetwork init]', symObjAddr: 0x0, symBinAddr: 0x4EC0, symSize: 0x10 }
+  - { offset: 0x44E1A, size: 0x8, addend: 0x0, symName: '-[GULNetwork init]', symObjAddr: 0x0, symBinAddr: 0x4EC0, symSize: 0x10 }
+  - { offset: 0x44E51, size: 0x8, addend: 0x0, symName: '-[GULNetwork initWithReachabilityHost:]', symObjAddr: 0x10, symBinAddr: 0x4ED0, symSize: 0xE8 }
+  - { offset: 0x44E98, size: 0x8, addend: 0x0, symName: '-[GULNetwork dealloc]', symObjAddr: 0xF8, symBinAddr: 0x4FB8, symSize: 0x54 }
+  - { offset: 0x44ECB, size: 0x8, addend: 0x0, symName: '+[GULNetwork handleEventsForBackgroundURLSessionID:completionHandler:]', symObjAddr: 0x14C, symBinAddr: 0x500C, symSize: 0xC }
+  - { offset: 0x44F16, size: 0x8, addend: 0x0, symName: '-[GULNetwork postURL:payload:queue:usingBackgroundSession:completionHandler:]', symObjAddr: 0x158, symBinAddr: 0x5018, symSize: 0x18 }
+  - { offset: 0x44F99, size: 0x8, addend: 0x0, symName: '-[GULNetwork postURL:headers:payload:queue:usingBackgroundSession:completionHandler:]', symObjAddr: 0x170, symBinAddr: 0x5030, symSize: 0x418 }
+  - { offset: 0x450BE, size: 0x8, addend: 0x0, symName: '___85-[GULNetwork postURL:headers:payload:queue:usingBackgroundSession:completionHandler:]_block_invoke', symObjAddr: 0x588, symBinAddr: 0x5448, symSize: 0x18C }
+  - { offset: 0x4523C, size: 0x8, addend: 0x0, symName: '___85-[GULNetwork postURL:headers:payload:queue:usingBackgroundSession:completionHandler:]_block_invoke_2', symObjAddr: 0x714, symBinAddr: 0x55D4, symSize: 0x54 }
+  - { offset: 0x452D3, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48s56s64s72b, symObjAddr: 0x768, symBinAddr: 0x5628, symSize: 0x54 }
+  - { offset: 0x452FC, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s56s64s72s, symObjAddr: 0x7BC, symBinAddr: 0x567C, symSize: 0x48 }
+  - { offset: 0x4531B, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40b48w, symObjAddr: 0x804, symBinAddr: 0x56C4, symSize: 0x40 }
+  - { offset: 0x45344, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48w, symObjAddr: 0x844, symBinAddr: 0x5704, symSize: 0x30 }
+  - { offset: 0x45363, size: 0x8, addend: 0x0, symName: '-[GULNetwork getURL:headers:queue:usingBackgroundSession:completionHandler:]', symObjAddr: 0x874, symBinAddr: 0x5734, symSize: 0x2C0 }
+  - { offset: 0x4543A, size: 0x8, addend: 0x0, symName: '___76-[GULNetwork getURL:headers:queue:usingBackgroundSession:completionHandler:]_block_invoke', symObjAddr: 0xB34, symBinAddr: 0x59F4, symSize: 0x18C }
+  - { offset: 0x45536, size: 0x8, addend: 0x0, symName: '___76-[GULNetwork getURL:headers:queue:usingBackgroundSession:completionHandler:]_block_invoke_2', symObjAddr: 0xCC0, symBinAddr: 0x5B80, symSize: 0x54 }
+  - { offset: 0x455CD, size: 0x8, addend: 0x0, symName: '-[GULNetwork hasUploadInProgress]', symObjAddr: 0xD14, symBinAddr: 0x5BD4, symSize: 0x20 }
+  - { offset: 0x45605, size: 0x8, addend: 0x0, symName: '-[GULNetwork reachability:statusChanged:]', symObjAddr: 0xD34, symBinAddr: 0x5BF4, symSize: 0x3C }
+  - { offset: 0x45657, size: 0x8, addend: 0x0, symName: '-[GULNetwork setLoggerDelegate:]', symObjAddr: 0xD70, symBinAddr: 0x5C30, symSize: 0xF4 }
+  - { offset: 0x456E9, size: 0x8, addend: 0x0, symName: '-[GULNetwork handleErrorWithCode:queue:withHandler:]', symObjAddr: 0xE64, symBinAddr: 0x5D24, symSize: 0x20C }
+  - { offset: 0x457C5, size: 0x8, addend: 0x0, symName: '___52-[GULNetwork handleErrorWithCode:queue:withHandler:]_block_invoke', symObjAddr: 0x1070, symBinAddr: 0x5F30, symSize: 0x18 }
+  - { offset: 0x4582D, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40b, symObjAddr: 0x1088, symBinAddr: 0x5F48, symSize: 0x34 }
+  - { offset: 0x45918, size: 0x8, addend: 0x0, symName: '-[GULNetwork GULNetwork_logWithLevel:messageCode:message:contexts:]', symObjAddr: 0x10E4, symBinAddr: 0x5F7C, symSize: 0x3B8 }
+  - { offset: 0x45ABC, size: 0x8, addend: 0x0, symName: '-[GULNetwork GULNetwork_logWithLevel:messageCode:message:contexts:].cold.1', symObjAddr: 0x1858, symBinAddr: 0x9238, symSize: 0x14 }
+  - { offset: 0x45AD8, size: 0x8, addend: 0x0, symName: '-[GULNetwork GULNetwork_logWithLevel:messageCode:message:contexts:].cold.1', symObjAddr: 0x1858, symBinAddr: 0x9238, symSize: 0x14 }
+  - { offset: 0x45AEE, size: 0x8, addend: 0x0, symName: '-[GULNetwork GULNetwork_logWithLevel:messageCode:message:contexts:].cold.1', symObjAddr: 0x1858, symBinAddr: 0x9238, symSize: 0x14 }
+  - { offset: 0x45B04, size: 0x8, addend: 0x0, symName: '-[GULNetwork GULNetwork_logWithLevel:messageCode:message:contexts:].cold.1', symObjAddr: 0x1858, symBinAddr: 0x9238, symSize: 0x14 }
+  - { offset: 0x45B19, size: 0x8, addend: 0x0, symName: '-[GULNetwork GULNetwork_logWithLevel:messageCode:message:context:]', symObjAddr: 0x149C, symBinAddr: 0x6334, symSize: 0x12C }
+  - { offset: 0x45BA2, size: 0x8, addend: 0x0, symName: '-[GULNetwork GULNetwork_logWithLevel:messageCode:message:]', symObjAddr: 0x15C8, symBinAddr: 0x6460, symSize: 0xA0 }
+  - { offset: 0x45C09, size: 0x8, addend: 0x0, symName: '-[GULNetwork isNetworkConnected]', symObjAddr: 0x1668, symBinAddr: 0x6500, symSize: 0x8 }
+  - { offset: 0x45C40, size: 0x8, addend: 0x0, symName: '-[GULNetwork reachabilityDelegate]', symObjAddr: 0x1670, symBinAddr: 0x6508, symSize: 0x18 }
+  - { offset: 0x45C77, size: 0x8, addend: 0x0, symName: '-[GULNetwork setReachabilityDelegate:]', symObjAddr: 0x1688, symBinAddr: 0x6520, symSize: 0xC }
+  - { offset: 0x45CB8, size: 0x8, addend: 0x0, symName: '-[GULNetwork loggerDelegate]', symObjAddr: 0x1694, symBinAddr: 0x652C, symSize: 0x18 }
+  - { offset: 0x45CEF, size: 0x8, addend: 0x0, symName: '-[GULNetwork isDebugModeEnabled]', symObjAddr: 0x16AC, symBinAddr: 0x6544, symSize: 0x8 }
+  - { offset: 0x45D26, size: 0x8, addend: 0x0, symName: '-[GULNetwork setIsDebugModeEnabled:]', symObjAddr: 0x16B4, symBinAddr: 0x654C, symSize: 0x8 }
+  - { offset: 0x45D61, size: 0x8, addend: 0x0, symName: '-[GULNetwork timeoutInterval]', symObjAddr: 0x16BC, symBinAddr: 0x6554, symSize: 0x8 }
+  - { offset: 0x45D96, size: 0x8, addend: 0x0, symName: '-[GULNetwork setTimeoutInterval:]', symObjAddr: 0x16C4, symBinAddr: 0x655C, symSize: 0x8 }
+  - { offset: 0x45DD4, size: 0x8, addend: 0x0, symName: '-[GULNetwork .cxx_destruct]', symObjAddr: 0x16CC, symBinAddr: 0x6564, symSize: 0x40 }
+  - { offset: 0x45E07, size: 0x8, addend: 0x0, symName: ___GULLogLevelDescriptionFromLogLevel_block_invoke, symObjAddr: 0x170C, symBinAddr: 0x65A4, symSize: 0x14C }
+  - { offset: 0x462E1, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSessionWeakHolder session]', symObjAddr: 0x0, symBinAddr: 0x66F0, symSize: 0x18 }
+  - { offset: 0x462EF, size: 0x8, addend: 0x0, symName: '+[GULNetworkURLSession sessionIDToFetcherMap]', symObjAddr: 0x1E88, symBinAddr: 0x8540, symSize: 0x30 }
+  - { offset: 0x4631B, size: 0x8, addend: 0x0, symName: _sessionIDToFetcherMap.sessionIDToFetcherMap, symObjAddr: 0x10FE8, symBinAddr: 0x12DF8, symSize: 0x0 }
+  - { offset: 0x46332, size: 0x8, addend: 0x0, symName: _sessionIDToFetcherMap.sessionMapOnceToken, symObjAddr: 0x10FF0, symBinAddr: 0x12E00, symSize: 0x0 }
+  - { offset: 0x46379, size: 0x8, addend: 0x0, symName: '+[GULNetworkURLSession sessionIDToFetcherMapReadWriteLock]', symObjAddr: 0x1EE8, symBinAddr: 0x85A0, symSize: 0x30 }
+  - { offset: 0x463A5, size: 0x8, addend: 0x0, symName: _sessionIDToFetcherMapReadWriteLock.lock, symObjAddr: 0x10FF8, symBinAddr: 0x12E08, symSize: 0x0 }
+  - { offset: 0x463BC, size: 0x8, addend: 0x0, symName: _sessionIDToFetcherMapReadWriteLock.onceToken, symObjAddr: 0x11000, symBinAddr: 0x12E10, symSize: 0x0 }
+  - { offset: 0x463FC, size: 0x8, addend: 0x0, symName: '+[GULNetworkURLSession sessionIDToSystemCompletionHandlerDictionary]', symObjAddr: 0x1F48, symBinAddr: 0x8600, symSize: 0x30 }
+  - { offset: 0x46428, size: 0x8, addend: 0x0, symName: _sessionIDToSystemCompletionHandlerDictionary.systemCompletionHandlers, symObjAddr: 0x11008, symBinAddr: 0x12E18, symSize: 0x0 }
+  - { offset: 0x4643F, size: 0x8, addend: 0x0, symName: _sessionIDToSystemCompletionHandlerDictionary.systemCompletionHandlerOnceToken, symObjAddr: 0x11010, symBinAddr: 0x12E20, symSize: 0x0 }
+  - { offset: 0x4649C, size: 0x8, addend: 0x0, symName: _kGULSessionTrackerKey, symObjAddr: 0x5AF0, symBinAddr: 0x12C58, symSize: 0x0 }
+  - { offset: 0x466C0, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSessionWeakHolder session]', symObjAddr: 0x0, symBinAddr: 0x66F0, symSize: 0x18 }
+  - { offset: 0x466F7, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSessionWeakHolder setSession:]', symObjAddr: 0x18, symBinAddr: 0x6708, symSize: 0xC }
+  - { offset: 0x46738, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSessionWeakHolder .cxx_destruct]', symObjAddr: 0x24, symBinAddr: 0x6714, symSize: 0x8 }
+  - { offset: 0x4676B, size: 0x8, addend: 0x0, symName: '-[GULSessionDeallocTracker initWithSessionID:holder:]', symObjAddr: 0x2C, symBinAddr: 0x671C, symSize: 0xC4 }
+  - { offset: 0x467E3, size: 0x8, addend: 0x0, symName: '-[GULSessionDeallocTracker initWithSessionID:holder:].cold.1', symObjAddr: 0x2B80, symBinAddr: 0x924C, symSize: 0x7C }
+  - { offset: 0x467FB, size: 0x8, addend: 0x0, symName: '-[GULSessionDeallocTracker dealloc]', symObjAddr: 0xF0, symBinAddr: 0x67E0, symSize: 0xF4 }
+  - { offset: 0x4683E, size: 0x8, addend: 0x0, symName: '-[GULSessionDeallocTracker sessionID]', symObjAddr: 0x1E4, symBinAddr: 0x68D4, symSize: 0x8 }
+  - { offset: 0x46875, size: 0x8, addend: 0x0, symName: '-[GULSessionDeallocTracker setSessionID:]', symObjAddr: 0x1EC, symBinAddr: 0x68DC, symSize: 0x8 }
+  - { offset: 0x468B4, size: 0x8, addend: 0x0, symName: '-[GULSessionDeallocTracker holder]', symObjAddr: 0x1F4, symBinAddr: 0x68E4, symSize: 0x8 }
+  - { offset: 0x468EB, size: 0x8, addend: 0x0, symName: '-[GULSessionDeallocTracker setHolder:]', symObjAddr: 0x1FC, symBinAddr: 0x68EC, symSize: 0xC }
+  - { offset: 0x4692C, size: 0x8, addend: 0x0, symName: '-[GULSessionDeallocTracker .cxx_destruct]', symObjAddr: 0x208, symBinAddr: 0x68F8, symSize: 0x30 }
+  - { offset: 0x4695F, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession initWithNetworkLoggerDelegate:]', symObjAddr: 0x238, symBinAddr: 0x6928, symSize: 0x1DC }
+  - { offset: 0x46A27, size: 0x8, addend: 0x0, symName: '+[GULNetworkURLSession handleEventsForBackgroundURLSessionID:completionHandler:]', symObjAddr: 0x414, symBinAddr: 0x6B04, symSize: 0x118 }
+  - { offset: 0x46AD7, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession sessionIDFromAsyncPOSTRequest:completionHandler:]', symObjAddr: 0x52C, symBinAddr: 0x6C1C, symSize: 0x40C }
+  - { offset: 0x46BAD, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession sessionIDFromAsyncGETRequest:completionHandler:]', symObjAddr: 0x938, symBinAddr: 0x7028, symSize: 0x27C }
+  - { offset: 0x46C43, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession URLSession:dataTask:didReceiveData:]', symObjAddr: 0xBB4, symBinAddr: 0x72A4, symSize: 0xE8 }
+  - { offset: 0x46CC2, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession URLSession:downloadTask:didFinishDownloadingToURL:]', symObjAddr: 0xC9C, symBinAddr: 0x738C, symSize: 0x144 }
+  - { offset: 0x46D32, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession URLSessionDidFinishEventsForBackgroundURLSession:]', symObjAddr: 0xDE0, symBinAddr: 0x74D0, symSize: 0xE8 }
+  - { offset: 0x46D77, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession URLSession:task:didCompleteWithError:]', symObjAddr: 0xEC8, symBinAddr: 0x75B8, symSize: 0x284 }
+  - { offset: 0x46E31, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession URLSession:task:didReceiveChallenge:completionHandler:]', symObjAddr: 0x114C, symBinAddr: 0x783C, symSize: 0x314 }
+  - { offset: 0x46FFD, size: 0x8, addend: 0x0, symName: '___78-[GULNetworkURLSession URLSession:task:didReceiveChallenge:completionHandler:]_block_invoke', symObjAddr: 0x1460, symBinAddr: 0x7B50, symSize: 0xA4 }
+  - { offset: 0x4707E, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48b, symObjAddr: 0x1504, symBinAddr: 0x7BF4, symSize: 0x3C }
+  - { offset: 0x470A7, size: 0x8, addend: 0x0, symName: '___78-[GULNetworkURLSession URLSession:task:didReceiveChallenge:completionHandler:]_block_invoke.76', symObjAddr: 0x1570, symBinAddr: 0x7C30, symSize: 0x220 }
+  - { offset: 0x471F7, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession addSystemCompletionHandler:forSession:]', symObjAddr: 0x1790, symBinAddr: 0x7E50, symSize: 0x148 }
+  - { offset: 0x4725E, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession callSystemCompletionHandler:]', symObjAddr: 0x18D8, symBinAddr: 0x7F98, symSize: 0xDC }
+  - { offset: 0x472DB, size: 0x8, addend: 0x0, symName: '___52-[GULNetworkURLSession callSystemCompletionHandler:]_block_invoke', symObjAddr: 0x19B4, symBinAddr: 0x8074, symSize: 0xC }
+  - { offset: 0x47325, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32b, symObjAddr: 0x19C0, symBinAddr: 0x8080, symSize: 0x10 }
+  - { offset: 0x4734E, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession setSessionID:]', symObjAddr: 0x19D8, symBinAddr: 0x8090, symSize: 0x30 }
+  - { offset: 0x47393, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession backgroundSessionConfigWithSessionID:]', symObjAddr: 0x1A08, symBinAddr: 0x80C0, symSize: 0xC }
+  - { offset: 0x473D6, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession maybeRemoveTempFilesAtURL:expiringTime:]', symObjAddr: 0x1A14, symBinAddr: 0x80CC, symSize: 0x2B4 }
+  - { offset: 0x474D5, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession removeTempItemAtURL:]', symObjAddr: 0x1CC8, symBinAddr: 0x8380, symSize: 0x118 }
+  - { offset: 0x4753C, size: 0x8, addend: 0x0, symName: '+[GULNetworkURLSession fetcherWithSessionIdentifier:]', symObjAddr: 0x1DE0, symBinAddr: 0x8498, symSize: 0xA8 }
+  - { offset: 0x475BD, size: 0x8, addend: 0x0, symName: '+[GULNetworkURLSession sessionIDToFetcherMap].cold.1', symObjAddr: 0x2BFC, symBinAddr: 0x92C8, symSize: 0x14 }
+  - { offset: 0x475D9, size: 0x8, addend: 0x0, symName: '+[GULNetworkURLSession sessionIDToFetcherMap].cold.1', symObjAddr: 0x2BFC, symBinAddr: 0x92C8, symSize: 0x14 }
+  - { offset: 0x475EC, size: 0x8, addend: 0x0, symName: '___45+[GULNetworkURLSession sessionIDToFetcherMap]_block_invoke', symObjAddr: 0x1EB8, symBinAddr: 0x8570, symSize: 0x30 }
+  - { offset: 0x47615, size: 0x8, addend: 0x0, symName: '+[GULNetworkURLSession sessionIDToFetcherMapReadWriteLock].cold.1', symObjAddr: 0x2C10, symBinAddr: 0x92DC, symSize: 0x14 }
+  - { offset: 0x47631, size: 0x8, addend: 0x0, symName: '+[GULNetworkURLSession sessionIDToFetcherMapReadWriteLock].cold.1', symObjAddr: 0x2C10, symBinAddr: 0x92DC, symSize: 0x14 }
+  - { offset: 0x47644, size: 0x8, addend: 0x0, symName: '___58+[GULNetworkURLSession sessionIDToFetcherMapReadWriteLock]_block_invoke', symObjAddr: 0x1F18, symBinAddr: 0x85D0, symSize: 0x30 }
+  - { offset: 0x4766D, size: 0x8, addend: 0x0, symName: '+[GULNetworkURLSession sessionIDToSystemCompletionHandlerDictionary].cold.1', symObjAddr: 0x2C24, symBinAddr: 0x92F0, symSize: 0x14 }
+  - { offset: 0x47689, size: 0x8, addend: 0x0, symName: '+[GULNetworkURLSession sessionIDToSystemCompletionHandlerDictionary].cold.1', symObjAddr: 0x2C24, symBinAddr: 0x92F0, symSize: 0x14 }
+  - { offset: 0x4769C, size: 0x8, addend: 0x0, symName: '___68+[GULNetworkURLSession sessionIDToSystemCompletionHandlerDictionary]_block_invoke', symObjAddr: 0x1F78, symBinAddr: 0x8630, symSize: 0x30 }
+  - { offset: 0x476C5, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession temporaryFilePathWithSessionID:]', symObjAddr: 0x1FA8, symBinAddr: 0x8660, symSize: 0x6C }
+  - { offset: 0x4771F, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession ensureTemporaryDirectoryExists]', symObjAddr: 0x2014, symBinAddr: 0x86CC, symSize: 0x150 }
+  - { offset: 0x4778A, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession excludeFromBackupForURL:]', symObjAddr: 0x2164, symBinAddr: 0x881C, symSize: 0xD0 }
+  - { offset: 0x477E0, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession URLSession:task:willPerformHTTPRedirection:newRequest:completionHandler:]', symObjAddr: 0x2234, symBinAddr: 0x88EC, symSize: 0x220 }
+  - { offset: 0x478B5, size: 0x8, addend: 0x0, symName: '+[GULNetworkURLSession setSessionInFetcherMap:forSessionID:]', symObjAddr: 0x2454, symBinAddr: 0x8B0C, symSize: 0x26C }
+  - { offset: 0x47A18, size: 0x8, addend: 0x0, symName: '+[GULNetworkURLSession sessionFromFetcherMapForSessionID:]', symObjAddr: 0x26C0, symBinAddr: 0x8D78, symSize: 0xD8 }
+  - { offset: 0x47A83, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession callCompletionHandler:withResponse:data:error:]', symObjAddr: 0x2798, symBinAddr: 0x8E50, symSize: 0x1E8 }
+  - { offset: 0x47B11, size: 0x8, addend: 0x0, symName: '___70-[GULNetworkURLSession callCompletionHandler:withResponse:data:error:]_block_invoke', symObjAddr: 0x2980, symBinAddr: 0x9038, symSize: 0x1C }
+  - { offset: 0x47BA3, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48s56s64b, symObjAddr: 0x299C, symBinAddr: 0x9054, symSize: 0x4C }
+  - { offset: 0x47BCC, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s56s64s, symObjAddr: 0x29E8, symBinAddr: 0x90A0, symSize: 0x40 }
+  - { offset: 0x47BEB, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession populateSessionConfig:withRequest:]', symObjAddr: 0x2A28, symBinAddr: 0x90E0, symSize: 0xA8 }
+  - { offset: 0x47C3D, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession isBackgroundNetworkEnabled]', symObjAddr: 0x2AD0, symBinAddr: 0x9188, symSize: 0x8 }
+  - { offset: 0x47C74, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession setBackgroundNetworkEnabled:]', symObjAddr: 0x2AD8, symBinAddr: 0x9190, symSize: 0x8 }
+  - { offset: 0x47CAF, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession loggerDelegate]', symObjAddr: 0x2AE0, symBinAddr: 0x9198, symSize: 0x18 }
+  - { offset: 0x47CE6, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession setLoggerDelegate:]', symObjAddr: 0x2AF8, symBinAddr: 0x91B0, symSize: 0xC }
+  - { offset: 0x47D27, size: 0x8, addend: 0x0, symName: '-[GULNetworkURLSession .cxx_destruct]', symObjAddr: 0x2B04, symBinAddr: 0x91BC, symSize: 0x7C }
+  - { offset: 0x482AE, size: 0x8, addend: 0x0, symName: _kGULNetworkBackgroundSessionConfigIDPrefix, symObjAddr: 0x170, symBinAddr: 0x10360, symSize: 0x0 }
+  - { offset: 0x482CE, size: 0x8, addend: 0x0, symName: _kGULNetworkApplicationSupportSubdirectory, symObjAddr: 0x178, symBinAddr: 0x10368, symSize: 0x0 }
+  - { offset: 0x482E4, size: 0x8, addend: 0x0, symName: _kGULNetworkTempDirectoryName, symObjAddr: 0x180, symBinAddr: 0x10370, symSize: 0x0 }
+  - { offset: 0x482FA, size: 0x8, addend: 0x0, symName: _kGULNetworkTempFolderExpireTime, symObjAddr: 0x1A8, symBinAddr: 0xB130, symSize: 0x0 }
+  - { offset: 0x4831C, size: 0x8, addend: 0x0, symName: _kGULNetworkTimeOutInterval, symObjAddr: 0x1B0, symBinAddr: 0xB138, symSize: 0x0 }
+  - { offset: 0x48332, size: 0x8, addend: 0x0, symName: _kGULNetworkReachabilityHost, symObjAddr: 0x188, symBinAddr: 0x10378, symSize: 0x0 }
+  - { offset: 0x48348, size: 0x8, addend: 0x0, symName: _kGULNetworkErrorContext, symObjAddr: 0x190, symBinAddr: 0x10380, symSize: 0x0 }
+  - { offset: 0x4835E, size: 0x8, addend: 0x0, symName: _kGULNetworkHTTPStatusOK, symObjAddr: 0x1B8, symBinAddr: 0xB140, symSize: 0x0 }
+  - { offset: 0x48380, size: 0x8, addend: 0x0, symName: _kGULNetworkHTTPStatusNoContent, symObjAddr: 0x1BC, symBinAddr: 0xB144, symSize: 0x0 }
+  - { offset: 0x48396, size: 0x8, addend: 0x0, symName: _kGULNetworkHTTPStatusCodeMultipleChoices, symObjAddr: 0x1C0, symBinAddr: 0xB148, symSize: 0x0 }
+  - { offset: 0x483AC, size: 0x8, addend: 0x0, symName: _kGULNetworkHTTPStatusCodeMovedPermanently, symObjAddr: 0x1C4, symBinAddr: 0xB14C, symSize: 0x0 }
+  - { offset: 0x483C2, size: 0x8, addend: 0x0, symName: _kGULNetworkHTTPStatusCodeFound, symObjAddr: 0x1C8, symBinAddr: 0xB150, symSize: 0x0 }
+  - { offset: 0x483D8, size: 0x8, addend: 0x0, symName: _kGULNetworkHTTPStatusCodeNotModified, symObjAddr: 0x1CC, symBinAddr: 0xB154, symSize: 0x0 }
+  - { offset: 0x483EE, size: 0x8, addend: 0x0, symName: _kGULNetworkHTTPStatusCodeMovedTemporarily, symObjAddr: 0x1D0, symBinAddr: 0xB158, symSize: 0x0 }
+  - { offset: 0x48404, size: 0x8, addend: 0x0, symName: _kGULNetworkHTTPStatusCodeNotFound, symObjAddr: 0x1D4, symBinAddr: 0xB15C, symSize: 0x0 }
+  - { offset: 0x4841A, size: 0x8, addend: 0x0, symName: _kGULNetworkHTTPStatusCodeCannotAcceptTraffic, symObjAddr: 0x1D8, symBinAddr: 0xB160, symSize: 0x0 }
+  - { offset: 0x48430, size: 0x8, addend: 0x0, symName: _kGULNetworkHTTPStatusCodeUnavailable, symObjAddr: 0x1DC, symBinAddr: 0xB164, symSize: 0x0 }
+  - { offset: 0x48446, size: 0x8, addend: 0x0, symName: _kGULNetworkErrorDomain, symObjAddr: 0x198, symBinAddr: 0x10388, symSize: 0x0 }
+  - { offset: 0x4845C, size: 0x8, addend: 0x0, symName: _kGULLoggerNetwork, symObjAddr: 0x1A0, symBinAddr: 0x10390, symSize: 0x0 }
+...

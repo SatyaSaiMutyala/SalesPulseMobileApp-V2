@@ -43,6 +43,18 @@ const authSlice = createSlice({
         state.user = action.payload;
       }
     },
+    /** The server says the password must be changed first (a 403 `password_change_required`). */
+    passwordChangeRequired(state) {
+      if (state.user) {
+        state.user.must_change_password = true;
+      }
+    },
+    /** The person set their own password. */
+    passwordChanged(state) {
+      if (state.user) {
+        state.user.must_change_password = false;
+      }
+    },
     /** Signed out by the person, by the server, or because nothing was saved. */
     signedOut(state) {
       state.status = 'signedOut';
@@ -56,10 +68,11 @@ const authSlice = createSlice({
     selectToken: state => state.token,
     selectUser: state => state.user,
     selectIsManagement: state => !!state.user?.is_management,
+    selectMustChangePassword: state => !!state.user?.must_change_password,
   },
 });
 
-export const {sessionStarted, userRefreshed, signedOut} = authSlice.actions;
-export const {selectAuthStatus, selectToken, selectUser, selectIsManagement} = authSlice.selectors;
+export const {sessionStarted, userRefreshed, passwordChangeRequired, passwordChanged, signedOut} = authSlice.actions;
+export const {selectAuthStatus, selectToken, selectUser, selectIsManagement, selectMustChangePassword} = authSlice.selectors;
 export const authReducer = authSlice.reducer;
 export default authSlice;

@@ -6,15 +6,56 @@ import {createNavigationContainerRef} from '@react-navigation/native';
  */
 export const navigationRef = createNavigationContainerRef<any>();
 
-/** Opens a screen by name when the navigator is up and knows it. Returns whether it did. */
-export function openScreen(name: string): boolean {
-  if (!name || !navigationRef.isReady()) {
+type Target = {name: string; params?: Record<string, unknown>};
+
+/**
+ * A screen asked for before it could open: the navigator not up yet (a push tapped while the app
+ * was closed), or the person not signed in yet. Opened as soon as it can be (`openPendingScreen`,
+ * called by the navigator when it is ready and whenever its state changes).
+ */
+let pending: Target | null = null;
+
+/** True once the signed-in screens are there (the login screen has no "Tabs"). */
+const signedInReady = () =>
+  navigationRef.isReady() && (navigationRef.getRootState()?.routeNames || []).includes('Tabs');
+
+const go = ({name, params}: Target) => {
+  if (params) {
+    (navigationRef as any).navigate(name, params);
+  } else {
+    navigationRef.navigate(name);
+  }
+};
+
+/**
+ * Opens a screen by name. Returns false only for a name this app does not have; a screen asked
+ * for before the app is ready opens once it is.
+ */
+export function openScreen(name: string, params?: Record<string, unknown>): boolean {
+  if (!name) {
     return false;
   }
-  const known = navigationRef.getRootState()?.routeNames || [];
-  if (!known.includes(name)) {
+  if (!signedInReady()) {
+    pending = {name, params};
+    return true;
+  }
+  if (!(navigationRef.getRootState()?.routeNames || []).includes(name)) {
     return false;
   }
-  navigationRef.navigate(name);
+  go({name, params});
   return true;
+}
+
+/** Opens the screen that was asked for too early, now that it can (see `pending`). */
+export function openPendingScreen(): void {
+  if (!pending || !signedInReady()) {
+    return;
+  }
+  const target = pending;
+  pending = null;
+  if ((navigationRef.getRootState()?.routeNames || []).includes(target.name)) {
+    go(target);
+  } else {
+    navigationRef.navigate('Notifications');
+  }
 }

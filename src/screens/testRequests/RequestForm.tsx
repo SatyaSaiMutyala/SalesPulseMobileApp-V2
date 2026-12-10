@@ -96,7 +96,7 @@ export function RequestForm({
   const stepProps = { request, setValue, mutate };
 
   return (
-    <Screen
+    <Screen ownScroller
       title={request.edit ? 'Edit request' : 'Raise a request'}
       subtitle={`${request.id} · ${request.params.length} parameter${
         request.params.length > 1 ? 's' : ''
@@ -105,7 +105,7 @@ export function RequestForm({
       onBack={saveAndClose}
       scroll={false}
     >
-      <ScrollView bounces={false} overScrollMode="never"
+      <ScrollView automaticallyAdjustKeyboardInsets bounces={false} overScrollMode="never"
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
       >

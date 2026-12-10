@@ -143,7 +143,7 @@ export default function RequestEditor({
   };
 
   return (
-    <Screen
+    <Screen ownScroller
       title={request.title || 'New partnering request'}
       subtitle={`${request.id || 'Not saved yet'} · ${format[1]}`}
       back
@@ -155,7 +155,7 @@ export default function RequestEditor({
         }
       }}
       scroll={false}>
-      <ScrollView bounces={false} overScrollMode="never" contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView automaticallyAdjustKeyboardInsets bounces={false} overScrollMode="never" contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <View style={styles.status}>
           <Pill label={request.st} tone={STATUS_TONE[request.st]} />
         </View>

@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {Pressable, ScrollView, Share, StyleSheet, View} from 'react-native';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import {
@@ -107,6 +107,27 @@ export function ProposalsSaved() {
     setBusy(null);
   };
   const loading = (row: ProposalCard, what: string) => busy === what + row.id;
+
+  // Opened from a notification (`open`: the proposal's reference, or its id): the list shows just
+  // that proposal, with its Review / Preview / History actions.
+  const wanted = String(route.params?.open || '');
+  const handled = useRef('');
+  useEffect(() => {
+    if (!wanted || handled.current === wanted) {
+      return;
+    }
+    handled.current = wanted;
+    setStatus('All');
+    setOwner('');
+    if (!/^\d+$/.test(wanted)) {
+      setQuery(wanted);
+      return;
+    }
+    loadProposal(Number(wanted), false)
+      .unwrap()
+      .then(full => setQuery(full.ref || ''))
+      .catch(() => {});
+  }, [wanted, loadProposal]);
 
   return (
     <Screen

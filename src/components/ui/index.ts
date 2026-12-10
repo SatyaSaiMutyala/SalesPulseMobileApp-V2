@@ -18,6 +18,7 @@ export {PagedList} from './PagedList';
 export {Pill} from './Pill';
 export type {PillTone} from './Pill';
 export {Screen} from './Screen';
+export {KeyboardAvoider, useKeyboardHeight} from './KeyboardAvoider';
 export {SearchBar} from './SearchBar';
 export {SectionHeader} from './SectionHeader';
 export {SelectField} from './SelectField';

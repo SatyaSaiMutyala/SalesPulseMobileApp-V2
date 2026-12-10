@@ -1,13 +1,13 @@
 import React, {useRef, useState} from 'react';
 import {
   Image,
-  KeyboardAvoidingView,
   Platform,
   ScrollView,
   StatusBar,
   StyleSheet,
   View,
 } from 'react-native';
+import {KeyboardAvoider} from '../../components/ui/KeyboardAvoider';
 import LinearGradient from 'react-native-linear-gradient';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {fieldError} from '../../api/types';
@@ -20,7 +20,6 @@ import {colors, fonts, fs, ms, s, vs} from '../../theme';
 const GRADIENT = [...colors.headerGradient];
 /** The 3D TrustLab mark shown on the left of the website's login page. */
 const LOGIN_LOGO = require('../../assets/images/login-logo.png');
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** Sent with the sign-in so the server can name this phone, e.g. "iPhone" or "Android · Pixel 8". */
 const deviceName = (): string => {
@@ -50,12 +49,11 @@ export function LoginScreen() {
     if (isLoading) {
       return;
     }
-    const cleanEmail = email.trim().toLowerCase();
+    // Email, user ID or employee code (e.g. TLE0412), as on the website: the server finds the login.
+    const loginName = email.trim().toLowerCase();
     const problems: typeof local = {};
-    if (!cleanEmail) {
-      problems.email = 'Please enter your email address.';
-    } else if (!EMAIL.test(cleanEmail)) {
-      problems.email = 'Please enter a valid email address.';
+    if (!loginName) {
+      problems.email = 'Please enter your email or user ID.';
     }
     if (!password) {
       problems.password = 'Please enter your password.';
@@ -66,7 +64,7 @@ export function LoginScreen() {
       return;
     }
     // Failures are reported by the API layer's snackbar; success swaps the screen.
-    login({email: cleanEmail, password, device_name: deviceName()});
+    login({email: loginName, password, device_name: deviceName()});
   };
 
   const emailError = local.email || (!touched.email && fieldError(error, 'email'));
@@ -86,9 +84,8 @@ export function LoginScreen() {
       <View pointerEvents="none" style={[styles.bubble, styles.bubbleTop]} />
       <View pointerEvents="none" style={[styles.bubble, styles.bubbleSide]} />
 
-      <KeyboardAvoidingView
-        style={styles.flex}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoider
+        style={styles.flex}>
         <ScrollView
           contentContainerStyle={styles.scroll}
           keyboardShouldPersistTaps="handled"
@@ -107,20 +104,20 @@ export function LoginScreen() {
 
           <View style={[styles.sheet, {paddingBottom: insets.bottom + vs(14)}]}>
             <AppText style={styles.title}>Welcome back</AppText>
-            <AppText style={styles.lead}>Sign in with your work email and password.</AppText>
+            <AppText style={styles.lead}>Use your email, user ID or employee code, and your password.</AppText>
 
             <AuthInput
-              label="Email"
-              icon="mail-outline"
+              label="Email or user ID"
+              icon="person-outline"
               value={email}
               onChangeText={text => {
                 setEmail(text);
                 setLocal(current => ({...current, email: undefined}));
                 setTouched(current => ({...current, email: true}));
               }}
-              placeholder="name@trustlab.in"
-              keyboardType="email-address"
-              autoComplete="email"
+              placeholder="Email, user ID or employee code"
+              keyboardType="default"
+              autoComplete="username"
               textContentType="username"
               returnKeyType="next"
               onSubmit={() => passwordRef.current?.focus()}
@@ -165,7 +162,7 @@ export function LoginScreen() {
             <Footer tight />
           </View>
         </ScrollView>
-      </KeyboardAvoidingView>
+      </KeyboardAvoider>
     </View>
   );
 }

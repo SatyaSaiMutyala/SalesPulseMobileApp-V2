@@ -1,0 +1,36 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/venkatacherukuri/Library/Developer/Xcode/DerivedData/SalesPulse-gthmhujjxayieyacekjalqysxvjt/Build/Intermediates.noindex/ArchiveIntermediates/SalesPulse/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/GoogleUtilities-Logger.framework/GoogleUtilities-Logger'
+relocations:
+  - { offset: 0x41204, size: 0x8, addend: 0x0, symName: _GoogleUtilities_GoogleUtilities_Logger_SWIFTPM_MODULE_BUNDLE, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x2C4 }
+  - { offset: 0x41212, size: 0x8, addend: 0x0, symName: _GoogleUtilities_GoogleUtilities_Logger_SWIFTPM_MODULE_BUNDLE, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x2C4 }
+  - { offset: 0x412CE, size: 0x8, addend: 0x0, symName: _GULLoggerInitialize, symObjAddr: 0x0, symBinAddr: 0x42C4, symSize: 0x28 }
+  - { offset: 0x412E8, size: 0x8, addend: 0x0, symName: _sVersion, symObjAddr: 0x8E8, symBinAddr: 0xC548, symSize: 0x0 }
+  - { offset: 0x41303, size: 0x8, addend: 0x0, symName: _kGULLogSubsystem, symObjAddr: 0x8F0, symBinAddr: 0xC0B8, symSize: 0x0 }
+  - { offset: 0x4132B, size: 0x8, addend: 0x0, symName: ___GULOSLogBasic_block_invoke, symObjAddr: 0x42C, symBinAddr: 0x46F0, symSize: 0x184 }
+  - { offset: 0x414C1, size: 0x8, addend: 0x0, symName: _sGULLoggerOnceToken, symObjAddr: 0x5B90, symBinAddr: 0xC558, symSize: 0x0 }
+  - { offset: 0x414DE, size: 0x8, addend: 0x0, symName: _sGULClientQueue, symObjAddr: 0x5BA0, symBinAddr: 0xC568, symSize: 0x0 }
+  - { offset: 0x414F4, size: 0x8, addend: 0x0, symName: _sGULLoggerDebugMode, symObjAddr: 0x5BB0, symBinAddr: 0xC578, symSize: 0x0 }
+  - { offset: 0x41518, size: 0x8, addend: 0x0, symName: _sGULLoggerMaximumLevel, symObjAddr: 0x5B98, symBinAddr: 0xC560, symSize: 0x0 }
+  - { offset: 0x41571, size: 0x8, addend: 0x0, symName: _sGULServiceLogs, symObjAddr: 0x5BA8, symBinAddr: 0xC570, symSize: 0x0 }
+  - { offset: 0x415CF, size: 0x8, addend: 0x0, symName: _GULLoggerInitialize, symObjAddr: 0x0, symBinAddr: 0x42C4, symSize: 0x28 }
+  - { offset: 0x415FF, size: 0x8, addend: 0x0, symName: _GULLoggerInitialize.cold.1, symObjAddr: 0x748, symBinAddr: 0x4A0C, symSize: 0x14 }
+  - { offset: 0x4161B, size: 0x8, addend: 0x0, symName: _GULLoggerInitialize.cold.1, symObjAddr: 0x748, symBinAddr: 0x4A0C, symSize: 0x14 }
+  - { offset: 0x4162D, size: 0x8, addend: 0x0, symName: ___GULLoggerInitialize_block_invoke, symObjAddr: 0x28, symBinAddr: 0x42EC, symSize: 0x9C }
+  - { offset: 0x416E4, size: 0x8, addend: 0x0, symName: _GULLoggerForceDebug, symObjAddr: 0xC4, symBinAddr: 0x4388, symSize: 0x38 }
+  - { offset: 0x41710, size: 0x8, addend: 0x0, symName: _GULSetLoggerLevel, symObjAddr: 0xFC, symBinAddr: 0x43C0, symSize: 0x98 }
+  - { offset: 0x4177E, size: 0x8, addend: 0x0, symName: _GULOSLogError, symObjAddr: 0x1A0, symBinAddr: 0x4464, symSize: 0x40 }
+  - { offset: 0x41858, size: 0x8, addend: 0x0, symName: _GULGetLoggerLevel, symObjAddr: 0x194, symBinAddr: 0x4458, symSize: 0xC }
+  - { offset: 0x41872, size: 0x8, addend: 0x0, symName: _GULOSLogBasic, symObjAddr: 0x26C, symBinAddr: 0x4530, symSize: 0x1C0 }
+  - { offset: 0x4194F, size: 0x8, addend: 0x0, symName: _GULIsLoggableLevel, symObjAddr: 0x1E0, symBinAddr: 0x44A4, symSize: 0x54 }
+  - { offset: 0x419C1, size: 0x8, addend: 0x0, symName: _GULLoggerRegisterVersion, symObjAddr: 0x234, symBinAddr: 0x44F8, symSize: 0x10 }
+  - { offset: 0x419E8, size: 0x8, addend: 0x0, symName: _GULLoggerLevelToOSLogType, symObjAddr: 0x244, symBinAddr: 0x4508, symSize: 0x28 }
+  - { offset: 0x41AC5, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48s, symObjAddr: 0x5B0, symBinAddr: 0x4874, symSize: 0x30 }
+  - { offset: 0x41AEE, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s, symObjAddr: 0x5E0, symBinAddr: 0x48A4, symSize: 0x30 }
+  - { offset: 0x41B0D, size: 0x8, addend: 0x0, symName: _GULOSLogWarning, symObjAddr: 0x610, symBinAddr: 0x48D4, symSize: 0x40 }
+  - { offset: 0x41BC9, size: 0x8, addend: 0x0, symName: _GULOSLogNotice, symObjAddr: 0x650, symBinAddr: 0x4914, symSize: 0x40 }
+  - { offset: 0x41C85, size: 0x8, addend: 0x0, symName: _GULOSLogInfo, symObjAddr: 0x690, symBinAddr: 0x4954, symSize: 0x40 }
+  - { offset: 0x41D41, size: 0x8, addend: 0x0, symName: _GULOSLogDebug, symObjAddr: 0x6D0, symBinAddr: 0x4994, symSize: 0x40 }
+  - { offset: 0x41DFD, size: 0x8, addend: 0x0, symName: '+[GULLoggerWrapper logWithLevel:subsystem:category:messageCode:message:arguments:]', symObjAddr: 0x710, symBinAddr: 0x49D4, symSize: 0x20 }
+  - { offset: 0x41ED1, size: 0x8, addend: 0x0, symName: '+[GULLoggerWrapper logWithLevel:withService:withCode:withMessage:withArgs:]', symObjAddr: 0x730, symBinAddr: 0x49F4, symSize: 0x18 }
+...

@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  Platform,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -8,6 +9,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import {KeyboardAvoider} from './KeyboardAvoider';
 import LinearGradient from 'react-native-linear-gradient';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {GUTTER, colors, fonts, fs, ms, s, shadow, vs} from '../../theme';
@@ -37,6 +39,12 @@ type Props = {
    */
   onRefresh?: () => void;
   refreshing?: boolean;
+  /**
+   * The body has its own form ScrollView (scroll={false} + a ScrollView with
+   * automaticallyAdjustKeyboardInsets). On iOS that scroller moves the focused field
+   * above the keyboard itself, so the screen does not shrink as well.
+   */
+  ownScroller?: boolean;
 };
 
 const GRADIENT = [...colors.headerGradient];
@@ -82,6 +90,7 @@ export function Screen({
   padded = true,
   onRefresh,
   refreshing = false,
+  ownScroller = false,
 }: Props) {
   // The space taken by the notch / status bar. Applied as plain padding, which is
   // right from the first frame on both iOS and Android.
@@ -107,6 +116,8 @@ export function Screen({
         paddingBottom: vs(40),
       }}
       keyboardShouldPersistTaps="handled"
+      // iOS: lift the content above the keyboard and scroll the focused field into view.
+      automaticallyAdjustKeyboardInsets
       showsVerticalScrollIndicator={false}>
       {sample && (
         <View style={styles.sampleWrap}>
@@ -123,9 +134,15 @@ export function Screen({
     </View>
   );
 
+  // Keeps fields clear of the keyboard. Android draws edge-to-edge, so the window is not
+  // resized for the keyboard: the screen shrinks by the keyboard's height instead, and the
+  // scroll view then keeps the focused field in sight. On iOS a scroll view does that job
+  // itself (automaticallyAdjustKeyboardInsets), so only fixed layouts shrink.
+  const avoid = Platform.OS === 'android' || (!scroll && !ownScroller);
+
   if (back) {
     return (
-      <View style={[styles.backRoot, {paddingTop: insets.top}]}>
+      <KeyboardAvoider enabled={avoid} style={[styles.backRoot, {paddingTop: insets.top}]}>
         <StatusBar barStyle="light-content" />
         <View style={styles.backHeader}>
           <HeaderGradient />
@@ -150,12 +167,12 @@ export function Screen({
           {right}
         </View>
         <View style={styles.body}>{body}</View>
-      </View>
+      </KeyboardAvoider>
     );
   }
 
   return (
-    <View style={[styles.tabRoot, {paddingTop: insets.top}]}>
+    <KeyboardAvoider enabled={avoid} style={[styles.tabRoot, {paddingTop: insets.top}]}>
       <StatusBar barStyle="dark-content" />
       <View style={styles.brandBar}>
         <Logo height={44} />
@@ -189,7 +206,7 @@ export function Screen({
         </View>
         <View style={styles.flex}>{body}</View>
       </View>
-    </View>
+    </KeyboardAvoider>
   );
 }
 

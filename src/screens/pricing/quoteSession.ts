@@ -18,10 +18,31 @@ export function createQuoteSession(serverQuote: Quote): QuoteSession {
     line.fl = source.fl ?? null;
     line.below = !!source.below;
     line.ex = source.ex || '';
+    // The line's negotiation history (requested, countered, approved ...), shown under the line.
+    line.hx = Array.isArray(source.hx) ? source.hx : [];
+    // Who may decide it (the server's rule): this person or not, and who it needs.
+    line.can_decide = !!source.can_decide;
+    line.needs_text = source.needs_text || '';
+    line.disc_pct = source.disc_pct;
+    // The reason given when a repeat within 6 months was approved again.
+    line.rreason = source.rreason || '';
+    // A create-your-own package's tests ({c, n, lp}); an old request's CYO keeps its member list.
+    if (Array.isArray(source.tests)) {
+      line.tests = source.tests;
+    }
+    if (Array.isArray(source.mem)) {
+      line.mem = source.mem;
+    }
+    // A test's sample type (as the website): one (`smp`), or any of its codes (`anyS`, `alt`); `mt` its method.
+    line.smp = source.smp || '';
+    line.anyS = !!source.anyS;
+    line.alt = Array.isArray(source.alt) ? source.alt : null;
+    line.mt = source.mt || '';
   });
   quote.can = serverQuote.can;
   quote.serverRole = serverQuote.role;
   quote.position = serverQuote.position;
+  quote.tiers = serverQuote.tiers || [];
   return {
     q: quote,
     isNew: false,
@@ -29,7 +50,7 @@ export function createQuoteSession(serverQuote: Quote): QuoteSession {
     // The server says who this person is on this quote; a viewer sees the sales view, read only.
     role: serverQuote.role === 'approver' ? 'appr' : 'sales',
     pos: serverQuote.position || '',
-    comp: {kind: 'Test', q: '', code: '', lp: '', rp: '', ck: 'vol', cn: '', per: 'month', term: 12, note: ''},
+    comp: {kind: 'Test', q: '', code: '', smp: '', anyS: false, alt: null, mt: '', lp: '', rp: '', ck: 'vol', cn: '', per: 'month', term: 12, note: ''},
     trail: false,
   };
 }
@@ -53,6 +74,12 @@ export function draftOf(quote: any): QuoteDraft {
       per: line.per,
       term: +line.term,
       note: line.note || '',
+      // A CYO package is its tests; the server prices it as the sum of their L2L prices.
+      ...(line.kind === 'CYO' && Array.isArray(line.tests) ? {tests: line.tests} : {}),
+      ...(Array.isArray(line.mem) ? {mem: line.mem} : {}),
+      ...(line.kind === 'Test' && line.anyS ? {anyS: true, alt: line.alt || []} : {}),
+      ...(line.kind === 'Test' && !line.anyS && line.smp ? {smp: line.smp} : {}),
+      ...(line.kind === 'Test' && line.mt ? {mt: line.mt} : {}),
     })),
   };
 }
@@ -65,12 +92,16 @@ type ActionContext = {
   confirm: (spec: ConfirmSpec) => void;
   /** Marks the quote dirty and re-renders. */
   touch: () => void;
+  /** Re-renders only (a panel opened or closed). */
+  refresh?: () => void;
+  /** Whether a line repeats a special price this client got in the 6 months before the request (the Approval check). */
+  isRepeat?: (line: any) => boolean;
 };
 
 export type LineActions = ReturnType<typeof makeLineActions>;
 
 /** Approver and salesperson decisions on quote lines. Each one is a step sent to the server. */
-export function makeLineActions({session, toast, act, confirm, touch}: ActionContext) {
+export function makeLineActions({session, toast, act, confirm, touch, refresh = touch, isRepeat = () => false}: ActionContext) {
   const quote = session.q;
   /** A line is named to the server by its position in the quote (1 = first). */
   const at = (line: any) => quote.items.indexOf(line) + 1;
@@ -81,7 +112,25 @@ export function makeLineActions({session, toast, act, confirm, touch}: ActionCon
   return {
     basePrice,
 
-    approve: (line: any) => act({action: 'approve', line: at(line)}),
+    /**
+     * Approve a line. A repeat within 6 months needs a reason, as on the website: the first tap opens the
+     * reason box on the line (line.ui 'rpt'); "Approve with reason" sends it.
+     */
+    approve: (line: any) => {
+      if (isRepeat(line)) {
+        line.ui = 'rpt';
+        return refresh();
+      }
+      act({action: 'approve', line: at(line)});
+    },
+
+    approveWithReason: (line: any) => {
+      const reason = String(line.rreason || '').trim();
+      if (!reason) {
+        return toast('Add the reason for approving a repeat within 6 months.');
+      }
+      act({action: 'approve', line: at(line), reason});
+    },
 
     approveAll: () => act({action: 'approve_all'}),
 
@@ -98,6 +147,7 @@ export function makeLineActions({session, toast, act, confirm, touch}: ActionCon
           line: at(line),
           cl: line.cl,
           ccn: +line.ccn,
+          cper: line.cper || undefined,
           cterm: numberOrNothing(line.cterm),
         });
       }
@@ -124,7 +174,10 @@ export function makeLineActions({session, toast, act, confirm, touch}: ActionCon
 
     declineCounter: (line: any) => act({action: 'decline', line: at(line)}),
 
-    /** Salesperson sends a new price back: the line returns to Pending for another round. */
+    /**
+     * Salesperson sends a new price back: the line returns to Pending for another round. Sending
+     * back exactly the counter's price and terms accepts the counter (the server decides, as the website).
+     */
     counterBack: (line: any) => {
       const price = +(line.sp !== undefined && line.sp !== ''
         ? line.sp

@@ -142,14 +142,14 @@ export function CampNewScreen() {
   }
 
   return (
-    <Screen
+    <Screen ownScroller
       title={STEPS[step]}
       subtitle={editId ? 'Edit and resubmit ' + editId : 'New camp request'}
       back
       onBack={() => navigation.goBack()}
       scroll={false}
       sample={false}>
-      <ScrollView bounces={false} overScrollMode="never" key={step} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView automaticallyAdjustKeyboardInsets bounces={false} overScrollMode="never" key={step} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <View style={styles.steps}>
           {STEPS.map((label, index) => (
             <View

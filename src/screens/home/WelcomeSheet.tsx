@@ -1,39 +1,42 @@
 import React from 'react';
-import {Modal, Pressable, ScrollView, StyleSheet, View} from 'react-native';
+import {Animated, Easing, Modal, Pressable, ScrollView, StyleSheet, View} from 'react-native';
 import {AppText, Button, Icon} from '../../components/ui';
 import {incentives} from '../../data';
 import {selectUser} from '../../features/auth/authSlice';
+import {useHomePerformanceQuery} from '../../features/home/homeApi';
 import {useAppSelector} from '../../store/hooks';
 import {colors, fs, ms, s, vs} from '../../theme';
 import {INR} from '../../utils/format';
 
-// The sample month: 23 November 2026, a 30-day month.
-const DAY_OF_MONTH = 23;
-const DAYS_IN_MONTH = 30;
-const MONTH_NAME = 'November';
-
-/** Team performance for the month to date, from the live month of each employee's Q3 plan. */
-export function perf() {
-  const rows: {n: string; tg: number; ach: number; pct: number}[] = incentives.emps
-    .map((emp: any) => {
-      const liveMonth = emp.q.q3.mm.find((month: any) => month.st === 'l') || {ach: 0};
-      return {n: emp.n, tg: emp.tg, ach: liveMonth.ach, pct: emp.tg ? liveMonth.ach / emp.tg : 0};
-    })
-    .sort((a: any, b: any) => b.pct - a.pct);
-  const target = rows.reduce((sum, row) => sum + row.tg, 0);
-  const achieved = rows.reduce((sum, row) => sum + row.ach, 0);
-  const dailyAverage = achieved / DAY_OF_MONTH;
+/**
+ * The month's sales against target, as the server works it out (GET /home/performance): the
+ * signed-in person and everyone below them (management: everyone), ₹5,00,000 for anyone with
+ * no target, billing from the LIS files. Zeros until it loads. The incentive is still the
+ * Incentives screen's sample figure.
+ */
+export function usePerf() {
+  const {data} = useHomePerformanceQuery();
+  const now = new Date();
+  const daysInMonth = data?.days_in_month || new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
   return {
-    rows,
-    tg: target,
-    ach: achieved,
-    pct: target ? achieved / target : 0,
-    /** Share of the month gone: day 23 of 30. */
-    pace: 0.7666666666666667,
-    avg: dailyAverage,
-    land: dailyAverage * DAYS_IN_MONTH,
-    left: 7,
-    need: Math.max(0, target - achieved) / 7,
+    rows: (data?.people || []).map(person => ({
+      n: person.name,
+      tg: person.target,
+      ach: person.achieved,
+      pct: person.pct,
+    })),
+    tg: data?.target || 0,
+    ach: data?.achieved || 0,
+    pct: data?.pct || 0,
+    /** Share of the month gone (up to the last day billing is loaded for). */
+    pace: data?.pace || 0,
+    avg: data?.avg || 0,
+    land: data?.landing || 0,
+    left: data?.days_left ?? daysInMonth,
+    need: data?.need || 0,
+    day: data?.days_gone || 0,
+    daysInMonth,
+    monthName: data?.month_name || now.toLocaleDateString('en-GB', {month: 'long'}),
     inc: incentives.emps.reduce((sum: number, emp: any) => sum + emp.q.q3.total, 0) as number,
   };
 }
@@ -45,10 +48,65 @@ const DIAL = 250;
 const RADIUS = 125;
 const RING = 18;
 
-/** Half-dial gauge: coloured arc and needle at `pct`, short black mark at `pace`. */
-function Gauge({pct, pace, color}: {pct: number; pace: number; color: string}) {
+/**
+ * Half-dial gauge: coloured arc and needle at `pct`, short black mark at `pace`.
+ * Each time it is shown (`play`), the needle revs up to the top of the dial and then settles back
+ * on the real figure, like a speedometer when the engine starts.
+ */
+function Gauge({pct, pace, color, play}: {pct: number; pace: number; color: string; play: boolean}) {
   const needleAngle = 180 * Math.min(1, Math.max(0, pct));
   const paceAngle = 180 * Math.min(1, pace);
+  const sweep = React.useRef(new Animated.Value(0)).current;
+  // The rev-up plays once per opening; figures that arrive later just glide the needle across.
+  const revved = React.useRef(false);
+
+  React.useEffect(() => {
+    if (!play) {
+      revved.current = false;
+      sweep.setValue(0);
+      return;
+    }
+    if (revved.current) {
+      const glide = Animated.spring(sweep, {
+        toValue: needleAngle,
+        friction: 7,
+        tension: 40,
+        useNativeDriver: true,
+      });
+      glide.start();
+      return () => glide.stop();
+    }
+    revved.current = true;
+    const run = Animated.sequence([
+      Animated.delay(150),
+      Animated.timing(sweep, {
+        toValue: 180,
+        duration: 650,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }),
+      Animated.spring(sweep, {
+        toValue: needleAngle,
+        friction: 6,
+        tension: 40,
+        useNativeDriver: true,
+      }),
+    ]);
+    run.start();
+    return () => run.stop();
+  }, [play, needleAngle, sweep]);
+
+  const turn = {
+    transform: [
+      {
+        rotate: sweep.interpolate({
+          inputRange: [-30, 210],
+          outputRange: ['-30deg', '210deg'],
+          extrapolate: 'clamp',
+        }),
+      },
+    ],
+  };
   const ticks = [0, 25, 50, 75, 100].map(value => {
     const angle = Math.PI * (1 - value / 100);
     return {value, x: RADIUS + 140 * Math.cos(angle), y: RADIUS - 140 * Math.sin(angle)};
@@ -67,17 +125,17 @@ function Gauge({pct, pace, color}: {pct: number; pace: number; color: string}) {
       <View style={styles.dialWindow}>
         <View style={styles.dialTrack} />
         {/* The coloured ring's lower half, rotated up into view by the achieved angle. */}
-        <View style={[styles.rotor, {transform: [{rotate: needleAngle + 'deg'}]}]}>
+        <Animated.View style={[styles.rotor, turn]}>
           <View style={styles.arcClip}>
             <View style={[styles.arcRing, {borderColor: color}]} />
           </View>
-        </View>
+        </Animated.View>
         <View style={[styles.rotor, {transform: [{rotate: paceAngle + 'deg'}]}]}>
           <View style={styles.paceMark} />
         </View>
-        <View style={[styles.rotor, {transform: [{rotate: needleAngle + 'deg'}]}]}>
+        <Animated.View style={[styles.rotor, turn]}>
           <View style={styles.needle} />
-        </View>
+        </Animated.View>
         <View style={styles.hub} />
       </View>
     </View>
@@ -102,7 +160,7 @@ type Props = {
 
 export default function WelcomeSheet({show, onClose, goInc}: Props) {
   const user = useAppSelector(selectUser);
-  const p = perf();
+  const p = usePerf();
   const paceRatio = p.pace ? p.pct / p.pace : 0;
   const paceColor = paceRatio >= 1 ? colors.ok : paceRatio >= 0.8 ? colors.gold : colors.bad;
   const behindBy = p.tg * p.pace - p.ach;
@@ -125,19 +183,12 @@ export default function WelcomeSheet({show, onClose, goInc}: Props) {
               {user?.name}
             </AppText>
             <AppText sm color={colors.headerSub}>
-              Team performance to date · {MONTH_NAME}, day {DAY_OF_MONTH} of {DAYS_IN_MONTH}
+              Team performance to date · {p.monthName}, day {p.day} of {p.daysInMonth}
             </AppText>
-            <Pressable
-              onPress={onClose}
-              hitSlop={12}
-              accessibilityLabel="Close"
-              style={styles.closeBtn}>
-              <Icon name="close" size={22} />
-            </Pressable>
           </View>
 
           <ScrollView bounces={false} overScrollMode="never" contentContainerStyle={styles.content}>
-            <Gauge pct={p.pct} pace={p.pace} color={paceColor} />
+            <Gauge pct={p.pct} pace={p.pace} color={paceColor} play={show} />
             <AppText xl color={paceColor} style={styles.bigPct}>
               {asPercent(p.pct)}
             </AppText>
@@ -201,9 +252,6 @@ export default function WelcomeSheet({show, onClose, goInc}: Props) {
               </View>
               <Icon name="chevron-forward" size={18} />
             </Pressable>
-            <AppText mono sm muted style={styles.sample}>
-              SAMPLE DATA
-            </AppText>
           </ScrollView>
 
           <View style={styles.footer}>
@@ -239,17 +287,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: s(18),
   },
   welcome: {letterSpacing: 1},
-  closeBtn: {
-    position: 'absolute',
-    right: s(12),
-    top: vs(12),
-    width: s(36),
-    height: s(36),
-    borderRadius: s(18),
-    backgroundColor: colors.white,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   content: {padding: ms(18), paddingTop: vs(10)},
   bigPct: {textAlign: 'center', marginTop: vs(-4)},
   messageBox: {borderRadius: ms(12), padding: ms(12), marginVertical: vs(12)},
@@ -274,7 +311,6 @@ const styles = StyleSheet.create({
     padding: ms(12),
     marginTop: vs(16),
   },
-  sample: {textAlign: 'center', marginTop: vs(12)},
   footer: {padding: ms(14), borderTopWidth: 1, borderColor: colors.line},
 
   // Gauge

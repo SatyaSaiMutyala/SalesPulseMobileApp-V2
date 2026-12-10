@@ -3,7 +3,6 @@ import {
   ActivityIndicator,
   AppState,
   FlatList,
-  KeyboardAvoidingView,
   Platform,
   Pressable,
   StyleSheet,
@@ -12,7 +11,7 @@ import {
 } from 'react-native';
 import {useFocusEffect, useNavigation, useRoute} from '@react-navigation/native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {AppText, Button, Icon, Pill, Screen, Skeleton, showSnack} from '../../components/ui';
+import {AppText, Button, Icon, Pill, Screen, Skeleton, showSnack, useKeyboardHeight} from '../../components/ui';
 import {isApiError} from '../../api/types';
 import {
   useAckBroadcastMutation,
@@ -52,6 +51,9 @@ export default function ChatScreen() {
   const thread = Number(useRoute<any>().params?.thread) || 0;
   const dispatch = useAppDispatch();
   const insets = useSafeAreaInsets();
+  // Android: the keyboard covers the navigation bar, so while it is open the composer sits right on it.
+  const keyboardOpen = useKeyboardHeight() > 0;
+  const bottomInset = Platform.OS === 'android' && keyboardOpen ? 0 : insets.bottom;
   const askEvery = useAskEvery(5000);
 
   const {data, isLoading, error, refetch} = useChatQuery(thread, {pollingInterval: askEvery, skip: !thread});
@@ -217,7 +219,7 @@ export default function ChatScreen() {
 
   return (
     <Screen title={title} subtitle={subtitle} back onBack={() => navigation.goBack()} scroll={false} sample={false} padded={false}>
-      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={insets.top + vs(60)}>
+      <View style={styles.flex}>
         {isLoading || !head ? (
           error ? (
             <View style={styles.center}>
@@ -275,7 +277,7 @@ export default function ChatScreen() {
             />
 
             {head.can.reply ? (
-              <View style={[styles.composer, {paddingBottom: Math.max(insets.bottom, vs(8))}]}>
+              <View style={[styles.composer, {paddingBottom: Math.max(bottomInset, vs(8))}]}>
                 {!!file && (
                   <View style={styles.attached}>
                     <Icon name={file.type.startsWith('image/') ? 'image' : 'document-text'} size={18} color={colors.green} />
@@ -311,7 +313,7 @@ export default function ChatScreen() {
                 </View>
               </View>
             ) : (
-              <View style={[styles.closed, {paddingBottom: Math.max(insets.bottom, vs(10))}]}>
+              <View style={[styles.closed, {paddingBottom: Math.max(bottomInset, vs(10))}]}>
                 <Icon name="lock-closed" size={15} color={colors.mute} />
                 <AppText sm muted>
                   {head.broadcast.replies_allowed ? 'The sender has closed replies.' : 'Replies are not allowed on this broadcast.'}
@@ -320,7 +322,7 @@ export default function ChatScreen() {
             )}
           </>
         )}
-      </KeyboardAvoidingView>
+      </View>
     </Screen>
   );
 }

@@ -51,7 +51,7 @@ export type LedgerRow = {
 export type AccountLedger = {
   fy: number;
   current_fy: number;
-  /** CR postpaid · PP prepaid · CA cash */
+  /** Company codes: PP postpaid (CR = old code) · PR prepaid · CA cash */
   pay: string;
   credit_limit: number;
   invoiced: number;

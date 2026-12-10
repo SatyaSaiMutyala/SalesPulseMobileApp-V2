@@ -93,6 +93,16 @@ export const dosApi = baseApi.injectEndpoints({
       providesTags: ['Dos'],
     }),
 
+    /**
+     * A link to download the DOS as a PDF (TrustLab logo on top): 15 minutes. Location based on
+     * the server: a person with a lab location of their own always gets that lab; others send the lab chosen
+     * (management may leave it out for the whole DOS).
+     */
+    dosDownload: build.mutation<DosDownload, {lab?: string}>({
+      query: body => ({url: '/dos/download', method: 'POST', body}),
+      transformResponse: (response: {data: DosDownload}) => response.data,
+    }),
+
     /** Pull to refresh: the server asks eDOS again, then every list is loaded afresh. */
     refreshDos: build.mutation<void, void>({
       query: () => ({url: '/dos', params: {refresh: 1, per_page: 1}}),
@@ -101,4 +111,12 @@ export const dosApi = baseApi.injectEndpoints({
   }),
 });
 
-export const {useDosInfiniteQuery, useRefreshDosMutation} = dosApi;
+export type DosDownload = {
+  url: string;
+  lab: {code: string; name: string} | null;
+  file: string;
+  entries: number;
+  expires_at: string;
+};
+
+export const {useDosInfiniteQuery, useRefreshDosMutation, useDosDownloadMutation} = dosApi;

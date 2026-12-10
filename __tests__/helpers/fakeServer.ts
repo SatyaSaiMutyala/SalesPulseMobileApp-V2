@@ -13,6 +13,8 @@ export type FakeServer = {
   leads: any[];
   contacts: any[];
   quotes: any[];
+  /** The Approval check of a quote (GET /quotes/{id}/check), by quote id; none = not found. */
+  quoteChecks: Record<string, any>;
   tourPlans: any[];
   /** Today's visits of the signed-in person, planned and made. */
   dayVisits: any[];
@@ -30,6 +32,10 @@ export type FakeServer = {
   ledger: [string, string, number, number, boolean][];
   /** The signed-in person's own lab location (an eDOS location code), when they have one. */
   dosOwnLab: string | null;
+  /** Whether the person is management (may download the whole DOS). */
+  dosManagement: boolean;
+  /** Whether inbox broadcasts not yet acknowledged pop up on Home (off, so other Home tests see Welcome). */
+  broadcastPopups: boolean;
   /** Proposal templates and saved proposals (whole, with `snap`). */
   proposalTemplates: any[];
   proposals: any[];
@@ -100,9 +106,12 @@ export function installFakeServer(): FakeServer {
   const server: FakeServer = {
     calls: [],
     dosOwnLab: null,
+    dosManagement: true,
+    broadcastPopups: false,
     leads: (pipelineLeads as any[]).map(lead => ({...lead})),
     contacts: (sampleContacts as any[]).map(contact => ({...contact})),
     quotes: [],
+    quoteChecks: {},
     tourPlans: [
       {id: 1, date: '2026-12-02', code: 'TLE078', emp: 'Javeed Syed', calls: [{no: 1, name: 'HEAD OFFICE', accountId: 10260}, {no: 2, name: 'TL HYDERABAD', accountId: null}], total: 2, ta: null, pub: false, pubAt: null},
       {id: 2, date: '2026-12-01', code: 'TLC074', emp: 'Trapti Chauhan', calls: [{no: 1, name: 'TL CHANDIGARH', accountId: 11361}], total: 3, ta: 250, pub: false, pubAt: null},
@@ -352,12 +361,30 @@ export function installFakeServer(): FakeServer {
         {code: 'BC004', name: 'Vitamin D (25-Hydroxy)', kind: 'Test', department: 'Biochemistry', sample_type: 'Serum', method: 'CLIA', components: null, tat: 'Same day', mrp: 1500, listed: 300},
         {code: 'BC450', name: 'Vitamin B12', kind: 'Test', department: 'Biochemistry', sample_type: 'Serum', method: null, components: null, tat: null, mrp: 900, listed: 220},
         {code: 'PR099', name: 'CBC Profile', kind: 'Profile', department: 'Haematology', sample_type: 'Whole Blood', method: null, components: null, tat: null, mrp: 600, listed: 270},
+        // eDOS lists GeneXpert MTB under a code per sample type; the grouped list (group=1) makes it one option.
+        ...(query.group
+          ? [{code: 'PR471', name: 'GeneXpert MTB', kind: 'Test', department: 'Molecular', sample_type: 'Sputum', method: 'CBNAAT', components: null, tat: null, mrp: 3000, listed: 1800,
+              variants: [{code: 'PR471', sample_type: 'Sputum'}, {code: 'PR668', sample_type: 'Pus'}]}]
+          : [{code: 'PR471', name: 'GeneXpert MTB', kind: 'Test', department: 'Molecular', sample_type: 'Sputum', method: 'CBNAAT', components: null, tat: null, mrp: 3000, listed: 1800},
+             {code: 'PR668', name: 'GeneXpert MTB', kind: 'Test', department: 'Molecular', sample_type: 'Pus', method: 'CBNAAT', components: null, tat: null, mrp: 3000, listed: 1800}]),
       ];
       const search = (query.search || '').toLowerCase();
       const rows = all.filter(
-        item => (item.code + ' ' + item.name).toLowerCase().includes(search) && (!query['filter[kind]'] || item.kind === query['filter[kind]']),
+        item => (item.code + ' ' + item.name).toLowerCase().includes(search) && (!query['filter[kind]'] || String(query['filter[kind]']).split(',').includes(item.kind)),
       );
       return ok(rows, {meta: {page: 1, per_page: 12, total: rows.length, last_page: 1, has_more: false}, source: 'edos'});
+    }
+    if (path === '/quotes/history') {
+      return ok({
+        code: query.code || '',
+        lines: [
+          {quote: 'QV2-0009', old: 0, by: 'Someone', on: '02 Dec 2026', month: '2026-12', t: 'Vitamin B12', kind: 'Test', code: 'BC450',
+            lp: 220, price: 150, disc: 32, commit: {qty: 60, per: 'month'}, ex: '2027-12-02', term: 12, st: 'Approved',
+            perf: {v: 'kept', ach: 95, avg: 57, cmt: 60, months: 1}},
+          {quote: 'QN-0070', old: 1, by: 'Old User', on: '10 Oct 2026', month: '2026-10', t: 'HbA1c', kind: 'Test', code: '',
+            lp: 330, price: 250, disc: 24, commit: null, ex: null, term: 12, st: 'Rejected', perf: null},
+        ],
+      });
     }
     if (path === '/quotes/customers') {
       const search = (query.search || '').toLowerCase();
@@ -390,6 +417,11 @@ export function installFakeServer(): FakeServer {
       };
       server.quotes.unshift(quote);
       return [201, {success: true, message: 'Quote ' + quote.id + ' started.', data: quoteView(quote)}];
+    }
+    const quoteCheck = path.match(/^\/quotes\/([^/]+)\/check$/);
+    if (quoteCheck) {
+      const check = server.quoteChecks[decodeURIComponent(quoteCheck[1])];
+      return check ? ok(check) : [404, {success: false, message: 'This quote no longer exists.', code: 'not_found'}];
     }
     const oneQuote = path.match(/^\/quotes\/([^/]+)(\/actions)?$/);
     if (oneQuote) {
@@ -532,7 +564,7 @@ export function installFakeServer(): FakeServer {
       const all = (thisYear ? server.ledger : []).map(([d, doc, dr, cr, unpaid], id) => ({id: id + 1, d, doc, dr, cr, bal: (balance += dr - cr), unpaid})).reverse();
       const show = +query.per_page || 50;
       return ok({
-        fy, current_fy: 2026, pay: 'CR', credit_limit: 100000, invoiced: all.reduce((sum, r) => sum + r.dr, 0), received: all.reduce((sum, r) => sum + r.cr, 0),
+        fy, current_fy: 2026, pay: 'PP', credit_limit: 100000, invoiced: all.reduce((sum, r) => sum + r.dr, 0), received: all.reduce((sum, r) => sum + r.cr, 0),
         outstanding: Math.max(0, balance), overdue: thisYear ? 20000 : 0, advance: 0, ageing: [0, 0, 0, thisYear ? 20000 : 0], last: thisYear ? '25 Apr 2026' : '',
         as_of: thisYear ? '28 Nov 2026' : `31 Mar ${fy + 1}`, entries: all.length, rows: all.slice(0, show), has_data: server.ledger.length > 0,
       }, {meta: {page: 1, per_page: show, total: all.length, last_page: 1, has_more: all.length > show}});
@@ -741,6 +773,68 @@ export function installFakeServer(): FakeServer {
         gave_needs_detail: ['Gift, meal or hospitality', 'Other'],
         hq_types: ['HQ', 'Ex-HQ'],
         rules: {range: 150, outRange: 200, weakGps: 100, shortMin: 5, repeatDays: 30},
+      });
+    }
+    if (path === '/reports/filters') {
+      return ok({
+        customers: [{value: 'C1', label: 'SEV CLINIC', note: 'C1 · ₹1.0 L'}],
+        managers: [{value: 'Ravi Kumar', label: 'Ravi Kumar', note: '₹1.5 L'}],
+        labs: [{value: 'Begumpet', label: 'Begumpet', note: '₹2.2 L'}],
+        states: [{value: 'Telangana', label: 'Telangana', note: '₹2.2 L'}],
+        regions: [{value: 'R1', label: 'Hyderabad', state: 'Telangana', note: '₹2.2 L'}],
+      });
+    }
+    if (path.startsWith('/reports/hub/')) {
+      return ok({
+        period: query.period || 'month', range: {from: '2026-01', to: '2026-12', label: 'Jan 2026 – Dec 2026', months: 12},
+        counts: {lead: 12, opportunity: 5, negotiation: 3, signoff: 1, contract_verify: 0, client_approval: 0, approval: 1, setup: 0, won: 4},
+        outcomes: {won: 4, open: 22, lost: 2},
+        kpi: {total: 28, won: 4, lost: 2, open_pipeline: 22, win_rate: 66.7, conversion_pct: 14.3, pipeline_value: 850000, window_leads: 20, window_won: 3, window_rate: 15},
+        series: [{key: '2026-12', label: 'Dec 2026', leads: 6, accounts: 1, cohort_won: 1, rate: 16.7}],
+        locations: [{state: 'Telangana', leads: 20, accounts: 3, lost: 1, rate: 15}],
+        segments: [{name: 'Hospital', count: 3}],
+      });
+    }
+    if (path === '/reports/links' && method === 'POST') {
+      return ok({
+        records_url: 'https://example.test/api/mobile/v1/reports/records.csv?signature=abc',
+        print_url: 'https://example.test/api/mobile/v1/reports/print?signature=abc',
+        expires_at: '2026-12-15T11:15:00+05:30',
+      });
+    }
+    if (path === '/reports') {
+      const v = (key: string, label: string, value: string, tag: string) => ({
+        key, label, value, tag, note: label + ' note.',
+        rows: [{label: 'Target', value: '–'}, {label: 'MoM', value: '▲ 2.2%'}, {label: 'YoY', value: '▼ 5.1%'}],
+      });
+      return ok({
+        period: {key: query.period || 'month', label: 'This month', from: '2026-12-01', to: '2026-12-15', heading: 'DECEMBER 2026 TO DATE'},
+        camps: query.camps || 'in', scope: 'company', owner: null, empty: false, cached: false,
+        vitals: [
+          v('revenue', 'Net revenue', '₹2.2 L', 'NO TARGET SET'), v('b2c', 'B2C revenue mix', '31.8%', 'BELOW LEADERS'),
+          v('recurring', 'Recurring revenue', '₹1.9 L', 'STICKY BASE'), v('runrate', 'Revenue / working day', '₹22,000', 'RUN-RATE'),
+          v('new', 'New-client revenue', '₹30,000', 'WON THIS PERIOD'),
+        ],
+        basket: [
+          v('arpp', 'ARPP · avg rev / patient', '₹612', 'DILUTING'), v('arpt', 'ARPT · avg rev / test', '₹380', 'DILUTING'),
+          v('tpr', 'Tests per registration', '1.61', 'CONTRACTING'), v('rpp', 'Registrations per patient', '1.04', 'RETURNING PATIENTS'),
+          v('rpv', 'Revenue per registration', '₹598', 'TICKET SIZE'),
+        ],
+        coverage: {from: '2025-02-01', to: '2026-12-10', lines: 298579, months: 23, line: 'Sales files cover Feb 2025 — 10 Dec 2026 · 2,98,579 billed lines across 23 months'},
+      });
+    }
+    if (path === '/home/performance') {
+      // Ravi's team: 2.2L billed of a 12L target, billing loaded to day 10 of 31.
+      return ok({
+        month: '2026-12', month_name: 'December', today: '2026-12-15', days_in_month: 31,
+        as_of: '2026-12-10', days_gone: 10, days_left: 21, scope: 'team',
+        target: 1200000, achieved: 220000, pct: 0.1833, pace: 0.3226,
+        avg: 22000, landing: 682000, need: 46666.67, default_target: 500000, loaded: true,
+        people: [
+          {id: 1, name: 'Ravi Kumar', me: true, target: 600000, default_target: false, achieved: 150000, pct: 0.25},
+          {id: 3, name: 'Suresh Babu', me: false, target: 200000, default_target: false, achieved: 30000, pct: 0.15},
+          {id: 2, name: 'Anita Rao', me: false, target: 500000, default_target: true, achieved: 40000, pct: 0.08},
+        ],
       });
     }
     if (path === '/dcr/day') {
@@ -1416,6 +1510,16 @@ export function installFakeServer(): FakeServer {
     }
 
     // --- DOS: the directory of services ------------------------------------------------------------
+    // The DOS download link: the person's own lab always; else the lab asked for; else (management) the whole DOS.
+    if (path === '/dos/download' && method === 'POST') {
+      const code = server.dosOwnLab || (DOS_LABS.some(l => l.code === body?.lab) ? body.lab : null);
+      const lab = code ? DOS_LABS.find(l => l.code === code)! : null;
+      if (!lab && !server.dosManagement) {
+        return [422, {success: false, message: 'Choose a lab location first. The DOS is downloaded for one lab.', code: 'lab_required'}];
+      }
+      return ok({url: 'https://example.test/api/mobile/v1/dos/export.pdf?lab=' + (code || 'all') + '&signature=x', lab: lab ? {code: lab.code, name: lab.name} : null,
+        file: 'DOS - ' + (lab ? lab.name : 'All labs') + ' - 2026-12-09.pdf', entries: DOS.length, expires_at: '2026-12-09T10:15:00+05:30'}, {}, 'Ready.');
+    }
     if (path === '/dos' && method === 'GET') {
       const words = (query.search || '').toLowerCase().split(/\s+/).filter(Boolean);
       // A person with a lab location of their own always gets that lab.
@@ -1516,6 +1620,9 @@ export function installFakeServer(): FakeServer {
       // No live line in tests: the screens ask again instead.
       return ok({enabled: false, key: null, host: null, port: 443, tls: true, channel: 'user.' + USER.id, event: 'chat'});
     }
+    if (path === '/broadcasts/pending') {
+      return ok(server.broadcastPopups ? server.broadcastInbox.filter(b => !b.acked) : []);
+    }
     if (path === '/broadcasts/unread') {
       return ok(unreadCounts());
     }
@@ -1589,6 +1696,11 @@ export function installFakeServer(): FakeServer {
         }
         server.broadcastInbox.forEach(b => b.id === id && ((b.acked = true), (b.can.ack = false)));
         return ok(null, {}, 'Acknowledged.');
+      }
+      // A broadcast sent to me: GET /broadcasts/{id} is my side of it (with my chat, `thread`).
+      const received = server.broadcastInbox.find(b => b.id === id);
+      if (!mine && received && !action) {
+        return ok(received);
       }
       if (!mine) {
         return [404, {success: false, code: 'not_found', message: 'This broadcast has been removed.'}];

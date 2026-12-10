@@ -1,0 +1,14 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/venkatacherukuri/Library/Developer/Xcode/DerivedData/SalesPulse-gthmhujjxayieyacekjalqysxvjt/Build/Intermediates.noindex/ArchiveIntermediates/SalesPulse/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/GoogleUtilities-NSData.framework/GoogleUtilities-NSData'
+relocations:
+  - { offset: 0x323CE, size: 0x8, addend: 0x0, symName: _GoogleUtilities_GoogleUtilities_NSData_SWIFTPM_MODULE_BUNDLE, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x2C4 }
+  - { offset: 0x323DC, size: 0x8, addend: 0x0, symName: _GoogleUtilities_GoogleUtilities_NSData_SWIFTPM_MODULE_BUNDLE, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x2C4 }
+  - { offset: 0x32498, size: 0x8, addend: 0x0, symName: '+[NSData(GULGzip) gul_dataByInflatingGzippedData:error:]', symObjAddr: 0x0, symBinAddr: 0x42C4, symSize: 0x368 }
+  - { offset: 0x324B2, size: 0x8, addend: 0x0, symName: _GULNSDataZlibErrorDomain, symObjAddr: 0x838, symBinAddr: 0x80A0, symSize: 0x0 }
+  - { offset: 0x324D2, size: 0x8, addend: 0x0, symName: _GULNSDataZlibErrorKey, symObjAddr: 0x840, symBinAddr: 0x80A8, symSize: 0x0 }
+  - { offset: 0x324E8, size: 0x8, addend: 0x0, symName: _GULNSDataZlibRemainingBytesKey, symObjAddr: 0x848, symBinAddr: 0x80B0, symSize: 0x0 }
+  - { offset: 0x3251C, size: 0x8, addend: 0x0, symName: '+[NSData(GULGzip) gul_dataByInflatingGzippedData:error:]', symObjAddr: 0x0, symBinAddr: 0x42C4, symSize: 0x368 }
+  - { offset: 0x32734, size: 0x8, addend: 0x0, symName: '+[NSData(GULGzip) gul_dataByGzippingData:error:]', symObjAddr: 0x368, symBinAddr: 0x462C, symSize: 0x2FC }
+  - { offset: 0x3296E, size: 0x8, addend: 0x0, symName: '+[NSData(GULGzip) gul_dataByGzippingData:error:].cold.1', symObjAddr: 0x664, symBinAddr: 0x4928, symSize: 0x7C }
+...

@@ -223,14 +223,14 @@ function LeadView({
   };
 
   return (
-    <Screen
+    <Screen ownScroller
       title={lead.n}
       subtitle={`${lead.id} · ${ST.find(entry => entry[0] === lead.st)![1]}`}
       back
       onBack={() => navigation.goBack()}
       sample={false}
       scroll={false}>
-      <ScrollView
+      <ScrollView automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled"
         // This screen can be pulled down to fetch the lead again.
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={colors.green} colors={[colors.green]} />
@@ -304,6 +304,20 @@ function LeadView({
               <KeyValue label="Payment option expected" value={orNotAdded(lead.payp)} />
               <KeyValue label="Win probability" value={lead.wp ? lead.wp + '%' : 'Not added'} />
               <KeyValue label="Expected close" value={lead.close ? formatDate(lead.close) : 'Not added'} />
+              {/* The opportunity record (My Opportunities onward), as the website. */}
+              {(lead.st === 'opp' || !!lead.mix || !!lead.dm || !!lead.sw) && (
+                <>
+                  <KeyValue label="Test mix" value={orNotAdded(lead.mix)} />
+                  <KeyValue label="Why they would switch" value={orNotAdded(lead.sw)} />
+                  <KeyValue
+                    label="Decision maker"
+                    value={orNotAdded([lead.dm, lead.dmph].filter(Boolean).join(' · '))}
+                  />
+                  <KeyValue label="Pick-up route and TAT confirmed" value={+lead.route ? 'Yes' : 'No'} />
+                  <KeyValue label="L2L price list shared" value={+lead.l2l ? 'Yes' : 'No'} />
+                  <KeyValue label="Special needs" value={orNotAdded(lead.needs)} />
+                </>
+              )}
               {!!lead.code && <KeyValue label="Client code" value={lead.code} />}
             </Card>
           </>

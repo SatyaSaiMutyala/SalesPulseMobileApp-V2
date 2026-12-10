@@ -1,6 +1,3 @@
-/** Employee shown in the "sales" role preview. */
-export const EMPLOYEE_NAME = 'Gururaja P Devadiga';
-
 export const PERIODS = [
   'Today',
   'This week',

@@ -1,8 +1,8 @@
 import {useEffect, useRef} from 'react';
 import {AppState, Platform} from 'react-native';
 import {showSnack} from '../../components/ui';
-import {openScreen} from '../../navigation/navigationRef';
-import {getPushToken, onPushOpened, onPushTokenChange, onPushWhileOpen} from '../../services/push';
+import {openNotification} from '../../navigation/openNotification';
+import {getPushToken, onPushOpened, onPushTokenChange, onPushWhileOpen, pushWanted} from '../../services/push';
 import {useAppDispatch, useAppSelector} from '../../store/hooks';
 import {selectUser} from '../auth/authSlice';
 import {notificationsApi, useRegisterDeviceMutation, useUnreadNotificationsQuery} from './notificationsApi';
@@ -63,14 +63,20 @@ export function NotificationWatcher() {
       return;
     }
     let alive = true;
-    const register = (token: string) => {
-      registerDevice({token, platform: Platform.OS === 'ios' ? 'ios' : 'android'});
-    };
-    getPushToken().then(token => {
-      if (alive && token) {
-        register(token);
-      }
-    });
+    // Not while the person has turned notifications off for this phone (More screen).
+    const register = (token: string) =>
+      pushWanted().then(wanted => {
+        if (alive && wanted) {
+          registerDevice({token, platform: Platform.OS === 'ios' ? 'ios' : 'android'});
+        }
+      });
+    pushWanted()
+      .then(wanted => (wanted ? getPushToken() : null))
+      .then(token => {
+        if (alive && token) {
+          register(token);
+        }
+      });
     const refresh = () => dispatch(notificationsApi.util.invalidateTags(['Notifications']));
     const stops = [
       onPushTokenChange(register),
@@ -78,9 +84,8 @@ export function NotificationWatcher() {
       onPushWhileOpen(refresh),
       onPushOpened(message => {
         refresh();
-        if (!openScreen(message.data.route || '')) {
-          openScreen('Notifications');
-        }
+        // The exact record: the quote, the camp, the request, the chat (navigation/openNotification).
+        openNotification(message.data, dispatch);
       }),
     ];
     return () => {

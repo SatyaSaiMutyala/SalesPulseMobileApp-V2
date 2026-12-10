@@ -9,6 +9,42 @@ export type HomeApprovals = {all: number; quote: number; camp: number; lead: num
 /** The pipeline card: leads in each stage, and the value of the open stages (opp, neg, con). */
 export type HomePipeline = {stages: Record<string, number>; value: number; valued: number};
 
+/** One person on the welcome sheet. */
+export type HomePerson = {
+  id: number | null;
+  name: string;
+  me: boolean;
+  target: number;
+  default_target: boolean;
+  achieved: number;
+  pct: number;
+};
+
+/**
+ * The month's sales against target, all worked out on the server (GET /home/performance):
+ * pct and pace are fractions (0..1), money in rupees.
+ */
+export type HomePerformance = {
+  month: string;
+  month_name: string;
+  today: string;
+  days_in_month: number;
+  as_of: string | null;
+  days_gone: number;
+  days_left: number;
+  scope: 'self' | 'team' | 'all';
+  target: number;
+  achieved: number;
+  pct: number;
+  pace: number;
+  avg: number;
+  landing: number;
+  need: number;
+  default_target: number;
+  people: HomePerson[];
+  loaded: boolean;
+};
+
 /**
  * The Home screen's figures.
  *
@@ -67,7 +103,21 @@ export const homeApi = baseApi.injectEndpoints({
       providesTags: ['Leads'],
       extraOptions: {silent: true},
     }),
+
+    /** The pace card and the welcome sheet: GET /home/performance. */
+    homePerformance: build.query<HomePerformance, void>({
+      query: () => '/home/performance',
+      transformResponse: (response: ApiSuccess<HomePerformance>) => response.data,
+      extraOptions: {silent: true},
+    }),
   }),
 });
 
-export const {useHomeDayQuery, useHomeApprovalsQuery, useHomeCampResultsDueQuery, useHomeAttentionQuery, useHomePipelineQuery} = homeApi;
+export const {
+  useHomeDayQuery,
+  useHomeApprovalsQuery,
+  useHomeCampResultsDueQuery,
+  useHomeAttentionQuery,
+  useHomePipelineQuery,
+  useHomePerformanceQuery,
+} = homeApi;

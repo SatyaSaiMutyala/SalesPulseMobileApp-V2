@@ -2,15 +2,14 @@ import React, {useMemo, useState} from 'react';
 import {
   ActivityIndicator,
   FlatList,
-  KeyboardAvoidingView,
   Modal,
-  Platform,
   Pressable,
   StyleSheet,
   Text,
   TextInput,
   View,
 } from 'react-native';
+import {KeyboardAvoider} from './KeyboardAvoider';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {colors, fonts, fs, ms, radius, s, vs} from '../../theme';
 import {Icon} from './Icon';
@@ -122,7 +121,7 @@ export function SelectField({
       {!!error && <Text style={styles.error}>{error}</Text>}
 
       <Modal visible={open} transparent animationType="slide" statusBarTranslucent onRequestClose={close}>
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.backdrop}>
+        <KeyboardAvoider style={styles.backdrop}>
           <Pressable style={styles.flex} onPress={close} accessibilityLabel="Close" />
           <View style={[styles.sheet, {paddingBottom: insets.bottom + vs(8)}]}>
             <View style={styles.grabber} />
@@ -181,7 +180,7 @@ export function SelectField({
               }}
             />
           </View>
-        </KeyboardAvoidingView>
+        </KeyboardAvoider>
       </Modal>
     </View>
   );

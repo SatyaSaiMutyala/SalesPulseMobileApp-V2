@@ -15,6 +15,7 @@ jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
   useNavigation: () => mockNavigation,
   useRoute: () => ({name: 'Home'}),
+  useIsFocused: () => true,
 }));
 
 const {HomeScreen} = require('../src/screens/home/HomeScreen');
@@ -146,5 +147,81 @@ test('each part shows its own shimmer while it loads', async () => {
   expect(shown).not.toContain('visits done');
   expect(shown).not.toContain('Approvals waiting for you');
   expect(low(shown)).not.toContain('open pipeline');
+  await unmount(tree);
+});
+
+test('the pace card and the welcome sheet show the server figures, not sample data', async () => {
+  const {tree, text} = await mount();
+  const t = text();
+  expect(t).not.toContain('SAMPLE DATA');
+  // Pace card and sheet: 2.2L of 12L = 18.3%.
+  expect(t).toContain('18.3%');
+  expect(t).toContain('₹2,20,000');
+  expect(t).toContain('₹12,00,000');
+  // Welcome sheet: the month from the server, landing and average daily sales.
+  expect(t).toContain('December');
+  expect(t).toContain('₹6,82,000');
+  expect(t).toContain('₹22,000');
+  expect(t).toContain('Need ₹46,667 a day for the last 21 days.');
+  expect(t).toContain('Anita Rao');
+  expect(t).toContain('Suresh Babu');
+  await unmount(tree);
+});
+
+test('a broadcast not yet acknowledged pops up first and only "Got it" closes it; then Welcome', async () => {
+  server.broadcastPopups = true;
+  server.broadcastInbox.push({
+    ...server.broadcastInbox[0], id: 8, thread: 81, subject: 'Camp week', body: 'Camps all week.', prio: 'Normal', needs_ack: false,
+    acked: false, can: {reply: true, ack: false},
+  });
+  const {tree, text} = await mount();
+  const {Modal, ScrollView} = require('react-native');
+  const visibleModals = () => tree.root.findAllByType(Modal).filter(m => m.props.visible);
+  const gotIt = () => tree.root.findAll(n => n.props.title === 'Got it' && typeof n.props.onPress === 'function')[0];
+  const tick = () => tree.root.findAll(n => n.props.accessibilityRole === 'checkbox' && typeof n.props.onPress === 'function')[0];
+  // The body fits on screen, so there is nothing to scroll: it counts as read.
+  const fits = () =>
+    ReactTestRenderer.act(async () => {
+      const scroller = tree.root.findAll(n => n.type === ScrollView && typeof n.props.onContentSizeChange === 'function')[0];
+      scroller.props.onLayout({nativeEvent: {layout: {height: 300}}});
+      scroller.props.onContentSizeChange(320, 120);
+    });
+  const press = (node: any) => ReactTestRenderer.act(async () => node.props.onPress());
+
+  // The oldest first; Welcome waits. No close button, and Back does nothing.
+  expect(visibleModals()).toHaveLength(1);
+  expect(text()).toContain('URGENT BROADCAST · 1 OF 2');
+  expect(text()).toContain('Price list from 1 Dec');
+  expect(text()).toContain('Rajesh Kumar · Director');
+  expect(text()).not.toContain('Need ₹46,667 a day');
+  expect(tree.root.findAll(n => n.props.accessibilityLabel === 'Close')).toHaveLength(0);
+  visibleModals()[0].props.onRequestClose();
+  await settle();
+  expect(text()).toContain('Price list from 1 Dec');
+
+  // "Got it" only after reading it and ticking the box.
+  expect(text()).toContain('Scroll down to read the whole broadcast first');
+  expect(gotIt().props.disabled).toBe(true);
+  await fits();
+  expect(text()).toContain('I have read this broadcast.');
+  await press(tick());
+  expect(gotIt().props.disabled).toBe(false);
+  await press(gotIt());
+  await settle();
+  expect(server.calls.some(call => call.method === 'POST' && call.path === '/broadcasts/7/ack')).toBe(true);
+
+  // The next one, unticked again.
+  expect(text()).toContain('NEW BROADCAST · 2 OF 2');
+  expect(text()).toContain('Camp week');
+  expect(gotIt().props.disabled).toBe(true);
+  await fits();
+  await press(tick());
+  await press(gotIt());
+  await settle(600);
+  expect(server.calls.some(call => call.method === 'POST' && call.path === '/broadcasts/8/ack')).toBe(true);
+
+  // All acknowledged: Welcome opens.
+  expect(text()).not.toContain('Camp week');
+  expect(text()).toContain('Need ₹46,667 a day');
   await unmount(tree);
 });

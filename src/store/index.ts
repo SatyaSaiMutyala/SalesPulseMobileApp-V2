@@ -7,7 +7,7 @@ import {
   ThunkAction,
 } from '@reduxjs/toolkit';
 import {baseApi} from '../api/baseApi';
-import {authReducer, sessionStarted, signedOut, userRefreshed} from '../features/auth/authSlice';
+import {authReducer, passwordChanged, passwordChangeRequired, sessionStarted, signedOut, userRefreshed} from '../features/auth/authSlice';
 import {clearSession, saveSession} from '../services/secureStore';
 
 /**
@@ -30,7 +30,7 @@ export type RootState = ReturnType<typeof rootReducer>;
 const sessionListener = createListenerMiddleware();
 
 sessionListener.startListening({
-  matcher: isAnyOf(sessionStarted, userRefreshed),
+  matcher: isAnyOf(sessionStarted, userRefreshed, passwordChangeRequired, passwordChanged),
   effect: async (_action, api) => {
     const {token, expiresAt, user} = (api.getState() as RootState).auth;
     if (token && user) {

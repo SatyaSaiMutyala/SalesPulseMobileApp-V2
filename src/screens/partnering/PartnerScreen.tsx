@@ -1,6 +1,6 @@
-import React, {useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {Pressable, StyleSheet, View} from 'react-native';
-import {useNavigation} from '@react-navigation/native';
+import {useNavigation, useRoute} from '@react-navigation/native';
 import {AppText, EmptyState, Icon, Screen, SectionHeader, Segmented, Skeleton, showSnack} from '../../components/ui';
 import {
   usePartnerActionMutation,
@@ -76,6 +76,29 @@ export default function PartnerScreen() {
     setDecisionNote(request.dn || '');
     setNoteError(false);
   };
+
+  // Opened from a notification (`open`: the request number): the list is searched for it, and the
+  // request opens as soon as it is there.
+  const wanted: string = useRoute<any>().params?.open || '';
+  const handled = useRef('');
+  useEffect(() => {
+    if (wanted && handled.current !== wanted) {
+      setTab('list');
+      setStatus('All');
+      setFormat('');
+      setQuery(wanted);
+    }
+  }, [wanted]);
+  useEffect(() => {
+    if (!wanted || handled.current === wanted) {
+      return;
+    }
+    const found = list.rows.find(row => row.id === wanted);
+    if (found) {
+      handled.current = wanted;
+      openRequest(found);
+    }
+  }, [wanted, list.rows]);
 
   const newRequest = (formatCode: string) => {
     // Nothing is stored until the first save: the server then gives the number and starts the trail.

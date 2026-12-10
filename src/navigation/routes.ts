@@ -60,6 +60,14 @@ export type RootStackParamList = {
   AI: any;
   MIS: any;
   Reports: any;
+  ReportHub: any;
+  CreditLimit: any;
+  CreditRequests: any;
+  ReportTracker: any;
+  ReportTrackerList: any;
+  ReportTrackerClient: any;
+  ReportTrackerVisit: any;
+  ForcePassword: undefined;
   Commit: any;
   Profit: any;
   // Administration

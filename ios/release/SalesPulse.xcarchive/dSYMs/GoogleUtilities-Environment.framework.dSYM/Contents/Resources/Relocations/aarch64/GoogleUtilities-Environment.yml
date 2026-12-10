@@ -1,0 +1,100 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/venkatacherukuri/Library/Developer/Xcode/DerivedData/SalesPulse-gthmhujjxayieyacekjalqysxvjt/Build/Intermediates.noindex/ArchiveIntermediates/SalesPulse/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/GoogleUtilities-Environment.framework/GoogleUtilities-Environment'
+relocations:
+  - { offset: 0x8B7E1, size: 0x8, addend: 0x0, symName: _GoogleUtilities_GoogleUtilities_Environment_SWIFTPM_MODULE_BUNDLE, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x2C4 }
+  - { offset: 0x8B7EF, size: 0x8, addend: 0x0, symName: _GoogleUtilities_GoogleUtilities_Environment_SWIFTPM_MODULE_BUNDLE, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x2C4 }
+  - { offset: 0x8B8C5, size: 0x8, addend: 0x0, symName: _gProcessInfo, symObjAddr: 0x5508, symBinAddr: 0xD368, symSize: 0x0 }
+  - { offset: 0x8B8D9, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil isFromAppStore]', symObjAddr: 0x48, symBinAddr: 0x430C, symSize: 0x30 }
+  - { offset: 0x8B903, size: 0x8, addend: 0x0, symName: _isFromAppStore.isFromAppStoreOnce, symObjAddr: 0x5510, symBinAddr: 0xD370, symSize: 0x0 }
+  - { offset: 0x8B919, size: 0x8, addend: 0x0, symName: _isFromAppStore.isFromAppStore, symObjAddr: 0x5518, symBinAddr: 0xD378, symSize: 0x0 }
+  - { offset: 0x8B961, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil isAppStoreReceiptSandbox]', symObjAddr: 0x1B8, symBinAddr: 0x447C, symSize: 0x30 }
+  - { offset: 0x8B98B, size: 0x8, addend: 0x0, symName: _isAppStoreReceiptSandbox.isAppStoreReceiptSandboxOnce, symObjAddr: 0x5520, symBinAddr: 0xD380, symSize: 0x0 }
+  - { offset: 0x8B9A1, size: 0x8, addend: 0x0, symName: _isAppStoreReceiptSandbox.isAppStoreReceiptSandbox, symObjAddr: 0x5528, symBinAddr: 0xD388, symSize: 0x0 }
+  - { offset: 0x8B9DB, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil getSysctlEntry:]', symObjAddr: 0x34C, symBinAddr: 0x4610, symSize: 0xA4 }
+  - { offset: 0x8BA05, size: 0x8, addend: 0x0, symName: '_getSysctlEntry:.entryValue', symObjAddr: 0x5530, symBinAddr: 0xD390, symSize: 0x0 }
+  - { offset: 0x8BAE6, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil deviceModel]', symObjAddr: 0x3F0, symBinAddr: 0x46B4, symSize: 0x30 }
+  - { offset: 0x8BB10, size: 0x8, addend: 0x0, symName: _deviceModel.once, symObjAddr: 0x5538, symBinAddr: 0xD398, symSize: 0x0 }
+  - { offset: 0x8BB26, size: 0x8, addend: 0x0, symName: _deviceModel.deviceModel, symObjAddr: 0x5540, symBinAddr: 0xD3A0, symSize: 0x0 }
+  - { offset: 0x8BB60, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil deviceSimulatorModel]', symObjAddr: 0x4A8, symBinAddr: 0x476C, symSize: 0x30 }
+  - { offset: 0x8BB8A, size: 0x8, addend: 0x0, symName: _deviceSimulatorModel.once, symObjAddr: 0x5548, symBinAddr: 0xD3A8, symSize: 0x0 }
+  - { offset: 0x8BBA0, size: 0x8, addend: 0x0, symName: _deviceSimulatorModel.model, symObjAddr: 0x5550, symBinAddr: 0xD3B0, symSize: 0x0 }
+  - { offset: 0x8BBE9, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil processInfo]', symObjAddr: 0x0, symBinAddr: 0x42C4, symSize: 0x38 }
+  - { offset: 0x8BC1C, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil setProcessInfoForTest:]', symObjAddr: 0x38, symBinAddr: 0x42FC, symSize: 0x10 }
+  - { offset: 0x8BC96, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil isFromAppStore].cold.1', symObjAddr: 0x858, symBinAddr: 0x6B20, symSize: 0x14 }
+  - { offset: 0x8BCB2, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil isFromAppStore].cold.1', symObjAddr: 0x858, symBinAddr: 0x6B20, symSize: 0x14 }
+  - { offset: 0x8BD04, size: 0x8, addend: 0x0, symName: '___39+[GULAppEnvironmentUtil isFromAppStore]_block_invoke', symObjAddr: 0x78, symBinAddr: 0x433C, symSize: 0x140 }
+  - { offset: 0x8BD92, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil isAppStoreReceiptSandbox].cold.1', symObjAddr: 0x86C, symBinAddr: 0x6B34, symSize: 0x14 }
+  - { offset: 0x8BDAE, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil isAppStoreReceiptSandbox].cold.1', symObjAddr: 0x86C, symBinAddr: 0x6B34, symSize: 0x14 }
+  - { offset: 0x8BE20, size: 0x8, addend: 0x0, symName: '___49+[GULAppEnvironmentUtil isAppStoreReceiptSandbox]_block_invoke', symObjAddr: 0x1E8, symBinAddr: 0x44AC, symSize: 0xFC }
+  - { offset: 0x8BE73, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil isSimulator]', symObjAddr: 0x2E4, symBinAddr: 0x45A8, symSize: 0x68 }
+  - { offset: 0x8BF0C, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil deviceModel].cold.1', symObjAddr: 0x880, symBinAddr: 0x6B48, symSize: 0x14 }
+  - { offset: 0x8BF28, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil deviceModel].cold.1', symObjAddr: 0x880, symBinAddr: 0x6B48, symSize: 0x14 }
+  - { offset: 0x8BF3A, size: 0x8, addend: 0x0, symName: '___36+[GULAppEnvironmentUtil deviceModel]_block_invoke', symObjAddr: 0x420, symBinAddr: 0x46E4, symSize: 0x88 }
+  - { offset: 0x8BFAC, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil deviceSimulatorModel].cold.1', symObjAddr: 0x894, symBinAddr: 0x6B5C, symSize: 0x14 }
+  - { offset: 0x8BFC8, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil deviceSimulatorModel].cold.1', symObjAddr: 0x894, symBinAddr: 0x6B5C, symSize: 0x14 }
+  - { offset: 0x8BFDA, size: 0x8, addend: 0x0, symName: '___45+[GULAppEnvironmentUtil deviceSimulatorModel]_block_invoke', symObjAddr: 0x4D8, symBinAddr: 0x479C, symSize: 0x3C }
+  - { offset: 0x8C001, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil systemVersion]', symObjAddr: 0x514, symBinAddr: 0x47D8, symSize: 0x4C }
+  - { offset: 0x8C034, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil isAppExtension]', symObjAddr: 0x560, symBinAddr: 0x4824, symSize: 0x6C }
+  - { offset: 0x8C077, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil isAppClip]', symObjAddr: 0x5CC, symBinAddr: 0x4890, symSize: 0x64 }
+  - { offset: 0x8C0BB, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil supportsBackgroundURLSessionUploads]', symObjAddr: 0x630, symBinAddr: 0x48F4, symSize: 0x38 }
+  - { offset: 0x8C10D, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil applePlatform]', symObjAddr: 0x668, symBinAddr: 0x492C, symSize: 0xB8 }
+  - { offset: 0x8C156, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil appleDevicePlatform]', symObjAddr: 0x720, symBinAddr: 0x49E4, symSize: 0x11C }
+  - { offset: 0x8C19B, size: 0x8, addend: 0x0, symName: '+[GULAppEnvironmentUtil deploymentType]', symObjAddr: 0x83C, symBinAddr: 0x4B00, symSize: 0xC }
+  - { offset: 0x8C3BC, size: 0x8, addend: 0x0, symName: '+[GULNetworkInfo getNetworkInfo]', symObjAddr: 0x0, symBinAddr: 0x4B0C, symSize: 0x30 }
+  - { offset: 0x8C3CA, size: 0x8, addend: 0x0, symName: '+[GULNetworkInfo getNetworkInfo]', symObjAddr: 0x0, symBinAddr: 0x4B0C, symSize: 0x30 }
+  - { offset: 0x8C3F4, size: 0x8, addend: 0x0, symName: _getNetworkInfo.networkInfo, symObjAddr: 0x30C8, symBinAddr: 0xD3B8, symSize: 0x0 }
+  - { offset: 0x8C40A, size: 0x8, addend: 0x0, symName: _getNetworkInfo.onceToken, symObjAddr: 0x30D0, symBinAddr: 0xD3C0, symSize: 0x0 }
+  - { offset: 0x8C450, size: 0x8, addend: 0x0, symName: '+[GULNetworkInfo getNetworkType]', symObjAddr: 0x60, symBinAddr: 0x4B6C, symSize: 0x64 }
+  - { offset: 0x8C47A, size: 0x8, addend: 0x0, symName: _getNetworkType.reachabilityRef, symObjAddr: 0x30D8, symBinAddr: 0xD3C8, symSize: 0x0 }
+  - { offset: 0x8C490, size: 0x8, addend: 0x0, symName: _getNetworkType.onceToken, symObjAddr: 0x30E0, symBinAddr: 0xD3D0, symSize: 0x0 }
+  - { offset: 0x8C56A, size: 0x8, addend: 0x0, symName: '+[GULNetworkInfo getNetworkInfo].cold.1', symObjAddr: 0x1CC, symBinAddr: 0x6B70, symSize: 0x14 }
+  - { offset: 0x8C586, size: 0x8, addend: 0x0, symName: '+[GULNetworkInfo getNetworkInfo].cold.1', symObjAddr: 0x1CC, symBinAddr: 0x6B70, symSize: 0x14 }
+  - { offset: 0x8C598, size: 0x8, addend: 0x0, symName: '___32+[GULNetworkInfo getNetworkInfo]_block_invoke', symObjAddr: 0x30, symBinAddr: 0x4B3C, symSize: 0x30 }
+  - { offset: 0x8C5E3, size: 0x8, addend: 0x0, symName: '+[GULNetworkInfo getNetworkType].cold.1', symObjAddr: 0x1E0, symBinAddr: 0x6B84, symSize: 0x14 }
+  - { offset: 0x8C5FF, size: 0x8, addend: 0x0, symName: '+[GULNetworkInfo getNetworkType].cold.1', symObjAddr: 0x1E0, symBinAddr: 0x6B84, symSize: 0x14 }
+  - { offset: 0x8C611, size: 0x8, addend: 0x0, symName: '___32+[GULNetworkInfo getNetworkType]_block_invoke', symObjAddr: 0xC4, symBinAddr: 0x4BD0, symSize: 0x30 }
+  - { offset: 0x8C667, size: 0x8, addend: 0x0, symName: '+[GULNetworkInfo getNetworkRadioType]', symObjAddr: 0xF4, symBinAddr: 0x4C00, symSize: 0xD8 }
+  - { offset: 0x8C7EA, size: 0x8, addend: 0x0, symName: '-[GULKeychainStorage initWithService:]', symObjAddr: 0x0, symBinAddr: 0x4CD8, symSize: 0x78 }
+  - { offset: 0x8C8B5, size: 0x8, addend: 0x0, symName: '-[GULKeychainStorage initWithService:]', symObjAddr: 0x0, symBinAddr: 0x4CD8, symSize: 0x78 }
+  - { offset: 0x8C90C, size: 0x8, addend: 0x0, symName: '-[GULKeychainStorage initWithService:cache:]', symObjAddr: 0x78, symBinAddr: 0x4D50, symSize: 0xE4 }
+  - { offset: 0x8C9AF, size: 0x8, addend: 0x0, symName: '-[GULKeychainStorage getObjectForKey:objectClass:accessGroup:completionHandler:]', symObjAddr: 0x15C, symBinAddr: 0x4E34, symSize: 0x174 }
+  - { offset: 0x8CA73, size: 0x8, addend: 0x0, symName: _GULKeychainStorageIsValidKey, symObjAddr: 0x2D0, symBinAddr: 0x4FA8, symSize: 0x4C }
+  - { offset: 0x8CAC5, size: 0x8, addend: 0x0, symName: '___80-[GULKeychainStorage getObjectForKey:objectClass:accessGroup:completionHandler:]_block_invoke', symObjAddr: 0x31C, symBinAddr: 0x4FF4, symSize: 0x4C }
+  - { offset: 0x8CB2F, size: 0x8, addend: 0x0, symName: _GULKeychainStorageErrorWithReason, symObjAddr: 0x368, symBinAddr: 0x5040, symSize: 0xDC }
+  - { offset: 0x8CB5A, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32b, symObjAddr: 0x444, symBinAddr: 0x511C, symSize: 0x10 }
+  - { offset: 0x8CB83, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s, symObjAddr: 0x454, symBinAddr: 0x512C, symSize: 0x8 }
+  - { offset: 0x8CBA2, size: 0x8, addend: 0x0, symName: '___80-[GULKeychainStorage getObjectForKey:objectClass:accessGroup:completionHandler:]_block_invoke.4', symObjAddr: 0x45C, symBinAddr: 0x5134, symSize: 0x84 }
+  - { offset: 0x8CC5A, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48s56b, symObjAddr: 0x4E0, symBinAddr: 0x51B8, symSize: 0x44 }
+  - { offset: 0x8CC83, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s56s, symObjAddr: 0x524, symBinAddr: 0x51FC, symSize: 0x38 }
+  - { offset: 0x8CCA2, size: 0x8, addend: 0x0, symName: '-[GULKeychainStorage setObject:forKey:accessGroup:completionHandler:]', symObjAddr: 0x55C, symBinAddr: 0x5234, symSize: 0x1C8 }
+  - { offset: 0x8CD76, size: 0x8, addend: 0x0, symName: '___69-[GULKeychainStorage setObject:forKey:accessGroup:completionHandler:]_block_invoke', symObjAddr: 0x724, symBinAddr: 0x53FC, symSize: 0x44 }
+  - { offset: 0x8CDF0, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40b, symObjAddr: 0x768, symBinAddr: 0x5440, symSize: 0x34 }
+  - { offset: 0x8CE19, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s, symObjAddr: 0x79C, symBinAddr: 0x5474, symSize: 0x28 }
+  - { offset: 0x8CE38, size: 0x8, addend: 0x0, symName: '___69-[GULKeychainStorage setObject:forKey:accessGroup:completionHandler:]_block_invoke.7', symObjAddr: 0x7C4, symBinAddr: 0x549C, symSize: 0x12C }
+  - { offset: 0x8CED4, size: 0x8, addend: 0x0, symName: '___69-[GULKeychainStorage setObject:forKey:accessGroup:completionHandler:]_block_invoke_2', symObjAddr: 0x8F0, symBinAddr: 0x55C8, symSize: 0x114 }
+  - { offset: 0x8CFB8, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s40s48s56s64b, symObjAddr: 0xA04, symBinAddr: 0x56DC, symSize: 0x4C }
+  - { offset: 0x8CFE1, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s40s48s56s64s, symObjAddr: 0xA50, symBinAddr: 0x5728, symSize: 0x40 }
+  - { offset: 0x8D000, size: 0x8, addend: 0x0, symName: '-[GULKeychainStorage removeObjectForKey:accessGroup:completionHandler:]', symObjAddr: 0xA90, symBinAddr: 0x5768, symSize: 0x164 }
+  - { offset: 0x8D0B4, size: 0x8, addend: 0x0, symName: '___71-[GULKeychainStorage removeObjectForKey:accessGroup:completionHandler:]_block_invoke', symObjAddr: 0xBF4, symBinAddr: 0x58CC, symSize: 0x48 }
+  - { offset: 0x8D118, size: 0x8, addend: 0x0, symName: '___71-[GULKeychainStorage removeObjectForKey:accessGroup:completionHandler:]_block_invoke_2', symObjAddr: 0xC3C, symBinAddr: 0x5914, symSize: 0xF0 }
+  - { offset: 0x8D1A4, size: 0x8, addend: 0x0, symName: '___71-[GULKeychainStorage removeObjectForKey:accessGroup:completionHandler:]_block_invoke_3', symObjAddr: 0xD2C, symBinAddr: 0x5A04, symSize: 0x90 }
+  - { offset: 0x8D24E, size: 0x8, addend: 0x0, symName: '-[GULKeychainStorage getObjectFromKeychainForKey:objectClass:accessGroup:completionHandler:]', symObjAddr: 0xDBC, symBinAddr: 0x5A94, symSize: 0x118 }
+  - { offset: 0x8D2DE, size: 0x8, addend: 0x0, symName: '___92-[GULKeychainStorage getObjectFromKeychainForKey:objectClass:accessGroup:completionHandler:]_block_invoke', symObjAddr: 0xED4, symBinAddr: 0x5BAC, symSize: 0x1BC }
+  - { offset: 0x8D40E, size: 0x8, addend: 0x0, symName: '___92-[GULKeychainStorage getObjectFromKeychainForKey:objectClass:accessGroup:completionHandler:]_block_invoke_2', symObjAddr: 0x1090, symBinAddr: 0x5D68, symSize: 0x88 }
+  - { offset: 0x8D490, size: 0x8, addend: 0x0, symName: '+[GULKeychainStorage unarchivedObjectOfClass:fromData:error:]', symObjAddr: 0x1118, symBinAddr: 0x5DF0, symSize: 0x13C }
+  - { offset: 0x8D543, size: 0x8, addend: 0x0, symName: '-[GULKeychainStorage resetInMemoryCache]', symObjAddr: 0x1254, symBinAddr: 0x5F2C, symSize: 0x30 }
+  - { offset: 0x8D576, size: 0x8, addend: 0x0, symName: '-[GULKeychainStorage keychainQueryWithKey:accessGroup:]', symObjAddr: 0x1284, symBinAddr: 0x5F5C, symSize: 0x134 }
+  - { offset: 0x8D5DD, size: 0x8, addend: 0x0, symName: '-[GULKeychainStorage keychainQueue]', symObjAddr: 0x13B8, symBinAddr: 0x6090, symSize: 0x8 }
+  - { offset: 0x8D614, size: 0x8, addend: 0x0, symName: '-[GULKeychainStorage inMemoryCacheQueue]', symObjAddr: 0x13C0, symBinAddr: 0x6098, symSize: 0x8 }
+  - { offset: 0x8D64B, size: 0x8, addend: 0x0, symName: '-[GULKeychainStorage service]', symObjAddr: 0x13C8, symBinAddr: 0x60A0, symSize: 0x8 }
+  - { offset: 0x8D682, size: 0x8, addend: 0x0, symName: '-[GULKeychainStorage inMemoryCache]', symObjAddr: 0x13D0, symBinAddr: 0x60A8, symSize: 0x8 }
+  - { offset: 0x8D6B9, size: 0x8, addend: 0x0, symName: '-[GULKeychainStorage .cxx_destruct]', symObjAddr: 0x13D8, symBinAddr: 0x60B0, symSize: 0x48 }
+  - { offset: 0x8DD5D, size: 0x8, addend: 0x0, symName: '+[GULKeychainUtils getItemWithQuery:error:]', symObjAddr: 0x0, symBinAddr: 0x60F8, symSize: 0x154 }
+  - { offset: 0x8DD77, size: 0x8, addend: 0x0, symName: _kGULKeychainUtilsErrorDomain, symObjAddr: 0x6A0, symBinAddr: 0xC3C0, symSize: 0x0 }
+  - { offset: 0x8DDA6, size: 0x8, addend: 0x0, symName: '+[GULKeychainUtils getItemWithQuery:error:]', symObjAddr: 0x0, symBinAddr: 0x60F8, symSize: 0x154 }
+  - { offset: 0x8DE69, size: 0x8, addend: 0x0, symName: '+[GULKeychainUtils setItem:withQuery:error:]', symObjAddr: 0x154, symBinAddr: 0x624C, symSize: 0x1F0 }
+  - { offset: 0x8DFB7, size: 0x8, addend: 0x0, symName: '+[GULKeychainUtils removeItemWithQuery:error:]', symObjAddr: 0x344, symBinAddr: 0x643C, symSize: 0xC4 }
+  - { offset: 0x8E057, size: 0x8, addend: 0x0, symName: '+[GULKeychainUtils multiplatformQueryWithQuery:]', symObjAddr: 0x408, symBinAddr: 0x6500, symSize: 0x74 }
+  - { offset: 0x8E0AA, size: 0x8, addend: 0x0, symName: '+[GULKeychainUtils keychainErrorWithFunction:status:]', symObjAddr: 0x47C, symBinAddr: 0x6574, symSize: 0xEC }
+...

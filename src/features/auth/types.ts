@@ -11,8 +11,15 @@ export type AuthUser = {
   designation_short: string | null;
   role: 'mgmt' | 'sales';
   is_management: boolean;
+  /** Approves something (management, a manager or head, or anyone with a team): sees Approvals and Credit limit. */
+  can_approve?: boolean;
   employee_id: number | null;
   phone: string | null;
+  /**
+   * Management set or reset this password (Employee Master, "change it at first sign-in"): the app shows only
+   * the change-password popup until the person sets their own.
+   */
+  must_change_password?: boolean;
 };
 
 export type LoginRequest = {

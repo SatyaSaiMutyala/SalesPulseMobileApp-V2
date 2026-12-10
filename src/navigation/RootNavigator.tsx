@@ -1,7 +1,7 @@
 import React from 'react';
 import {DefaultTheme, NavigationContainer} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import {navigationRef} from './navigationRef';
+import {navigationRef, openPendingScreen} from './navigationRef';
 import {AccountsScreen} from '../screens/accounts/AccountsScreen';
 import {ACLScreen} from '../screens/admin/ACLScreen';
 import {APMScreen} from '../screens/admin/APMScreen';
@@ -16,6 +16,7 @@ import {ApprovalsScreen} from '../screens/approvals/ApprovalsScreen';
 import AttendanceScreen from '../screens/attendance/AttendanceScreen';
 import {BootScreen} from '../screens/auth/BootScreen';
 import {ChangePasswordScreen} from '../screens/auth/ChangePasswordScreen';
+import {ForcePasswordScreen} from '../screens/auth/ForcePasswordScreen';
 import {LoginScreen} from '../screens/auth/LoginScreen';
 import BroadcastScreen from '../screens/broadcast/BroadcastScreen';
 import ChatScreen from '../screens/broadcast/ChatScreen';
@@ -44,10 +45,17 @@ import ProfitScreen from '../screens/profitability/ProfitScreen';
 import {ProposalsSaved} from '../screens/proposals/ProposalsSaved';
 import {ProposalsSetup} from '../screens/proposals/ProposalsSetup';
 import ReportsScreen from '../screens/reports/ReportsScreen';
+import ReportHubScreen from '../screens/reports/ReportHubScreen';
+import CreditLimitScreen from '../screens/credit/CreditLimitScreen';
+import CreditRequestsScreen from '../screens/credit/CreditRequestsScreen';
+import ReportTrackerScreen from '../screens/reportTracker/ReportTrackerScreen';
+import ReportTrackerListScreen from '../screens/reportTracker/ReportTrackerListScreen';
+import ReportTrackerClientScreen from '../screens/reportTracker/ReportTrackerClientScreen';
+import ReportTrackerVisitScreen from '../screens/reportTracker/ReportTrackerVisitScreen';
 import TeamScreen from '../screens/team/TeamScreen';
 import TestRequestsScreen from '../screens/testRequests/TestRequestsScreen';
 import TourScreen from '../screens/tour/TourScreen';
-import {selectAuthStatus} from '../features/auth/authSlice';
+import {selectAuthStatus, selectMustChangePassword} from '../features/auth/authSlice';
 import {useAppSelector} from '../store/hooks';
 import {colors} from '../theme';
 import type {RootStackParamList} from './routes';
@@ -102,6 +110,13 @@ const SCREENS: [keyof RootStackParamList, React.ComponentType<any>][] = [
   ['AI', AIScreen],
   ['MIS', MISScreen],
   ['Reports', ReportsScreen],
+  ['ReportHub', ReportHubScreen],
+  ['CreditLimit', CreditLimitScreen],
+  ['CreditRequests', CreditRequestsScreen],
+  ['ReportTracker', ReportTrackerScreen],
+  ['ReportTrackerList', ReportTrackerListScreen],
+  ['ReportTrackerClient', ReportTrackerClientScreen],
+  ['ReportTrackerVisit', ReportTrackerVisitScreen],
   ['Commit', CommitScreen],
   ['Profit', ProfitScreen],
   ['Settle', SettleScreen],
@@ -121,14 +136,25 @@ const SCREENS: [keyof RootStackParamList, React.ComponentType<any>][] = [
  */
 export function RootNavigator() {
   const status = useAppSelector(selectAuthStatus);
+  // Management set or reset the password: only the change-password popup until the person sets their own.
+  const mustChange = useAppSelector(selectMustChangePassword);
 
   if (status === 'booting') {
     return <BootScreen />;
   }
 
   return (
-    <NavigationContainer theme={theme} ref={navigationRef}>
-      {status === 'signedIn' ? (
+    <NavigationContainer
+      theme={theme}
+      ref={navigationRef}
+      // A notification tapped before the app was ready (or before sign-in) opens now.
+      onReady={openPendingScreen}
+      onStateChange={openPendingScreen}>
+      {status === 'signedIn' && mustChange ? (
+        <Stack.Navigator screenOptions={{headerShown: false, animation: 'fade', statusBarStyle: 'light'}}>
+          <Stack.Screen name="ForcePassword" component={ForcePasswordScreen} />
+        </Stack.Navigator>
+      ) : status === 'signedIn' ? (
         <Stack.Navigator
           // Detail screens have a teal header, so the clock and battery are white.
           screenOptions={{headerShown: false, animation: 'slide_from_right', statusBarStyle: 'light'}}>

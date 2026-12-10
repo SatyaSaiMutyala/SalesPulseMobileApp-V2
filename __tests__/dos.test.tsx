@@ -1,5 +1,6 @@
 /** DOS against a stand-in server: the eDOS list, search and tabs on the server, and a lab's own and outhouse tests. */
 import React from 'react';
+import {Linking} from 'react-native';
 import ReactTestRenderer from 'react-test-renderer';
 import {Provider} from 'react-redux';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
@@ -30,11 +31,11 @@ const settle = (ms = 80) =>
   });
 
 type Tree = ReactTestRenderer.ReactTestRenderer;
-async function mount() {
+async function mount(session: typeof SIGNED_IN = SIGNED_IN) {
   let tree!: Tree;
   await ReactTestRenderer.act(async () => {
     tree = ReactTestRenderer.create(
-      <Provider store={createAppStore(SIGNED_IN)}>
+      <Provider store={createAppStore(session)}>
         <SafeAreaProvider>
           <AppStoreProvider>
             <DosScreen />
@@ -59,6 +60,13 @@ const press = async (tree: Tree, label: string) => {
   const pick = [...found].sort((a, b) => textOf(a).length - textOf(b).length)[0];
   await ReactTestRenderer.act(async () => pick.props.onPress());
 };
+const pressable = (tree: Tree, label: string) => {
+  const found = tree.root.findAll(node => typeof node.props.onPress === 'function' && !node.props.disabled && textOf(node).includes(label));
+  if (!found.length) {
+    throw new Error(`Nothing to press with "${label}"`);
+  }
+  return found[0];
+};
 const pressLabel = (tree: Tree, label: string) =>
   ReactTestRenderer.act(async () =>
     tree.root.findAll(node => typeof node.props.onPress === 'function' && node.props.accessibilityLabel === label).pop()!.props.onPress(),
@@ -80,17 +88,18 @@ test('the DOS comes from the server, with the counts on the tiles', async () => 
   expect(text()).toContain('Live from eDOS');
   expect(text()).not.toContain('Sample list.');
 
-  // TAT in days, the MRP and the L2L price; a missing price is a dash.
-  expect(text()).toContain('"accessibilityLabel":"TAT Same day"');
-  expect(text()).toContain('"accessibilityLabel":"TAT 3 days"');
+  // TAT in eDOS's words (as on the website), the MRP and the L2L price; a missing price is a dash.
+  // The full eDOS text, as written.
+  expect(text()).toContain('"accessibilityLabel":"TAT Same day, by 9 PM"');
+  expect(text()).toContain('"accessibilityLabel":"TAT Day 4, by 9 PM"');
+  expect(text()).not.toContain('"accessibilityLabel":"TAT 3 days"');
   expect(text()).toContain('"accessibilityLabel":"MRP ₹4,500"');
   expect(text()).toContain('"accessibilityLabel":"L2L PRICE —"');
 
-  // Tapping a card shows the department and the TAT as eDOS writes it.
+  // Tapping a card shows the department.
   expect(text()).not.toContain('Molecular Diagnostics');
   await press(tree, 'HBV DNA, Quantitative');
   expect(text()).toContain('Molecular Diagnostics');
-  expect(text()).toContain('Day 4, by 9 PM');
   await unmount(tree);
 });
 
@@ -134,9 +143,9 @@ test('a lab shows its LP DOS first and then its outhouse tests', async () => {
   expect(text()).toContain('Outhouse → Hyderabad NRL (Begumpet)');
   // eDOS names no lab for the package.
   expect(text()).toContain('Outhouse → another TrustLab lab');
-  // HBV DNA: 3 days, and one more because Bengaluru sends it out.
-  expect(text()).toContain('"accessibilityLabel":"TAT 4 days"');
-  expect(text()).toContain('incl. +1 day outhouse');
+  // HBV DNA: Day 4 as eDOS says, with the extra day noted because Bengaluru sends it out.
+  expect(text()).toContain('"accessibilityLabel":"TAT Day 4, by 9 PM"');
+  expect(text()).toContain('+1 day outhouse');
 
   await press(tree, 'Outhouse  3');
   await settle();
@@ -163,6 +172,50 @@ test('a person with a lab location of their own sees its name and its DOS, with 
   expect(dosCalls().pop()!.query['filter[place]']).toBe('lp');
   expect(text()).not.toContain('HBV DNA, Quantitative');
   await unmount(tree);
+});
+
+/** A sales person (not management) signed in. */
+const SALES = {auth: {...SIGNED_IN.auth, user: {...SIGNED_IN.auth.user!, role: 'sales' as const, is_management: false}}};
+
+test('download: a person with a lab location downloads that lab’s DOS only', async () => {
+  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+  server.dosOwnLab = 'Bangalore';
+  server.dosManagement = false;
+  const {tree, text} = await mount(SALES);
+  expect(text()).toContain('Download Bengaluru Lab DOS');
+  await press(tree, 'Download Bengaluru Lab DOS');
+  await settle();
+  // The app asks for no lab: the server seals the person's own lab in the link.
+  const asked = server.calls.filter(call => call.path === '/dos/download');
+  expect(asked).toHaveLength(1);
+  expect(asked[0].body || {}).toEqual({});
+  expect(open).toHaveBeenCalledWith(expect.stringContaining('/dos/export.pdf?lab=Bangalore'));
+  open.mockRestore();
+  await unmount(tree);
+});
+
+test('download: a sales person with no lab location chooses one first; management may take the whole DOS', async () => {
+  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+  server.dosManagement = false;
+  const sales = await mount(SALES);
+  expect(sales.text()).toContain('Choose a lab location first. The DOS is downloaded for one lab.');
+  expect(() => pressable(sales.tree, 'Download DOS')).toThrow();
+  await pressLabel(sales.tree, 'Lab location');
+  await pressLabel(sales.tree, 'Location Bengaluru Lab');
+  await settle();
+  await press(sales.tree, 'Download Bengaluru Lab DOS');
+  await settle();
+  expect(server.calls.filter(call => call.path === '/dos/download').pop()!.body).toEqual({lab: 'Bangalore'});
+  expect(open).toHaveBeenLastCalledWith(expect.stringContaining('lab=Bangalore'));
+  await unmount(sales.tree);
+
+  server.dosManagement = true;
+  const boss = await mount();
+  await press(boss.tree, 'Download full DOS');
+  await settle();
+  expect(open).toHaveBeenLastCalledWith(expect.stringContaining('lab=all'));
+  open.mockRestore();
+  await unmount(boss.tree);
 });
 
 test('pulling down asks eDOS again', async () => {

@@ -1,0 +1,113 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/venkatacherukuri/Library/Developer/Xcode/DerivedData/SalesPulse-gthmhujjxayieyacekjalqysxvjt/Build/Intermediates.noindex/ArchiveIntermediates/SalesPulse/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/react_native_image_picker.framework/react_native_image_picker'
+relocations:
+  - { offset: 0x33, size: 0x8, addend: 0x0, symName: _react_native_image_pickerVersionString, symObjAddr: 0x0, symBinAddr: 0xA560, symSize: 0x0 }
+  - { offset: 0x67, size: 0x8, addend: 0x0, symName: _react_native_image_pickerVersionNumber, symObjAddr: 0x38, symBinAddr: 0xA598, symSize: 0x0 }
+  - { offset: 0xA3, size: 0x8, addend: 0x0, symName: '+[RCTConvert(PresentationStyle) UIModalPresentationStyle:]', symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0xB0 }
+  - { offset: 0xB0, size: 0x8, addend: 0x0, symName: '+[RCTConvert(PresentationStyle) UIModalPresentationStyle:]', symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0xB0 }
+  - { offset: 0xD9, size: 0x8, addend: 0x0, symName: '__ZZ58+[RCTConvert(PresentationStyle) UIModalPresentationStyle:]E7mapping', symObjAddr: 0x7BD88, symBinAddr: 0x15140, symSize: 0x0 }
+  - { offset: 0xEE, size: 0x8, addend: 0x0, symName: '__ZZ58+[RCTConvert(PresentationStyle) UIModalPresentationStyle:]E9onceToken', symObjAddr: 0x7BD90, symBinAddr: 0x15148, symSize: 0x0 }
+  - { offset: 0x1EB, size: 0x8, addend: 0x0, symName: _errCameraUnavailable, symObjAddr: 0x7250, symBinAddr: 0x14DF8, symSize: 0x0 }
+  - { offset: 0x222, size: 0x8, addend: 0x0, symName: _errPermission, symObjAddr: 0x7258, symBinAddr: 0x14E00, symSize: 0x0 }
+  - { offset: 0x237, size: 0x8, addend: 0x0, symName: _errOthers, symObjAddr: 0x7260, symBinAddr: 0x14E08, symSize: 0x0 }
+  - { offset: 0x24C, size: 0x8, addend: 0x0, symName: _target, symObjAddr: 0x7BD98, symBinAddr: 0x15160, symSize: 0x0 }
+  - { offset: 0x291, size: 0x8, addend: 0x0, symName: _photoSelected, symObjAddr: 0x7BDA0, symBinAddr: 0x15168, symSize: 0x0 }
+  - { offset: 0x2AC, size: 0x8, addend: 0x0, symName: '+[ImagePickerManager __rct_export__390]', symObjAddr: 0xD8, symBinAddr: 0x40D8, symSize: 0xC }
+  - { offset: 0x2D5, size: 0x8, addend: 0x0, symName: '__ZZ39+[ImagePickerManager __rct_export__390]E6config', symObjAddr: 0x7268, symBinAddr: 0x14E10, symSize: 0x0 }
+  - { offset: 0x339, size: 0x8, addend: 0x0, symName: '+[ImagePickerManager __rct_export__481]', symObjAddr: 0x230, symBinAddr: 0x4230, symSize: 0xC }
+  - { offset: 0x362, size: 0x8, addend: 0x0, symName: '__ZZ39+[ImagePickerManager __rct_export__481]E6config', symObjAddr: 0x7280, symBinAddr: 0x14E28, symSize: 0x0 }
+  - { offset: 0xFB6B, size: 0x8, addend: 0x0, symName: __ZNSt3__115allocate_sharedB8ne200100IN8facebook5react24NativeImagePickerSpecJSIENS_9allocatorIS3_EEJRKNS2_15ObjCTurboModule10InitParamsEELi0EEENS_10shared_ptrIT_EERKT0_DpOT1_, symObjAddr: 0x3DE0, symBinAddr: 0x7DE0, symSize: 0x58 }
+  - { offset: 0x132D1, size: 0x8, addend: 0x0, symName: '+[RCTConvert(PresentationStyle) UIModalPresentationStyle:].cold.1', symObjAddr: 0x3ECC, symBinAddr: 0x8E30, symSize: 0x14 }
+  - { offset: 0x132ED, size: 0x8, addend: 0x0, symName: '+[RCTConvert(PresentationStyle) UIModalPresentationStyle:].cold.1', symObjAddr: 0x3ECC, symBinAddr: 0x8E30, symSize: 0x14 }
+  - { offset: 0x132FF, size: 0x8, addend: 0x0, symName: '___58+[RCTConvert(PresentationStyle) UIModalPresentationStyle:]_block_invoke', symObjAddr: 0xB0, symBinAddr: 0x40B0, symSize: 0x18 }
+  - { offset: 0x13325, size: 0x8, addend: 0x0, symName: '+[ImagePickerManager moduleName]', symObjAddr: 0xC8, symBinAddr: 0x40C8, symSize: 0xC }
+  - { offset: 0x13356, size: 0x8, addend: 0x0, symName: '+[ImagePickerManager load]', symObjAddr: 0xD4, symBinAddr: 0x40D4, symSize: 0x4 }
+  - { offset: 0x13389, size: 0x8, addend: 0x0, symName: '+[ImagePickerManager load]', symObjAddr: 0xD4, symBinAddr: 0x40D4, symSize: 0x4 }
+  - { offset: 0x133A9, size: 0x8, addend: 0x0, symName: '-[ImagePickerManager launchCamera:callback:]', symObjAddr: 0xE4, symBinAddr: 0x40E4, symSize: 0xD0 }
+  - { offset: 0x1342F, size: 0x8, addend: 0x0, symName: '___44-[ImagePickerManager launchCamera:callback:]_block_invoke', symObjAddr: 0x1B4, symBinAddr: 0x41B4, symSize: 0x10 }
+  - { offset: 0x1348E, size: 0x8, addend: 0x0, symName: ___copy_helper_block_ea8_32s40s48b, symObjAddr: 0x1C4, symBinAddr: 0x41C4, symSize: 0x3C }
+  - { offset: 0x134B7, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_ea8_32s40s48s, symObjAddr: 0x200, symBinAddr: 0x4200, symSize: 0x30 }
+  - { offset: 0x134D6, size: 0x8, addend: 0x0, symName: '-[ImagePickerManager launchImageLibrary:callback:]', symObjAddr: 0x23C, symBinAddr: 0x423C, symSize: 0xD0 }
+  - { offset: 0x1353A, size: 0x8, addend: 0x0, symName: '___50-[ImagePickerManager launchImageLibrary:callback:]_block_invoke', symObjAddr: 0x30C, symBinAddr: 0x430C, symSize: 0x10 }
+  - { offset: 0x13652, size: 0x8, addend: 0x0, symName: '-[ImagePickerManager getTurboModule:]', symObjAddr: 0x31C, symBinAddr: 0x431C, symSize: 0x3C }
+  - { offset: 0x1371B, size: 0x8, addend: 0x0, symName: '-[ImagePickerManager launchImagePicker:callback:]', symObjAddr: 0x358, symBinAddr: 0x4358, symSize: 0x4F0 }
+  - { offset: 0x137BB, size: 0x8, addend: 0x0, symName: '___49-[ImagePickerManager launchImagePicker:callback:]_block_invoke', symObjAddr: 0x848, symBinAddr: 0x4848, symSize: 0x158 }
+  - { offset: 0x13832, size: 0x8, addend: 0x0, symName: ___copy_helper_block_ea8_32s40s, symObjAddr: 0x9A0, symBinAddr: 0x49A0, symSize: 0x28 }
+  - { offset: 0x1385B, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_ea8_32s40s, symObjAddr: 0x9C8, symBinAddr: 0x49C8, symSize: 0x28 }
+  - { offset: 0x1387A, size: 0x8, addend: 0x0, symName: '___49-[ImagePickerManager launchImagePicker:callback:]_block_invoke.46', symObjAddr: 0x9F0, symBinAddr: 0x49F0, symSize: 0x158 }
+  - { offset: 0x138F1, size: 0x8, addend: 0x0, symName: '-[ImagePickerManager showPickerViewController:]', symObjAddr: 0xB48, symBinAddr: 0x4B48, symSize: 0x80 }
+  - { offset: 0x13941, size: 0x8, addend: 0x0, symName: '___47-[ImagePickerManager showPickerViewController:]_block_invoke', symObjAddr: 0xBC8, symBinAddr: 0x4BC8, symSize: 0x54 }
+  - { offset: 0x149B0, size: 0x8, addend: 0x0, symName: ___copy_helper_block_ea8_32s, symObjAddr: 0xC1C, symBinAddr: 0x4C1C, symSize: 0x8 }
+  - { offset: 0x149D7, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_ea8_32s, symObjAddr: 0xC24, symBinAddr: 0x4C24, symSize: 0x8 }
+  - { offset: 0x149F6, size: 0x8, addend: 0x0, symName: __Z16extractImageDataP7UIImage, symObjAddr: 0xC2C, symBinAddr: 0x4C2C, symSize: 0x164 }
+  - { offset: 0x14C16, size: 0x8, addend: 0x0, symName: __Z47CGImagePropertyOrientationForUIImageOrientation18UIImageOrientation, symObjAddr: 0xD90, symBinAddr: 0x4D90, symSize: 0x24 }
+  - { offset: 0x14E73, size: 0x8, addend: 0x0, symName: '-[ImagePickerManager mapImageToAsset:data:phAsset:]', symObjAddr: 0xDB4, symBinAddr: 0x4DB4, symSize: 0x80C }
+  - { offset: 0x15496, size: 0x8, addend: 0x0, symName: '-[ImagePickerManager mapVideoToAsset:phAsset:error:]', symObjAddr: 0x15C0, symBinAddr: 0x55C0, symSize: 0xA44 }
+  - { offset: 0x15735, size: 0x8, addend: 0x0, symName: '___52-[ImagePickerManager mapVideoToAsset:phAsset:error:]_block_invoke', symObjAddr: 0x2004, symBinAddr: 0x6004, symSize: 0x298 }
+  - { offset: 0x157FA, size: 0x8, addend: 0x0, symName: ___copy_helper_block_ea8_32s40s48s56s, symObjAddr: 0x229C, symBinAddr: 0x629C, symSize: 0x38 }
+  - { offset: 0x15823, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_ea8_32s40s48s56s, symObjAddr: 0x22D4, symBinAddr: 0x62D4, symSize: 0x38 }
+  - { offset: 0x15842, size: 0x8, addend: 0x0, symName: '-[ImagePickerManager getDateTimeInUTC:]', symObjAddr: 0x230C, symBinAddr: 0x630C, symSize: 0x98 }
+  - { offset: 0x15894, size: 0x8, addend: 0x0, symName: '-[ImagePickerManager checkCameraPermissions:]', symObjAddr: 0x23A4, symBinAddr: 0x63A4, symSize: 0xF0 }
+  - { offset: 0x158F5, size: 0x8, addend: 0x0, symName: '___45-[ImagePickerManager checkCameraPermissions:]_block_invoke', symObjAddr: 0x2494, symBinAddr: 0x6494, symSize: 0xC }
+  - { offset: 0x1595A, size: 0x8, addend: 0x0, symName: ___copy_helper_block_ea8_32b, symObjAddr: 0x24A0, symBinAddr: 0x64A0, symSize: 0x10 }
+  - { offset: 0x15983, size: 0x8, addend: 0x0, symName: '-[ImagePickerManager checkPhotosPermissions:]', symObjAddr: 0x24B0, symBinAddr: 0x64B0, symSize: 0xD4 }
+  - { offset: 0x159E4, size: 0x8, addend: 0x0, symName: '___45-[ImagePickerManager checkPhotosPermissions:]_block_invoke', symObjAddr: 0x2584, symBinAddr: 0x6584, symSize: 0x14 }
+  - { offset: 0x15A3D, size: 0x8, addend: 0x0, symName: '-[ImagePickerManager checkCameraAndPhotoPermission:]', symObjAddr: 0x2598, symBinAddr: 0x6598, symSize: 0x9C }
+  - { offset: 0x15A80, size: 0x8, addend: 0x0, symName: '___52-[ImagePickerManager checkCameraAndPhotoPermission:]_block_invoke', symObjAddr: 0x2634, symBinAddr: 0x6634, symSize: 0xA0 }
+  - { offset: 0x15AF4, size: 0x8, addend: 0x0, symName: '___52-[ImagePickerManager checkCameraAndPhotoPermission:]_block_invoke_2', symObjAddr: 0x26D4, symBinAddr: 0x66D4, symSize: 0xC }
+  - { offset: 0x15B59, size: 0x8, addend: 0x0, symName: ___copy_helper_block_ea8_32s40b, symObjAddr: 0x26E0, symBinAddr: 0x66E0, symSize: 0x34 }
+  - { offset: 0x15B82, size: 0x8, addend: 0x0, symName: '-[ImagePickerManager checkPermission:]', symObjAddr: 0x2714, symBinAddr: 0x6714, symSize: 0x178 }
+  - { offset: 0x15BED, size: 0x8, addend: 0x0, symName: '___38-[ImagePickerManager checkPermission:]_block_invoke', symObjAddr: 0x288C, symBinAddr: 0x688C, symSize: 0xC }
+  - { offset: 0x15C52, size: 0x8, addend: 0x0, symName: '-[ImagePickerManager getImageFileName:]', symObjAddr: 0x2898, symBinAddr: 0x6898, symSize: 0xE4 }
+  - { offset: 0x15CA4, size: 0x8, addend: 0x0, symName: '+[ImagePickerManager getUIImageFromInfo:]', symObjAddr: 0x297C, symBinAddr: 0x697C, symSize: 0x88 }
+  - { offset: 0x15CF6, size: 0x8, addend: 0x0, symName: '+[ImagePickerManager getNSURLFromInfo:]', symObjAddr: 0x2A04, symBinAddr: 0x6A04, symSize: 0x2C }
+  - { offset: 0x15D38, size: 0x8, addend: 0x0, symName: '-[ImagePickerManager callback]', symObjAddr: 0x2A30, symBinAddr: 0x6A30, symSize: 0x8 }
+  - { offset: 0x15D6E, size: 0x8, addend: 0x0, symName: '-[ImagePickerManager setCallback:]', symObjAddr: 0x2A38, symBinAddr: 0x6A38, symSize: 0x8 }
+  - { offset: 0x15DAD, size: 0x8, addend: 0x0, symName: '-[ImagePickerManager options]', symObjAddr: 0x2A40, symBinAddr: 0x6A40, symSize: 0x8 }
+  - { offset: 0x15DE3, size: 0x8, addend: 0x0, symName: '-[ImagePickerManager setOptions:]', symObjAddr: 0x2A48, symBinAddr: 0x6A48, symSize: 0x8 }
+  - { offset: 0x15E22, size: 0x8, addend: 0x0, symName: '-[ImagePickerManager .cxx_destruct]', symObjAddr: 0x2A50, symBinAddr: 0x6A50, symSize: 0x30 }
+  - { offset: 0x15E54, size: 0x8, addend: 0x0, symName: '-[ImagePickerManager(UIImagePickerControllerDelegate) imagePickerController:didFinishPickingMediaWithInfo:]', symObjAddr: 0x2A80, symBinAddr: 0x6A80, symSize: 0x100 }
+  - { offset: 0x15ECB, size: 0x8, addend: 0x0, symName: '___107-[ImagePickerManager(UIImagePickerControllerDelegate) imagePickerController:didFinishPickingMediaWithInfo:]_block_invoke', symObjAddr: 0x2B80, symBinAddr: 0x6B80, symSize: 0x50C }
+  - { offset: 0x15FE3, size: 0x8, addend: 0x0, symName: '___107-[ImagePickerManager(UIImagePickerControllerDelegate) imagePickerController:didFinishPickingMediaWithInfo:]_block_invoke.249', symObjAddr: 0x308C, symBinAddr: 0x708C, symSize: 0x10 }
+  - { offset: 0x16030, size: 0x8, addend: 0x0, symName: '-[ImagePickerManager(UIImagePickerControllerDelegate) imagePickerControllerDidCancel:]', symObjAddr: 0x309C, symBinAddr: 0x709C, symSize: 0x84 }
+  - { offset: 0x16087, size: 0x8, addend: 0x0, symName: '___86-[ImagePickerManager(UIImagePickerControllerDelegate) imagePickerControllerDidCancel:]_block_invoke', symObjAddr: 0x3120, symBinAddr: 0x7120, symSize: 0x60 }
+  - { offset: 0x160D9, size: 0x8, addend: 0x0, symName: '___86-[ImagePickerManager(UIImagePickerControllerDelegate) imagePickerControllerDidCancel:]_block_invoke_2', symObjAddr: 0x3180, symBinAddr: 0x7180, symSize: 0x54 }
+  - { offset: 0x16127, size: 0x8, addend: 0x0, symName: '-[ImagePickerManager(presentationControllerDidDismiss) presentationControllerDidDismiss:]', symObjAddr: 0x31D4, symBinAddr: 0x71D4, symSize: 0x50 }
+  - { offset: 0x16172, size: 0x8, addend: 0x0, symName: '-[ImagePickerManager(PHPickerViewControllerDelegate) picker:didFinishPicking:]', symObjAddr: 0x3224, symBinAddr: 0x7224, symSize: 0x280 }
+  - { offset: 0x16263, size: 0x8, addend: 0x0, symName: '___78-[ImagePickerManager(PHPickerViewControllerDelegate) picker:didFinishPicking:]_block_invoke', symObjAddr: 0x34A4, symBinAddr: 0x74A4, symSize: 0x54 }
+  - { offset: 0x162B1, size: 0x8, addend: 0x0, symName: '___78-[ImagePickerManager(PHPickerViewControllerDelegate) picker:didFinishPicking:]_block_invoke_2', symObjAddr: 0x34F8, symBinAddr: 0x74F8, symSize: 0x48C }
+  - { offset: 0x163CA, size: 0x8, addend: 0x0, symName: '___78-[ImagePickerManager(PHPickerViewControllerDelegate) picker:didFinishPicking:]_block_invoke_3', symObjAddr: 0x3984, symBinAddr: 0x7984, symSize: 0xFC }
+  - { offset: 0x1649C, size: 0x8, addend: 0x0, symName: '___78-[ImagePickerManager(PHPickerViewControllerDelegate) picker:didFinishPicking:]_block_invoke.299', symObjAddr: 0x3A80, symBinAddr: 0x7A80, symSize: 0x70 }
+  - { offset: 0x16566, size: 0x8, addend: 0x0, symName: ___copy_helper_block_ea8_32s40s48s, symObjAddr: 0x3AF0, symBinAddr: 0x7AF0, symSize: 0x30 }
+  - { offset: 0x1658F, size: 0x8, addend: 0x0, symName: '___78-[ImagePickerManager(PHPickerViewControllerDelegate) picker:didFinishPicking:]_block_invoke.301', symObjAddr: 0x3B20, symBinAddr: 0x7B20, symSize: 0x2C0 }
+  - { offset: 0x16877, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react24NativeImagePickerSpecJSIENS_9allocatorIS3_EEEC2B8ne200100IJRKNS2_15ObjCTurboModule10InitParamsEES5_Li0EEES5_DpOT_, symObjAddr: 0x3E38, symBinAddr: 0x7E38, symSize: 0x4C }
+  - { offset: 0x16A3B, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react24NativeImagePickerSpecJSIENS_9allocatorIS3_EEED1Ev, symObjAddr: 0x3E84, symBinAddr: 0x7E84, symSize: 0x14 }
+  - { offset: 0x16A5E, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react24NativeImagePickerSpecJSIENS_9allocatorIS3_EEED1Ev, symObjAddr: 0x3E84, symBinAddr: 0x7E84, symSize: 0x14 }
+  - { offset: 0x16A94, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react24NativeImagePickerSpecJSIENS_9allocatorIS3_EEED0Ev, symObjAddr: 0x3E98, symBinAddr: 0x7E98, symSize: 0x24 }
+  - { offset: 0x16B62, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react24NativeImagePickerSpecJSIENS_9allocatorIS3_EEE16__on_zero_sharedEv, symObjAddr: 0x3EBC, symBinAddr: 0x7EBC, symSize: 0xC }
+  - { offset: 0x16B8B, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react24NativeImagePickerSpecJSIENS_9allocatorIS3_EEE16__on_zero_sharedEv, symObjAddr: 0x3EBC, symBinAddr: 0x7EBC, symSize: 0xC }
+  - { offset: 0x16BA9, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react24NativeImagePickerSpecJSIENS_9allocatorIS3_EEE16__on_zero_sharedEv, symObjAddr: 0x3EBC, symBinAddr: 0x7EBC, symSize: 0xC }
+  - { offset: 0x16BC7, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react24NativeImagePickerSpecJSIENS_9allocatorIS3_EEE16__on_zero_sharedEv, symObjAddr: 0x3EBC, symBinAddr: 0x7EBC, symSize: 0xC }
+  - { offset: 0x16BF3, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react24NativeImagePickerSpecJSIENS_9allocatorIS3_EEE21__on_zero_shared_weakEv, symObjAddr: 0x3EC8, symBinAddr: 0x7EC8, symSize: 0x4 }
+  - { offset: 0x16C26, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react24NativeImagePickerSpecJSIENS_9allocatorIS3_EEE21__on_zero_shared_weakEv, symObjAddr: 0x3EC8, symBinAddr: 0x7EC8, symSize: 0x4 }
+  - { offset: 0x16C48, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react24NativeImagePickerSpecJSIENS_9allocatorIS3_EEE21__on_zero_shared_weakEv, symObjAddr: 0x3EC8, symBinAddr: 0x7EC8, symSize: 0x4 }
+  - { offset: 0x16C6B, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react24NativeImagePickerSpecJSIENS_9allocatorIS3_EEE21__on_zero_shared_weakEv, symObjAddr: 0x3EC8, symBinAddr: 0x7EC8, symSize: 0x4 }
+  - { offset: 0x16CA0, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react24NativeImagePickerSpecJSIENS_9allocatorIS3_EEE21__on_zero_shared_weakEv, symObjAddr: 0x3EC8, symBinAddr: 0x7EC8, symSize: 0x4 }
+  - { offset: 0x1C894, size: 0x8, addend: 0x0, symName: '+[RCTConvert(PresentationStyle) UIModalPresentationStyle:]', symObjAddr: 0x0, symBinAddr: 0x7ECC, symSize: 0xB0 }
+  - { offset: 0x1C8A1, size: 0x8, addend: 0x0, symName: '+[RCTConvert(PresentationStyle) UIModalPresentationStyle:]', symObjAddr: 0x0, symBinAddr: 0x7ECC, symSize: 0xB0 }
+  - { offset: 0x1C8CA, size: 0x8, addend: 0x0, symName: '__ZZ58+[RCTConvert(PresentationStyle) UIModalPresentationStyle:]E7mapping', symObjAddr: 0x17E28, symBinAddr: 0x15150, symSize: 0x0 }
+  - { offset: 0x1C8DF, size: 0x8, addend: 0x0, symName: '__ZZ58+[RCTConvert(PresentationStyle) UIModalPresentationStyle:]E9onceToken', symObjAddr: 0x17E30, symBinAddr: 0x15158, symSize: 0x0 }
+  - { offset: 0x1CA53, size: 0x8, addend: 0x0, symName: '+[RCTConvert(PresentationStyle) UIModalPresentationStyle:].cold.1', symObjAddr: 0xF64, symBinAddr: 0x8E44, symSize: 0x14 }
+  - { offset: 0x1CA6F, size: 0x8, addend: 0x0, symName: '+[RCTConvert(PresentationStyle) UIModalPresentationStyle:].cold.1', symObjAddr: 0xF64, symBinAddr: 0x8E44, symSize: 0x14 }
+  - { offset: 0x1CA81, size: 0x8, addend: 0x0, symName: '___58+[RCTConvert(PresentationStyle) UIModalPresentationStyle:]_block_invoke', symObjAddr: 0xB0, symBinAddr: 0x7F7C, symSize: 0x18 }
+  - { offset: 0x1CAA8, size: 0x8, addend: 0x0, symName: '+[ImagePickerUtils setupPickerFromOptions:options:target:]', symObjAddr: 0xC8, symBinAddr: 0x7F94, symSize: 0x4B8 }
+  - { offset: 0x1CB01, size: 0x8, addend: 0x0, symName: '+[ImagePickerUtils makeConfigurationFromOptions:target:]', symObjAddr: 0x580, symBinAddr: 0x844C, symSize: 0x3FC }
+  - { offset: 0x1CB76, size: 0x8, addend: 0x0, symName: '+[ImagePickerUtils isSimulator]', symObjAddr: 0x97C, symBinAddr: 0x8848, symSize: 0x8 }
+  - { offset: 0x1CBA6, size: 0x8, addend: 0x0, symName: '+[ImagePickerUtils getFileType:]', symObjAddr: 0x984, symBinAddr: 0x8850, symSize: 0x54 }
+  - { offset: 0x1CC2E, size: 0x8, addend: 0x0, symName: '+[ImagePickerUtils getFileTypeFromUrl:]', symObjAddr: 0x9D8, symBinAddr: 0x88A4, symSize: 0x5C }
+  - { offset: 0x1CD1B, size: 0x8, addend: 0x0, symName: '+[ImagePickerUtils getFileSizeFromUrl:]', symObjAddr: 0xA34, symBinAddr: 0x8900, symSize: 0x170 }
+  - { offset: 0x1CD9A, size: 0x8, addend: 0x0, symName: '+[ImagePickerUtils getVideoDimensionsFromUrl:]', symObjAddr: 0xBA4, symBinAddr: 0x8A70, symSize: 0xF4 }
+  - { offset: 0x1CE18, size: 0x8, addend: 0x0, symName: '+[ImagePickerUtils resizeImage:maxWidth:maxHeight:]', symObjAddr: 0xC98, symBinAddr: 0x8B64, symSize: 0x170 }
+  - { offset: 0x1CF0D, size: 0x8, addend: 0x0, symName: '+[ImagePickerUtils fetchPHAssetOnIOS13:]', symObjAddr: 0xE08, symBinAddr: 0x8CD4, symSize: 0x15C }
+...

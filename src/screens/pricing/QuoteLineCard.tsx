@@ -4,9 +4,12 @@ import {AppText, Pill} from '../../components/ui';
 import {INR, cmtT, dp, endOf, fD, ladTop, ladTopL, lcnt, lm, lptl} from '../../services/pricing';
 import {colors, ms, vs} from '../../theme';
 import {MiniButton} from './PricingControls';
-import {CounterBackPanel, CounterPanel, EditPanel, RejectPanel} from './QuoteLinePanels';
+import {LineTrail} from './ApprovalChain';
+import {CounterBackPanel, CounterPanel, EditPanel, RejectPanel, RepeatReasonPanel} from './QuoteLinePanels';
 import {QuoteSession, STATUS_TONE} from './pricingHelpers';
 import {LineActions} from './quoteSession';
+import {RepeatBox} from './RepeatBox';
+import {TruCostLine} from './TruCost';
 
 type Props = {
   session: QuoteSession;
@@ -89,8 +92,10 @@ export function QuoteLineCard({session, line, index, editable, actions, refresh,
   const quote = session.q;
   const onLadder = quote.basis === 'ladder';
   const countered = line.st === 'Countered';
-  // The server says whether this person may decide or answer; a reader can do neither.
-  const canDecide = session.role === 'appr' && line.st === 'Pending' && !!quote.can?.decide;
+  // The server says, line by line, whether this person may decide it (their position's limit and the
+  // raiser's reporting line, as the website); otherwise the line says who it needs.
+  const canDecide = session.role === 'appr' && line.st === 'Pending' && !!line.can_decide;
+  const needsSomeoneElse = line.st === 'Pending' && quote.st !== 'Draft' && !line.can_decide && !!line.needs_text;
   const canRespond = session.role === 'sales' && countered && !!quote.can?.respond;
   const monthlyValue = lm(quote, line, countered && line.cp ? +line.cp : +line.rp);
   const validTill = endOf(countered && line.cterm ? line.cterm : line.term);
@@ -117,10 +122,24 @@ export function QuoteLineCard({session, line, index, editable, actions, refresh,
           <View style={styles.tags}>
             <Pill label={line.kind === 'CYO' ? 'CYO' : line.kind} tone="neutral" />
             {line.rd > 1 && <Pill label={'Round ' + line.rd} tone="blue" />}
+            {/* The sample type the price is for (as the website); amber when it is any of the test's codes. */}
+            {line.kind === 'Test' && (line.anyS || !!line.smp) && (
+              <Pill label={'🧪 ' + (line.anyS ? 'Any sample type' : line.smp)} tone={line.anyS ? 'warn' : 'neutral'} />
+            )}
           </View>
+          {line.kind === 'Test' && line.anyS && Array.isArray(line.alt) && line.alt.length > 0 && (
+            <AppText sm muted>
+              {'Any of: ' + line.alt.join(', ') + (line.mt ? ' · ' + line.mt : '')}
+            </AppText>
+          )}
         </View>
         {quote.st !== 'Draft' && <Pill label={line.st} tone={STATUS_TONE[line.st]} />}
       </View>
+      {line.kind === 'CYO' && Array.isArray(line.tests) && line.tests.length > 0 && (
+        <AppText sm muted style={styles.note}>
+          {'Tests: ' + line.tests.map((test: any) => test.n).join(' + ')}
+        </AppText>
+      )}
       {!!line.note && (
         <AppText sm muted style={styles.note}>
           📝 {line.note}
@@ -142,6 +161,8 @@ export function QuoteLineCard({session, line, index, editable, actions, refresh,
             </AppText>
           ))}
       </View>
+      {/* TruCost target, margin and where it is done (management and the CMD only), as the website's column. */}
+      <TruCostLine quote={quote} line={line} index={index} />
       <View style={styles.facts}>
         <View style={styles.flex}>
           <AppText mono sm muted>
@@ -168,9 +189,17 @@ export function QuoteLineCard({session, line, index, editable, actions, refresh,
           </AppText>
         </View>
       </View>
+      {/* Repeat within 6 months, or "Not a repeat" (the Approval check), as the website. */}
+      <RepeatBox quote={quote} line={line} index={index} approver={session.role === 'appr'} />
       {line.st === 'Rejected' && !!line.rnote && (
         <AppText sm color={colors.bad} style={styles.reason}>
           Reason: {line.rnote}
+        </AppText>
+      )}
+      <LineTrail line={line} />
+      {needsSomeoneElse && (session.role === 'appr' || session.role === 'sales') && (
+        <AppText sm bold color="#7A4800" style={styles.reason}>
+          {line.needs_text}
         </AppText>
       )}
       {(editable || canDecide || canRespond) && (
@@ -220,6 +249,9 @@ export function QuoteLineCard({session, line, index, editable, actions, refresh,
           touch={touch}
           onSend={() => actions.counterBack(line)}
         />
+      )}
+      {line.ui === 'rpt' && canDecide && (
+        <RepeatReasonPanel line={line} refresh={refresh} onApprove={() => actions.approveWithReason(line)} />
       )}
       {line.ui === 'reject' && <RejectPanel line={line} refresh={refresh} onReject={() => actions.reject(line)} />}
     </View>

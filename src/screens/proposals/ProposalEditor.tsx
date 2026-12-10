@@ -52,8 +52,7 @@ import {
   proposalText,
   tierTint,
   toForm,
-  totals,
-} from './proposalHelpers';
+  totals, fieldLabel} from './proposalHelpers';
 
 const CLIENT_FIELDS: [string, 'org' | 'att' | 'des' | 'email' | 'city'][] = [
   ['Organisation', 'org'],
@@ -221,7 +220,7 @@ export function ProposalEditor({
     });
 
   return (
-    <Screen
+    <Screen ownScroller
       title={draft.tname}
       subtitle={`${draft.ref || 'Not saved yet'} · ${status}${
         (draft.ver || 1) > 1 ? ' · v' + draft.ver : ''
@@ -241,7 +240,7 @@ export function ProposalEditor({
         onClose();
       }}
       scroll={false}>
-      <ScrollView
+      <ScrollView automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled"
         ref={scroll}
         bounces={false}
         overScrollMode="never"
@@ -427,17 +426,35 @@ export function ProposalEditor({
                       2 · Proposal details{' '}
                       <AppText sm muted>
                         {details.filter(
-                          field => String(draft.f[field.k] ?? '').trim() !== '',
+                          field =>
+                            !field.o &&
+                            String(draft.f[field.k] ?? '').trim() !== '',
                         ).length +
                           '/' +
-                          details.length}
+                          details.filter(field => !field.o).length}
                       </AppText>
                     </AppText>
-                    {details.map(field =>
-                      field.t.startsWith('select:') ? (
+                    {details.map((field, index) => {
+                      // "Group · Label": a heading where the group changes (as the website).
+                      const {group, label} = fieldLabel(field);
+                      const before = index
+                        ? fieldLabel(details[index - 1]).group
+                        : null;
+                      const heading =
+                        group && group !== before ? (
+                          <AppText
+                            key={'g-' + field.k}
+                            sm
+                            bold
+                            muted
+                            style={styles.mb8}>
+                            {group.toUpperCase()}
+                          </AppText>
+                        ) : null;
+                      const input = field.t.startsWith('select:') ? (
                         <ChoiceChips
                           key={field.k}
-                          label={field.l}
+                          label={label}
                           value={String(draft.f[field.k] ?? '')}
                           onChange={option =>
                             onChange({
@@ -453,7 +470,7 @@ export function ProposalEditor({
                       ) : field.t === 'date' ? (
                         <DateField
                           key={field.k}
-                          label={field.l}
+                          label={label}
                           value={String(draft.f[field.k] ?? '')}
                           onChange={value =>
                             onChange({
@@ -466,7 +483,7 @@ export function ProposalEditor({
                       ) : (
                         <Field
                           key={field.k}
-                          label={field.l}
+                          label={label}
                           value={String(draft.f[field.k] ?? '')}
                           onChangeText={text =>
                             onChange({
@@ -485,8 +502,14 @@ export function ProposalEditor({
                           }
                           multiline={field.t === 'long'}
                         />
-                      ),
-                    )}
+                      );
+                      return (
+                        <React.Fragment key={field.k}>
+                          {heading}
+                          {input}
+                        </React.Fragment>
+                      );
+                    })}
                   </Card>
                 )}
 

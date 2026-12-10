@@ -1,0 +1,30 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/venkatacherukuri/Library/Developer/Xcode/DerivedData/SalesPulse-gthmhujjxayieyacekjalqysxvjt/Build/Intermediates.noindex/ArchiveIntermediates/SalesPulse/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/GULMethodSwizzler_58C7842297C421C4_PackageProduct.framework/GULMethodSwizzler_58C7842297C421C4_PackageProduct'
+relocations:
+  - { offset: 0x341F9, size: 0x8, addend: 0x0, symName: _GoogleUtilities_GoogleUtilities_MethodSwizzler_SWIFTPM_MODULE_BUNDLE, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x2C4 }
+  - { offset: 0x34207, size: 0x8, addend: 0x0, symName: _GoogleUtilities_GoogleUtilities_MethodSwizzler_SWIFTPM_MODULE_BUNDLE, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x2C4 }
+  - { offset: 0x342C3, size: 0x8, addend: 0x0, symName: _GetGULSwizzlingQueue, symObjAddr: 0x0, symBinAddr: 0x42C4, symSize: 0x30 }
+  - { offset: 0x342D1, size: 0x8, addend: 0x0, symName: _GetGULSwizzlingQueue, symObjAddr: 0x0, symBinAddr: 0x42C4, symSize: 0x30 }
+  - { offset: 0x342F7, size: 0x8, addend: 0x0, symName: _GetGULSwizzlingQueue.queue, symObjAddr: 0x5B30, symBinAddr: 0x8608, symSize: 0x0 }
+  - { offset: 0x3430D, size: 0x8, addend: 0x0, symName: _GetGULSwizzlingQueue.onceToken, symObjAddr: 0x5B38, symBinAddr: 0x8610, symSize: 0x0 }
+  - { offset: 0x34384, size: 0x8, addend: 0x0, symName: _GetGULSwizzlingQueue.cold.1, symObjAddr: 0x6B8, symBinAddr: 0x498C, symSize: 0x14 }
+  - { offset: 0x343A0, size: 0x8, addend: 0x0, symName: _GetGULSwizzlingQueue.cold.1, symObjAddr: 0x6B8, symBinAddr: 0x498C, symSize: 0x14 }
+  - { offset: 0x343B2, size: 0x8, addend: 0x0, symName: ___GetGULSwizzlingQueue_block_invoke, symObjAddr: 0x30, symBinAddr: 0x42F4, symSize: 0x30 }
+  - { offset: 0x34410, size: 0x8, addend: 0x0, symName: '+[GULSwizzler swizzleClass:selector:isClassSelector:withBlock:]', symObjAddr: 0x60, symBinAddr: 0x4324, symSize: 0xD0 }
+  - { offset: 0x344C2, size: 0x8, addend: 0x0, symName: '___63+[GULSwizzler swizzleClass:selector:isClassSelector:withBlock:]_block_invoke', symObjAddr: 0x130, symBinAddr: 0x43F4, symSize: 0xE4 }
+  - { offset: 0x34745, size: 0x8, addend: 0x0, symName: '___63+[GULSwizzler swizzleClass:selector:isClassSelector:withBlock:]_block_invoke.cold.1', symObjAddr: 0x6CC, symBinAddr: 0x49A0, symSize: 0x54 }
+  - { offset: 0x3475D, size: 0x8, addend: 0x0, symName: '___63+[GULSwizzler swizzleClass:selector:isClassSelector:withBlock:]_block_invoke.cold.2', symObjAddr: 0x720, symBinAddr: 0x49F4, symSize: 0x68 }
+  - { offset: 0x34775, size: 0x8, addend: 0x0, symName: '___63+[GULSwizzler swizzleClass:selector:isClassSelector:withBlock:]_block_invoke.cold.3', symObjAddr: 0x788, symBinAddr: 0x4A5C, symSize: 0xB4 }
+  - { offset: 0x3478D, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32s, symObjAddr: 0x214, symBinAddr: 0x44D8, symSize: 0x8 }
+  - { offset: 0x347B4, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32s, symObjAddr: 0x21C, symBinAddr: 0x44E0, symSize: 0x8 }
+  - { offset: 0x347D3, size: 0x8, addend: 0x0, symName: '+[GULSwizzler currentImplementationForClass:selector:isClassSelector:]', symObjAddr: 0x224, symBinAddr: 0x44E8, symSize: 0x108 }
+  - { offset: 0x348B4, size: 0x8, addend: 0x0, symName: '+[GULSwizzler currentImplementationForClass:selector:isClassSelector:].cold.1', symObjAddr: 0x83C, symBinAddr: 0x4B10, symSize: 0x6C }
+  - { offset: 0x348CC, size: 0x8, addend: 0x0, symName: '+[GULSwizzler currentImplementationForClass:selector:isClassSelector:].cold.2', symObjAddr: 0x8A8, symBinAddr: 0x4B7C, symSize: 0x64 }
+  - { offset: 0x348E4, size: 0x8, addend: 0x0, symName: '___70+[GULSwizzler currentImplementationForClass:selector:isClassSelector:]_block_invoke', symObjAddr: 0x32C, symBinAddr: 0x45F0, symSize: 0x17C }
+  - { offset: 0x34A2A, size: 0x8, addend: 0x0, symName: ___copy_helper_block_e8_32r, symObjAddr: 0x4A8, symBinAddr: 0x476C, symSize: 0x10 }
+  - { offset: 0x34A53, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_e8_32r, symObjAddr: 0x4B8, symBinAddr: 0x477C, symSize: 0xC }
+  - { offset: 0x34A72, size: 0x8, addend: 0x0, symName: '+[GULSwizzler selector:existsInClass:isClassSelector:]', symObjAddr: 0x4C4, symBinAddr: 0x4788, symSize: 0x30 }
+  - { offset: 0x34BF0, size: 0x8, addend: 0x0, symName: '+[GULSwizzler ivarObjectsForObject:]', symObjAddr: 0x4F4, symBinAddr: 0x47B8, symSize: 0x1C4 }
+  - { offset: 0x34EE4, size: 0x8, addend: 0x0, symName: _OUTLINED_FUNCTION_0, symObjAddr: 0x90C, symBinAddr: 0x497C, symSize: 0x10 }
+...

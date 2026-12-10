@@ -67,7 +67,10 @@ export const TIER_TONE: Record<Tier, PillTone> = {L: 'ok', S: 'warn', F: 'bad'};
 export const tierTint = (tier: Tier) =>
   tier === 'L' ? 0 : tier === 'S' ? 1 : 3;
 
-/** `{{key}}`, `{{key|Label}}` or `{{key|Label|type}}`. */
+/**
+ * `{{key}}`, `{{key|Label}}`, `{{key|Label|type}}` or `{{key|Label|type|default}}` (as the website):
+ * type = text, long, number, date, email, select:A;B; written `?number` / `?text` the detail is optional.
+ */
 export const FIELD_RE =
   /\{\{\s*([a-z0-9_]+)\s*(?:\|([^|}]*))?(?:\|([^}]*))?\}\}/gi;
 
@@ -189,7 +192,8 @@ export function amountInWords(amount: number): string {
   return words.trim();
 }
 
-export type TemplateField = {k: string; l: string; t: string};
+/** k key · l label ("Group · Label" groups it) · t type · d default · o optional */
+export type TemplateField = {k: string; l: string; t: string; d: string; o: boolean};
 
 /**
  * Reads a template's fill-in fields (first occurrence of each key wins) and
@@ -214,10 +218,24 @@ export function parseTemplate(src: any): {
       }
       return match;
     }
-    const field = {
+    // "type|default", and a type written "?type" is optional (as the website's parse()).
+    let fieldType = (type || '').trim();
+    let fallback = '';
+    const bar = fieldType.indexOf('|');
+    if (bar >= 0) {
+      fallback = fieldType.slice(bar + 1).trim();
+      fieldType = fieldType.slice(0, bar).trim();
+    }
+    const optional = fieldType.startsWith('?');
+    if (optional) {
+      fieldType = fieldType.slice(1).trim();
+    }
+    const field: TemplateField = {
       k: key,
       l: (label || BUILTIN_FIELDS[key] || '').trim(),
-      t: (type || '').trim(),
+      t: fieldType,
+      d: fallback,
+      o: optional,
     };
     byKey[key] = field;
     fields.push(field);
@@ -237,6 +255,25 @@ export function parseTemplate(src: any): {
   });
   return {f: fields, tbl: table};
 }
+
+/** The details a new proposal starts with: the template's default values (as the website). */
+export const templateDefaults = (src: any): Record<string, string> => {
+  const out: Record<string, string> = {};
+  parseTemplate(src).f.forEach(field => {
+    if (!BUILTIN_FIELDS[field.k] && field.d !== '') {
+      out[field.k] = field.d;
+    }
+  });
+  return out;
+};
+
+/** "Terms · Term (years)" → group "Terms", label "Term (years)"; optional ones say so (as the website). */
+export const fieldLabel = (field: TemplateField): {group: string; label: string} => {
+  const at = field.l.indexOf(' · ');
+  const group = at > 0 ? field.l.slice(0, at) : '';
+  const label = at > 0 ? field.l.slice(at + 3) : field.l;
+  return {group, label: label + (field.o && !/optional/i.test(group) ? ' (optional)' : '')};
+};
 
 export const totals = (draft: any) => {
   let sub = 0;
@@ -287,7 +324,8 @@ export const fieldValue = (draft: any, key: string): any => {
 export const checklist = (draft: any): [string, boolean][] => {
   const parsed = parseTemplate(draft.src);
   const client = draft.cl;
-  const custom = parsed.f.filter(field => !BUILTIN_FIELDS[field.k]);
+  // Only the details that must be filled count (an optional one may stay blank), as the website.
+  const custom = parsed.f.filter(field => !BUILTIN_FIELDS[field.k] && !field.o);
   const filled = custom.filter(
     field =>
       String(draft.f[field.k] == null ? '' : draft.f[field.k]).trim() !== '',
@@ -328,7 +366,7 @@ export const newDraft = (
   date: options.today,
   days: 30,
   cl: {sel: '', org: '', att: '', des: '', email: '', city: ''},
-  f: {},
+  f: templateDefaults(template.src),
   items: clone(template.items || []),
   gst: 0,
   mval: '',
@@ -354,6 +392,21 @@ export const toForm = (draft: ProposalDraft): ProposalForm => ({
 });
 
 /** Plain-text version of the proposal, used for Download and Print / share. */
+/** A detail as the website prints it: a date as "05 Dec 2026", a number with Indian grouping (5,00,000). */
+export const shownValue = (field: TemplateField | undefined, value: any): string => {
+  const text = String(value ?? '');
+  if (text === '') {
+    return '';
+  }
+  if (field?.t === 'date') {
+    return fmtDate(text);
+  }
+  if (field?.t === 'number' && !isNaN(+text)) {
+    return (+text).toLocaleString('en-IN', {maximumFractionDigits: 2});
+  }
+  return text;
+};
+
 export const proposalText = (draft: any): string =>
   (FINAL_STATUSES.includes(draft.status)
     ? ''
@@ -385,7 +438,10 @@ const proposalBody = (draft: any): string => {
           (table === 'items' ? `\nTotal ${money(sum.tot)}` : ''),
       )
       .replace(FIELD_RE, (_match, key) =>
-        String(fieldValue(draft, key.toLowerCase()) ?? ''),
+        shownValue(
+          parseTemplate(draft.src).f.find(field => field.k === key.toLowerCase()),
+          fieldValue(draft, key.toLowerCase()),
+        ),
       )
       .replace(/^#+ /gm, '') +
     `\n\n${draft.signn}\n${draft.signd}`

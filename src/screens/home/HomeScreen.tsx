@@ -9,13 +9,15 @@ import {
   useHomeAttentionQuery,
   useHomeCampResultsDueQuery,
   useHomeDayQuery,
+  useHomePerformanceQuery,
   useHomePipelineQuery,
 } from '../../features/home/homeApi';
 import { useUnreadNotificationsQuery } from '../../features/notifications/notificationsApi';
 import { useAppSelector } from '../../store/hooks';
 import { colors, fonts, fs, ms, s, vs } from '../../theme';
 import { INR } from '../../utils/format';
-import WelcomeSheet, { perf } from './WelcomeSheet';
+import WelcomeSheet, { usePerf } from './WelcomeSheet';
+import { useHomePopups } from './BroadcastPopup';
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTHS = [
@@ -193,11 +195,15 @@ export function HomeScreen() {
   const navigation = useNavigation<any>();
   const user = useAppSelector(selectUser);
   const [welcomeOpen, setWelcomeOpen] = useState(true);
+  // Broadcasts not yet acknowledged pop up first (only "Got it" closes them), then Welcome.
+  const popups = useHomePopups(welcomeOpen);
   const [refreshing, setRefreshing] = useState(false);
-  const p = perf();
+  // The pace card: the month's sales against target, worked out by the server (GET /home/performance).
+  const p = usePerf();
+  const performance = useHomePerformanceQuery();
 
   /*
-   * Everything below the pace card is the server's:
+   * Everything below the pace card is the server's too:
    *   today's visits and what is booked ahead   GET /dcr/day
    *   what waits for me                         GET /approvals, /camps, /leads/attention, /notifications/unread
    *   the pipeline card                         GET /leads (stage counts, and the value of the open stages)
@@ -252,6 +258,7 @@ export function HomeScreen() {
       campResults.refetch(),
       attention.refetch(),
       pipeline.refetch(),
+      performance.refetch(),
     ]).finally(() => setRefreshing(false));
   };
 
@@ -320,6 +327,8 @@ export function HomeScreen() {
       ]
         .filter(Boolean)
         .join(' · ')}
+      // Every figure on Home is the server's now, so no "SAMPLE DATA" marker.
+      sample={false}
       onRefresh={refreshAll}
       refreshing={refreshing}
       right={
@@ -339,8 +348,9 @@ export function HomeScreen() {
         </Pressable>
       }
     >
+      {popups.popup}
       <WelcomeSheet
-        show={welcomeOpen}
+        show={popups.shown === 'welcome'}
         onClose={() => setWelcomeOpen(false)}
         goInc={() => {
           setWelcomeOpen(false);

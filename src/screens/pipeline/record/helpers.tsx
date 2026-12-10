@@ -12,9 +12,11 @@ export const QUIET_DAYS = 45;
 /** Current financial year (the year it starts in): April to March. */
 export const CURRENT_FY: number = +TODAY.slice(5, 7) >= 4 ? +TODAY.slice(0, 4) : +TODAY.slice(0, 4) - 1;
 
+/** Company payment codes: CA cash, PR prepaid, PP postpaid (CR = the old code for postpaid). */
 export const PAY_LABEL: Record<string, string> = {
   CA: 'Cash',
-  PP: 'Prepaid',
+  PR: 'Prepaid',
+  PP: 'Postpaid',
   CR: 'Postpaid',
 };
 
@@ -96,7 +98,7 @@ export const fyLabel = (startYear: number): string =>
 export const paymentText = (lead: any): string =>
   lead.pay
     ? PAY_LABEL[lead.pay] +
-      (lead.pay === 'CR'
+      (lead.pay === 'PP' || lead.pay === 'CR'
         ? ' · limit ₹' + (+lead.cl || 0).toLocaleString('en-IN')
         : '')
     : '';

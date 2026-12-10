@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import {
   AppText,
   Button,
@@ -105,6 +105,22 @@ export default function TestRequestsScreen() {
     setScoreText('');
     setError('');
   };
+
+  // Opened from a notification (`open`: the request number): its sheet opens. A request that is
+  // no longer moving is not on My desk, so it is looked up in the Register.
+  const wanted: string = useRoute<any>().params?.open || '';
+  const handled = useRef('');
+  useEffect(() => {
+    if (!wanted || handled.current === wanted || liveList.isLoading) {
+      return;
+    }
+    handled.current = wanted;
+    if (!liveList.rows.some(row => row.id === wanted)) {
+      setFilters({ ...NO_FILTERS, q: wanted });
+      setTab('reg');
+    }
+    openRequest(wanted);
+  }, [wanted, liveList.isLoading, liveList.rows]);
 
   /** Saves the form's draft; with `submit`, sends it for review too. */
   const saveForm = async (request: any, submit?: boolean): Promise<boolean> => {

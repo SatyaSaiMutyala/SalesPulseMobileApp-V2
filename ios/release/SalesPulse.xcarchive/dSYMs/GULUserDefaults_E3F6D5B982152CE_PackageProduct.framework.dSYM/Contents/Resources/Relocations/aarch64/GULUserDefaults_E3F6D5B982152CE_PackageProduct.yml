@@ -1,0 +1,33 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/venkatacherukuri/Library/Developer/Xcode/DerivedData/SalesPulse-gthmhujjxayieyacekjalqysxvjt/Build/Intermediates.noindex/ArchiveIntermediates/SalesPulse/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/GULUserDefaults_E3F6D5B982152CE_PackageProduct.framework/GULUserDefaults_E3F6D5B982152CE_PackageProduct'
+relocations:
+  - { offset: 0x3DE27, size: 0x8, addend: 0x0, symName: _GoogleUtilities_GoogleUtilities_UserDefaults_SWIFTPM_MODULE_BUNDLE, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x2C4 }
+  - { offset: 0x3DE35, size: 0x8, addend: 0x0, symName: _GoogleUtilities_GoogleUtilities_UserDefaults_SWIFTPM_MODULE_BUNDLE, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x2C4 }
+  - { offset: 0x3DEF1, size: 0x8, addend: 0x0, symName: '+[GULUserDefaults standardUserDefaults]', symObjAddr: 0x0, symBinAddr: 0x42C4, symSize: 0x30 }
+  - { offset: 0x3DF04, size: 0x8, addend: 0x0, symName: '+[GULUserDefaults standardUserDefaults]', symObjAddr: 0x0, symBinAddr: 0x42C4, symSize: 0x30 }
+  - { offset: 0x3DF2E, size: 0x8, addend: 0x0, symName: _standardUserDefaults.standardUserDefaults, symObjAddr: 0x4E00, symBinAddr: 0x8780, symSize: 0x0 }
+  - { offset: 0x3DF44, size: 0x8, addend: 0x0, symName: _standardUserDefaults.onceToken, symObjAddr: 0x4E08, symBinAddr: 0x8788, symSize: 0x0 }
+  - { offset: 0x3DFF6, size: 0x8, addend: 0x0, symName: '+[GULUserDefaults standardUserDefaults].cold.1', symObjAddr: 0x85C, symBinAddr: 0x4B20, symSize: 0x14 }
+  - { offset: 0x3E012, size: 0x8, addend: 0x0, symName: '+[GULUserDefaults standardUserDefaults].cold.1', symObjAddr: 0x85C, symBinAddr: 0x4B20, symSize: 0x14 }
+  - { offset: 0x3E024, size: 0x8, addend: 0x0, symName: '___39+[GULUserDefaults standardUserDefaults]_block_invoke', symObjAddr: 0x30, symBinAddr: 0x42F4, symSize: 0x30 }
+  - { offset: 0x3E04B, size: 0x8, addend: 0x0, symName: '-[GULUserDefaults init]', symObjAddr: 0x60, symBinAddr: 0x4324, symSize: 0x8 }
+  - { offset: 0x3E080, size: 0x8, addend: 0x0, symName: '-[GULUserDefaults initWithSuiteName:]', symObjAddr: 0x68, symBinAddr: 0x432C, symSize: 0xC0 }
+  - { offset: 0x3E0D7, size: 0x8, addend: 0x0, symName: '-[GULUserDefaults objectForKey:]', symObjAddr: 0x128, symBinAddr: 0x43EC, symSize: 0xF4 }
+  - { offset: 0x3E17B, size: 0x8, addend: 0x0, symName: '-[GULUserDefaults setObject:forKey:]', symObjAddr: 0x21C, symBinAddr: 0x44E0, symSize: 0x184 }
+  - { offset: 0x3E211, size: 0x8, addend: 0x0, symName: '-[GULUserDefaults removeObjectForKey:]', symObjAddr: 0x3A0, symBinAddr: 0x4664, symSize: 0xC }
+  - { offset: 0x3E252, size: 0x8, addend: 0x0, symName: '-[GULUserDefaults numericObjectForKey:]', symObjAddr: 0x3AC, symBinAddr: 0x4670, symSize: 0x80 }
+  - { offset: 0x3E2A9, size: 0x8, addend: 0x0, symName: '-[GULUserDefaults integerForKey:]', symObjAddr: 0x42C, symBinAddr: 0x46F0, symSize: 0x3C }
+  - { offset: 0x3E2F0, size: 0x8, addend: 0x0, symName: '-[GULUserDefaults floatForKey:]', symObjAddr: 0x468, symBinAddr: 0x472C, symSize: 0x44 }
+  - { offset: 0x3E337, size: 0x8, addend: 0x0, symName: '-[GULUserDefaults doubleForKey:]', symObjAddr: 0x4AC, symBinAddr: 0x4770, symSize: 0x44 }
+  - { offset: 0x3E37E, size: 0x8, addend: 0x0, symName: '-[GULUserDefaults boolForKey:]', symObjAddr: 0x4F0, symBinAddr: 0x47B4, symSize: 0x3C }
+  - { offset: 0x3E3C5, size: 0x8, addend: 0x0, symName: '-[GULUserDefaults stringForKey:]', symObjAddr: 0x52C, symBinAddr: 0x47F0, symSize: 0x94 }
+  - { offset: 0x3E41C, size: 0x8, addend: 0x0, symName: '-[GULUserDefaults arrayForKey:]', symObjAddr: 0x5C0, symBinAddr: 0x4884, symSize: 0x5C }
+  - { offset: 0x3E473, size: 0x8, addend: 0x0, symName: '-[GULUserDefaults dictionaryForKey:]', symObjAddr: 0x61C, symBinAddr: 0x48E0, symSize: 0x5C }
+  - { offset: 0x3E4CA, size: 0x8, addend: 0x0, symName: '-[GULUserDefaults setInteger:forKey:]', symObjAddr: 0x678, symBinAddr: 0x493C, symSize: 0x70 }
+  - { offset: 0x3E51D, size: 0x8, addend: 0x0, symName: '-[GULUserDefaults setFloat:forKey:]', symObjAddr: 0x6E8, symBinAddr: 0x49AC, symSize: 0x78 }
+  - { offset: 0x3E570, size: 0x8, addend: 0x0, symName: '-[GULUserDefaults setDouble:forKey:]', symObjAddr: 0x760, symBinAddr: 0x4A24, symSize: 0x78 }
+  - { offset: 0x3E5C3, size: 0x8, addend: 0x0, symName: '-[GULUserDefaults setBool:forKey:]', symObjAddr: 0x7D8, symBinAddr: 0x4A9C, symSize: 0x70 }
+  - { offset: 0x3E616, size: 0x8, addend: 0x0, symName: '-[GULUserDefaults userDefaults]', symObjAddr: 0x848, symBinAddr: 0x4B0C, symSize: 0x8 }
+  - { offset: 0x3E64D, size: 0x8, addend: 0x0, symName: '-[GULUserDefaults .cxx_destruct]', symObjAddr: 0x850, symBinAddr: 0x4B14, symSize: 0xC }
+...

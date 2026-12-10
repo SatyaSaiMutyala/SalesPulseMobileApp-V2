@@ -193,6 +193,54 @@ describe('a lead', () => {
     await ReactTestRenderer.act(async () => tree.unmount());
   });
 
+  test('My Opportunities: the opportunity record and its nine rules, as the website', async () => {
+    const lead = server.leads.find(item => item.st === 'opp');
+    // Some of it is known already; the contact decides, so the decision maker starts as them.
+    Object.assign(lead, {val: 0, spd: null, comp: '', dm: '', dmph: '', mix: '', sw: '', route: 0, l2l: 0, needs: '',
+      payp: 'Postpaid', wp: 75, close: '2030-01-15', auth: 'Decision maker', c: 'Dr Rao', ph: '9876543210'});
+    mockRoute = {name: 'Lead', params: {id: lead.id}};
+    const {tree, text} = await mount(<LeadScreen />);
+    // Win %, payment type and close date: three of nine.
+    expect(text()).toContain('Ready for next stage · 3 of 9 rules met');
+    expect(text()).toContain('L2L price list shared');
+
+    await ReactTestRenderer.act(async () => pressable(tree, 'Open opportunity record').props.onPress());
+    await settle();
+    expect(text()).toContain('The opportunity record');
+    // Prefilled from the contact who decides (name and mobile): four of nine.
+    expect(text()).toContain('Ready for next stage · 4 of 9 rules met');
+    const input = (label: string) =>
+      tree.root.find(node => (node.type as any) === 'TextInput' && node.props.accessibilityLabel === label);
+    expect(input('Decision maker').props.value).toBe('Dr Rao');
+    const type = async (label: string, value: string) => {
+      await ReactTestRenderer.act(async () => input(label).props.onChangeText(value));
+    };
+    await type('Expected monthly business (₹)', '150000');
+    await type('Samples per day', '40');
+    await type('Lab they use today', 'Regional reference lab');
+    expect(text()).toContain('₹18,00,000');
+    // Moving needs all nine; the two ticks are still missing.
+    const moveButton = () => pressable(tree, 'Save and move to In Negotiation');
+    expect(moveButton().props.disabled).toBe(true);
+    await ReactTestRenderer.act(async () => pressable(tree, 'Pick-up route and TAT confirmed').props.onPress());
+    await ReactTestRenderer.act(async () => pressable(tree, 'Standard L2L price list shared').props.onPress());
+    expect(text()).toContain('Ready for next stage · 9 of 9 rules met');
+    // A short mobile is caught on the phone.
+    await type('Mobile', '98765');
+    await ReactTestRenderer.act(async () => pressable(tree, 'Save opportunity').props.onPress());
+    expect(text()).toContain('Enter a 10-digit mobile');
+    expect(server.calls.filter(call => call.method === 'PATCH')).toHaveLength(0);
+    await type('Mobile', '9876543210');
+
+    await ReactTestRenderer.act(async () => moveButton().props.onPress());
+    await settle();
+    const saved = server.calls.find(call => call.method === 'PATCH')!;
+    expect(saved.body.patch).toMatchObject({st: 'neg', val: 150000, spd: 40, comp: 'Regional reference lab', dm: 'Dr Rao',
+      dmph: '9876543210', payp: 'Postpaid', wp: 75, close: '2030-01-15', route: true, l2l: true, needs: 'None'});
+    expect(saved.body.log).toBe('Opportunity record updated · 9 of 9 rules met');
+    await ReactTestRenderer.act(async () => tree.unmount());
+  });
+
   test('a lead that is not yours shows the server message and no retry', async () => {
     mockRoute = {name: 'Lead', params: {id: 'LEAD-X'}};
     server.overrides['/leads/LEAD-X'] = [403, {success: false, message: 'You can only open your own leads.', code: 'forbidden'}];

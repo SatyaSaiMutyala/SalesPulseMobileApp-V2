@@ -36,8 +36,10 @@ export function LedgerSection({lead, fy, setFy}: Props) {
       );
     }
     const pay = year.pay;
+    // Company codes: PP postpaid (CR = the old code), PR prepaid, CA cash.
+    const postpaid = pay === 'PP' || pay === 'CR';
     const creditUsedPct =
-      pay === 'CR' && year.credit_limit ? Math.min(100, Math.round((year.outstanding / year.credit_limit) * 100)) : 0;
+      postpaid && year.credit_limit ? Math.min(100, Math.round((year.outstanding / year.credit_limit) * 100)) : 0;
     const oldestPeak = Math.max(1, ...year.ageing);
     // Past years are reported as they stood at year end.
     const asOf = fy === year.current_fy ? 'now' : 'at ' + year.as_of;
@@ -52,14 +54,14 @@ export function LedgerSection({lead, fy, setFy}: Props) {
         <View style={styles.wrapRow}>
           <Cell label={'Invoiced in ' + fyLabel(fy)} value={rupees(year.invoiced)} />
           <Cell label={'Received in ' + fyLabel(fy)} value={rupees(year.received)} />
-          {pay === 'CR' ? (
+          {postpaid ? (
             <>
               <Cell label={'Outstanding ' + asOf} value={rupees(year.outstanding)} />
               <Cell label={'Overdue ' + asOf} value={rupees(year.overdue)} />
               <Cell label="Credit limit" value={rupees(year.credit_limit)} />
               <Cell label="Last payment" value={year.last || '—'} />
             </>
-          ) : pay === 'PP' ? (
+          ) : pay === 'PR' ? (
             <>
               <Cell label={'Advance balance ' + asOf} value={rupees(year.advance)} />
               <Cell label="Payment option" value="Prepaid" />
@@ -74,7 +76,7 @@ export function LedgerSection({lead, fy, setFy}: Props) {
           )}
         </View>
 
-        {pay === 'CR' && (
+        {postpaid && (
           <>
             <SubHeader title={'Credit used ' + asOf} right={creditUsedPct + '% of limit'} />
             <View style={styles.creditTrack}>

@@ -1,13 +1,12 @@
 import React from 'react';
 import {
-  KeyboardAvoidingView,
   Modal,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
   View,
 } from 'react-native';
+import {KeyboardAvoider} from './KeyboardAvoider';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {colors, ms, radius} from '../../theme';
 import {AppText} from './AppText';
@@ -35,8 +34,7 @@ export function Sheet({visible, onClose, title, children, footer, scrollKey}: Pr
       transparent
       statusBarTranslucent
       onRequestClose={onClose}>
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      <KeyboardAvoider
         style={styles.backdrop}>
         <View style={[styles.sheet, {paddingBottom: insets.bottom}]}>
           <View style={styles.grabber} />
@@ -59,7 +57,7 @@ export function Sheet({visible, onClose, title, children, footer, scrollKey}: Pr
         </View>
         {/* Toasts raised while the sheet is open show above it. */}
         {visible && <ToastHost />}
-      </KeyboardAvoidingView>
+      </KeyboardAvoider>
     </Modal>
   );
 }

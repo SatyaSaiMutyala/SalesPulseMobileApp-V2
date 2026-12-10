@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {ActivityIndicator, Pressable, StyleSheet, View} from 'react-native';
 import {AppText, Button, SearchBar, Sheet, showSnack} from '../../components/ui';
-import {useCreateQuoteMutation, useQuoteCustomersInfiniteQuery} from '../../features/quotes/quotesApi';
+import {useCreateQuoteMutation, usePricingCustomersInfiniteQuery} from '../../features/quotes/quotesApi';
 import type {QuoteCustomer} from '../../features/quotes/quotesApi';
 import {useDebounced} from '../../hooks/useDebounced';
 import {usePagedList} from '../../hooks/usePagedList';
@@ -29,7 +29,8 @@ export function NewQuoteSheet({visible, onClose, onStarted}: Props) {
 
   const search = useDebounced(query.trim(), 350);
   const list = usePagedList<QuoteCustomer>(
-    useQuoteCustomersInfiniteQuery as any,
+    // The website's "New request" list: every customer with a client code.
+    usePricingCustomersInfiniteQuery as any,
     {search, per_page: 8},
     {skip: !visible || !!picked},
   );
@@ -39,10 +40,10 @@ export function NewQuoteSheet({visible, onClose, onStarted}: Props) {
       return;
     }
     if (!picked) {
-      setError('Choose the customer or lead.');
+      setError('Choose the customer.');
       return;
     }
-    createQuote({lead: picked.lead, sub: subject})
+    createQuote(picked.lead ? {lead: picked.lead, sub: subject} : {code: picked.code, sub: subject})
       .unwrap()
       .then(result => {
         showSnack(result.message);
@@ -67,7 +68,7 @@ export function NewQuoteSheet({visible, onClose, onStarted}: Props) {
         </>
       }>
       <AppText bold style={styles.label}>
-        1. Customer or lead *
+        1. Customer *
       </AppText>
       {picked ? (
         <Pressable onPress={() => setPicked(null)} style={styles.picked}>
@@ -84,7 +85,7 @@ export function NewQuoteSheet({visible, onClose, onStarted}: Props) {
         </Pressable>
       ) : (
         <>
-          <SearchBar value={query} onChangeText={setQuery} placeholder="Search name, client code or lead number" />
+          <SearchBar value={query} onChangeText={setQuery} placeholder="Search name or client code" />
           <View style={styles.results}>
             {list.isLoading ? (
               <View style={styles.noMatch}>
@@ -93,7 +94,7 @@ export function NewQuoteSheet({visible, onClose, onStarted}: Props) {
             ) : (
               list.rows.map((entry, index) => (
                 <Pressable
-                  key={entry.lead}
+                  key={entry.code || entry.lead}
                   onPress={() => {
                     setPicked(entry);
                     setError('');
@@ -114,7 +115,7 @@ export function NewQuoteSheet({visible, onClose, onStarted}: Props) {
             {!list.isLoading && !list.rows.length && (
               <View style={styles.noMatch}>
                 <AppText sm muted>
-                  {list.error ? list.error.message : 'No lead or account of yours matches.'}
+                  {list.error ? list.error.message : 'No customer with a client code matches.'}
                 </AppText>
               </View>
             )}
@@ -122,7 +123,7 @@ export function NewQuoteSheet({visible, onClose, onStarted}: Props) {
           <AppText sm muted style={styles.note}>
             {list.total > list.rows.length
               ? `Showing ${list.rows.length} of ${list.total.toLocaleString('en-IN')}. Type to narrow.`
-              : `${list.total} of your leads and accounts`}
+              : `${list.total} customers with a client code`}
           </AppText>
         </>
       )}

@@ -13,6 +13,7 @@ import {
   Val,
   initials,
 } from './helpers';
+import {CreditLimitCard} from './CreditLimitCard';
 import type {ContactDraft, RecordEdit} from './RecordSheets';
 
 type Props = SectionProps & {
@@ -76,7 +77,7 @@ export function BusinessSection({
           <Cell label="Last sample" value={lead.ls} />
           <Cell
             label="Customer type"
-            value={lead.pay ? lead.pay + ' · ' + PAY_LABEL[lead.pay] : ''}
+            value={lead.pay ? (lead.pay === 'CR' ? 'PP' : lead.pay) + ' · ' + (PAY_LABEL[lead.pay] || '') : ''}
           />
           <Cell label="Segment" value={SEGMENT_CODE[lead.t] || 'OC'} />
           <Cell label="Lead source" value={lead.src} />
@@ -125,6 +126,9 @@ export function BusinessSection({
           </AppText>
         </Pressable>
       </Card>
+
+      {/* Postpaid customers: the Credit limit card (the website's, on Business details). */}
+      {(lead.pay === 'PP' || lead.pay === 'CR') && <CreditLimitCard lead={lead} />}
 
       <Card>
         <CardHeader

@@ -190,6 +190,17 @@ export const broadcastApi = baseApi.injectEndpoints({
       extraOptions: {silent: true},
     }),
 
+    /**
+     * Broadcasts I have not said "Got it" to yet (last 30 days, oldest first): Home shows them one by one
+     * in a pop-up that only "Got it" closes. Quiet when offline: it must never block Home.
+     */
+    pendingBroadcasts: build.query<InboxBroadcast[], void>({
+      query: () => '/broadcasts/pending',
+      transformResponse: (response: ApiSuccess<InboxBroadcast[]>) => response.data || [],
+      providesTags: ['Broadcasts'],
+      extraOptions: {silent: true},
+    }),
+
     broadcastLive: build.query<LiveConfig, void>({
       query: () => '/broadcasts/live',
       transformResponse: (response: ApiSuccess<LiveConfig>) => response.data,
@@ -327,6 +338,7 @@ export const {
   useBroadcastsInfiniteQuery,
   useBroadcastUnreadQuery,
   useBroadcastLiveQuery,
+  usePendingBroadcastsQuery,
   useBroadcastOptionsQuery,
   useBroadcastPeopleInfiniteQuery,
   useSendBroadcastMutation,

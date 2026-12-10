@@ -1,0 +1,94 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/venkatacherukuri/Library/Developer/Xcode/DerivedData/SalesPulse-gthmhujjxayieyacekjalqysxvjt/Build/Intermediates.noindex/ArchiveIntermediates/SalesPulse/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/RNKeychain.framework/RNKeychain'
+relocations:
+  - { offset: 0x33, size: 0x8, addend: 0x0, symName: _RNKeychainVersionString, symObjAddr: 0x0, symBinAddr: 0x8C88, symSize: 0x0 }
+  - { offset: 0x67, size: 0x8, addend: 0x0, symName: _RNKeychainVersionNumber, symObjAddr: 0x28, symBinAddr: 0x8CB0, symSize: 0x0 }
+  - { offset: 0xA3, size: 0x8, addend: 0x0, symName: '+[RNKeychainManager moduleName]', symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0xC }
+  - { offset: 0x121, size: 0x8, addend: 0x0, symName: '+[RNKeychainManager __rct_export__4920]', symObjAddr: 0x200C, symBinAddr: 0x600C, symSize: 0xC }
+  - { offset: 0x14C, size: 0x8, addend: 0x0, symName: '__ZZ39+[RNKeychainManager __rct_export__4920]E6config', symObjAddr: 0x6008, symBinAddr: 0x108D0, symSize: 0x0 }
+  - { offset: 0x1C2, size: 0x8, addend: 0x0, symName: '+[RNKeychainManager __rct_export__5091]', symObjAddr: 0x213C, symBinAddr: 0x613C, symSize: 0xC }
+  - { offset: 0x1ED, size: 0x8, addend: 0x0, symName: '__ZZ39+[RNKeychainManager __rct_export__5091]E6config', symObjAddr: 0x6020, symBinAddr: 0x108E8, symSize: 0x0 }
+  - { offset: 0x209, size: 0x8, addend: 0x0, symName: '+[RNKeychainManager __rct_export__5252]', symObjAddr: 0x2240, symBinAddr: 0x6240, symSize: 0xC }
+  - { offset: 0x234, size: 0x8, addend: 0x0, symName: '__ZZ39+[RNKeychainManager __rct_export__5252]E6config', symObjAddr: 0x6038, symBinAddr: 0x10900, symSize: 0x0 }
+  - { offset: 0x250, size: 0x8, addend: 0x0, symName: '+[RNKeychainManager __rct_export__5553]', symObjAddr: 0x23B0, symBinAddr: 0x63B0, symSize: 0xC }
+  - { offset: 0x27B, size: 0x8, addend: 0x0, symName: '__ZZ39+[RNKeychainManager __rct_export__5553]E6config', symObjAddr: 0x6050, symBinAddr: 0x10918, symSize: 0x0 }
+  - { offset: 0x297, size: 0x8, addend: 0x0, symName: '+[RNKeychainManager __rct_export__5744]', symObjAddr: 0x2604, symBinAddr: 0x6604, symSize: 0xC }
+  - { offset: 0x2C2, size: 0x8, addend: 0x0, symName: '__ZZ39+[RNKeychainManager __rct_export__5744]E6config', symObjAddr: 0x6068, symBinAddr: 0x10930, symSize: 0x0 }
+  - { offset: 0x2DE, size: 0x8, addend: 0x0, symName: '+[RNKeychainManager __rct_export__6305]', symObjAddr: 0x2AA8, symBinAddr: 0x6AA8, symSize: 0xC }
+  - { offset: 0x309, size: 0x8, addend: 0x0, symName: '__ZZ39+[RNKeychainManager __rct_export__6305]E6config', symObjAddr: 0x6080, symBinAddr: 0x10948, symSize: 0x0 }
+  - { offset: 0x325, size: 0x8, addend: 0x0, symName: '+[RNKeychainManager __rct_export__6486]', symObjAddr: 0x2BCC, symBinAddr: 0x6BCC, symSize: 0xC }
+  - { offset: 0x350, size: 0x8, addend: 0x0, symName: '__ZZ39+[RNKeychainManager __rct_export__6486]E6config', symObjAddr: 0x6098, symBinAddr: 0x10960, symSize: 0x0 }
+  - { offset: 0x36C, size: 0x8, addend: 0x0, symName: '+[RNKeychainManager __rct_export__6667]', symObjAddr: 0x2E20, symBinAddr: 0x6E20, symSize: 0xC }
+  - { offset: 0x397, size: 0x8, addend: 0x0, symName: '__ZZ39+[RNKeychainManager __rct_export__6667]E6config', symObjAddr: 0x60B0, symBinAddr: 0x10978, symSize: 0x0 }
+  - { offset: 0x3B3, size: 0x8, addend: 0x0, symName: '+[RNKeychainManager __rct_export__6768]', symObjAddr: 0x2E48, symBinAddr: 0x6E48, symSize: 0xC }
+  - { offset: 0x3DE, size: 0x8, addend: 0x0, symName: '__ZZ39+[RNKeychainManager __rct_export__6768]E6config', symObjAddr: 0x60C8, symBinAddr: 0x10990, symSize: 0x0 }
+  - { offset: 0x3FA, size: 0x8, addend: 0x0, symName: '+[RNKeychainManager __rct_export__6879]', symObjAddr: 0x2E70, symBinAddr: 0x6E70, symSize: 0xC }
+  - { offset: 0x425, size: 0x8, addend: 0x0, symName: '__ZZ39+[RNKeychainManager __rct_export__6879]E6config', symObjAddr: 0x60E0, symBinAddr: 0x109A8, symSize: 0x0 }
+  - { offset: 0x441, size: 0x8, addend: 0x0, symName: '+[RNKeychainManager __rct_export__73810]', symObjAddr: 0x32E8, symBinAddr: 0x72E8, symSize: 0xC }
+  - { offset: 0x46C, size: 0x8, addend: 0x0, symName: '__ZZ40+[RNKeychainManager __rct_export__73810]E6config', symObjAddr: 0x60F8, symBinAddr: 0x109C0, symSize: 0x0 }
+  - { offset: 0x488, size: 0x8, addend: 0x0, symName: '+[RNKeychainManager __rct_export__75111]', symObjAddr: 0x3444, symBinAddr: 0x7444, symSize: 0xC }
+  - { offset: 0x4B3, size: 0x8, addend: 0x0, symName: '__ZZ40+[RNKeychainManager __rct_export__75111]E6config', symObjAddr: 0x6110, symBinAddr: 0x109D8, symSize: 0x0 }
+  - { offset: 0x4CF, size: 0x8, addend: 0x0, symName: '+[RNKeychainManager __rct_export__78112]', symObjAddr: 0x3878, symBinAddr: 0x7878, symSize: 0xC }
+  - { offset: 0x4FA, size: 0x8, addend: 0x0, symName: '__ZZ40+[RNKeychainManager __rct_export__78112]E6config', symObjAddr: 0x6128, symBinAddr: 0x109F0, symSize: 0x0 }
+  - { offset: 0x516, size: 0x8, addend: 0x0, symName: '+[RNKeychainManager __rct_export__80213]', symObjAddr: 0x3A88, symBinAddr: 0x7A88, symSize: 0xC }
+  - { offset: 0x541, size: 0x8, addend: 0x0, symName: '__ZZ40+[RNKeychainManager __rct_export__80213]E6config', symObjAddr: 0x6140, symBinAddr: 0x10A08, symSize: 0x0 }
+  - { offset: 0x55D, size: 0x8, addend: 0x0, symName: '+[RNKeychainManager __rct_export__84114]', symObjAddr: 0x3F3C, symBinAddr: 0x7F3C, symSize: 0xC }
+  - { offset: 0x588, size: 0x8, addend: 0x0, symName: '__ZZ40+[RNKeychainManager __rct_export__84114]E6config', symObjAddr: 0x6158, symBinAddr: 0x10A20, symSize: 0x0 }
+  - { offset: 0xFDE5, size: 0x8, addend: 0x0, symName: __ZNSt3__115allocate_sharedB8ne200100IN8facebook5react28NativeKeychainManagerSpecJSIENS_9allocatorIS3_EEJRKNS2_15ObjCTurboModule10InitParamsEELi0EEENS_10shared_ptrIT_EERKT0_DpOT1_, symObjAddr: 0x40DC, symBinAddr: 0x80DC, symSize: 0x58 }
+  - { offset: 0x1281E, size: 0x8, addend: 0x0, symName: '+[RNKeychainManager moduleName]', symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0xC }
+  - { offset: 0x1284F, size: 0x8, addend: 0x0, symName: '+[RNKeychainManager load]', symObjAddr: 0xC, symBinAddr: 0x400C, symSize: 0x4 }
+  - { offset: 0x12882, size: 0x8, addend: 0x0, symName: '+[RNKeychainManager load]', symObjAddr: 0xC, symBinAddr: 0x400C, symSize: 0x4 }
+  - { offset: 0x128A2, size: 0x8, addend: 0x0, symName: '+[RNKeychainManager requiresMainQueueSetup]', symObjAddr: 0x10, symBinAddr: 0x4010, symSize: 0x8 }
+  - { offset: 0x128D3, size: 0x8, addend: 0x0, symName: '-[RNKeychainManager methodQueue]', symObjAddr: 0x18, symBinAddr: 0x4018, symSize: 0x20 }
+  - { offset: 0x1294B, size: 0x8, addend: 0x0, symName: __Z11laErrorCodeP7NSError, symObjAddr: 0x38, symBinAddr: 0x4038, symSize: 0xD0 }
+  - { offset: 0x1297A, size: 0x8, addend: 0x0, symName: __Z12secErrorInfoP7NSError, symObjAddr: 0x108, symBinAddr: 0x4108, symSize: 0x3C8 }
+  - { offset: 0x129A9, size: 0x8, addend: 0x0, symName: __Z9errorInfoP7NSError, symObjAddr: 0x4D0, symBinAddr: 0x44D0, symSize: 0x220 }
+  - { offset: 0x12A17, size: 0x8, addend: 0x0, symName: __Z15rejectWithErrorU13block_pointerFvP8NSStringS0_P7NSErrorES2_, symObjAddr: 0x6F0, symBinAddr: 0x46F0, symSize: 0xF0 }
+  - { offset: 0x12A9A, size: 0x8, addend: 0x0, symName: __Z15accessibleValueP12NSDictionary, symObjAddr: 0x7E0, symBinAddr: 0x47E0, symSize: 0x1F8 }
+  - { offset: 0x12AF0, size: 0x8, addend: 0x0, symName: __Z12serviceValueP12NSDictionary, symObjAddr: 0x9D8, symBinAddr: 0x49D8, symSize: 0xD0 }
+  - { offset: 0x12B1F, size: 0x8, addend: 0x0, symName: __Z11serverValueP12NSDictionary, symObjAddr: 0xAA8, symBinAddr: 0x4AA8, symSize: 0x90 }
+  - { offset: 0x12B4E, size: 0x8, addend: 0x0, symName: __Z16accessGroupValueP12NSDictionary, symObjAddr: 0xB38, symBinAddr: 0x4B38, symSize: 0x8C }
+  - { offset: 0x12B7D, size: 0x8, addend: 0x0, symName: __Z14cloudSyncValueP12NSDictionary, symObjAddr: 0xBC4, symBinAddr: 0x4BC4, symSize: 0x90 }
+  - { offset: 0x12BBC, size: 0x8, addend: 0x0, symName: __Z25authenticationPromptValueP12NSDictionary, symObjAddr: 0xC54, symBinAddr: 0x4C54, symSize: 0x124 }
+  - { offset: 0x12BEA, size: 0x8, addend: 0x0, symName: __Z10authPolicyP12NSDictionary, symObjAddr: 0xD78, symBinAddr: 0x4D78, symSize: 0xC4 }
+  - { offset: 0x12C19, size: 0x8, addend: 0x0, symName: __Z18accessControlValueP12NSDictionary, symObjAddr: 0xE3C, symBinAddr: 0x4E3C, symSize: 0x2BC }
+  - { offset: 0x12C49, size: 0x8, addend: 0x0, symName: '-[RNKeychainManager insertKeychainEntry:withOptions:resolver:rejecter:]', symObjAddr: 0x10F8, symBinAddr: 0x50F8, symSize: 0x484 }
+  - { offset: 0x12F29, size: 0x8, addend: 0x0, symName: '-[RNKeychainManager hasCredentialsWithSecClass:options:resolver:rejecter:]', symObjAddr: 0x157C, symBinAddr: 0x557C, symSize: 0x2CC }
+  - { offset: 0x1309F, size: 0x8, addend: 0x0, symName: '-[RNKeychainManager deletePasswordsForOptions:]', symObjAddr: 0x1848, symBinAddr: 0x5848, symSize: 0x1F4 }
+  - { offset: 0x1317E, size: 0x8, addend: 0x0, symName: '-[RNKeychainManager deleteCredentialsForServer:withOptions:]', symObjAddr: 0x1A3C, symBinAddr: 0x5A3C, symSize: 0x1E8 }
+  - { offset: 0x13236, size: 0x8, addend: 0x0, symName: '-[RNKeychainManager getAllServicesForSecurityClasses:withOptions:]', symObjAddr: 0x1C24, symBinAddr: 0x5C24, symSize: 0x3E8 }
+  - { offset: 0x13361, size: 0x8, addend: 0x0, symName: '-[RNKeychainManager canCheckAuthentication:resolve:reject:]', symObjAddr: 0x2018, symBinAddr: 0x6018, symSize: 0x124 }
+  - { offset: 0x1342B, size: 0x8, addend: 0x0, symName: '-[RNKeychainManager isPasscodeAuthAvailable:reject:]', symObjAddr: 0x2148, symBinAddr: 0x6148, symSize: 0xF8 }
+  - { offset: 0x134CB, size: 0x8, addend: 0x0, symName: '-[RNKeychainManager getSupportedBiometryType:reject:]', symObjAddr: 0x224C, symBinAddr: 0x624C, symSize: 0x164 }
+  - { offset: 0x13571, size: 0x8, addend: 0x0, symName: '-[RNKeychainManager setGenericPasswordForOptions:username:password:resolve:reject:]', symObjAddr: 0x23BC, symBinAddr: 0x63BC, symSize: 0x248 }
+  - { offset: 0x1364C, size: 0x8, addend: 0x0, symName: '-[RNKeychainManager getGenericPasswordForOptions:resolve:reject:]', symObjAddr: 0x2610, symBinAddr: 0x6610, symSize: 0x498 }
+  - { offset: 0x1384B, size: 0x8, addend: 0x0, symName: '-[RNKeychainManager resetGenericPasswordForOptions:resolve:reject:]', symObjAddr: 0x2AB4, symBinAddr: 0x6AB4, symSize: 0x118 }
+  - { offset: 0x1390A, size: 0x8, addend: 0x0, symName: '-[RNKeychainManager setInternetCredentialsForServer:username:password:options:resolve:reject:]', symObjAddr: 0x2BD8, symBinAddr: 0x6BD8, symSize: 0x248 }
+  - { offset: 0x139D1, size: 0x8, addend: 0x0, symName: '-[RNKeychainManager hasInternetCredentialsForOptions:resolve:reject:]', symObjAddr: 0x2E2C, symBinAddr: 0x6E2C, symSize: 0x1C }
+  - { offset: 0x13A32, size: 0x8, addend: 0x0, symName: '-[RNKeychainManager hasGenericPasswordForOptions:resolve:reject:]', symObjAddr: 0x2E54, symBinAddr: 0x6E54, symSize: 0x1C }
+  - { offset: 0x13A93, size: 0x8, addend: 0x0, symName: '-[RNKeychainManager getInternetCredentialsForServer:options:resolve:reject:]', symObjAddr: 0x2E7C, symBinAddr: 0x6E7C, symSize: 0x46C }
+  - { offset: 0x13C5C, size: 0x8, addend: 0x0, symName: '-[RNKeychainManager resetInternetCredentialsForOptions:resolve:reject:]', symObjAddr: 0x32F4, symBinAddr: 0x72F4, symSize: 0x150 }
+  - { offset: 0x13D3F, size: 0x8, addend: 0x0, symName: '-[RNKeychainManager requestSharedWebCredentials:reject:]', symObjAddr: 0x3450, symBinAddr: 0x7450, symSize: 0xE8 }
+  - { offset: 0x13E52, size: 0x8, addend: 0x0, symName: '___56-[RNKeychainManager requestSharedWebCredentials:reject:]_block_invoke', symObjAddr: 0x3538, symBinAddr: 0x7538, symSize: 0x2DC }
+  - { offset: 0x1400F, size: 0x8, addend: 0x0, symName: ___copy_helper_block_ea8_32b40b, symObjAddr: 0x3814, symBinAddr: 0x7814, symSize: 0x3C }
+  - { offset: 0x14038, size: 0x8, addend: 0x0, symName: ___destroy_helper_block_ea8_32s40s, symObjAddr: 0x3850, symBinAddr: 0x7850, symSize: 0x28 }
+  - { offset: 0x14057, size: 0x8, addend: 0x0, symName: '-[RNKeychainManager setSharedWebCredentialsForServer:username:password:resolve:reject:]', symObjAddr: 0x3884, symBinAddr: 0x7884, symSize: 0x100 }
+  - { offset: 0x14165, size: 0x8, addend: 0x0, symName: '___87-[RNKeychainManager setSharedWebCredentialsForServer:username:password:resolve:reject:]_block_invoke', symObjAddr: 0x3984, symBinAddr: 0x7984, symSize: 0x104 }
+  - { offset: 0x14206, size: 0x8, addend: 0x0, symName: '-[RNKeychainManager getAllInternetCredentialServers:resolve:reject:]', symObjAddr: 0x3A94, symBinAddr: 0x7A94, symSize: 0x4A8 }
+  - { offset: 0x14381, size: 0x8, addend: 0x0, symName: '-[RNKeychainManager getAllGenericPasswordServices:resolve:reject:]', symObjAddr: 0x3F48, symBinAddr: 0x7F48, symSize: 0x158 }
+  - { offset: 0x14511, size: 0x8, addend: 0x0, symName: '-[RNKeychainManager getTurboModule:]', symObjAddr: 0x40A0, symBinAddr: 0x80A0, symSize: 0x3C }
+  - { offset: 0x14806, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react28NativeKeychainManagerSpecJSIENS_9allocatorIS3_EEEC2B8ne200100IJRKNS2_15ObjCTurboModule10InitParamsEES5_Li0EEES5_DpOT_, symObjAddr: 0x4134, symBinAddr: 0x8134, symSize: 0x4C }
+  - { offset: 0x149C2, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react28NativeKeychainManagerSpecJSIENS_9allocatorIS3_EEED1Ev, symObjAddr: 0x4180, symBinAddr: 0x8180, symSize: 0x14 }
+  - { offset: 0x149E4, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react28NativeKeychainManagerSpecJSIENS_9allocatorIS3_EEED1Ev, symObjAddr: 0x4180, symBinAddr: 0x8180, symSize: 0x14 }
+  - { offset: 0x14A19, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react28NativeKeychainManagerSpecJSIENS_9allocatorIS3_EEED0Ev, symObjAddr: 0x4194, symBinAddr: 0x8194, symSize: 0x24 }
+  - { offset: 0x14AE4, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react28NativeKeychainManagerSpecJSIENS_9allocatorIS3_EEE16__on_zero_sharedEv, symObjAddr: 0x41B8, symBinAddr: 0x81B8, symSize: 0xC }
+  - { offset: 0x14B0D, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react28NativeKeychainManagerSpecJSIENS_9allocatorIS3_EEE16__on_zero_sharedEv, symObjAddr: 0x41B8, symBinAddr: 0x81B8, symSize: 0xC }
+  - { offset: 0x14B2B, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react28NativeKeychainManagerSpecJSIENS_9allocatorIS3_EEE16__on_zero_sharedEv, symObjAddr: 0x41B8, symBinAddr: 0x81B8, symSize: 0xC }
+  - { offset: 0x14B49, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react28NativeKeychainManagerSpecJSIENS_9allocatorIS3_EEE16__on_zero_sharedEv, symObjAddr: 0x41B8, symBinAddr: 0x81B8, symSize: 0xC }
+  - { offset: 0x14B75, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react28NativeKeychainManagerSpecJSIENS_9allocatorIS3_EEE21__on_zero_shared_weakEv, symObjAddr: 0x41C4, symBinAddr: 0x81C4, symSize: 0x4 }
+  - { offset: 0x14BA7, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react28NativeKeychainManagerSpecJSIENS_9allocatorIS3_EEE21__on_zero_shared_weakEv, symObjAddr: 0x41C4, symBinAddr: 0x81C4, symSize: 0x4 }
+  - { offset: 0x14BC8, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react28NativeKeychainManagerSpecJSIENS_9allocatorIS3_EEE21__on_zero_shared_weakEv, symObjAddr: 0x41C4, symBinAddr: 0x81C4, symSize: 0x4 }
+  - { offset: 0x14BEA, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react28NativeKeychainManagerSpecJSIENS_9allocatorIS3_EEE21__on_zero_shared_weakEv, symObjAddr: 0x41C4, symBinAddr: 0x81C4, symSize: 0x4 }
+  - { offset: 0x14C1D, size: 0x8, addend: 0x0, symName: __ZNSt3__120__shared_ptr_emplaceIN8facebook5react28NativeKeychainManagerSpecJSIENS_9allocatorIS3_EEE21__on_zero_shared_weakEv, symObjAddr: 0x41C4, symBinAddr: 0x81C4, symSize: 0x4 }
+...

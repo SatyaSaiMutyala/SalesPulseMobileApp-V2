@@ -67,7 +67,7 @@ export function ContractsSection({lead, onEdit}: Props) {
       {CONTRACT_DOCS.map(doc => {
         const file = lead.docs && lead.docs[doc[0]];
         // A cancelled cheque is only required from postpaid (credit) customers.
-        const required = doc[2] || (doc[0] === 'chq' && lead.pay === 'CR');
+        const required = doc[2] || (doc[0] === 'chq' && (lead.pay === 'PP' || lead.pay === 'CR'));
         return file || required ? (
           <View key={doc[0]} style={styles.docRow}>
             <Icon

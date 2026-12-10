@@ -1,5 +1,6 @@
 import React, {useMemo, useState} from 'react';
 import {Pressable, StyleSheet, View} from 'react-native';
+import {DownloadError, downloadAndOpen} from '../../services/fileOpen';
 import {useNavigation} from '@react-navigation/native';
 import {
   AppText,
@@ -13,13 +14,17 @@ import {
   Segmented,
   Sheet,
   Skeleton,
+  showSnack,
 } from '../../components/ui';
 import {
   DosItem,
   DosType,
+  useDosDownloadMutation,
   useDosInfiniteQuery,
   useRefreshDosMutation,
 } from '../../features/dos/dosApi';
+import {selectIsManagement} from '../../features/auth/authSlice';
+import {useAppSelector} from '../../store/hooks';
 import {useDebounced} from '../../hooks/useDebounced';
 import {colors, fs, ms, s, vs} from '../../theme';
 
@@ -42,14 +47,18 @@ const count = (value: number | undefined) =>
 const rupees = (value: number | null | undefined) =>
   value == null ? '—' : '₹' + Number(value).toLocaleString('en-IN');
 
-const days = (value: number) =>
-  value === 0 ? 'Same day' : value === 1 ? '1 day' : value + ' days';
-
-/** The TAT in days, with the day outhouse adds; eDOS's own words when it cannot be counted. */
-const tatText = (item: DosItem) =>
-  item.tat_days != null
-    ? days(item.tat_days + (item.extra_days || 0))
-    : item.tat.split(',')[0].trim() || '—';
+/**
+ * The TAT exactly as eDOS writes it ("Day 3, by 9 PM"). A TAT in stages ("After 24 Hours (Prelim); After 48 Hours
+ * (Intermediate); ...") gets one line per stage. The outhouse day is a note under it, not added in. Sorting still
+ * uses tat_days.
+ */
+const tatText = (item: DosItem) => {
+  const stages = (item.tat || '')
+    .split(';')
+    .map(part => part.replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+  return stages.length ? stages.join('\n') : '—';
+};
 
 /** "30 Nov, 10:05 am" */
 const stamp = (iso: string | null) => {
@@ -92,6 +101,10 @@ export default function DosScreen() {
     place: place === 'LP' ? 'lp' : place === 'OH' ? 'outhouse' : undefined,
   });
   const [refreshDos] = useRefreshDosMutation();
+  const [makeDownload, {isLoading: preparing}] = useDosDownloadMutation();
+  // The PDF coming down to the phone, after the server made the link.
+  const [fetching, setFetching] = useState(false);
+  const isManagement = useAppSelector(selectIsManagement);
 
   const first = list.data?.pages[0];
   const rows = useMemo(
@@ -205,6 +218,45 @@ export default function DosScreen() {
             </AppText>
           </>
         )}
+        {/* Download: the DOS of the person's own lab (the server decides), else of the lab chosen. */}
+        <View style={styles.download}>
+          <Button
+            small
+            variant="outline"
+            icon="download"
+            title={
+              fixed || labCode
+                ? `Download ${chosenName || 'lab'} DOS`
+                : isManagement
+                ? 'Download full DOS'
+                : 'Download DOS'
+            }
+            loading={preparing || fetching}
+            disabled={!fixed && !labCode && !isManagement}
+            onPress={() =>
+              makeDownload(fixed ? {} : {lab: labCode || undefined})
+                .unwrap()
+                .then(async made => {
+                  // Opens inside the app (Quick Look on iPhone, the PDF viewer on Android).
+                  setFetching(true);
+                  try {
+                    await downloadAndOpen(made.url, made.file);
+                  } catch (problem) {
+                    showSnack(problem instanceof DownloadError ? problem.message : 'Could not open the DOS. Try again.');
+                  } finally {
+                    setFetching(false);
+                  }
+                })
+                .catch(() => {})
+            }
+          />
+          <AppText sm muted style={styles.downloadNote}>
+            {!fixed && !labCode && !isManagement
+              ? 'Choose a lab location first. The DOS is downloaded for one lab.'
+              : 'A PDF with the TrustLab logo: every test with its method, sample type, TAT, MRP and L2L price' +
+                (fixed || labCode ? ', and whether this lab does it or sends it out.' : '.')}
+          </AppText>
+        </View>
         {!!atLab && (
           <View style={styles.legend}>
             <View style={styles.legendItem}>
@@ -323,7 +375,7 @@ export default function DosScreen() {
                     '#E8EEF8',
                     '#2457A6',
                     '#16336B',
-                    extra > 0 ? 'incl. +1 day outhouse' : '',
+                    extra > 0 ? '+1 day outhouse' : '',
                   ],
                   [
                     'MRP',
@@ -417,14 +469,6 @@ export default function DosScreen() {
                           {item.department || '—'}
                         </AppText>
                       )}
-                      {open && !!item.tat && (
-                        <AppText sm>
-                          <AppText sm muted>
-                            {'Report  '}
-                          </AppText>
-                          {item.tat}
-                        </AppText>
-                      )}
                     </View>
 
                     {!!lab && (
@@ -453,6 +497,8 @@ export default function DosScreen() {
                           accessibilityLabel={label + ' ' + value}
                           style={[
                             styles.tile,
+                            // The TAT is a few words ("Same day, by 9 PM"), so its tile is a little wider.
+                            label === 'TAT' && styles.tatTile,
                             {backgroundColor: bg, borderColor: accent},
                           ]}>
                           <AppText
@@ -463,7 +509,14 @@ export default function DosScreen() {
                             style={styles.tileLabel}>
                             {label}
                           </AppText>
-                          <AppText bold color={ink} style={styles.tileValue}>
+                          <AppText
+                            bold
+                            color={ink}
+                            style={[
+                              styles.tileValue,
+                              label === 'TAT' &&
+                                (value.includes('\n') ? styles.tatStages : styles.tatValue),
+                            ]}>
                             {value}
                           </AppText>
                           {!!note && (
@@ -536,6 +589,8 @@ const styles = StyleSheet.create({
   flex: {flex: 1},
   labCard: {padding: ms(12)},
   labLabel: {marginBottom: vs(6)},
+  download: {marginTop: vs(12), gap: vs(6)},
+  downloadNote: {lineHeight: fs(17)},
   labPicker: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -624,6 +679,10 @@ const styles = StyleSheet.create({
   },
   tileLabel: {fontSize: fs(10.5), letterSpacing: 0.6},
   tileValue: {fontSize: fs(16.5), marginTop: vs(2)},
+  tatTile: {flex: 1.45},
+  // The full eDOS text wraps inside the tile; a TAT in stages is a line per stage, smaller.
+  tatValue: {fontSize: fs(14), lineHeight: fs(18)},
+  tatStages: {fontSize: fs(11.5), lineHeight: fs(15)},
   tileNote: {fontSize: fs(10.5), lineHeight: fs(13)},
   empty: {alignItems: 'center', padding: ms(24)},
   emptyNote: {textAlign: 'center', marginTop: vs(4)},

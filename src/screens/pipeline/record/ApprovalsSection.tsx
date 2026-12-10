@@ -16,7 +16,7 @@ export function ApprovalsSection({lead, toast}: Props) {
   const park = lead.park;
   const verified = lead.vs && lead.vby;
   // Client code = state (2 letters) + sequence (3 digits) + business type (2 letters) + payment option.
-  const codeParts = /^([A-Z]{2})(\d{3})([A-Z]{2})(CA|PP|CR)$/.exec(
+  const codeParts = /^([A-Z]{2})(\d{3})([A-Z]{2})(CA|PR|PP|CR)$/.exec(
     lead.code || '',
   );
   const steps: Step[] = [

@@ -90,7 +90,8 @@ test('a tap marks it read on the server and opens the screen it is about', async
   await press(tree, 'Special pricing request QV2-0006');
   await settle(200);
   expect(sent('POST', /\/notifications\/3\/read$/)).toHaveLength(1);
-  expect(navigationRef.openScreen).toHaveBeenCalledWith('Pricing');
+  // The quote itself, not the Special Pricing list.
+  expect(navigationRef.openScreen).toHaveBeenCalledWith('Quote', {id: 'QV2-0006'});
   expect(text()).toContain('1 unread');
   await unmount(tree);
 });
@@ -178,4 +179,102 @@ test('this phone is registered for pushes when the person allows them', async ()
   await settle(300);
   expect(sent('POST', /^\/devices$/)[0].body).toEqual({token: 'fcm-token-abc', platform: 'ios'});
   await unmount(tree);
+});
+
+describe('More → Notifications on this phone', () => {
+  const {PushSwitch} = require('../src/features/notifications/PushSwitch');
+  const {AppState, Linking} = require('react-native');
+  const toggle = (tree: Tree) =>
+    tree.root.findAll(node => node.props.accessibilityLabel === 'Notifications on this phone' && typeof node.props.onValueChange === 'function')[0];
+  const flip = (tree: Tree, value: boolean) => ReactTestRenderer.act(async () => toggle(tree).props.onValueChange(value));
+  // The app coming back to the front (from the phone's Settings).
+  let fronts: ((state: string) => void)[] = [];
+  const backToApp = () => ReactTestRenderer.act(async () => fronts.forEach(handler => handler('active')));
+  beforeEach(() => {
+    fronts = [];
+    jest.spyOn(AppState, 'addEventListener').mockImplementation(((_type: string, handler: any) => {
+      fronts.push(handler);
+      return {remove: () => {}};
+    }) as any);
+    jest.spyOn(push, 'pushTokenIfAllowed').mockImplementation(async () =>
+      (await push.pushPermission()) === 'granted' ? 'fcm-token-abc' : null,
+    );
+  });
+  afterEach(() => push.setPushWanted(true));
+
+  test('after "Don\'t allow" the switch sends the person to Settings, and turns on when they come back', async () => {
+    let phone = 'blocked';
+    jest.spyOn(push, 'pushPermission').mockImplementation(async () => phone);
+    const ask = jest.spyOn(push, 'askPushPermission');
+    const settings = jest.spyOn(Linking, 'openSettings').mockResolvedValue(undefined);
+    const {tree, text} = await mount(PushSwitch);
+    expect(toggle(tree).props.value).toBe(false);
+    expect(text()).toContain('Blocked in the phone’s Settings. Turn on to fix it.');
+
+    // The phone will not ask again: no question, the Settings explanation instead.
+    await flip(tree, true);
+    await settle();
+    expect(ask).not.toHaveBeenCalled();
+    expect(text()).toContain('Turn on in Settings');
+    await press(tree, 'Open Settings');
+    expect(settings).toHaveBeenCalled();
+    expect(sent('POST', /^\/devices$/)).toHaveLength(0);
+
+    // Allowed in Settings; back in the app the switch is on and the phone is registered.
+    phone = 'granted';
+    await backToApp();
+    await settle(200);
+    expect(toggle(tree).props.value).toBe(true);
+    expect(sent('POST', /^\/devices$/)[0].body).toEqual({token: 'fcm-token-abc', platform: 'ios'});
+    expect(text()).toContain('Notifications are on for this phone.');
+    await unmount(tree);
+  });
+
+  test('never asked: the switch shows the phone\'s own question', async () => {
+    let phone = 'ask';
+    jest.spyOn(push, 'pushPermission').mockImplementation(async () => phone);
+    const ask = jest.spyOn(push, 'askPushPermission').mockImplementation(async () => {
+      phone = 'granted';
+      return 'granted';
+    });
+    const {tree, text} = await mount(PushSwitch);
+    expect(toggle(tree).props.value).toBe(false);
+    await flip(tree, true);
+    await settle(200);
+    expect(ask).toHaveBeenCalledTimes(1);
+    expect(toggle(tree).props.value).toBe(true);
+    expect(sent('POST', /^\/devices$/)).toHaveLength(1);
+    expect(text()).toContain('Notifications are on for this phone.');
+    await unmount(tree);
+  });
+
+  test('turning it off makes the server forget this phone, and it stays off when the app opens again', async () => {
+    jest.spyOn(push, 'pushPermission').mockResolvedValue('granted');
+    const {tree, text} = await mount(PushSwitch);
+    expect(toggle(tree).props.value).toBe(true);
+    expect(text()).toContain('On. Approvals, broadcasts and reminders reach this phone');
+
+    await flip(tree, false);
+    await settle(200);
+    expect(sent('DELETE', /^\/devices$/)[0].body).toEqual({token: 'fcm-token-abc'});
+    expect(toggle(tree).props.value).toBe(false);
+    expect(text()).toContain('Notifications are off for this phone. You still see them in the bell.');
+    expect(await push.pushWanted()).toBe(false);
+    await unmount(tree);
+
+    // Next start: the app does not register the phone again on its own.
+    server.calls.length = 0;
+    jest.spyOn(push, 'getPushToken').mockResolvedValue('fcm-token-abc');
+    const watcher = await mount(NotificationWatcher);
+    await settle(300);
+    expect(sent('POST', /^\/devices$/)).toHaveLength(0);
+    await unmount(watcher.tree);
+  });
+
+  test('an app built without push cannot turn it on', async () => {
+    const {tree, text} = await mount(PushSwitch);
+    expect(toggle(tree).props.disabled).toBe(true);
+    expect(text()).toContain('Not in this version of the app.');
+    await unmount(tree);
+  });
 });

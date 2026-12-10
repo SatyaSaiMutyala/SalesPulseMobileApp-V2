@@ -1,0 +1,29 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/venkatacherukuri/Library/Developer/Xcode/DerivedData/SalesPulse-gthmhujjxayieyacekjalqysxvjt/Build/Intermediates.noindex/ArchiveIntermediates/SalesPulse/IntermediateBuildFilesPath/UninstalledProducts/iphoneos/GoogleUtilities-Reachability.framework/GoogleUtilities-Reachability'
+relocations:
+  - { offset: 0x5D4EF, size: 0x8, addend: 0x0, symName: _GoogleUtilities_GoogleUtilities_Reachability_SWIFTPM_MODULE_BUNDLE, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x2C4 }
+  - { offset: 0x5D4FD, size: 0x8, addend: 0x0, symName: _GoogleUtilities_GoogleUtilities_Reachability_SWIFTPM_MODULE_BUNDLE, symObjAddr: 0x0, symBinAddr: 0x4000, symSize: 0x2C4 }
+  - { offset: 0x5D5B9, size: 0x8, addend: 0x0, symName: '-[GULReachabilityChecker reachabilityApi]', symObjAddr: 0x0, symBinAddr: 0x42C4, symSize: 0x8 }
+  - { offset: 0x5D5D8, size: 0x8, addend: 0x0, symName: _kGULDefaultReachabilityApi, symObjAddr: 0x1448, symBinAddr: 0x80C0, symSize: 0x0 }
+  - { offset: 0x5D7ED, size: 0x8, addend: 0x0, symName: '-[GULReachabilityChecker reachabilityApi]', symObjAddr: 0x0, symBinAddr: 0x42C4, symSize: 0x8 }
+  - { offset: 0x5D824, size: 0x8, addend: 0x0, symName: '-[GULReachabilityChecker setReachabilityApi:]', symObjAddr: 0x8, symBinAddr: 0x42CC, symSize: 0x8C }
+  - { offset: 0x5D8AD, size: 0x8, addend: 0x0, symName: '-[GULReachabilityChecker isActive]', symObjAddr: 0x94, symBinAddr: 0x4358, symSize: 0x10 }
+  - { offset: 0x5D8E4, size: 0x8, addend: 0x0, symName: '-[GULReachabilityChecker setReachabilityDelegate:]', symObjAddr: 0xA4, symBinAddr: 0x4368, symSize: 0xC4 }
+  - { offset: 0x5D94A, size: 0x8, addend: 0x0, symName: '-[GULReachabilityChecker initWithReachabilityDelegate:withHost:]', symObjAddr: 0x168, symBinAddr: 0x442C, symSize: 0x14C }
+  - { offset: 0x5D9C4, size: 0x8, addend: 0x0, symName: '-[GULReachabilityChecker dealloc]', symObjAddr: 0x2B4, symBinAddr: 0x4578, symSize: 0x54 }
+  - { offset: 0x5D9F7, size: 0x8, addend: 0x0, symName: '-[GULReachabilityChecker start]', symObjAddr: 0x308, symBinAddr: 0x45CC, symSize: 0x198 }
+  - { offset: 0x5DB17, size: 0x8, addend: 0x0, symName: _ReachabilityCallback, symObjAddr: 0x4A0, symBinAddr: 0x4764, symSize: 0xC }
+  - { offset: 0x5DB6A, size: 0x8, addend: 0x0, symName: '-[GULReachabilityChecker stop]', symObjAddr: 0x4AC, symBinAddr: 0x4770, symSize: 0x64 }
+  - { offset: 0x5DBCB, size: 0x8, addend: 0x0, symName: '-[GULReachabilityChecker statusForFlags:]', symObjAddr: 0x510, symBinAddr: 0x47D4, symSize: 0x4C }
+  - { offset: 0x5DC1C, size: 0x8, addend: 0x0, symName: '-[GULReachabilityChecker reachabilityFlagsChanged:]', symObjAddr: 0x55C, symBinAddr: 0x4820, symSize: 0x140 }
+  - { offset: 0x5DCB1, size: 0x8, addend: 0x0, symName: '-[GULReachabilityChecker reachability]', symObjAddr: 0x69C, symBinAddr: 0x4960, symSize: 0x8 }
+  - { offset: 0x5DCE8, size: 0x8, addend: 0x0, symName: '-[GULReachabilityChecker setReachability:]', symObjAddr: 0x6A4, symBinAddr: 0x4968, symSize: 0x8 }
+  - { offset: 0x5DD25, size: 0x8, addend: 0x0, symName: '-[GULReachabilityChecker reachabilityStatus]', symObjAddr: 0x6AC, symBinAddr: 0x4970, symSize: 0x8 }
+  - { offset: 0x5DD5C, size: 0x8, addend: 0x0, symName: '-[GULReachabilityChecker setReachabilityStatus:]', symObjAddr: 0x6B4, symBinAddr: 0x4978, symSize: 0x8 }
+  - { offset: 0x5DD99, size: 0x8, addend: 0x0, symName: '-[GULReachabilityChecker host]', symObjAddr: 0x6BC, symBinAddr: 0x4980, symSize: 0x8 }
+  - { offset: 0x5DDD0, size: 0x8, addend: 0x0, symName: '-[GULReachabilityChecker setHost:]', symObjAddr: 0x6C4, symBinAddr: 0x4988, symSize: 0x8 }
+  - { offset: 0x5DE0F, size: 0x8, addend: 0x0, symName: '-[GULReachabilityChecker reachabilityDelegate]', symObjAddr: 0x6CC, symBinAddr: 0x4990, symSize: 0x18 }
+  - { offset: 0x5DE46, size: 0x8, addend: 0x0, symName: '-[GULReachabilityChecker .cxx_destruct]', symObjAddr: 0x6E4, symBinAddr: 0x49A8, symSize: 0x2C }
+  - { offset: 0x5DE79, size: 0x8, addend: 0x0, symName: _GULReachabilityStatusString, symObjAddr: 0x710, symBinAddr: 0x49D4, symSize: 0x54 }
+...

@@ -71,7 +71,20 @@ export const SIGNING_AUTHORITIES: [string, string][] = [
   ['sd', 'Self-Declaration (Proprietor)'],
 ];
 
-export const PAYMENT_OPTIONS: Record<string, string> = {CA: 'Cash', PP: 'Prepaid', CR: 'Postpaid'};
+/** Payment option = the last two letters of the client code, as the company writes them (same as the server). */
+export const PAYMENT_OPTIONS: Record<string, string> = {CA: 'Cash', PR: 'Prepaid', PP: 'Postpaid'};
+
+/** The company code for a payment option: the old code CR (postpaid) reads as PP, as the server stores it. */
+export const payCode = (pay?: string | null): string => {
+  const code = String(pay || '').toUpperCase();
+  return code === 'CR' ? 'PP' : code;
+};
+
+/** Postpaid (credit) account: PP, or the old code CR. Credit limit, cheque and outstanding apply. */
+export const isPostpaid = (pay?: string | null): boolean => payCode(pay) === 'PP';
+
+/** Prepaid account (advance balance). */
+export const isPrepaid = (pay?: string | null): boolean => payCode(pay) === 'PR';
 
 /** Tick-list items for the TDPL Approval and Client Setup stages. */
 export const STAGE_CHECKS: Record<string, [string, string][]> = {
@@ -172,11 +185,13 @@ export const nextActionOverdue = (lead: any): boolean =>
 
 /** Client code = state(2) + 3 digits + type(2) + payment option, and must end with the chosen payment option. */
 export const clientCodeValid = (lead: any): boolean =>
-  /^[A-Z]{2}\d{3}[A-Z]{2}(CA|PP|CR)$/.test(lead.code || '') && (lead.code || '').endsWith(lead.pay || '??');
+  /^[A-Z]{2}\d{3}[A-Z]{2}(CA|PR|PP|CR)$/.test(lead.code || '') &&
+  !!lead.pay &&
+  ((lead.code || '').endsWith(lead.pay) || (lead.code || '').endsWith(payCode(lead.pay)));
 
 /** The cancelled cheque becomes required for postpaid (credit) accounts. */
 export const docRequired = (lead: any, doc: [string, string, boolean]): boolean =>
-  doc[2] || (doc[0] === 'chq' && lead.pay === 'CR');
+  doc[2] || (doc[0] === 'chq' && isPostpaid(lead.pay));
 
 /** On file, or (for the GST certificate) the client has none: "No GST Certificate" stands in for it. */
 export const docAttached = (lead: any, key: string): boolean =>
@@ -187,11 +202,39 @@ const FIELD_RULES: Record<string, [string, (lead: any) => boolean][]> = {
     ['Business type set', lead => !!lead.t],
     ['Contact person set', lead => !!lead.c],
   ],
-  opp: [
-    ['Win probability set', lead => lead.wp > 0],
-    ['Estimated value set', lead => lead.val > 0],
-  ],
+  opp: [],
 };
+
+/**
+ * My Opportunities: the opportunity record's readiness rules, as the website (pipe.js OPR). All nine are needed to
+ * move to In Negotiation; the server checks the same nine (LeadRules::rules).
+ */
+export const OPP_RULES: [string, (lead: any) => boolean][] = [
+  ['Expected monthly business entered', lead => +lead.val > 0],
+  ['Samples per day entered', lead => +lead.spd > 0],
+  ['Current lab named', lead => !!String(lead.comp || '').trim()],
+  ['Decision maker and mobile filled', lead => !!String(lead.dm || '').trim() && !!String(lead.dmph || '').trim()],
+  ['Close date is in the future', lead => !!lead.close && lead.close > TODAY],
+  ['Win % chosen', lead => +lead.wp > 0],
+  ['Payment type expectation chosen', lead => !!lead.payp],
+  ['Pick-up route and TAT confirmed', lead => !!+lead.route],
+  ['L2L price list shared', lead => !!+lead.l2l],
+];
+
+/** How many of the nine rules the lead meets. */
+export const oppReady = (lead: any): number => OPP_RULES.filter(([, test]) => test(lead)).length;
+
+/** The opportunity record's choices, as the website's. */
+export const OPP_WIN: [number, string][] = [
+  [25, '25% · interested'],
+  [50, '50% · L2L seen'],
+  [75, '75% · verbal yes'],
+  [90, '90% · only price left'],
+];
+export const OPP_MIX = ['Mostly routine', 'Routine + special', 'Mostly special / referral'];
+export const OPP_SWITCH = ['Price', 'TAT / report delays', 'Quality complaints', 'Test menu', 'Service / pick-up'];
+export const OPP_PAYMENT = ['Cash', 'Prepaid', 'Postpaid'];
+export const OPP_NEEDS = ['None', 'Hospital lab management (HLM)', 'Camps', 'Home collection'];
 
 export type Rule = [string, boolean];
 
@@ -215,7 +258,7 @@ export function stageRules(lead: any): Rule[] {
   }
   if (lead.st === 'con') {
     const rules: Rule[] = [['Payment option chosen', !!lead.pay]];
-    if (lead.pay === 'CR') {
+    if (isPostpaid(lead.pay)) {
       rules.push(['Credit limit set', +lead.cl > 0]);
     }
     if (lead.pay) {
@@ -242,6 +285,9 @@ export function stageRules(lead: any): Rule[] {
   if (lead.st === 'smp') {
     return [['First sample received', !!lead.fs]];
   }
+  if (lead.st === 'opp') {
+    return OPP_RULES.map(([label, test]): Rule => [label, test(lead)]);
+  }
   return (FIELD_RULES[lead.st] || []).map(([label, test]): Rule => [label, test(lead)]);
 }
 
@@ -265,4 +311,4 @@ export const newClientCode = (lead: any): string =>
   (STATE_CODES[lead.s] || 'XX') +
   String(700 + Math.floor(299 * Math.random())).padStart(3, '0') +
   (TYPE_CODES[lead.t] || 'OC') +
-  (lead.pay || 'CA');
+  (payCode(lead.pay) || 'CA');

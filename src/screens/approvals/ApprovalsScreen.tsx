@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {Pressable, ScrollView, StyleSheet, View} from 'react-native';
-import {useNavigation} from '@react-navigation/native';
+import {useNavigation, useRoute} from '@react-navigation/native';
 import {AppText, Button, Card, EmptyState, Icon, Pill, Screen, SearchBar, Skeleton} from '../../components/ui';
 import {useApprovalsInfiniteQuery} from '../../features/approvals/approvalsApi';
 import type {ApprovalCounts, ApprovalItem} from '../../features/approvals/approvalsApi';
@@ -16,13 +16,15 @@ const TABS: [string, string][] = [
   ['camp', 'Camp requests'],
   ['lead', 'Pipeline'],
   ['proposal', 'Proposals'],
+  ['credit', 'Credit limit'],
 ];
-const NO_COUNTS: ApprovalCounts = {all: 0, decide: 0, answer: 0, quote: 0, camp: 0, lead: 0, proposal: 0};
+const NO_COUNTS: ApprovalCounts = {all: 0, decide: 0, answer: 0, quote: 0, camp: 0, lead: 0, proposal: 0, credit: 0};
 const KIND: Record<string, {icon: string; label: string; route: string; amount: string}> = {
   quote: {icon: 'pricetag', label: 'Special pricing', route: 'Quote', amount: 'a month'},
   camp: {icon: 'medkit', label: 'Camp request', route: 'Camp', amount: 'cost'},
   lead: {icon: 'briefcase', label: 'Pipeline', route: 'Lead', amount: 'value'},
   proposal: {icon: 'document-text', label: 'Proposal', route: 'PSaved', amount: 'value'},
+  credit: {icon: 'card', label: 'Credit limit', route: 'CreditLimit', amount: 'new limit'},
 };
 
 /** "2026-11-26" → "26 Nov" */
@@ -40,7 +42,9 @@ const shortDay = (date: string) => {
  */
 export function ApprovalsScreen() {
   const navigation = useNavigation<any>();
-  const [kind, setKind] = useState('');
+  // Opened on one tab when asked (Requests → Credit Limit opens the Credit limit tab).
+  const route = useRoute<any>();
+  const [kind, setKind] = useState<string>(route.params?.kind || '');
   const [query, setQuery] = useState('');
 
   const search = useDebounced(query.trim(), 400);
